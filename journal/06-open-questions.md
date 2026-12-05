@@ -20,6 +20,8 @@ The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-
    - All the symmetric sub-families of the other two are certified empty (2026-12-05), so a zero would have no extra
      symmetry.
    - A 72 h run of each is going (`results/field-screen/open6/long1`). If that times out: a cube split.
+   - Near-miss search (2026-12-05): the best members are 927K (n = 289) and 11.2M (n = 361) mono K8, only 4-9x
+     better than random, so a zero is implausible. The runs are for formal closure, not hope.
    - The field families at 513–1024 never ran.
 3. **Remaining structured screens:** the g288 and wave-3 sub-family queues, the OPEN cube families, and the
    automorphism classes not excluded by the automorphism theorem.

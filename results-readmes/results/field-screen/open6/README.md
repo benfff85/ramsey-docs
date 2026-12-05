@@ -41,5 +41,14 @@ NVMe (`long1.chunks` is a symlink). Log: `long1.log`.
   partition. That was checked by the sha256 of the sorted canonical parts (c38f2df5ce74 for 343, 8355b730cbf3 for
   289, 473e7e50a533 for 361). They differ only in a redundant generator and in the symmetry list: 3/3, 16/8 and 18/9.
   So the open work is **two families**: Z17² with 80 parts and Z19² with 99.
-- Near-miss check (`../../repair/dead/nearmiss/`): f343_e171's best member found has 7.67M mono K8, nowhere near a
-  zero.
+- Near-miss checks (`../../repair/dead/nearmiss/`, tabu over the parts, 1 h, seed 1). The best members found:
+
+  | family | n | mono K8 | random colouring | best member file |
+  |---|---|---|---|---|
+  | f343_e171 | 343 | 7.67M | | |
+  | f289_e144_F | 289 | **927,401** (25,672 through vertex 0) | ~8.2M | `f289_e144_F-best.txt` |
+  | f361_e180_F | 361 | **11.2M** (248,544 through vertex 0) | ~49M | `f361_e180_F-best.txt` |
+
+  These are only 4-9x better than random, against 24,927 for the best known 282-vertex colouring. So a zero in
+  either open family is implausible. The 72 h runs are kept for the formal certified closure, which is cheap at
+  2 cores.
