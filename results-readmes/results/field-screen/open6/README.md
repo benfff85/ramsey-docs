@@ -63,3 +63,18 @@ NVMe (`long1.chunks` is a symlink). Log: `long1.log`.
 - The certificates go to the NVMe (`cube-bulk/cert` is a symlink). The cube checker's temp files are on the NVMe
   too (`check_perm_cert_cube.py` got the same `scratch_dir()` as check_perm_cert.py).
 - The verdicts land in `results/cube-bulk/verdicts.txt`, and the run log is `results/cube-bulk/run-fams-open2.log`.
+
+**Split run stopped; the two families stay OPEN (2026-12-05 16:30Z).**
+- The k = 6 split on f289_e144_F: the first two cases (000000, 000001) both timed out at 1,800 s.
+- Calibration on subcases of case 000000, at 600 s each (`scratchpad cal289`):
+  - k = 8: 0 of 2 complete;
+  - k = 10: 1 of 4 complete. The all-blue extreme 0000000000 solved in 244 s and its check (which re-solves the
+    case) took 283 s. The 3 mixed cases timed out.
+- Splitting parallelises but does not shrink the work. The estimate is thousands of core-hours for f289 alone, and
+  f361 (99 parts) is harder.
+- The evidence against a zero is strong:
+  - every symmetric sub-family is certified empty;
+  - the best members found have 927K (n = 289) and 11.2M (n = 361) mono K8.
+- So the two families are left OPEN, the run stopped, and its 2 cores returned to g288big (hunt-lanes 6).
+- The claim `results/cube-bulk/claims/f289_e144_F` remains. Remove it before rerunning run-fams.sh on that family.
+- **To finish them later:** run-fams.sh at k >= 10 across many cores (both machines), or a stronger solver.

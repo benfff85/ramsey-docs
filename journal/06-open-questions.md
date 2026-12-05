@@ -19,8 +19,9 @@ The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-
      (2026-12-05).
    - All the symmetric sub-families of the other two are certified empty (2026-12-05), so a zero would have no extra
      symmetry.
-   - Both are being split into 64 cases each (`results/cube-bulk/run-fams.sh`, k = 6, 1,800 s per case, from
-     2026-12-05 15:17Z). This replaced a 72 h single run, stopped after 2.5 h.
+   - A cube split was tried and stopped (2026-12-05). The k = 6 cases run past 1,800 s, and most k = 10 cases
+     past 600 s, so the estimate is thousands of core-hours per family. They are left OPEN, with strong evidence
+     against a zero (above). To finish them: run-fams.sh at k >= 10 on many cores, or a stronger solver.
    - Near-miss search (2026-12-05): the best members are 927K (n = 289) and 11.2M (n = 361) mono K8, only 4-9x
      better than random, so a zero is implausible. The runs are for formal closure, not hope.
    - The field families at 513–1024 never ran.

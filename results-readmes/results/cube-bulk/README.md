@@ -55,3 +55,5 @@ Method and pilots: `results/cube-pilot/README.md`. Here the same thing as a pipe
 - Running on `results/field-screen/open6/open2.txt` (f289_e144_F, 80 parts; f361_e180_F, 99 parts): k = 6,
   1,800 s, 2 jobs. Log: `run-fams-open2.log`.
 - `cert/` is now a symlink to the external NVMe (`ramsey-scratch.noindex/cube-bulk-cert`).
+- Stopped 16:30Z after calibration: the cases are far harder than the Nov families (k = 6 cases > 1,800 s; k = 10
+  cases mostly > 600 s). See `results/field-screen/open6/README.md`.
