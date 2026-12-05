@@ -92,4 +92,7 @@ are summaries.
   - breakout weights built (A/B running);
   - the six open field families re-run on perm_sat_up (4 h each);
   - **the 9-state lifted to a K247 at 44, then polished 44 → 25 → 22** (viable);
-  - this journal started.
+  - this journal started;
+  - **published** as https://github.com/benfff85/ramsey-docs (CC BY 4.0, scrubbed);
+  - all app-repo docs moved there (ramsey-mw PR #233 removed them);
+  - field family f343_e171 complete, no zero.
