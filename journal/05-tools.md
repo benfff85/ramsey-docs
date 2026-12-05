@@ -1,0 +1,108 @@
+# Tools: what each does, and how to trust it
+
+Build from `single-flip-check/` with `cargo build --release --bin <name>`. While ladders run, use a separate
+`CARGO_TARGET_DIR` (e.g. `target-guard`), and never copy over a binary that is running; give the new build a new
+name.
+
+## 1. Counting and verification (independent implementations)
+
+| tool | use | output |
+|---|---|---|
+| `gspace/inf/lk F k [-c]` (C, in `results/repair/`) | count mono K_k (`-c`) or list them | the count goes to **stderr** |
+| `target/release/clique_census BITS n r s` (Rust) | a census from a bits file (line 2 of a seed, newlines stripped) | |
+| `python3 scripts/repair_seed.py --check F r s` | a pure-Python recount | |
+| `bin/repair-20261126bits F 8 8 --iters 1 --secs 0.1 --log-secs 1e9 --out X` | the repair engine's own build count | the start event's red and blue |
+
+**A zero is claimed only when all four agree on 0.** The script `results/repair/gspace/sym/promote.sh` does this and
+copies the zero into `ladder-seeds/` on both machines.
+
+## 2. The repair engine: `src/bin/repair.rs` (the ladder's workhorse)
+
+**Search:** `repair STATE r s --secs S | --iters N --seed X --out F`. It keeps exact incremental conflict lists with
+per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations.
+
+**Options:**
+
+| option | what it does |
+|---|---|
+| `--prep-every K` | Cremer global preparation |
+| `--eject-every K` | ejection chains |
+| `--risk-every K` | risk chains |
+| `--drift N` | N free flips before the search (they leave the conflict set unchanged) |
+| `--flip-first u,v --freeze F` | flip one edge first and hold it for F iterations (also measures one edge's cost) |
+| `--risk-descend T …` | deep descent with hops (`repair-risk6` builds) |
+| `--extend K --extend-sat S` | one-row extension by search or CaDiCaL |
+| `--guard-file F` | never complete a listed rigid set into a K8 (2026-11-30) |
+| `--double 1` | moves flip one point pair of a double D(G) (2026-12-01) |
+| `--breakout B` | breakout weights (2026-12-04) |
+
+**Trust:**
+- `cargo test --release --bin repair`: 44 tests (Dec 2026), many against brute force.
+- The recorded-oracle check `results/repair/dead/speed/runs.sh` must reproduce byte for byte after any kernel change.
+
+**Current binaries:**
+
+| binary | what it is |
+|---|---|
+| M4 `results/repair/risk-ab/repair-guard3` | guard + double + speedups |
+| M4 `results/repair/risk-ab/repair-bw` | + breakout |
+| M1 `~/ramsey-sat/bin/repair-m1-20261204fast` | built from the same source in `~/ramsey-sat/repair-crate5` |
+
+## 3. The ladder
+
+- **`scripts/repair_ladder.py SEED r s OUTDIR …`** (20 tests in `scripts/test_repair_ladder.py`): copy-start tries,
+  polishes (patience, gate, deep), sweeps, rebuilds, and `--avoid FILE`. Options after `--` go to every try and
+  polish.
+- **`results/repair/orchestration/slots.py RESULTS SPEC`:** the supervisor. Spec fields per slot: `seed`, `secs`,
+  `tries`, `seed_base`, `off`, `repair` (extra repair options), `repair_bin`, `ladder` (extra ladder options).
+  - Specs: `results/repair/slots-m4.json` and `~/ramsey-sat/results/repair/slots-m1.json`.
+- **M1 pause/resume:** SIGSTOP the PIDs and record them, then resume later with `orchestration/resume-m1c.sh`. The
+  repair time limits are wall-clock, so a paused try ends early after resuming.
+
+## 4. Diagnostics (2026-11-30+; `results/repair/dead/`)
+
+| tool | what it does |
+|---|---|
+| `viab.py F` | dead or ok against the n244-lineage cluster CL |
+| `rigid.py F` | each conflict's cheapest net break cost (rigid ≥ 1,000; uses the C `k8lib.so`) |
+| `guardsets.py SEED T OUT` | the rigid K7s among a seed's extras, written as a guard file |
+| `newprof.py`, `viabscan.py` | censuses of ladder logs: dead or viable, and the new vertex's profile |
+| `copystart.py SEED V JOIN OUT` | the ladder's copy start |
+
+## 5. Lifts and constructions
+
+- **`gspace/inf/infins.py STATE PREFIX 60` + `make246.py`:** the Mathon ∞-pair lift of a c202-core state, by exact
+  ILP; `lk` counts the lifted state.
+- **`gspace/sym/`:** `sym.py` (builders for c202/c204, Möbius lifts of PSL(2,101) and families), plus `symc`,
+  `symcw`, `oladder.py`, `gfam.py` and `phasehint.py`.
+- **`dead/mathon/dpaley.py Q OUT`:** Mathon doubles D(P(Q)+∞). **`dead/dbl/rdouble.py`:** random doubles.
+- **`paley_gen`, `cyclotomic_wide`, `construction_search`** (`src/bin/`): Paley and cyclotomic generators.
+  - **Bug:** the old 288-bit matrix was corrupt above 288 vertices.
+  - **Fix:** use `cyclotomic_wide` (512-bit).
+
+## 6. Exact family screens
+
+- **`perm-sat-up/`** (crate): `perm_sat_up FAMILY k 0 CERTDIR SECS`, a lazy-clause SAT with IPASIR-UP.
+  - **Environment variables:** `PERM_UP_HINT`, `PERM_UP_HINT_FIX`, `PERM_UP_TIES`.
+  - **Binaries:** `perm-sat-up/bin/perm_sat_up-20261112h` (the hunt) and `-20261130t` (ties).
+- **`results/perm-screen/run-sat.sh CAND JOBS OUT MAXSEC`:** chunking plus certificate checking. Set
+  `PERM_SAT_BIN=…` to choose the solver.
+- **`scripts/check_perm_cert.py`:** independent certificate checks. **Only CERTIFIED counts as screened.**
+- **Hunt lanes:** `results/cayley-families/run-batches.sh`, `results/cube-bulk/refine-queue.sh`, and
+  `results/coset-families/fill-lanes7.sh` (reads `results/hunt-lanes.txt`; 0 stops new lanes, but running lanes
+  continue).
+
+## 7. Older pilots (Jun–Oct; `src/bin/`)
+
+- `rowopt_pilot.rs`: row re-optimisation.
+- `joint_pilot.rs`: two-vertex joint re-optimisation.
+- `wmaxsat_pilot.rs`: windowed complete MaxSAT via z3.
+- `clique_census.rs`, `pair_coupling.rs`, `campaign1_ordering_backtest.rs`.
+- `kernel_equiv_replay.rs`, `hoist_equiv_replay.rs`: fleet kernel oracles.
+
+## 8. Operational notes
+
+- **Long runs on macOS:** launch with `( nohup … & )`, so the process is reparented to PID 1 and survives IDE
+  restarts.
+- **The M4 sleep trap:** if it looks slow, check `pmset -g systemstate` (DarkWake).
+- **Disk floor 30 GB:** proof certificates from long runs can be large. The M1's disk is small (~16 GB free).

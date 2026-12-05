@@ -1,0 +1,1637 @@
+--- results/targeted-repair-sep26-artifacts/wmaxsat_pilot.rs	2026-09-26 15:20:26
++++ src/bin/wmaxsat_pilot.rs	2026-09-27 15:39:33
+@@ -2,10 +2,10 @@
+ use std::io::Write;
+ use std::process::Command;
+ 
+-use rand::rngs::StdRng;
+-use rand::{RngExt, SeedableRng};
+ use ramsey_worker_rust::algorithm::{get_all_cliques, get_cliques_comprehensive};
+ use ramsey_worker_rust::graph::Graph;
++use rand::rngs::StdRng;
++use rand::{RngExt, SeedableRng};
+ 
+ /// Upper-triangular index of edge (u,v), matching the worker's bitstring layout.
+ fn edge_index(u: usize, v: usize, n: usize) -> usize {
+@@ -42,9 +42,9 @@
+ 
+ #[derive(Clone, Debug)]
+ struct Clause {
+-    vars: Vec<usize>,   // free-variable indices
+-    color_red: bool,    // the monochromatic color this clique would take
+-    hard: bool,         // Phase 1: always false
++    vars: Vec<usize>, // free-variable indices
++    color_red: bool,  // the monochromatic color this clique would take
++    hard: bool,       // Phase 1: always false
+ }
+ 
+ /// Copy of `base`, with every free edge forced to `red` (or blue).
+@@ -88,7 +88,11 @@
+             if vars.is_empty() {
+                 continue; // doesn't touch the window -> constant
+             }
+-            clauses.push(Clause { vars, color_red, hard: false });
++            clauses.push(Clause {
++                vars,
++                color_red,
++                hard: false,
++            });
+         }
+     }
+     clauses
+@@ -174,7 +178,10 @@
+         return Err(format!("process failed ({})", out.status));
+     }
+     if !out.stderr.is_empty() {
+-        return Err(format!("solver diagnostic: {}", String::from_utf8_lossy(&out.stderr).trim()));
++        return Err(format!(
++            "solver diagnostic: {}",
++            String::from_utf8_lossy(&out.stderr).trim()
++        ));
+     }
+     let text = std::str::from_utf8(&out.stdout).map_err(|_| "non-UTF-8 solver output")?;
+     let spaced = text.replace('(', " ( ").replace(')', " ) ");
+@@ -195,16 +202,21 @@
+     let mut model = vec![None; nvars];
+     while tokens.get(pos) != Some(&")") {
+         let definition = tokens.get(pos..pos + 8).ok_or("truncated model")?;
+-        if definition[0] != "(" || definition[1] != "define-fun"
+-            || definition[3] != "(" || definition[4] != ")"
+-            || definition[5] != "Bool" || definition[7] != ")"
++        if definition[0] != "("
++            || definition[1] != "define-fun"
++            || definition[3] != "("
++            || definition[4] != ")"
++            || definition[5] != "Bool"
++            || definition[7] != ")"
+         {
+             return Err("malformed Boolean definition".into());
+         }
+-        let index = definition[2].strip_prefix('x')
++        let index = definition[2]
++            .strip_prefix('x')
+             .and_then(|s| s.parse::<usize>().ok())
+             .filter(|&i| i >= 1 && i <= nvars && definition[2] == format!("x{i}"))
+-            .ok_or("unexpected model variable")? - 1;
++            .ok_or("unexpected model variable")?
++            - 1;
+         let value = match definition[6] {
+             "true" => true,
+             "false" => false,
+@@ -243,8 +255,7 @@
+     let output = Command::new("z3").arg(&path).output();
+     let _ = std::fs::remove_file(&path);
+     let out = output.expect("run z3 (is it on PATH?)");
+-    parse_z3_output(&out, nvars)
+-        .unwrap_or_else(|error| panic!("Z3 solve inconclusive: {error}"))
++    parse_z3_output(&out, nvars).unwrap_or_else(|error| panic!("Z3 solve inconclusive: {error}"))
+ }
+ 
+ /// Total monochromatic k-cliques (both colors), the source-of-truth recount.
+@@ -268,7 +279,13 @@
+ }
+ 
+ /// Hard k_hard clauses (forbid creating any mono-k_hard through F) + soft k_soft clauses.
+-fn enumerate_base_clauses(base_bits: &str, n: usize, vm: &VarMap, k_hard: usize, k_soft: usize) -> Vec<Clause> {
++fn enumerate_base_clauses(
++    base_bits: &str,
++    n: usize,
++    vm: &VarMap,
++    k_hard: usize,
++    k_soft: usize,
++) -> Vec<Clause> {
+     let mut clauses = enumerate_clauses(base_bits, n, vm, k_hard);
+     for c in &mut clauses {
+         c.hard = true;
+@@ -280,11 +297,22 @@
+ /// Re-optimize a window: minimize mono-k_soft subject to mono-k_hard == 0.
+ /// Returns (new_bits, mono_hard_after, mono_soft_before, mono_soft_after); all
+ /// counts are full recounts (the source of truth — including the constraint).
+-fn solve_base_window(base_bits: &str, n: usize, k_hard: usize, k_soft: usize, vm: &VarMap) -> (String, i32, i32, i32) {
++fn solve_base_window(
++    base_bits: &str,
++    n: usize,
++    k_hard: usize,
++    k_soft: usize,
++    vm: &VarMap,
++) -> (String, i32, i32, i32) {
+     let mono_soft_before = count_mono_k(base_bits, n, k_soft);
+     if vm.len() == 0 {
+         let mono_hard = count_mono_k(base_bits, n, k_hard);
+-        return (base_bits.to_string(), mono_hard, mono_soft_before, mono_soft_before);
++        return (
++            base_bits.to_string(),
++            mono_hard,
++            mono_soft_before,
++            mono_soft_before,
++        );
+     }
+     let clauses = enumerate_base_clauses(base_bits, n, vm, k_hard, k_soft);
+     let smt = to_smtlib2(&clauses, vm.len());
+@@ -393,7 +421,11 @@
+                 s.sort_unstable();
+                 if seen.insert(s.clone()) {
+                     let vars = clique_free_vars(&s, vm);
+-                    clauses.push(Clause { vars, color_red, hard: false });
++                    clauses.push(Clause {
++                        vars,
++                        color_red,
++                        hard: false,
++                    });
+                 }
+             }
+         }
+@@ -416,7 +448,13 @@
+ }
+ 
+ /// Exhaustive: min mono-k_soft over all 2^|F| colorings that keep mono-k_hard == 0.
+-fn brute_force_base_window(base_bits: &str, n: usize, k_hard: usize, k_soft: usize, vm: &VarMap) -> i32 {
++fn brute_force_base_window(
++    base_bits: &str,
++    n: usize,
++    k_hard: usize,
++    k_soft: usize,
++    vm: &VarMap,
++) -> i32 {
+     let f = vm.len();
+     assert!(f <= 20, "brute force only for small windows");
+     let mut best = i32::MAX;
+@@ -490,33 +528,48 @@
+         (new_bits, mono_hard_after, base_soft, mono_soft_after)
+     } else {
+         // locked / no improvement — no full recount (the fast path's whole point)
+-        (base_bits.to_string(), hard_new, base_soft, base_soft + delta)
++        (
++            base_bits.to_string(),
++            hard_new,
++            base_soft,
++            base_soft + delta,
++        )
+     }
+ }
+ 
+ fn run_base_anchor() {
+-    let n = 17; let k_hard = 4; let k_soft = 3;
++    let n = 17;
++    let k_hard = 4;
++    let k_soft = 3;
+     let bits = paley_bitstring(n);
+     let vm = VarMap::new(vec![(0, 1), (0, 2), (1, 2), (3, 4)]);
+     let brute = brute_force_base_window(&bits, n, k_hard, k_soft, &vm);
+     let (_nb, mono_hard_after, _sb, soft_after) = solve_base_window(&bits, n, k_hard, k_soft, &vm);
+     if mono_hard_after == 0 && soft_after == brute {
+-        eprintln!("BASE ANCHOR PASS: Paley(17) min mono-{k_soft} s.t. mono-{k_hard}=0 -> z3 {soft_after} == brute {brute}");
++        eprintln!(
++            "BASE ANCHOR PASS: Paley(17) min mono-{k_soft} s.t. mono-{k_hard}=0 -> z3 {soft_after} == brute {brute}"
++        );
+     } else {
+-        eprintln!("BASE ANCHOR FAIL: z3 (mono_hard={mono_hard_after}, soft={soft_after}) vs brute {brute}");
++        eprintln!(
++            "BASE ANCHOR FAIL: z3 (mono_hard={mono_hard_after}, soft={soft_after}) vs brute {brute}"
++        );
+         std::process::exit(1);
+     }
+ }
+ 
+ fn run_base_window(bits_path: &str, n: usize, k_hard: usize, k_soft: usize, f_spec: &str) {
+-    let bits = std::fs::read_to_string(bits_path).expect("read bits file").trim().to_string();
++    let bits = std::fs::read_to_string(bits_path)
++        .expect("read bits file")
++        .trim()
++        .to_string();
+     let base_hard = count_mono_k(&bits, n, k_hard);
+     if base_hard != 0 {
+         eprintln!("ABORT: base is not mono-{k_hard}-free (mono-{k_hard} = {base_hard})");
+         std::process::exit(1);
+     }
+     let vm = VarMap::new(parse_f_spec(f_spec));
+-    let (new_bits, mono_hard_after, soft_before, soft_after) = solve_base_window(&bits, n, k_hard, k_soft, &vm);
++    let (new_bits, mono_hard_after, soft_before, soft_after) =
++        solve_base_window(&bits, n, k_hard, k_soft, &vm);
+     let delta = soft_after - soft_before;
+     eprintln!(
+         "base-window |F|={} | mono-{k_hard} after={mono_hard_after} | mono-{k_soft} {soft_before} -> {soft_after} (delta {delta})",
+@@ -541,7 +594,9 @@
+     let brute = brute_force_window(&bits, n, k, &vm);
+     let (_nb, before, after) = solve_window(&bits, n, k, &vm);
+     if after == brute {
+-        eprintln!("ANCHOR PASS: Paley(17) k={k} window optimum {after} == brute force {brute} (incumbent {before})");
++        eprintln!(
++            "ANCHOR PASS: Paley(17) k={k} window optimum {after} == brute force {brute} (incumbent {before})"
++        );
+     } else {
+         eprintln!("ANCHOR FAIL: z3 {after} != brute {brute}");
+         std::process::exit(1);
+@@ -562,7 +617,13 @@
+ 
+ /// Build a window: seed from the edges of one random current mono-k clique
+ /// (that's where improving moves live), then pad with random distinct edges.
+-fn select_window(bits: &str, n: usize, k: usize, win_size: usize, seed: u64) -> Vec<(usize, usize)> {
++fn select_window(
++    bits: &str,
++    n: usize,
++    k: usize,
++    win_size: usize,
++    seed: u64,
++) -> Vec<(usize, usize)> {
+     let mut rng = StdRng::seed_from_u64(seed);
+     let mut edges: Vec<(usize, usize)> = Vec::new();
+     let mut seen = std::collections::HashSet::new();
+@@ -621,17 +682,30 @@
+ }
+ 
+ fn run_base_sweep(
+-    bits_path: &str, n: usize, k_hard: usize, k_soft: usize,
+-    win_size: usize, count: usize, seed: u64, shard: usize, shards: usize, budget_s: u64,
++    bits_path: &str,
++    n: usize,
++    k_hard: usize,
++    k_soft: usize,
++    win_size: usize,
++    count: usize,
++    seed: u64,
++    shard: usize,
++    shards: usize,
++    budget_s: u64,
+ ) {
+-    let bits = std::fs::read_to_string(bits_path).expect("read bits file").trim().to_string();
++    let bits = std::fs::read_to_string(bits_path)
++        .expect("read bits file")
++        .trim()
++        .to_string();
+     let base_hard = count_mono_k(&bits, n, k_hard);
+     if base_hard != 0 {
+         eprintln!("ABORT: base not mono-{k_hard}-free (mono-{k_hard} = {base_hard})");
+         std::process::exit(1);
+     }
+     let base_soft = count_mono_k(&bits, n, k_soft);
+-    eprintln!("base-sweep shard {shard}/{shards}: mono-{k_hard}=0, base mono-{k_soft}={base_soft}, |F|={win_size}, count={count}");
++    eprintln!(
++        "base-sweep shard {shard}/{shards}: mono-{k_hard}=0, base mono-{k_soft}={base_soft}, |F|={win_size}, count={count}"
++    );
+     let start = std::time::Instant::now();
+     let mut improved = 0usize;
+     let mut best_delta = 0i32;
+@@ -657,7 +731,9 @@
+                     std::fs::write(&path, &new_bits).expect("write WMAXSAT_SAVE");
+                 }
+             }
+-            eprintln!("  [win {i}] IMPROVEMENT mono-{k_soft} delta {delta} ({soft_before} -> {soft_after}), mono-{k_hard}=0");
++            eprintln!(
++                "  [win {i}] IMPROVEMENT mono-{k_soft} delta {delta} ({soft_before} -> {soft_after}), mono-{k_hard}=0"
++            );
+         }
+     }
+     eprintln!(
+@@ -682,7 +758,9 @@
+         .trim()
+         .to_string();
+     let base = count_mono_k(&bits, n, k);
+-    eprintln!("sweep shard {shard}/{shards}: base mono-{k} = {base}, |F|={win_size}, count={count}");
++    eprintln!(
++        "sweep shard {shard}/{shards}: base mono-{k} = {base}, |F|={win_size}, count={count}"
++    );
+     let start = std::time::Instant::now();
+     let mut improved = 0usize;
+     let mut best_delta = 0i32;
+@@ -746,19 +824,84 @@
+ 
+ /// Exact window minimization with explicitly fixed edge colors. Unlike `window`,
+ /// retain equal/worse proposals so an offline pilot can measure departure costs.
+-fn solve_exploration_window(bits: &str, n: usize, k: usize, vm: &VarMap,
+-                            fixed: &[(usize, usize, bool)]) -> (String, i32, i32, usize, usize) {
+-    solve_exploration_guarded(bits,n,k,vm,fixed,None)
++fn solve_exploration_window(
++    bits: &str,
++    n: usize,
++    k: usize,
++    vm: &VarMap,
++    fixed: &[(usize, usize, bool)],
++) -> (String, i32, i32, usize, usize) {
++    solve_exploration_guarded(bits, n, k, vm, fixed, None)
+ }
+ 
+ fn core_differs(bits: &str, reference: &str, n: usize) -> bool {
+-    (0..n-1).any(|u| (u+1..n-1).any(|v|
+-        bits.as_bytes()[edge_index(u,v,n)] != reference.as_bytes()[edge_index(u,v,n)]))
++    core_distance(bits, reference, n) != 0
+ }
+ 
+-fn solve_exploration_guarded(bits: &str, n: usize, k: usize, vm: &VarMap,
+-                            fixed: &[(usize, usize, bool)], reference: Option<&str>)
+-                            -> (String, i32, i32, usize, usize) {
++/// Hamming distance on the full immutable-plus-mutable core (vertices 0..n-2).
++/// Row edges incident to vertex n-1 intentionally do not contribute.
++fn core_distance(bits: &str, reference: &str, n: usize) -> usize {
++    (0..n - 1)
++        .flat_map(|u| (u + 1..n - 1).map(move |v| edge_index(u, v, n)))
++        .filter(|&idx| bits.as_bytes()[idx] != reference.as_bytes()[idx])
++        .count()
++}
++
++fn solve_exploration_guarded(
++    bits: &str,
++    n: usize,
++    k: usize,
++    vm: &VarMap,
++    fixed: &[(usize, usize, bool)],
++    reference: Option<&str>,
++) -> (String, i32, i32, usize, usize) {
++    let minimum_core_distance = usize::from(reference.is_some());
++    solve_exploration_guarded_at_core_distance(
++        bits,
++        n,
++        k,
++        vm,
++        fixed,
++        reference,
++        minimum_core_distance,
++    )
++}
++
++/// Guard a repair proposal by an exact minimum Hamming distance from `reference`
++/// across the whole core. The CLI presently exposes only one- and two-edge guards.
++fn solve_exploration_guarded_with_min_core_distance(
++    bits: &str,
++    n: usize,
++    k: usize,
++    vm: &VarMap,
++    fixed: &[(usize, usize, bool)],
++    reference: &str,
++    minimum_core_distance: usize,
++) -> (String, i32, i32, usize, usize) {
++    assert!(
++        (1..=2).contains(&minimum_core_distance),
++        "unsupported core distance"
++    );
++    solve_exploration_guarded_at_core_distance(
++        bits,
++        n,
++        k,
++        vm,
++        fixed,
++        Some(reference),
++        minimum_core_distance,
++    )
++}
++
++fn solve_exploration_guarded_at_core_distance(
++    bits: &str,
++    n: usize,
++    k: usize,
++    vm: &VarMap,
++    fixed: &[(usize, usize, bool)],
++    reference: Option<&str>,
++    minimum_core_distance: usize,
++) -> (String, i32, i32, usize, usize) {
+     assert!((2..=288).contains(&n) && (2..=8.min(n)).contains(&k));
+     assert_eq!(bits.len(), n * (n - 1) / 2);
+     assert!(bits.bytes().all(|b| b == b'0' || b == b'1'));
+@@ -774,244 +917,623 @@
+         if let Some(i) = vm.var(u, v) {
+             hard.push_str(&format!("(assert (= x{} {}))\n", i + 1, red));
+         } else {
+-            assert_eq!(bits.as_bytes()[edge_index(u, v, n)] == b'1', red,
+-                       "an immutable protected edge has the wrong color");
++            assert_eq!(
++                bits.as_bytes()[edge_index(u, v, n)] == b'1',
++                red,
++                "an immutable protected edge has the wrong color"
++            );
+         }
+     }
+     if let Some(reference) = reference {
+-        assert_eq!(reference.len(),bits.len());
+-        assert!(reference.bytes().all(|b| b==b'0' || b==b'1'));
+-        let mut differences=Vec::new();
+-        let mut immutable_difference=false;
+-        for u in 0..n-1 { for v in u+1..n-1 {
+-            let idx=edge_index(u,v,n);
+-            if let Some(i)=vm.var(u,v) {
+-                differences.push(if reference.as_bytes()[idx]==b'1' {
+-                    format!("(not x{})",i+1)
+-                } else {format!("x{}",i+1)});
+-            } else if bits.as_bytes()[idx]!=reference.as_bytes()[idx] {
+-                immutable_difference=true;
+-            }
+-        }}
+-        if !immutable_difference {
+-            assert!(!differences.is_empty(),"no mutable core edges");
+-            hard.push_str(&format!("(assert (or {}))\n",differences.join(" ")));
++        assert_eq!(reference.len(), bits.len());
++        assert!(reference.bytes().all(|b| b == b'0' || b == b'1'));
++        assert!(
++            minimum_core_distance > 0,
++            "a reference requires a core-distance guard"
++        );
++        let mut mutable_differences = Vec::new();
++        let mut immutable_distance = 0;
++        let mut mutable_capacity = 0;
++        for u in 0..n - 1 {
++            for v in u + 1..n - 1 {
++                let idx = edge_index(u, v, n);
++                if let Some(i) = vm.var(u, v) {
++                    let differs = if reference.as_bytes()[idx] == b'1' {
++                        format!("(not x{})", i + 1)
++                    } else {
++                        format!("x{}", i + 1)
++                    };
++                    mutable_differences.push(format!("(ite {differs} 1 0)"));
++                    let fixed_color = fixed.iter().find_map(|&(a, b, color)| {
++                        ((a == u && b == v) || (a == v && b == u)).then_some(color)
++                    });
++                    if fixed_color.map_or(true, |color| {
++                        (color == true) != (reference.as_bytes()[idx] == b'1')
++                    }) {
++                        mutable_capacity += 1;
++                    }
++                } else if bits.as_bytes()[idx] != reference.as_bytes()[idx] {
++                    immutable_distance += 1;
++                }
++            }
+         }
++        assert!(
++            minimum_core_distance <= immutable_distance + mutable_capacity,
++            "requested core distance exceeds mutable core capacity"
++        );
++        let required_mutable_distance = minimum_core_distance.saturating_sub(immutable_distance);
++        if required_mutable_distance > 0 {
++            assert!(!mutable_differences.is_empty(), "no mutable core edges");
++            hard.push_str(&format!(
++                "(assert (>= (+ {}) {}))\n",
++                mutable_differences.join(" "),
++                required_mutable_distance
++            ));
++        }
++    } else {
++        assert_eq!(
++            minimum_core_distance, 0,
++            "core-distance guard needs a reference"
++        );
+     }
+     let smt = to_smtlib2(&clauses, vm.len()).replace("(check-sat)", &(hard + "(check-sat)"));
+     let model = solve_z3(&smt);
+     let proposal = apply_assignment(bits, n, vm, &model);
+-    assert!(fixed.iter().all(|&(u,v,red)| (proposal.as_bytes()[edge_index(u,v,n)] == b'1') == red));
++    assert!(
++        fixed
++            .iter()
++            .all(|&(u, v, red)| (proposal.as_bytes()[edge_index(u, v, n)] == b'1') == red)
++    );
+     let f1 = current_violations(&proposal, n, &clauses, vm);
+     let after = count_mono_k(&proposal, n, k);
+-    if let Some(reference)=reference {assert!(core_differs(&proposal,reference,n));}
+-    assert_eq!(after as i64 - before as i64, f1 as i64 - f0 as i64,
+-               "clause objective and full recount disagree");
++    if let Some(reference) = reference {
++        assert!(
++            core_distance(&proposal, reference, n) >= minimum_core_distance,
++            "full proposal violates requested core distance"
++        );
++    }
++    assert_eq!(
++        after as i64 - before as i64,
++        f1 as i64 - f0 as i64,
++        "clause objective and full recount disagree"
++    );
+     (proposal, before, after, f0, f1)
+ }
+ 
+ /// Color-specific violations present now but absent in the reference. Scores
+ /// count membership, not estimated clique deltas; the exact solver still decides.
+ fn defect_scores(bits: &str, reference: &str, n: usize, k: usize) -> (Vec<usize>, usize) {
+-    assert_eq!(bits.len(),n*(n-1)/2); assert_eq!(reference.len(),bits.len());
+-    assert!(bits.bytes().chain(reference.bytes()).all(|b| b==b'0' || b==b'1'));
+-    let mut graph=Graph::from_bitstring(bits,n);
+-    let mut scores=vec![0;bits.len()]; let mut count=0;
+-    for clique in get_all_cliques(&mut graph,k) {
+-        let color=bits.as_bytes()[edge_index(clique[0],clique[1],n)];
+-        let edges:Vec<_>=clique.iter().enumerate().flat_map(|(i,&u)|
+-            clique[i+1..].iter().map(move |&v|edge_index(u,v,n))).collect();
+-        if edges.iter().any(|&i|reference.as_bytes()[i]!=color) {
+-            count+=1;
+-            for i in edges {scores[i]+=1;}
++    assert_eq!(bits.len(), n * (n - 1) / 2);
++    assert_eq!(reference.len(), bits.len());
++    assert!(
++        bits.bytes()
++            .chain(reference.bytes())
++            .all(|b| b == b'0' || b == b'1')
++    );
++    let mut graph = Graph::from_bitstring(bits, n);
++    let mut scores = vec![0; bits.len()];
++    let mut count = 0;
++    for clique in get_all_cliques(&mut graph, k) {
++        let color = bits.as_bytes()[edge_index(clique[0], clique[1], n)];
++        let edges: Vec<_> = clique
++            .iter()
++            .enumerate()
++            .flat_map(|(i, &u)| clique[i + 1..].iter().map(move |&v| edge_index(u, v, n)))
++            .collect();
++        if edges.iter().any(|&i| reference.as_bytes()[i] != color) {
++            count += 1;
++            for i in edges {
++                scores[i] += 1;
++            }
+         }
+     }
+-    (scores,count)
++    (scores, count)
+ }
+ 
+-fn targeted_edges(bits: &str, reference: &str, n: usize, k: usize, size: usize, seed: u64)
+-                  -> (Vec<(usize,usize)>, usize) {
++fn targeted_edges(
++    bits: &str,
++    reference: &str,
++    n: usize,
++    k: usize,
++    size: usize,
++    seed: u64,
++) -> (Vec<(usize, usize)>, usize) {
+     assert!((2..=288).contains(&n) && (2..=8.min(n)).contains(&k));
+-    assert!(size>0 && size<=n*(n-1)/2);
+-    let (scores,count)=defect_scores(bits,reference,n,k);
+-    let mut rng=StdRng::seed_from_u64(seed);
+-    let mut chosen=Vec::new(); let mut ranked=Vec::new();
+-    for u in 0..n {for v in u+1..n {
+-        let i=edge_index(u,v,n);
+-        if v<n-1 && bits.as_bytes()[i]!=reference.as_bytes()[i] {
+-            chosen.push((u,v));
+-        } else {
+-            // Weighted sampling without replacement. Zero-score edges only fill
+-            // a window when there are insufficient positive-score choices.
+-            let weight=scores[i];
+-            let key= -rng.random_range(f64::MIN_POSITIVE..1.0).ln()/weight.max(1) as f64;
+-            ranked.push((weight==0,key,(u,v)));
++    assert!(size > 0 && size <= n * (n - 1) / 2);
++    let (scores, count) = defect_scores(bits, reference, n, k);
++    let mut rng = StdRng::seed_from_u64(seed);
++    let mut chosen = Vec::new();
++    let mut ranked = Vec::new();
++    for u in 0..n {
++        for v in u + 1..n {
++            let i = edge_index(u, v, n);
++            if v < n - 1 && bits.as_bytes()[i] != reference.as_bytes()[i] {
++                chosen.push((u, v));
++            } else {
++                // Weighted sampling without replacement. Zero-score edges only fill
++                // a window when there are insufficient positive-score choices.
++                let weight = scores[i];
++                let key = -rng.random_range(f64::MIN_POSITIVE..1.0).ln() / weight.max(1) as f64;
++                ranked.push((weight == 0, key, (u, v)));
++            }
+         }
+-    }}
+-    assert!(chosen.len()<size,"window cannot contain all old changes plus a repair choice");
+-    ranked.sort_by(|a,b|a.0.cmp(&b.0).then_with(||a.1.total_cmp(&b.1)));
+-    chosen.extend(ranked.iter().take(size-chosen.len()).map(|x|x.2));
++    }
++    assert!(
++        chosen.len() < size,
++        "window cannot contain all old changes plus a repair choice"
++    );
++    ranked.sort_by(|a, b| a.0.cmp(&b.0).then_with(|| a.1.total_cmp(&b.1)));
++    chosen.extend(ranked.iter().take(size - chosen.len()).map(|x| x.2));
+     chosen.sort_unstable();
+-    (chosen,count)
++    (chosen, count)
+ }
+ 
++enum RepairGuard {
++    LegacyMobile,
++    MobileDistance(usize),
++    Fixed(Vec<(usize, usize, bool)>),
++}
++
++fn parse_repair_guard(mode: &str) -> RepairGuard {
++    match mode {
++        "mobile" => RepairGuard::LegacyMobile,
++        "mobile:1" => RepairGuard::MobileDistance(1),
++        "mobile:2" => RepairGuard::MobileDistance(2),
++        _ => {
++            let parts: Vec<_> = mode
++                .strip_prefix("fixed:")
++                .expect("invalid repair guard mode")
++                .split(',')
++                .collect();
++            assert_eq!(parts.len(), 3, "invalid fixed repair guard");
++            assert!(
++                parts[2] == "0" || parts[2] == "1",
++                "invalid fixed repair color"
++            );
++            RepairGuard::Fixed(vec![(
++                parts[0].parse().expect("fixed u"),
++                parts[1].parse().expect("fixed v"),
++                parts[2] == "1",
++            )])
++        }
++    }
++}
++
+ fn run_targeted_repair(args: &[String]) {
+-    assert_eq!(args.len(),10,"repair-window <bits> <reference> <n> <k> <size> <seed> <new-output-dir> <mobile|fixed:u,v,color>");
+-    let bits=std::fs::read_to_string(&args[2]).expect("input").trim().to_string();
+-    let reference=std::fs::read_to_string(&args[3]).expect("reference").trim().to_string();
+-    let n=args[4].parse().expect("n"); let k=args[5].parse().expect("k");
+-    let size=args[6].parse().expect("size"); let seed=args[7].parse().expect("seed");
+-    let out=std::path::Path::new(&args[8]);
++    assert_eq!(
++        args.len(),
++        10,
++        "repair-window <bits> <reference> <n> <k> <size> <seed> <new-output-dir> <mobile|mobile:1|mobile:2|fixed:u,v,color>"
++    );
++    let bits = std::fs::read_to_string(&args[2])
++        .expect("input")
++        .trim()
++        .to_string();
++    let reference = std::fs::read_to_string(&args[3])
++        .expect("reference")
++        .trim()
++        .to_string();
++    let n = args[4].parse().expect("n");
++    let k = args[5].parse().expect("k");
++    let size = args[6].parse().expect("size");
++    let seed = args[7].parse().expect("seed");
++    let guard = parse_repair_guard(&args[9]);
++    let out = std::path::Path::new(&args[8]);
+     std::fs::create_dir(out).expect("output directory must be new");
+-    let (edges,new_cliques)=targeted_edges(&bits,&reference,n,k,size,seed);
+-    let vm=VarMap::new(edges);
+-    let window=format!("{{\"edges\":[{}],\"new_cliques\":{new_cliques}}}\n",
+-        vm.free.iter().map(|(u,v)|format!("[{u},{v}]")).collect::<Vec<_>>().join(","));
+-    std::fs::write(out.join("window.json"),window).expect("window");
+-    let fixed=if args[9]=="mobile" {vec![]} else {
+-        let parts:Vec<_>=args[9].strip_prefix("fixed:").expect("guard mode").split(',').collect();
+-        assert_eq!(parts.len(),3); assert!(parts[2]=="0" || parts[2]=="1");
+-        vec![(parts[0].parse().unwrap(),parts[1].parse().unwrap(),parts[2]=="1")]
++    let (edges, new_cliques) = targeted_edges(&bits, &reference, n, k, size, seed);
++    let vm = VarMap::new(edges);
++    let window = format!(
++        "{{\"edges\":[{}],\"new_cliques\":{new_cliques}}}\n",
++        vm.free
++            .iter()
++            .map(|(u, v)| format!("[{u},{v}]"))
++            .collect::<Vec<_>>()
++            .join(",")
++    );
++    std::fs::write(out.join("window.json"), window).expect("window");
++    let (fixed, requested_core_distance) = match guard {
++        RepairGuard::LegacyMobile => (vec![], None),
++        RepairGuard::MobileDistance(distance) => (vec![], Some(distance)),
++        RepairGuard::Fixed(fixed) => (fixed, None),
+     };
+-    let (proposal,before,after,f0,f1)=solve_exploration_guarded(&bits,n,k,&vm,&fixed,Some(&reference));
+-    assert!(after<=before,"repair must not worsen feasible parent");
+-    std::fs::write(out.join("proposal.edges"),&proposal).expect("proposal");
+-    std::fs::write(out.join("result.json"),format!("{{\"before\":{before},\"after\":{after},\"f0\":{f0},\"f1\":{f1},\"free_edges\":{size},\"forced_edges\":{}}}\n",fixed.len())).expect("result");
+-    eprintln!("targeted repair {before} -> {after}; {new_cliques} new violations; {}",args[9]);
++    let parent_core_distance = requested_core_distance.map(|_| core_distance(&bits, &reference, n));
++    let (proposal, before, after, f0, f1) = if let Some(distance) = requested_core_distance {
++        solve_exploration_guarded_with_min_core_distance(
++            &bits, n, k, &vm, &fixed, &reference, distance,
++        )
++    } else {
++        solve_exploration_guarded(&bits, n, k, &vm, &fixed, Some(&reference))
++    };
++    if requested_core_distance.map_or(true, |distance| parent_core_distance.unwrap() >= distance) {
++        assert!(after <= before, "repair must not worsen feasible parent");
++    }
++    std::fs::write(out.join("proposal.edges"), &proposal).expect("proposal");
++    let result = if let Some(distance) = requested_core_distance {
++        format!(
++            "{{\"before\":{before},\"after\":{after},\"f0\":{f0},\"f1\":{f1},\"free_edges\":{size},\"forced_edges\":{},\"min_core_distance\":{distance},\"parent_core_distance\":{}}}\n",
++            fixed.len(),
++            parent_core_distance.unwrap()
++        )
++    } else {
++        format!(
++            "{{\"before\":{before},\"after\":{after},\"f0\":{f0},\"f1\":{f1},\"free_edges\":{size},\"forced_edges\":{}}}\n",
++            fixed.len()
++        )
++    };
++    std::fs::write(out.join("result.json"), result).expect("result");
++    eprintln!(
++        "targeted repair {before} -> {after}; {new_cliques} new violations; {}",
++        args[9]
++    );
+ }
+ 
+ fn run_exploration_window(args: &[String]) {
+-    assert_eq!(args.len(), 8, "explore-window <bits> <n> <k> <edges> <u,v,color;...|-> <new-output-dir>");
+-    let bits = std::fs::read_to_string(&args[2]).expect("read input").trim().to_string();
++    assert_eq!(
++        args.len(),
++        8,
++        "explore-window <bits> <n> <k> <edges> <u,v,color;...|-> <new-output-dir>"
++    );
++    let bits = std::fs::read_to_string(&args[2])
++        .expect("read input")
++        .trim()
++        .to_string();
+     let n: usize = args[3].parse().expect("n");
+     let k: usize = args[4].parse().expect("k");
+     let vm = VarMap::new(parse_f_spec(&args[5]));
+-    let fixed: Vec<(usize,usize,bool)> = if args[6] == "-" { vec![] } else {
+-        args[6].split(';').map(|part| {
+-            let x: Vec<&str> = part.split(',').collect();
+-            assert_eq!(x.len(), 3);
+-            assert!(x[2] == "0" || x[2] == "1");
+-            (x[0].parse().expect("u"), x[1].parse().expect("v"), x[2] == "1")
+-        }).collect()
++    let fixed: Vec<(usize, usize, bool)> = if args[6] == "-" {
++        vec![]
++    } else {
++        args[6]
++            .split(';')
++            .map(|part| {
++                let x: Vec<&str> = part.split(',').collect();
++                assert_eq!(x.len(), 3);
++                assert!(x[2] == "0" || x[2] == "1");
++                (
++                    x[0].parse().expect("u"),
++                    x[1].parse().expect("v"),
++                    x[2] == "1",
++                )
++            })
++            .collect()
+     };
+     let out = std::path::Path::new(&args[7]);
+     std::fs::create_dir(out).expect("output directory must be new");
+-    let (proposal,before,after,f0,f1) = solve_exploration_window(&bits,n,k,&vm,&fixed);
+-    std::fs::OpenOptions::new().write(true).create_new(true).open(out.join("proposal.edges"))
+-        .expect("create proposal").write_all(proposal.as_bytes()).expect("write proposal");
+-    let result = format!("{{\"before\":{before},\"after\":{after},\"f0\":{f0},\"f1\":{f1},\"free_edges\":{},\"forced_edges\":{}}}\n", vm.len(), fixed.len());
+-    std::fs::OpenOptions::new().write(true).create_new(true).open(out.join("result.json"))
+-        .expect("create result").write_all(result.as_bytes()).expect("write result");
+-    eprintln!("exploration total {before} -> {after}; fixed core edges {}", fixed.len());
++    let (proposal, before, after, f0, f1) = solve_exploration_window(&bits, n, k, &vm, &fixed);
++    std::fs::OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(out.join("proposal.edges"))
++        .expect("create proposal")
++        .write_all(proposal.as_bytes())
++        .expect("write proposal");
++    let result = format!(
++        "{{\"before\":{before},\"after\":{after},\"f0\":{f0},\"f1\":{f1},\"free_edges\":{},\"forced_edges\":{}}}\n",
++        vm.len(),
++        fixed.len()
++    );
++    std::fs::OpenOptions::new()
++        .write(true)
++        .create_new(true)
++        .open(out.join("result.json"))
++        .expect("create result")
++        .write_all(result.as_bytes())
++        .expect("write result");
++    eprintln!(
++        "exploration total {before} -> {after}; fixed core edges {}",
++        fixed.len()
++    );
+ }
+ 
+ #[cfg(test)]
+ mod exploration_tests {
+     use super::*;
++
++    // Independent from the solver's guard construction: count only the
++    // upper-left (n-1)-vertex core directly from the bitstring layout.
++    fn oracle_core_distance(bits: &str, reference: &str, n: usize) -> usize {
++        let mut distance = 0;
++        for u in 0..n - 1 {
++            for v in u + 1..n - 1 {
++                if bits.as_bytes()[edge_index(u, v, n)] != reference.as_bytes()[edge_index(u, v, n)]
++                {
++                    distance += 1;
++                }
++            }
++        }
++        distance
++    }
++
++    // Deliberately use the local triple-loop triangle oracle rather than the
++    // clause objective or worker recount to derive the expected optimum.
++    fn brute_force_distance_oracle(
++        bits: &str,
++        reference: &str,
++        n: usize,
++        vm: &VarMap,
++        minimum_distance: usize,
++    ) -> i32 {
++        let mut best = i32::MAX;
++        for mask in 0..(1usize << vm.len()) {
++            let assignment: Vec<_> = (0..vm.len()).map(|i| Some(mask & (1 << i) != 0)).collect();
++            let candidate = apply_assignment(bits, n, vm, &assignment);
++            if oracle_core_distance(&candidate, reference, n) >= minimum_distance {
++                best = best.min(triangles(&candidate, n));
++            }
++        }
++        best
++    }
++
+     #[test]
++    fn mobile_distance_cli_matches_independent_minimum_one_and_two_optima() {
++        // Break caught: accepting mobile:N without constraining all core-edge
++        // differences would admit the lower-distance C5 repair. The all-edge
++        // window is small enough for an independent 2^10 enumeration.
++        let n = 5;
++        let bits = "1001100101"; // C5, so either requested departure may worsen.
++        let vm = VarMap::new(
++            (0..n)
++                .flat_map(|u| (u + 1..n).map(move |v| (u, v)))
++                .collect(),
++        );
++        let nonce = format!(
++            "wmaxsat_mobile_distance_{}_{}",
++            std::process::id(),
++            std::time::SystemTime::now()
++                .duration_since(std::time::UNIX_EPOCH)
++                .unwrap()
++                .as_nanos()
++        );
++        let root = std::env::temp_dir().join(nonce);
++        std::fs::create_dir(&root).unwrap();
++        let bits_path = root.join("bits.edges");
++        let reference_path = root.join("reference.edges");
++        std::fs::write(&bits_path, bits).unwrap();
++        std::fs::write(&reference_path, bits).unwrap();
++
++        let result = std::panic::catch_unwind(|| {
++            for minimum_distance in [1usize, 2] {
++                let out = root.join(format!("out-{minimum_distance}"));
++                let args = vec![
++                    "wmaxsat_pilot".to_string(),
++                    "repair-window".to_string(),
++                    bits_path.display().to_string(),
++                    reference_path.display().to_string(),
++                    n.to_string(),
++                    "3".to_string(),
++                    "10".to_string(),
++                    "42".to_string(),
++                    out.display().to_string(),
++                    format!("mobile:{minimum_distance}"),
++                ];
++                run_targeted_repair(&args);
++                let proposal = std::fs::read_to_string(out.join("proposal.edges")).unwrap();
++                let result_json = std::fs::read_to_string(out.join("result.json")).unwrap();
++                assert!(oracle_core_distance(&proposal, bits, n) >= minimum_distance);
++                assert_eq!(
++                    triangles(&proposal, n),
++                    brute_force_distance_oracle(bits, bits, n, &vm, minimum_distance)
++                );
++                assert!(result_json.contains(&format!("\"min_core_distance\":{minimum_distance}")));
++                assert!(result_json.contains("\"parent_core_distance\":0"));
++            }
++        });
++        let _ = std::fs::remove_dir_all(&root);
++        result.unwrap();
++    }
++
++    #[test]
++    fn distance_guard_counts_immutable_core_differences_in_its_bruteforce_optimum() {
++        // Edge 0-1 already differs from the reference but is outside the
++        // window; min=2 therefore needs exactly one further mutable core edge.
++        let reference = "1001100101";
++        let bits = "0001100101";
++        let vm = VarMap::new(vec![(0, 2), (0, 4)]);
++        let (proposal, _, after, _, _) = solve_exploration_guarded_with_min_core_distance(
++            bits, 5, 3, &vm, &[], reference, 2,
++        );
++        assert!(oracle_core_distance(&proposal, reference, 5) >= 2);
++        assert_eq!(after, triangles(&proposal, 5));
++        assert_eq!(
++            after,
++            brute_force_distance_oracle(bits, reference, 5, &vm, 2)
++        );
++    }
++
++    #[test]
++    #[should_panic(expected = "requested core distance exceeds mutable core capacity")]
++    fn distance_guard_excludes_row_differences_and_rejects_infeasible_bound() {
++        // This parent differs only on row edge 0-4; row edges must not count
++        // toward a core-distance departure and this window contains no core edge.
++        solve_exploration_guarded_with_min_core_distance(
++            "1000100101",
++            5,
++            3,
++            &VarMap::new(vec![(0, 4), (1, 4), (2, 4), (3, 4)]),
++            &[],
++            "1001100101",
++            1,
++        );
++    }
++
++    #[test]
++    fn legacy_minimum_one_guard_remains_compatible() {
++        let bits = "0001100101";
++        let reference = "1001100101";
++        let vm = VarMap::new(vec![(0, 1), (0, 2), (1, 2), (0, 4), (1, 4)]);
++        let legacy = solve_exploration_guarded(bits, 5, 3, &vm, &[], Some(reference));
++        let distance_one = solve_exploration_guarded_with_min_core_distance(
++            bits, 5, 3, &vm, &[], reference, 1,
++        );
++        assert_eq!(legacy, distance_one);
++        assert!(oracle_core_distance(&legacy.0, reference, 5) >= 1);
++    }
++
++    #[test]
++    fn initially_infeasible_parent_may_worsen_with_consistent_full_recount() {
++        // C5 has zero mono-triangles. This two-core-edge window has to flip
++        // both entries to satisfy min=2, so it is a forced, worsening departure.
++        let bits = "1001100101";
++        let vm = VarMap::new(vec![(0, 1), (1, 2)]);
++        let (proposal, before, after, f0, f1) = solve_exploration_guarded_with_min_core_distance(
++            bits, 5, 3, &vm, &[], bits, 2,
++        );
++        assert_eq!(before, 0);
++        assert!(after > before);
++        assert_eq!(after, triangles(&proposal, 5));
++        assert_eq!(after - before, f1 as i32 - f0 as i32);
++        assert_eq!(oracle_core_distance(&proposal, bits, 5), 2);
++        assert_eq!(after, brute_force_distance_oracle(bits, bits, 5, &vm, 2));
++    }
++
++    #[test]
++    #[should_panic(expected = "invalid repair guard mode")]
++    fn repair_guard_rejects_unsupported_mobile_distance() {
++        parse_repair_guard("mobile:3");
++    }
++
++    #[test]
+     fn defect_scores_ignore_old_cliques_and_count_new_clique_edges() {
+         // C5 loses red edge 0-1: the only new blue triangle is {0,1,3}.
+         let (scores, count) = defect_scores("0001100101", "1001100101", 5, 3);
+         assert_eq!(count, 1);
+-        assert_eq!(scores[edge_index(0,1,5)], 1);
+-        assert_eq!(scores[edge_index(0,3,5)], 1);
+-        assert_eq!(scores[edge_index(1,3,5)], 1);
++        assert_eq!(scores[edge_index(0, 1, 5)], 1);
++        assert_eq!(scores[edge_index(0, 3, 5)], 1);
++        assert_eq!(scores[edge_index(1, 3, 5)], 1);
+         assert_eq!(scores.iter().sum::<usize>(), 3);
+         let (scores, count) = defect_scores("111111", "111111", 4, 3);
+-        assert_eq!(count, 0); assert_eq!(scores.iter().sum::<usize>(), 0);
++        assert_eq!(count, 0);
++        assert_eq!(scores.iter().sum::<usize>(), 0);
+     }
+     #[test]
+     fn targeted_window_includes_old_changes_and_has_repair_choices() {
+-        let (edges, count) = targeted_edges("0001100101", "1001100101",5,3,3,42);
+-        assert_eq!(count,1);
+-        assert_eq!(edges,vec![(0,1),(0,3),(1,3)]);
++        let (edges, count) = targeted_edges("0001100101", "1001100101", 5, 3, 3, 42);
++        assert_eq!(count, 1);
++        assert_eq!(edges, vec![(0, 1), (0, 3), (1, 3)]);
+     }
+     #[test]
+     fn movable_core_optimum_matches_brute_and_allows_anchor_reversal() {
+-        let reference="1001100101";
+-        let bits="0001100101";
+-        let vm=VarMap::new(vec![(0,1),(0,2),(0,3),(1,2),(1,3),(2,3),(0,4),(1,4),(2,4),(3,4)]);
+-        // No particular edge is protected. A changed-core C5 is feasible at zero.
+-        let (out,_,after,_,_)=solve_exploration_guarded(bits,5,3,&vm,&[],Some(reference));
+-        assert_eq!(after,0); assert_eq!(triangles(&out,5),0);
+-        assert!(core_differs(&out,reference,5));
++        let reference = "1001100101";
++        let bits = "0001100101";
++        let vm = VarMap::new(vec![
++            (0, 1),
++            (0, 2),
++            (0, 3),
++            (1, 2),
++            (1, 3),
++            (2, 3),
++            (0, 4),
++            (1, 4),
++            (2, 4),
++            (3, 4),
++        ]);
++        // No particular edge is protected. A changed-core C5 is feasible at zero.
++        let (out, _, after, _, _) =
++            solve_exploration_guarded(bits, 5, 3, &vm, &[], Some(reference));
++        assert_eq!(after, 0);
++        assert_eq!(triangles(&out, 5), 0);
++        assert!(core_differs(&out, reference, 5));
+         // Requiring the original anchor to return is still feasible under the guard.
+-        let (_,_,after,_,_)=solve_exploration_guarded(bits,5,3,&vm,&[(0,1,true)],Some(reference));
+-        assert_eq!(after,0);
++        let (_, _, after, _, _) =
++            solve_exploration_guarded(bits, 5, 3, &vm, &[(0, 1, true)], Some(reference));
++        assert_eq!(after, 0);
+     }
+     #[test]
+     fn movable_core_constraint_excludes_seed_and_ignores_row_only_changes() {
+-        let reference="1001100101";
+-        let vm=VarMap::new(vec![(0,1),(0,4),(1,4),(2,4),(3,4)]);
+-        let (out,_,after,_,_)=solve_exploration_guarded("0001100101",5,3,&vm,&[],Some(reference));
+-        assert_eq!(out.as_bytes()[0],b'0');
+-        let mut best=i32::MAX;
++        let reference = "1001100101";
++        let vm = VarMap::new(vec![(0, 1), (0, 4), (1, 4), (2, 4), (3, 4)]);
++        let (out, _, after, _, _) =
++            solve_exploration_guarded("0001100101", 5, 3, &vm, &[], Some(reference));
++        assert_eq!(out.as_bytes()[0], b'0');
++        let mut best = i32::MAX;
+         for mask in 0..32 {
+-            let a:Vec<_>=(0..5).map(|i|Some(mask&(1<<i)!=0)).collect();
+-            let x=apply_assignment("0001100101",5,&vm,&a);
+-            if x.as_bytes()[0]==b'0' {best=best.min(triangles(&x,5));}
++            let a: Vec<_> = (0..5).map(|i| Some(mask & (1 << i) != 0)).collect();
++            let x = apply_assignment("0001100101", 5, &vm, &a);
++            if x.as_bytes()[0] == b'0' {
++                best = best.min(triangles(&x, 5));
++            }
+         }
+-        assert_eq!(after,best);
+-        assert!(!core_differs("1000100101",reference,5)); // changed row edge 0-4 only
++        assert_eq!(after, best);
++        assert!(!core_differs("1000100101", reference, 5)); // changed row edge 0-4 only
+     }
+     #[test]
+-    #[should_panic(expected="window cannot contain")]
++    #[should_panic(expected = "window cannot contain")]
+     fn targeted_window_refuses_to_silently_freeze_excess_changes() {
+-        targeted_edges("0000000000","1111111111",5,3,3,42);
++        targeted_edges("0000000000", "1111111111", 5, 3, 3, 42);
+     }
+     // Independent triple-loop oracle; does not use the worker kernel or clauses.
+     fn triangles(bits: &str, n: usize) -> i32 {
+-        let mut matrix = vec![vec![false;n];n];
+-        let mut idx=0;
+-        for u in 0..n { for v in u+1..n {
+-            matrix[u][v]=bits.as_bytes()[idx]==b'1';
+-            matrix[v][u]=matrix[u][v]; idx+=1;
+-        }}
+-        let mut count=0;
+-        for u in 0..n {for v in u+1..n {for w in v+1..n {
+-            if matrix[u][v]==matrix[u][w] && matrix[u][v]==matrix[v][w] {count+=1;}
+-        }}}
++        let mut matrix = vec![vec![false; n]; n];
++        let mut idx = 0;
++        for u in 0..n {
++            for v in u + 1..n {
++                matrix[u][v] = bits.as_bytes()[idx] == b'1';
++                matrix[v][u] = matrix[u][v];
++                idx += 1;
++            }
++        }
++        let mut count = 0;
++        for u in 0..n {
++            for v in u + 1..n {
++                for w in v + 1..n {
++                    if matrix[u][v] == matrix[u][w] && matrix[u][v] == matrix[v][w] {
++                        count += 1;
++                    }
++                }
++            }
++        }
+         count
+     }
+     #[test]
+     fn forced_core_optimum_matches_exhaustive_independent_oracle() {
+-        let n=5;
+-        let bits="1001100101"; // cycle C5: no monochromatic triangles
+-        assert_eq!(triangles(bits,n),0);
+-        for free in [vec![(0,1)],vec![(0,1),(1,2),(1,4),(3,4)]] {
+-            let vm=VarMap::new(free);
+-            let fixed=vec![(0,1,false)];
+-            let (output,before,after,_,_)=solve_exploration_window(bits,n,3,&vm,&fixed);
+-            let mut best=i32::MAX;
+-            for mask in 0..(1usize<<vm.len()) {
+-                let assignment:Vec<_>=(0..vm.len()).map(|i|Some(mask&(1<<i)!=0)).collect();
+-                let candidate=apply_assignment(bits,n,&vm,&assignment);
+-                if candidate.as_bytes()[edge_index(0,1,n)]==b'0' {
+-                    best=best.min(triangles(&candidate,n));
++        let n = 5;
++        let bits = "1001100101"; // cycle C5: no monochromatic triangles
++        assert_eq!(triangles(bits, n), 0);
++        for free in [vec![(0, 1)], vec![(0, 1), (1, 2), (1, 4), (3, 4)]] {
++            let vm = VarMap::new(free);
++            let fixed = vec![(0, 1, false)];
++            let (output, before, after, _, _) = solve_exploration_window(bits, n, 3, &vm, &fixed);
++            let mut best = i32::MAX;
++            for mask in 0..(1usize << vm.len()) {
++                let assignment: Vec<_> =
++                    (0..vm.len()).map(|i| Some(mask & (1 << i) != 0)).collect();
++                let candidate = apply_assignment(bits, n, &vm, &assignment);
++                if candidate.as_bytes()[edge_index(0, 1, n)] == b'0' {
++                    best = best.min(triangles(&candidate, n));
+                 }
+             }
+-            assert_eq!(before,0); assert_eq!(after,best); assert_eq!(after,triangles(&output,n));
+-            assert_eq!(output.as_bytes()[edge_index(0,1,n)],b'0');
+-            if vm.len()==1 {assert!(after>before,"worse departure must be retained");}
++            assert_eq!(before, 0);
++            assert_eq!(after, best);
++            assert_eq!(after, triangles(&output, n));
++            assert_eq!(output.as_bytes()[edge_index(0, 1, n)], b'0');
++            if vm.len() == 1 {
++                assert!(after > before, "worse departure must be retained");
++            }
+         }
+     }
+     #[test]
+     fn protected_edge_outside_window_survives_repair() {
+-        let bits="0001100101";
+-        let vm=VarMap::new(vec![(1,2),(1,4),(3,4)]);
+-        let (output,_,after,_,_)=solve_exploration_window(bits,5,3,&vm,&[(0,1,false)]);
+-        assert_eq!(output.as_bytes()[0],b'0');
+-        assert_eq!(after,triangles(&output,5));
++        let bits = "0001100101";
++        let vm = VarMap::new(vec![(1, 2), (1, 4), (3, 4)]);
++        let (output, _, after, _, _) = solve_exploration_window(bits, 5, 3, &vm, &[(0, 1, false)]);
++        assert_eq!(output.as_bytes()[0], b'0');
++        assert_eq!(after, triangles(&output, 5));
+     }
+     #[test]
+-    #[should_panic(expected="wrong color")]
++    #[should_panic(expected = "wrong color")]
+     fn refuses_unachievable_outside_constraint() {
+-        solve_exploration_window("1001100101",5,3,&VarMap::new(vec![(1,2)]),&[(0,1,false)]);
++        solve_exploration_window(
++            "1001100101",
++            5,
++            3,
++            &VarMap::new(vec![(1, 2)]),
++            &[(0, 1, false)],
++        );
+     }
+     #[test]
+     #[should_panic]
+     fn refuses_duplicate_window_edges() {
+-        solve_exploration_window("1001100101",5,3,&VarMap::new(vec![(0,1),(1,0)]),&[]);
++        solve_exploration_window("1001100101", 5, 3, &VarMap::new(vec![(0, 1), (1, 0)]), &[]);
+     }
+ }
+ 
+@@ -1040,7 +1562,9 @@
+             let shard: usize = args[8].parse().expect("shard");
+             let shards: usize = args[9].parse().expect("shards");
+             let budget_s: u64 = args.get(10).map(|s| s.parse().unwrap()).unwrap_or(600);
+-            run_sweep(bits_path, n, k, win_size, count, seed, shard, shards, budget_s);
++            run_sweep(
++                bits_path, n, k, win_size, count, seed, shard, shards, budget_s,
++            );
+         }
+         Some("base-anchor") => run_base_anchor(),
+         Some("base-window") => {
+@@ -1064,10 +1588,14 @@
+             let shard: usize = args[9].parse().expect("shard");
+             let shards: usize = args[10].parse().expect("shards");
+             let budget_s: u64 = args.get(11).map(|s| s.parse().unwrap()).unwrap_or(600);
+-            run_base_sweep(bits_path, n, k_hard, k_soft, win_size, count, seed, shard, shards, budget_s);
++            run_base_sweep(
++                bits_path, n, k_hard, k_soft, win_size, count, seed, shard, shards, budget_s,
++            );
+         }
+         _ => {
+-            eprintln!("usage: wmaxsat_pilot <anchor|window|sweep|base-anchor|base-window|base-sweep> ...");
++            eprintln!(
++                "usage: wmaxsat_pilot <anchor|window|sweep|base-anchor|base-window|base-sweep> ..."
++            );
+         }
+     }
+ }
+@@ -1130,8 +1658,16 @@
+     #[test]
+     fn smtlib2_has_decls_and_soft_clauses() {
+         let clauses = vec![
+-            Clause { vars: vec![0, 2], color_red: true, hard: false },  // (or (not x1) (not x3))
+-            Clause { vars: vec![1], color_red: false, hard: false },     // (assert-soft x2 ...)
++            Clause {
++                vars: vec![0, 2],
++                color_red: true,
++                hard: false,
++            }, // (or (not x1) (not x3))
++            Clause {
++                vars: vec![1],
++                color_red: false,
++                hard: false,
++            }, // (assert-soft x2 ...)
+         ];
+         let s = to_smtlib2(&clauses, 3);
+         assert!(s.contains("(declare-const x1 Bool)"));
+@@ -1147,13 +1683,25 @@
+         // Two soft clauses both want x1 = blue (false): (assert-soft (not x1)) twice.
+         // Optimum: x1 = false, zero penalty.
+         let clauses = vec![
+-            Clause { vars: vec![0], color_red: true, hard: false },
+-            Clause { vars: vec![0], color_red: true, hard: false },
++            Clause {
++                vars: vec![0],
++                color_red: true,
++                hard: false,
++            },
++            Clause {
++                vars: vec![0],
++                color_red: true,
++                hard: false,
++            },
+         ];
+         let s = to_smtlib2(&clauses, 1);
+         let model = solve_z3(&s);
+         assert_eq!(model.len(), 1);
+-        assert_eq!(model[0], Some(false), "z3 should set x1 = blue to satisfy both soft clauses");
++        assert_eq!(
++            model[0],
++            Some(false),
++            "z3 should set x1 = blue to satisfy both soft clauses"
++        );
+     }
+ 
+     #[test]
+@@ -1166,7 +1714,10 @@
+         assert_eq!(out.as_bytes()[edge_index(0, 1, n)], b'1');
+         assert_eq!(out.as_bytes()[edge_index(2, 4, n)], b'0');
+         // a non-free edge is unchanged
+-        assert_eq!(out.as_bytes()[edge_index(1, 3, n)], bits.as_bytes()[edge_index(1, 3, n)]);
++        assert_eq!(
++            out.as_bytes()[edge_index(1, 3, n)],
++            bits.as_bytes()[edge_index(1, 3, n)]
++        );
+     }
+ 
+     #[test]
+@@ -1205,7 +1756,10 @@
+ 
+         let brute = brute_force_window(&bits, n, k, &vm);
+         let (_new, _before, after) = solve_window(&bits, n, k, &vm);
+-        assert_eq!(after, brute, "z3 window optimum must equal the brute-force optimum");
++        assert_eq!(
++            after, brute,
++            "z3 window optimum must equal the brute-force optimum"
++        );
+     }
+ 
+     #[test]
+@@ -1218,7 +1772,10 @@
+         let c = select_window(&bits, n, k, 12, 778);
+         assert_eq!(a, b, "same seed -> same window");
+         assert_eq!(a.len(), 12, "window has the requested size");
+-        assert_ne!(a, c, "different seed -> different window (overwhelmingly likely)");
++        assert_ne!(
++            a, c,
++            "different seed -> different window (overwhelmingly likely)"
++        );
+         // all edges are valid, distinct, normalized
+         let mut seen = std::collections::HashSet::new();
+         for &(u, v) in &a {
+@@ -1229,22 +1786,34 @@
+ 
+     #[test]
+     fn solve_base_window_keeps_mono_hard_zero_and_doesnt_worsen_soft() {
+-        let n = 17; let k_hard = 4; let k_soft = 3;
++        let n = 17;
++        let k_hard = 4;
++        let k_soft = 3;
+         let bits = paley_bitstring(n);
+-        assert_eq!(count_mono_k(&bits, n, k_hard), 0, "Paley(17) must be mono-4-free");
++        assert_eq!(
++            count_mono_k(&bits, n, k_hard),
++            0,
++            "Paley(17) must be mono-4-free"
++        );
+         let vm = VarMap::new(vec![(0, 1), (0, 2), (1, 2), (3, 4), (5, 6)]);
+ 
+         let (new_bits, mono_hard_after, soft_before, soft_after) =
+             solve_base_window(&bits, n, k_hard, k_soft, &vm);
+ 
+         assert_eq!(mono_hard_after, 0, "result must remain mono-4-free");
+-        assert!(soft_after <= soft_before, "soft (mono-3) must not increase: {soft_after} > {soft_before}");
++        assert!(
++            soft_after <= soft_before,
++            "soft (mono-3) must not increase: {soft_after} > {soft_before}"
++        );
+         assert_eq!(soft_after, count_mono_k(&new_bits, n, k_soft));
+         assert_eq!(soft_before, count_mono_k(&bits, n, k_soft));
+         for u in 0..n {
+             for v in (u + 1)..n {
+                 if vm.var(u, v).is_none() {
+-                    assert_eq!(new_bits.as_bytes()[edge_index(u, v, n)], bits.as_bytes()[edge_index(u, v, n)]);
++                    assert_eq!(
++                        new_bits.as_bytes()[edge_index(u, v, n)],
++                        bits.as_bytes()[edge_index(u, v, n)]
++                    );
+                 }
+             }
+         }
+@@ -1252,13 +1821,19 @@
+ 
+     #[test]
+     fn base_anchor_z3_matches_brute_force_paley17() {
+-        let n = 17; let k_hard = 4; let k_soft = 3;
++        let n = 17;
++        let k_hard = 4;
++        let k_soft = 3;
+         let bits = paley_bitstring(n);
+         let vm = VarMap::new(vec![(0, 1), (0, 2), (1, 2), (3, 4)]); // |F|=4
+         let brute = brute_force_base_window(&bits, n, k_hard, k_soft, &vm);
+-        let (_nb, mono_hard_after, _sb, soft_after) = solve_base_window(&bits, n, k_hard, k_soft, &vm);
++        let (_nb, mono_hard_after, _sb, soft_after) =
++            solve_base_window(&bits, n, k_hard, k_soft, &vm);
+         assert_eq!(mono_hard_after, 0, "z3 result must be mono-4-free");
+-        assert_eq!(soft_after, brute, "z3 optimum (min mono-3 s.t. mono-4=0) must equal brute force");
++        assert_eq!(
++            soft_after, brute,
++            "z3 optimum (min mono-3 s.t. mono-4=0) must equal brute force"
++        );
+     }
+ 
+     #[test]
+@@ -1303,7 +1878,11 @@
+             for c in &got {
+                 assert_eq!(c.len(), 3);
+                 assert!(c[0] < c[1] && c[1] < c[2], "cliques must be ascending");
+-                assert!(is_adj_c(ob, n, c[0], c[1], red) && is_adj_c(ob, n, c[0], c[2], red) && is_adj_c(ob, n, c[1], c[2], red));
++                assert!(
++                    is_adj_c(ob, n, c[0], c[1], red)
++                        && is_adj_c(ob, n, c[0], c[2], red)
++                        && is_adj_c(ob, n, c[1], c[2], red)
++                );
+             }
+         }
+     }
+@@ -1330,10 +1909,10 @@
+         let p13 = paley_bitstring(13);
+         let rnd = sample_bits(12); // from the Task-2(Phase1) test fixture
+         let cases: Vec<(&str, usize, usize, Vec<(usize, usize)>)> = vec![
+-            (&p17, 17, 3, vec![(0, 1)]),                       // single edge
+-            (&p17, 17, 3, vec![(0, 1), (0, 2)]),               // shared vertex
+-            (&p17, 17, 3, vec![(0, 1), (2, 3)]),               // disjoint
+-            (&p17, 17, 3, vec![(0, 1), (0, 2), (1, 2)]),       // all-free triangle
++            (&p17, 17, 3, vec![(0, 1)]),                 // single edge
++            (&p17, 17, 3, vec![(0, 1), (0, 2)]),         // shared vertex
++            (&p17, 17, 3, vec![(0, 1), (2, 3)]),         // disjoint
++            (&p17, 17, 3, vec![(0, 1), (0, 2), (1, 2)]), // all-free triangle
+             (&p17, 17, 4, vec![(0, 1), (3, 4), (5, 6)]),
+             (&p13, 13, 3, vec![(0, 1), (1, 2), (4, 7)]),
+             (&rnd, 12, 4, vec![(0, 1), (1, 2), (3, 4), (5, 6)]),
+@@ -1371,8 +1950,11 @@
+             // Same constraint outcome and same optimal soft DELTA (z3's optimal value
+             // is deterministic; the achieving assignment may differ, so compare deltas).
+             assert_eq!(mh_fast, mh_slow, "mono_hard mismatch on {free:?}");
+-            assert_eq!(sb_fast, base_soft, "soft_before should be the precomputed base_soft");
+             assert_eq!(
++                sb_fast, base_soft,
++                "soft_before should be the precomputed base_soft"
++            );
++            assert_eq!(
+                 sa_fast - sb_fast,
+                 sa_slow - sb_slow,
+                 "soft delta mismatch on {free:?}"
+
+--- results/targeted-repair-sep26-artifacts/window_campaign.py	2026-09-26 15:20:26
++++ scripts/window_campaign.py	2026-09-27 15:35:45
+@@ -3,6 +3,7 @@
+ import gzip
+ import hashlib
+ import json
++import math
+ import os
+ from pathlib import Path
+ import random
+@@ -111,6 +112,12 @@
+ 
+ 
+ def run(c):
++    deadline = c.get('deadline')
++    if c.get('continuous') is True:
++        if 'deadline' not in c or deadline is not None:
++            raise ValueError('continuous mode requires explicit null deadline')
++    elif type(deadline) not in (int, float) or not math.isfinite(deadline):
++        raise ValueError('finite deadline required unless continuous is explicitly true')
+     for path, expected in c['pins'].items():
+         if digest(path) != expected:
+             raise ValueError(f'identity hash mismatch: {path}')
+@@ -146,6 +153,9 @@
+         elif c.get('experiment') == 'targeted-repair':
+             from targeted_repair import TargetedRepair
+             pilot = TargetedRepair(c, bits, state, root)
++        elif c.get('experiment') == 'core-distance':
++            from core_distance import CoreDistance
++            pilot = CoreDistance(c, bits, state, root)
+         elif c.get('experiment') is not None:
+             raise ValueError('unknown experiment')
+         active = {}
+@@ -256,7 +266,7 @@
+                 reason = None
+                 if (root/'STOP').exists(): reason = 'STOP_REQUESTED'
+                 elif stopped: reason = 'CONTROLLER_INTERRUPTED'
+-                elif time.time() >= c['deadline']: reason = 'DEADLINE'
++                elif deadline is not None and time.time() >= deadline: reason = 'DEADLINE'
+                 elif c['require_ac'] and not on_ac_power(): reason = 'ON_BATTERY'
+                 elif shutil.disk_usage(root).free < c['min_free_bytes']: reason = 'LOW_DISK'
+                 elif time.monotonic() >= storage_at:
+@@ -292,7 +302,7 @@
+                     slot = str(slot_number)
+                     if slot in active: continue
+                     if c.get('max_jobs') is not None and state['next_index'] >= c['max_jobs']: break
+-                    if time.time() >= c['deadline'] or stopped or (root/'STOP').exists(): break
++                    if (deadline is not None and time.time() >= deadline) or stopped or (root/'STOP').exists(): break
+                     index = state['next_index']
+                     settings = dict(c, sizes=[c['sizes'][slot_number % len(c['sizes'])]])
+                     ordinal = state['slot_attempts'].get(slot, 0)
+
+--- /dev/null	2026-09-27 15:40:10
++++ scripts/core_distance.py	2026-09-27 15:35:45
+@@ -0,0 +1,101 @@
++"""Paired minimum-one/two core-distance windows; offline, no promotion.
++
++One-edge and multi-edge strata have separate retention quotas. Pairs share a
++frozen parent/selector seed, not independent population trajectories.
++"""
++import hashlib
++import json
++from pathlib import Path
++
++from boundary_campaign import atomic_json_new
++from core_departure import describe, edge_index, validate_bits
++
++
++class CoreDistance:
++    def __init__(self,c,reference,state,root):
++        self.c,self.reference,self.state,self.root=c,reference,state,root
++        if not c['initial_pool'] or c['pool_size']<2:
++            raise ValueError('nonempty initial pool and two retention strata required')
++        entries=[]
++        for p in c['initial_pool']:
++            bits=Path(p['path']).read_text().strip();validate_bits(bits,c['n'])
++            if hashlib.sha256(bits.encode()).hexdigest()!=p['sha256']:raise ValueError('initial parent hash')
++            info=describe(bits,reference,c['n'])
++            if info['core_distance']<1:raise ValueError('initial parent has no core departure')
++            entries.append(dict(p,core_signature=info['core_signature'],core_distance=info['core_distance'],depth=0))
++        state.setdefault('distance_pool',self.retain(entries))
++        state.setdefault('distance_pairs',{})
++        state.setdefault('distance_results',{})
++
++    def retain(self,entries):
++        quota=self.c['pool_size']//2
++        retained=[]
++        for multi in (False,True):
++            signatures=set()
++            for p in sorted(entries,key=lambda x:(x['count'],x['depth'],x['sha256'])):
++                if (p['core_distance']>=2)!=multi or p['core_signature'] in signatures:continue
++                signatures.add(p['core_signature']);retained.append(p)
++                if len(signatures)>=quota:break
++        return retained
++
++    def launch(self,index,slot,ordinal,directory):
++        c=self.c;group=slot//2;arm=slot%2;minimum=arm+1;key=f'{group}:{ordinal}'
++        size=c['sizes'][group%len(c['sizes'])]
++        cache=self.state['distance_pairs'].get(key)
++        if cache is None:
++            eligible=[p for p in self.state['distance_pool'] if p['depth']<c['max_repair_depth'] and p['core_distance']<size]
++            if not eligible:raise ValueError('no eligible parents')
++            preferred=[p for p in eligible if (p['core_distance']>=2)==bool((ordinal+group)%2)]
++            pool=preferred or eligible;p=pool[(ordinal//2+group)%len(pool)]
++            cache={'parent':dict(p),'used':[]};self.state['distance_pairs'][key]=cache
++        if arm in cache['used']:raise ValueError('duplicate pair arm')
++        p=cache['parent'];bits=Path(p['path']).read_text().strip()
++        if hashlib.sha256(bits.encode()).hexdigest()!=p['sha256']:raise ValueError('paired parent hash')
++        cache['used'].append(arm)
++        if len(cache['used'])==2:del self.state['distance_pairs'][key]
++        seed=c['seed']+ordinal*101+group*10000019
++        command=['/usr/bin/env','PATH='+str(Path(c['z3']).parent)+':/usr/bin:/bin',
++                 'TMPDIR='+str(directory/'tmp'),c['binary'],'repair-window',p['path'],c['input'],
++                 str(c['n']),str(c['k']),str(size),str(seed),str(directory/'output'),f'mobile:{minimum}']
++        return {'role':f'min{minimum}','pair_key':key,'source':p['path'],'parent_sha256':p['sha256'],
++                'parent_count':p['count'],'parent_core_distance':p['core_distance'],'min_core_distance':minimum,
++                'depth':p['depth']+1,'selection_seed':seed,'window':{'size':size,'seed':seed,'pattern':'new-clique-weighted'},
++                'command':command}
++
++    def finish(self,directory):
++        c=self.c;n=c['n'];l=json.loads((directory/'launch.json').read_text())
++        r=json.loads((directory/'output/result.json').read_text())
++        bits=(directory/'output/proposal.edges').read_text().strip();validate_bits(bits,n)
++        parent=Path(l['source']).read_text().strip()
++        if hashlib.sha256(parent.encode()).hexdigest()!=l['parent_sha256']:raise ValueError('parent hash')
++        distance=sum(parent[edge_index(u,v,n)]!=self.reference[edge_index(u,v,n)] for u in range(n-1) for v in range(u+1,n-1))
++        minimum=l['min_core_distance']
++        if minimum not in (1,2) or r.get('min_core_distance')!=minimum or r.get('parent_core_distance')!=distance or l['parent_core_distance']!=distance:
++            raise ValueError('distance metadata mismatch')
++        if type(r['after']) is not int or r['after']<0 or r['before']!=l['parent_count']:raise ValueError('invalid count')
++        if distance>=minimum and r['after']>r['before']:raise ValueError('feasible parent cannot worsen')
++        if r['after']-r['before']!=r['f1']-r['f0']:raise ValueError('objective delta mismatch')
++        edges=json.loads((directory/'output/window.json').read_text())['edges']
++        if len(edges)!=l['window']['size'] or len({tuple(e) for e in edges})!=len(edges):raise ValueError('invalid window size')
++        if any(not 0<=u<v<n for u,v in edges):raise ValueError('window edge range')
++        allowed={edge_index(u,v,n) for u,v in edges}
++        if any(a!=b and i not in allowed for i,(a,b) in enumerate(zip(parent,bits))):raise ValueError('immutable edge')
++        info=describe(bits,self.reference,n)
++        if info['core_distance']<minimum:raise ValueError('minimum core distance violated')
++        info.update(r,role=l['role'],pair_key=l['pair_key'],depth=l['depth'],
++                    parent_count=l['parent_count'],path=str(directory/'output/proposal.edges'),
++                    departure=distance<minimum,independent_verification='pending' if r['after']<c['baseline'] else 'not_record_candidate')
++        f=directory/'assessment.json'
++        if f.exists():
++            if json.loads(f.read_text())!=info:raise ValueError('assessment changed on recovery')
++        else:atomic_json_new(f,info)
++        stats=self.state['distance_results'].setdefault(l['role'],{'completed':0,'departures':0,'improved':0,'best':None})
++        stats['completed']+=1;stats['departures']+=int(distance<minimum);stats['improved']+=int(r['after']<r['before'])
++        stats['best']=r['after'] if stats['best'] is None else min(stats['best'],r['after'])
++        if r['after']<c['baseline']:
++            if info['path'] not in self.state['candidates']:self.state['candidates'].append(info['path'])
++            return 'CANDIDATE_NEEDS_VERIFICATION'
++        if r['after']<=c['baseline']+c['max_excess']:
++            entry={k:info[k] for k in ('path','sha256','core_signature','core_distance','depth')};entry['count']=r['after']
++            self.state['distance_pool']=self.retain(self.state['distance_pool']+[entry])
++        return 'EXPLORATION_COMPLETED'
+
+--- /dev/null	2026-09-27 15:40:10
++++ scripts/test_core_distance.py	2026-09-27 15:37:29
+@@ -0,0 +1,94 @@
++import hashlib
++import importlib
++import json
++from pathlib import Path
++import tempfile
++import unittest
++
++
++class CoreDistanceTests(unittest.TestCase):
++    def setUp(self):
++        self.assertTrue(Path(__file__).with_name('core_distance.py').exists(),'core-distance policy missing')
++        self.cls=importlib.import_module('core_distance').CoreDistance
++        self.tmp=tempfile.TemporaryDirectory(prefix='ramsey-distance-test-');self.addCleanup(self.tmp.cleanup)
++        self.root=Path(self.tmp.name);self.ref='1001100101';self.one='0001100101';self.two='0011100101'
++        (self.root/'reference').write_text(self.ref);(self.root/'parent').write_text(self.one)
++        self.entry={'path':str(self.root/'parent'),'sha256':hashlib.sha256(self.one.encode()).hexdigest(),'count':1,'depth':0}
++        self.c={'n':5,'k':3,'input':str(self.root/'reference'),'baseline':0,'seed':15,'sizes':[4],
++                'binary':'/solver','z3':'/usr/bin/z3','initial_pool':[self.entry],'pool_size':4,'max_excess':2048,'max_repair_depth':32}
++        self.s={'candidates':[]};self.p=self.cls(self.c,self.ref,self.s,self.root)
++
++    def fixture(self,slot=1,proposal=None,after=2):
++        d=self.root/'job';d.mkdir();(d/'output').mkdir();l=self.p.launch(0,slot,0,d)
++        (d/'launch.json').write_text(json.dumps(l))
++        (d/'output/window.json').write_text(json.dumps({'edges':[[0,1],[0,3],[1,3],[0,4]],'new_cliques':1}))
++        (d/'output/proposal.edges').write_text(self.two if proposal is None else proposal)
++        (d/'output/result.json').write_text(json.dumps({'before':1,'after':after,'f0':1,'f1':after,'free_edges':4,'forced_edges':0,'min_core_distance':1+slot%2,'parent_core_distance':1}))
++        return d
++
++    def test_pair_keeps_parent_and_seed_when_pool_changes(self):
++        a=self.p.launch(0,1,0,self.root/'a');self.s['distance_pool']=[]
++        b=self.p.launch(1,0,0,self.root/'b')
++        self.assertEqual(a['parent_sha256'],b['parent_sha256']);self.assertEqual(a['selection_seed'],b['selection_seed'])
++        self.assertEqual(a['command'][-1],'mobile:2');self.assertEqual(b['command'][-1],'mobile:1')
++        self.assertEqual(self.s['distance_pairs'],{})
++
++    def test_forced_departure_can_worsen_and_is_retained_separately(self):
++        self.assertEqual(self.p.finish(self.fixture()),'EXPLORATION_COMPLETED')
++        self.assertEqual({x['core_distance'] for x in self.s['distance_pool']},{1,2})
++        stats=self.s['distance_results']['min2'];self.assertEqual(stats['departures'],1);self.assertEqual(stats['improved'],0)
++
++    def test_feasible_parent_cannot_worsen(self):
++        d=self.fixture(slot=0)
++        with self.assertRaisesRegex(ValueError,'worsen'):self.p.finish(d)
++
++    def test_minimum_two_rejects_single_edge_output(self):
++        with self.assertRaisesRegex(ValueError,'distance'):self.p.finish(self.fixture(proposal=self.one,after=1))
++
++    def test_row_only_change_does_not_count_toward_two(self):
++        with self.assertRaisesRegex(ValueError,'distance'):self.p.finish(self.fixture(proposal='0000100101',after=1))
++
++    def test_wrong_parent_hash_or_result_metadata_rejected(self):
++        d=self.fixture();f=d/'output/result.json';v=json.loads(f.read_text());v['parent_core_distance']=2;f.write_text(json.dumps(v))
++        with self.assertRaisesRegex(ValueError,'metadata'):self.p.finish(d)
++
++    def test_objective_and_immutable_changes_rejected(self):
++        d=self.fixture();f=d/'output/result.json';v=json.loads(f.read_text());v['f1']=99;f.write_text(json.dumps(v))
++        with self.assertRaisesRegex(ValueError,'objective'):self.p.finish(d)
++        v['f1']=2;f.write_text(json.dumps(v));(d/'output/proposal.edges').write_text('0111100101')
++        with self.assertRaisesRegex(ValueError,'immutable'):self.p.finish(d)
++
++    def test_lower_count_halts_before_retention(self):
++        self.c['baseline']=3;d=self.fixture()
++        self.assertEqual(self.p.finish(d),'CANDIDATE_NEEDS_VERIFICATION');self.assertEqual(len(self.s['candidates']),1)
++        self.assertEqual(self.c['baseline'],3)
++
++    def test_recovery_preserves_reserved_pair_and_does_not_duplicate_slot(self):
++        a=self.p.launch(0,0,0,self.root/'a');s=json.loads(json.dumps(self.s));p=self.cls(self.c,self.ref,s,self.root)
++        with self.assertRaisesRegex(ValueError,'duplicate'):p.launch(1,0,0,self.root/'b')
++        p.launch(2,0,1,self.root/'c');b=p.launch(3,1,0,self.root/'d')
++        self.assertEqual(a['parent_sha256'],b['parent_sha256']);self.assertEqual(b['pair_key'],'0:0')
++
++    def test_initial_hash_mismatch_rejected(self):
++        (self.root/'parent').write_text(self.ref)
++        with self.assertRaisesRegex(ValueError,'hash'):self.cls(self.c,self.ref,{'candidates':[]},self.root)
++
++    def test_replay_from_pre_finish_checkpoint_is_idempotent(self):
++        d=self.fixture();s=json.loads(json.dumps(self.s));self.p.finish(d);old=(d/'assessment.json').read_bytes()
++        self.cls(self.c,self.ref,s,self.root).finish(d);self.assertEqual(old,(d/'assessment.json').read_bytes())
++        self.assertEqual(s['distance_results']['min2']['completed'],1)
++
++    def test_retention_reserves_multi_edge_slots_despite_cheaper_one_edge_entries(self):
++        one=[dict(self.entry,count=i,sha256=str(i),core_distance=1,core_signature=str(i)) for i in range(10)]
++        multi=[dict(self.entry,count=100+i,sha256='m'+str(i),core_distance=2,core_signature='m'+str(i)) for i in range(4)]
++        retained=self.p.retain(one+multi)
++        self.assertEqual([p['count'] for p in retained],[0,1,100,101])
++
++    def test_multi_edge_parents_are_used_for_later_matched_repairs(self):
++        self.p.finish(self.fixture())
++        a=self.p.launch(1,0,1,self.root/'a');b=self.p.launch(2,1,1,self.root/'b')
++        self.assertEqual(a['parent_core_distance'],2);self.assertEqual(a['source'],b['source'])
++        self.assertEqual(a['selection_seed'],b['selection_seed'])
++
++
++if __name__=='__main__':unittest.main()

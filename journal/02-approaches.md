@@ -1,0 +1,195 @@
+# Every approach tried, with outcomes
+
+Grouped by family, roughly in the order they were tried. Each entry gives the **method**, the **scale**, the
+**outcome** (numbers), and **why** it failed or what it taught. The raw detail is in the sources named in brackets.
+In counts, "K8" means monochromatic 8-cliques.
+
+## A. Local search on 282-vertex colourings (the fleet, Mar–Oct 2026)
+
+**A1. Exhaustive balanced 2-flip descent** (the app fleet, campaign 2; Apr–May 2026).
+- **Method:** every red × blue edge pair is evaluated exhaustively by Bron–Kerbosch counting on 14+ workers, and the
+  best improving move is taken (about 392M pairs per stage).
+- **Outcome:** from a Paley(281)+1 seed, 817,828 → 775,842 K8 over 2 months, then a hard wall on 2026-05-25.
+- **Why:**
+  - Only red × blue pairs were ever searched (no same-colour pairs, no single flips).
+  - The wall was partly a move-shape artefact: a census of all 39,621 single flips found 4 improving flips.
+  - The deeper reason: the descent had wandered far from the Paley structure, into a basin ~28× worse than a 5-minute
+    construction (A6).
+- [raw `project_2flip_wall.md`, `project_overview.md`]
+
+**A2. Simulated annealing** (2026-03/04): 45,000+ iterations over three phases, **0 improvements**. Every 2-pair move
+was a cliff of +1,500 to +8,000 K8 at ~980K. [`ramsey-worker-rust/docs/sa-investigation.md`, raw
+`project_sa_decision.md`]
+
+**A3. Variable-depth search** (Lin–Kernighan style; 2026-05-03): 51,994 attempts at literature settings, **0
+improvements**. The landscape has no compensating-move chains, so improvements come from changing basin, not from
+deeper chains. [`vds-enhancements.md`, raw `project_vds_history.md`]
+
+**A4. Tabu + clique-guided mutation** (2026-05-04/06): 48.5 h, 6.75M iterations, **0 improvements**, at tenure 30–200.
+The bottleneck is the move space, not the trajectory policy. [`tabu-search-investigation.md`, raw
+`project_tabu_decision.md`]
+
+**A5. Ordering work by clique participation** (backtest, 2026-06-12): over 4,637 historical improving moves, the
+winners were uniform in participation rank. **No signal.** [raw `project_ordering_backtest.md`]
+
+**A6. The Paley(281) + one-vertex construction** (2026-06-14).
+- **Method:** row-optimise only the new vertex against a frozen Paley(281).
+- **Outcome:** **27,401 K8** in 5 minutes, 28× better than A1's two months.
+- **What it taught:** structure beats wandering descent. This became campaign 10. [raw
+  `project_construction_finding.md`]
+
+**A7. Descent from the construction** (campaign 10, Jun–Sep 2026): 27,401 → 25,840 (June).
+- **ILS kicks** (A8) gave 25,835 (Jul 20).
+- **A faster engine** gave 25,565 (Sep 2) and 25,439 (Sep 7).
+- **Final best: 24,927** (graph 5578937; Oct–Nov).
+- **Why it can never reach 0:** every record graph's 281-vertex core is bit-identical to Paley(281), and a theorem
+  (B6) shows no K8-free K282 contains Paley(281) − v. [raw `project_frozen_paley_core.md`]
+
+**A8. Iterated local search kicks** (2026-07-19+): escalating balanced kicks of 30, 60, 90 and 120 pairs. The x4 kick
+gave the first result below 25,840. These are incremental bests, not a route to 0. [raw `project_ils_perturbation.md`]
+
+**A9. Multi-seed basin program** (Jul 2026): 6 independent Paley+1 seeds, with basin floors of 25,840 / 25,881 /
+25,996 / 26,185 / 26,385 / 26,677 (3.2% spread). So **~25.8K is a characteristic floor of Paley+1**, not basin luck.
+[raw `project_multiseed_program.md`]
+
+**A10. Fleet engineering** (Jul–Oct): throughput went 88 → 1,342M units/s through:
+- hoisted pair evaluation;
+- a row selector;
+- a GPU (Metal) hybrid;
+- event-driven stage turnover;
+- storing graphs as deltas.
+
+It sped the search up ~15× but changed no floor. [raw `project_incremental_carry.md`,
+`project_row_selector_oct2026.md`, `project_stage_turnover.md`, etc.]
+
+## B. Exact and windowed methods around Paley(281) (Jun–Oct 2026)
+
+**B1. Vertex row re-optimisation** (`rowopt_pilot.rs`; 2026-06-12/13): an exact per-vertex clause model with SATLike.
+- On graph 8348 (775,642), all 282 vertices are **row-locked**.
+- On the 27K construction, every Paley vertex is row-locked: the best single flip costs +170 to +605 (an avalanche).
+
+**B2. Two-vertex joint re-optimisation** (`joint_pilot.rs`): **0 of 214 pairs** improved (marginal, max-coupling and
+random pairs). [raw `project_joint_reopt.md`]
+
+**B3. Windowed complete MaxSAT** (`wmaxsat_pilot.rs`; z3; 2026-06-25/28).
+- **Scale:** exact optimisation of windows of |F| = 8 … 128 edges; about 1.1M windows in total.
+- **Graphs:** graph 8644, and Paley(281) with mono-7 minimised subject to mono-8 = 0.
+- **Outcome: 0 escapes.** Both are locked to local windowed moves at those sizes.
+
+**B4. The Codex offline SAT period** (Aug 30 – Oct 3).
+- **Runs:**
+  - boundary-repair SAT and clause sharing;
+  - a 72 h CaDiCaL portfolio;
+  - joint-row SATLike, row windows and week-long Z3 windows;
+  - forced core departure, targeted and wide repair;
+  - ~138K core-distance solves.
+- **Outcome: all null** (nothing below 25,439).
+- [`../2026-09-09-durable-boundary-progress.md` and the September docs; raw `project_codex_offline_sat_sep2026.md`]
+
+**B5. Seidel switching, cyclotomic and circulant bases:**
+- Seidel switching: 0 hits in 8M;
+- cyclotomic colourings on Z_281 with e ≤ 20: only Paley itself;
+- cyclotomic primes 293–1021: empty;
+- circulants on 282–286 vertices: empty (also in the literature: Exoo–Tatarevic).
+
+[raw `reference_r88_literature.md`]
+
+**B6. Completion uniqueness** (2026-10-10/11): all 1,182 symmetry-reduced cubes UNSAT (260 core-h, CaDiCaL + Kissat).
+- **Result:** QR is the **unique** K8-free completion of Paley(281) − v.
+- **So:** Paley(281) has **no one-vertex K8-free extension**, and the frozen-core descent (A7) can never reach 0.
+- The symmetric cases are DRAT-certified; the h = 1 case is not.
+- [`../2026-10-10-completion-uniqueness.md`]
+
+**B7. Paley neighbourhood and extension pilots** (Oct 2026): the extension SAT and symmetric-extension SAT (October
+docs). Null, consistent with B6.
+
+## C. Exact screens of structured families at n ≥ 282 (Oct–Dec 2026; "Track C" / "the hunt")
+
+Every family is solved **completely** by lazy-clause SAT (`perm_sat`, later `perm_sat_up` with IPASIR-UP, ~10×
+faster). Each "complete" verdict is **certified independently** (`scripts/check_perm_cert.py`, LRAT). A zero at
+n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
+
+- **Cayley colourings:** every group of order 282–300, orbit partitions of up to 26 parts, plus orders 301–400.
+  **Empty.** [`../2026-10-13-cayley-lazy-sat.md`]
+- **Prescribed automorphism groups** that are not transitive (bicirculants Z141 × 2, Z94 × 3, Z47 × 6, Z71 × 4, with
+  multipliers):
+  - tens of thousands of families;
+  - sub-family splitting of timeouts (symsub);
+  - primitive groups of degree 282–400;
+  - coset actions with small stabilisers;
+  - imprimitive almost-simple actions.
+
+  **The only zeros found were Paley(281) itself** (order 281). [`../2026-10-26-prescribed-automorphism-screen.md`]
+- **Automorphism theorem:** no K8-free colouring of K282 has an automorphism of prime order 97 or 149–241 (Ramsey
+  upper bounds alone). [`../../results/automorphism-theorem/README.md`]
+- **Field screen:** cyclotomic colourings of GF(q) for prime powers q = 283…1024, unions of cyclotomic classes, with
+  and without Frobenius. In 283–512, **48 of 54 complete with no zero; 6 timed out at 600 s** (n = 289, 343, 361),
+  run on the old solver. Re-running them for 4 h each on `perm_sat_up` since 2026-12-04
+  (`../../results/field-screen/open6/`).
+- **Still running (Dec 2026):** g288 large sub-families, perm wave 3 sub-families, cube refinement.
+- **Why it might still matter:** the literature's diagonal records since 1989 all came from **near-misses** (a
+  structured colouring with very few bad-clique orbits) followed by deletion and repair. The screens keep only exact
+  zeros, so they discard exactly those seeds (`06-open-questions.md`).
+
+## D. The c204 ladder: K8-free colourings built up from Mathon's (7,7) colouring (Nov–Dec 2026)
+
+**D1. The idea** (plan v2/v3).
+- c204 = D(P(101) + ∞), on 204 vertices, has **0 mono K7**, so it is K8-free with room to spare.
+- **The ladder:** add one vertex at a time. Each new vertex starts as a copy of an existing one (a copy start) and is
+  then repaired by `repair.rs`: exact incremental K8 bookkeeping, tabu + SA acceptance, Cremer-style preparation,
+  ejection and risk chains.
+- **Outcome:** **K221 → K244** (K242 on 11-22, K243 on 11-25, K244 on 11-29). Rung cost grew ~5–6× per rung.
+- [`../../results/repair/README.md`, `HISTORY-2026-11.md`]
+
+**D2. The Mathon ∞ lift:** a c202-core K244 plus the anti-twin pair ∞0/∞1. An exact ILP sets ∞'s edges to the extras.
+This gave **K246** (11-29), which is +2 once per c202-core lineage. [`gspace/inf/infins.py`, `make246.py`]
+
+**D3. Finishers** (deep descent, risk chains, exact row rebuilds by Kissat and WalkSAT, lifts of rung-245 lows).
+- **Outcome:** rung 245 reached 12; lifted K247 states reached 23.
+- **All of those were DEAD states** (D5): weeks of finishing went into traps.
+
+**D4. Symmetric extras on c204** (A3 of plan v3): orbits of subgroups of Aut(c204) ⊇ PSL(2,101) as extras, solved
+by perm_sat_up and an orbit-tied local search (`symc`, and `symcw` with breakout weights).
+- Small orbits reach zeros: z17a = K221, an order-3 orbit ladder to **K234**.
+- One big orbit (50 or 51 extras) is far from a zero (5,769–8,002).
+- **The order-3 ladder stalled at rung 11 (K237).**
+- [`../../results/repair/gspace/sym/README.md`]
+
+**D5. The dead basin** (found 2026-11-30): the most important lesson of the ladder era.
+- **Low states were trapped:**
+  - 85% of rung-245 tries, and every state below ~100 conflicts, held a rigid blue K8: the 7 "red-heavy" extras
+    (a full blue K7) plus one more vertex;
+  - breaking it costs ≥ 4,000 conflicts.
+- **The fix:**
+  - `repair --guard-file` (moves may never complete a rigid K7 into a K8);
+  - `repair_ladder.py --avoid` (never start from such a copy).
+- **Result:** the viable frontier fell 104 → 48 → 10 → 9.
+- [`../../results/repair/dead/README.md`]
+
+**D6. G-space doubling and doubled local search:**
+- adding new points to the 102-point two-graph in pairs was tight (rung 2, K216, never closed);
+- a free local search over doubled colourings failed calibration: at k = 6 on 76 vertices it stalls near 1,700,
+  although a zero double exists;
+- larger Mathon doubles D(P(137)+∞) and D(P(149)+∞) carry 1.93M and 1.65M K8.
+
+[`dead/README.md`, `gspace/sym/README.md`]
+
+**D7. Point-like one-row extension SAT** (n246 + one point-like vertex): even the planted calibration timed out at 30
+min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §4).
+
+**D8. Engine work, Dec 2026:**
+- **Branch-free local-row compress and a guard index:** 1.09–1.22×, verified byte-identical against a recorded
+  oracle (`dead/speed/README.md`).
+- **Breakout weights in repair.rs** (`--breakout B`, plan v3 B2): built and verified exact; the A/B on plateau
+  states is running.
+- [`dead/bw/README.md`]
+
+## E. Ideas considered and rejected without running (and why)
+
+- **Direct SAT on all of K282:** ~10^14 clauses.
+- **GPU for the ladder search:** each step evaluates ~28 small clique counts of tens of µs; GPU launch latency
+  dominates. It only pays for batch scoring of every flip, which the fleet already did.
+- **More copies of ∞, or copies of ∞ as rung moves:** measured null.
+- **Generalised Paley (k-th power residues) for 2-colour R(8,8):** they bound multicolour numbers. Closed by reading
+  Dawsey–McCarthy.
+- **Paley-digraph and Mathon-type 2024 papers:** directed or multicolour results. Not applicable.

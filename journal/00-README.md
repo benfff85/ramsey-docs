@@ -1,0 +1,89 @@
+# R(8,8) research journal: entry point
+
+Written 2026-12-04 for a future reader (human or model) who has none of the conversations behind this work. It is
+the map. The other files carry the detail, and every claim points to where its evidence lives.
+
+## The problem
+
+- **The goal:** prove **R(8,8) ≥ 283** by exhibiting a 2-colouring of the edges of K282 with **no monochromatic K8**
+  (a "zero", a K8-free colouring).
+- **Known bounds (unchanged since 1972, re-checked against DS1.18 in Apr 2026):** 282 ≤ R(8,8) ≤ 1518.
+  - The lower bound is the Paley graph P(281): the quadratic residues mod 281, which is K8-free in both colours
+    (Burling & Reyner 1972).
+  - The upper bound is Angeltveit–McKay.
+- **The project's stance (the owner's directive, 2026-06-25):** never give up; build correct, validated tooling that
+  scales with decades of future compute. Exploratory code lives in `single-flip-check/` and never touches the
+  production app.
+
+## Status on 2026-12-04, in one paragraph
+
+- **No zero at 282.**
+- **The best 282-vertex colouring has 24,927 mono K8** (graph 5578937 in the app DB). It is Paley(281) plus one
+  vertex, and that route is provably closed: Paley(281) − v has a unique K8-free completion, Paley(281) itself, so no
+  colouring of K282 containing Paley(281) − v is K8-free.
+- **The most productive line since mid-November** builds K8-free colourings up from Mathon's (7,7) colouring c204:
+  - a ladder of single-vertex extensions with exact conflict repair reached **K244**;
+  - the Mathon ∞-pair lift then reached **K246** (`ladder-seeds/n246.txt`, md5 84dfa9f3…);
+  - a structural analysis shows this construction saturates near 246–250 and **cannot reach 282**
+    (`03-insights.md` §4).
+- **Current frontier:**
+  - rung 245: a viable 9-conflict state;
+  - K247: a lifted state at 22 conflicts and falling;
+  - six never-resolved cyclotomic field families at n = 289–361 are being re-solved exactly.
+
+## How to read this journal
+
+| file | contents |
+|---|---|
+| `00-README.md` | this map: conventions, machines, where things live |
+| `01-timeline.md` | the dated history, Mar–Dec 2026 |
+| `02-approaches.md` | **every approach tried**: method, scale, numeric outcome, why it failed or what it taught |
+| `03-insights.md` | the mathematical and structural lessons (the most transferable part) |
+| `04-artifacts.md` | records and important states, with paths, md5s and verification commands |
+| `05-tools.md` | the tool inventory: what each does, how to build, test and trust it |
+| `06-open-questions.md` | what is untried or unresolved, ranked |
+| `raw-memory-2026-12-04/` | a verbatim snapshot of the assistant's working notes (44 files, dense, dated) |
+
+**Deeper sources, oldest first:**
+- `../README.md` (the docs index);
+- the 49 dated docs in `../`;
+- `ramsey-mw/docs/investigations/` in the app repo (git; the early fleet-era investigations: SA, VDS, tabu, SAT,
+  Paley);
+- `../../results/**/README.md` (36 per-experiment READMEs with exact commands and numbers);
+- `../../results/repair/HISTORY-2026-11.md` and `../2026-11-29-plan-v3.md` (the November ladder era, with a
+  progress log).
+
+## Conventions (needed to read any file here)
+
+- **Seed format** (`*.txt` colourings): line 1 = n; line 2 = the upper triangle row by row (u < v, u ascending, then
+  v ascending), n(n−1)/2 characters, **'1' = red, '0' = blue**.
+  - Inside `repair.rs`, colour index 0 = red and 1 = blue.
+  - In `--guard-file` / `--avoid` lines, the first number is that colour index.
+- **Counting rule:** a claimed zero must be recounted by **three or four independent counters** before it is
+  believed (`05-tools.md` §1). In this project, kernels that reported wrong but *better-looking* counts were caught
+  this way more than once.
+- **"Viable" vs "dead":** a ladder state is *dead* when it holds a rigid conflict that no descent can undo
+  (`03-insights.md` §3). Counts of dead states are meaningless. Check with `results/repair/dead/viab.py`, or in
+  general with `results/repair/dead/rigid.py`.
+- **Machines:**
+  - **M4:** Mac M4 Max, 16 cores (12 performance + 4 efficiency), with the whole app stack.
+  - **M1:** a MacBook, 8 cores, reached with `ssh macbook-m1` over Tailscale; its login shell is zsh; its tree is
+    `~/ramsey-sat/`.
+  - No cloud spend (Vast.ai is barred by the owner).
+- **Not under version control:** `single-flip-check/` is **not a git repository** (as of 2026-12-04). The app repos
+  (ramsey-mw, ramsey-queue-manager, ramsey-worker-rust, ramsey-ui) are on GitHub.
+
+## Vocabulary
+
+| term | meaning |
+|---|---|
+| mono K8 / conflict | a monochromatic 8-clique |
+| zero | a colouring with no conflicts |
+| c202 / c204 | Mathon's double D(G): of Paley(101) (202 vertices), and of Paley(101) + ∞ (204 vertices, the R(7,7) ≥ 205 colouring) |
+| core / extras | c202 or c204 inside a ladder state, and the other vertices |
+| rung | one more vertex on the ladder; "rung 245" = making a K8-free K245 |
+| copy start | a new vertex that copies an existing vertex's row, joined to it in a chosen colour |
+| polish | a repeat repair run from a try's best state |
+| ∞ lift | adding Mathon's anti-twin pair ∞0/∞1 to a c202-core state (+2 vertices) |
+| guard (`--guard-file`) | sets that the search may never complete into a K8 |
+| fleet | the distributed app (MySQL + Redis + Rust workers) that searched 282-vertex colourings, Mar–Oct 2026 |

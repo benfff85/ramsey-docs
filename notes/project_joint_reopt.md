@@ -1,0 +1,31 @@
+---
+name: twovertex-joint-reopt
+description: "2-vertex joint re-opt: tool BUILT & VALIDATED 2026-06-13, NO HIT — 0 of 214 pairs improved on graph 8348 (14 targeted + 200 random firming sweep). Robustly locked (rule-of-three <1.5%). Write-up: joint-reoptimization-investigation.md. Decision: STRATEGIC RESET / diversify (multi-seed). Next: pick reset direction."
+metadata: 
+  node_type: memory
+  type: project
+  originSessionId: 9c9b44e8-f36c-479b-a1bb-290af6df0760
+---
+
+**2-vertex joint re-optimization — ACTIVE work, chosen by user 2026-06-13.** The next move space after [[vertex-rowopt-investigation]] proved graph 8348 (775,642) is row-locked. Re-optimizes TWO vertices' rows simultaneously — reaches coordinated cross-star rewrites neither the production engine nor 1-vertex row-opt can touch.
+
+**Formulation (exact).** For pair (u,v), variables = u's 280 row bits `a` + v's 280 row bits `b` + the u–v edge bit `e` (561 vars). 8-cliques through u-or-v decompose against the FIXED graph G−{u,v}:
+- Type U/V (single-star, through one vertex only): one clause per mono 7-clique T of G−{u,v}, instantiated twice (over `a`, over `b`). Width 7. Violated iff that block colors all 7 of T its color.
+- Type J (joint, through both): one clause per mono 6-clique S of G−{u,v}. Width 13 (e + 6 a-bits + 6 b-bits). Violated iff e==c(S) AND a and b both color all 6 of S color c(S).
+- f = #violated = cliques through u∪v; total = const(cliques avoiding u,v) + f. Exact.
+
+**Key simplification:** fix `e` in an outer 2-iteration loop (e=red, e=blue). With e fixed to color c_e, only color-c_e joint clauses can ever fire (e must match), halving joint clauses to ~12.7M width-12, and removing the expensive all-joint-clause e-flip. Inner loop optimizes the 560 a/b bits with SATLike (same engine as rowopt). Take best over both e-colors + restarts.
+
+**Feasibility CONFIRMED 2026-06-13** (`single-flip-check/src/bin/clique_census.rs`, counts validated: mono-8 = 775,642 matches MySQL): graph 8348 has **8.88M mono 7-cliques, 25.5M mono 6-cliques**. Per-pair DB ≈ 17M single-star + 25.5M joint ≈ 42M clauses, ~1.5–2 GB, ~1–2 s build. Per-flip cost ~2× rowopt (touches U/V + active J clauses) → expect ~60–70K SATLike moves/120s. Tractable.
+
+**Tool BUILT & VALIDATED 2026-06-13** — `single-flip-check/src/bin/joint_pilot.rs` (modes: `anchor` | `counters <bits> <n> <k> <u> <v>` | `pair <bits> <n> <k> <u,v;...> [s]` | `seed <bits> <n> <k> <v,v,..> [s]`). Generalizes rowopt's MaxSAT engine to variable-width clauses over 2 row-blocks (a=u's row, b=v's row) + edge `e` handled by a 2-iteration outer loop (e=red/blue, only that color's joint clauses active). Validation PASS: anchor (n=11,k=4) search reaches brute-force joint optimum + recount exact; at 282v on pair (159,179): f(incumbent)=41,813 == independent through-pair enum, and 40 random assignments all match brute clique counts. Per-pair: ~8.45M single-star + ~24.4M joint clauses, builds in ~3-4s. NOTE: through-BOTH (strictly joint-only) cliques for (159,179) ≈ only ~200 — most of f0 is single-star; if marginal-pair runs come up empty, reconsider seed selection toward pairs with high through-both coupling (adjacent vertices / large common clique overlap).
+
+**Merit run 1 — marginal pairs (2026-06-13): 0/6, all delta 0.** Joint search on all 6 pairs among row-opt's marginal vertices (159,179,187,29) found NOTHING below 775,642 (~183K moves/pair/e-color). Lesson: those vertices share only ~200 cliques through-both — LOW coupling (median is 534). Marginal-for-singles ≠ entangled-for-joint.
+
+**Merit run 2 — high-coupling pairs (2026-06-13): 0/8, all delta 0.** probe `pair_coupling.rs` ranks pairs by shared (through-both) 8-cliques (top (25,111)=1385 … median 534). joint_pilot on top-8 (25,111;171,185;49,110;203,253;162,216;51,205;47,220;125,227), 180s/e-color, ~185K moves each: NOTHING below 775,642. Greedy made 0 improving steps from incumbent on all pairs; edge-flip always worsened.
+
+**Merit run 3 — firming sweep (2026-06-13): 0/200 random pairs.** `joint_pilot sample` mode (4 parallel shards, 60s/e-color, seed 20260613). 200 uniform-random distinct pairs, start_f 41,765–46,255 (broad coupling spread): ZERO improvements, no nonzero deltas. Rule of three: <1.5% of pairs improvable (≤~600 of 39,621), and those can't be high-coupling/marginal/random-middle — implausible.
+
+**FINAL VERDICT: 0 of 214 pairs (14 targeted + 200 random) — 2-vertex joint robustly LOCKED on graph 8348.** Three independent seed strategies (marginal, max-coupling, uniform-random) all empty with identical strict-local-optimum signature (greedy 0 steps; edge flip only worsens). Still a sample not exhaustive, but firm enough to act on. Combined with row-lock: every efficiently-searchable local move shape on 8348 is empty. SA/tabu/VDS also walled here historically. **USER DECISION 2026-06-13: STRATEGIC RESET / diversify** (chose "firm the negative first" then reset) — pivot away from local descent on the Paley(281)+1 lineage. Next: pick reset direction (multi-seed independent descents / aggressive restarts vs a structurally different seed construction). Windowed MaxSAT (Tier 2) deprioritized (diminishing returns — 3 empty rungs). All `single-flip-check` tools (rowopt_pilot, joint_pilot, pair_coupling, clique_census) reusable on future best graphs. Cheap config wins (fetch-count, exhaustion delay, lookback, Dragonfly pin) STILL staged/unshipped.
+
+**Plan (original):** mirror rowopt_pilot: PairProblem + JointState. Validate: Paley(17) joint anchor (brute-force small joint space) + f0 cross-check (independent enumeration of cliques through u∪v) + spliced full recount on any hit. Seed pairs from 8348's marginal row-opt vertices (159, 179, 187, 29) and their mutual/near neighbors; cannot sweep all C(282,2)=39,621 pairs, so seed smartly. **If a hit:** inject via manual stage-seed path + fleet restart (see [[twoflip-wall-reached]] ops lesson). **If empty too:** strong evidence the wall needs 3+ vertex coordination → escalate to windowed MaxSAT (`sat-solver-investigation.md` Tier 2). Do not build production integration without a hit first (same discipline as rowopt). Cheap config wins (worker fetch-count, exhaustion delay, lookback, Dragonfly pin) still staged/unshipped, awaiting deploy decision.

@@ -1,0 +1,54 @@
+# Artifacts: records, important states, and how to verify them
+
+All paths are relative to `single-flip-check/` unless they start with `~` or name an app repo. The seed format is in
+`00-README.md`. **Verify before trusting:** `05-tools.md` §1 gives the counter commands.
+
+## Records
+
+| what | where | md5 | notes |
+|---|---|---|---|
+| Paley(281), K8-free (the R(8,8) ≥ 282 witness) | `results/paley281.txt`; regenerate with `paley_gen` | — | 0 mono K8, 5,979,680 mono K7 |
+| **Best K282: 24,927 mono K8** | app DB `graph` id 5578937 (`ramsey-dev`; `GET /api/ramsey/graphs/5578937`) | — | Paley(281) + 1 core; approved into the DB 11-02 |
+| Paley(281) + row-optimised vertex, 27,401 | `results/paley282_opt.txt` | — | the June construction seed |
+| **K246** (c204 + 42 extras), K8-free | `results/repair/ladder-seeds/n246.txt` | 84dfa9f3… | 11-29 22:39Z, via the ∞ lift of n244 |
+| K245 (two) | `ladder-seeds/n245.txt`, `n245-b.txt` | 39fd5563…, 904ccc57… | |
+| K244 | `ladder-seeds/n244.txt`, `n244-u.txt` (= n246 − ∞ pair) | a17edacb…, fc1e786d… | |
+| K243 seeds | `ladder-seeds/n243*.txt` (n243, -b … -n, -u*) | see `ls` | -u* = n244-u minus one red-heavy vertex |
+| K221 / K234 symmetric zeros | `results/repair/gspace/sym/z17a.zero.txt`, `o3-10.zero.txt` | bb789496… (o3-10) | c204 + orbits of extras |
+
+**Copies on the M1:** `~/ramsey-sat/results/repair/ladder-seeds/` mirrors the ladder seeds (checked by md5 for
+n244/n244-u, 2026-12-01).
+
+## Frontier states (2026-12-04)
+
+| state | where | conflicts | status |
+|---|---|---|---|
+| rung 245, n244 lineage | scratchpad `k7b/pc/c10-r5.txt`, copy at `results/repair/dead/bw/s9.txt` | **9** (6 red + 3 blue) | viable, 0 rigid; plateau |
+| rung 245 | `results/repair/dead/frontier/m1-I1-22-best.txt` | 10 | viable (M1 I1-22) |
+| rung 245, n244-u | `results/repair/dead/frontier/v245-48.txt` | 48 | viable |
+| **K247 lifted from the 9-state** | `results/repair/dead/bw/lift/s9.lift.txt` (44); chain at scratchpad `k7b/pc/l44*` | 44 → 25 → **22** | viable; polishing |
+
+**The scratchpad** (`<scratchpad>`) is **ephemeral**: macOS deletes files unused for 3 days.
+Copy anything that matters into `results/`.
+
+## Guard data
+
+- `results/repair/ladder-seeds/guard300-{n244-u,n244,n246}.txt`: rigid mono K7s among the extras (cheapest internal
+  flip ≥ 300).
+- `guard-*.txt`: the same at T = 1000.
+- Format: `COLOUR v1 … v7` (0 = red, 1 = blue).
+
+## Certificates and screens
+
+- **Structured-family screens:** `results/{cayley-families,coset-families,perm-screen,primitive-families,cube-bulk,field-screen}/`.
+  - Each `*.jsonl` record holds one family's status. A "complete" verdict counts only with a CERTIFIED check line.
+  - Large chunk directories are gzipped after use.
+- **Completion uniqueness of Paley(281) − v:** `docs/2026-10-10-completion-uniqueness.md`, with its cube logs.
+
+## Recorded oracles for kernel changes
+
+- `results/repair/dead/speed/`:
+  - `runs.sh`: six fixed runs;
+  - `oracle.end` / `oracle.md5`;
+  - the inputs `i1`–`i4`.
+- Any rebuilt `repair` must reproduce both files byte for byte. The same runs reproduce on the M1 build.
