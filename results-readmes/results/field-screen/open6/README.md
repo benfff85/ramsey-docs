@@ -30,8 +30,16 @@ Every complete family is certified by lrat-check.
 f289_e144_F_s0_m40, f289_e288_F_s0_m40, f361_e180_F_s0_m33, f361_e180_F_s1_m54 and f361_e360_F_s0_m33. They run at
 1 h each with 2 jobs; the chunks and certificates are on the external NVMe (`subs1.chunks` is a symlink). If every
 sub-family of a family is certified empty, no colouring of that family with a non-trivial symmetry in S is a zero.
+**Result:** all 5 are complete and **CERTIFIED** (LRAT) with 0 zeros, in 0.1 core-h. The m54 one took 301 s, the others
+seconds. So any zero left in the two open families has no non-trivial symmetry in S.
 
-- The two f343 families have identical clause and check counts (797,308 / 21,071,902), so they are probably the same
-  partition.
+**Long run (long1), 2026-12-05 12:46Z:** the copy with the larger symmetry list of each distinct family, f289_e144_F
+(16 symmetries) and f361_e180_F (18). `open2.txt`, 2 jobs, a 72 h cap (259,200 s), chunks and certificates on the
+NVMe (`long1.chunks` is a symlink). Log: `long1.log`.
+
+- **The six names are three distinct families.** Each pair (e171/e342, e144/e288, e180/e360) has the identical edge
+  partition. That was checked by the sha256 of the sorted canonical parts (c38f2df5ce74 for 343, 8355b730cbf3 for
+  289, 473e7e50a533 for 361). They differ only in a redundant generator and in the symmetry list: 3/3, 16/8 and 18/9.
+  So the open work is **two families**: Z17² with 80 parts and Z19² with 99.
 - Near-miss check (`../../repair/dead/nearmiss/`): f343_e171's best member found has 7.67M mono K8, nowhere near a
   zero.

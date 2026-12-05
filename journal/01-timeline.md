@@ -98,7 +98,8 @@ are summaries.
   - field family f343_e171 complete, no zero.
 - **Dec 5:**
   - K247 lift chain 22 → **14** (24 rounds; stuck at 14 for the last 11);
-  - field families: the GF(7³) pair certified empty, while the four GF(17²)/GF(19²) families time out again at 4 h,
-    so their 5 symmetric sub-families were started;
+  - field families: the six October names turn out to be **three distinct partitions**. GF(7³) is certified empty.
+    GF(17²) and GF(19²) time out again at 4 h; all 5 of their symmetric sub-families are certified empty, and a
+    72 h run of each was started at 12:46Z;
   - the external 4 TB NVMe is attached and proof certificates moved onto it;
   - g288big at 4–6 lanes, no zeros.
