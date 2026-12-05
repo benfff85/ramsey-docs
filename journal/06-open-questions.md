@@ -13,9 +13,12 @@ The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-
      help.
    - **Hard part:** perm_sat_up is a SAT decision procedure; recording near-misses needs MaxSAT-style objectives or
      relaxed runs.
-2. **The six open field families** (n = 289, 343, 361; Cayley colourings of Z17², Z7³, Z19² with Frobenius). They
-   are being re-solved since 2026-12-04 (`results/field-screen/open6/`). Then the field families at 513–1024, which
-   never ran.
+2. **Four open field families** (Cayley colourings of Z17² and Z19² with Frobenius; n = 289 and 361; 80 and 99
+   parts).
+   - Of the six from October, the two GF(7³) families are certified empty (2026-12-05).
+   - The other four timed out again at 4 h on perm_sat_up (`results/field-screen/open6/`). Split them into
+     sub-families or run them for days.
+   - The field families at 513–1024 never ran.
 3. **Remaining structured screens:** the g288 and wave-3 sub-family queues, the OPEN cube families, and the
    automorphism classes not excluded by the automorphism theorem.
 4. **A K8-free ~281-vertex base with fewer mono K7s than Paley(281)** (5,979,680). Extensions of such a base could

@@ -12,10 +12,15 @@ Every complete family is certified by lrat-check.
 |---|---|---|---|---|---|
 | f343_e171_F | 343 | 59 | complete, 0 zeros | 2,439 s | **CERTIFIED** (LRAT) |
 | f343_e342_F | 343 | 59 | complete, 0 zeros | 1,978 s | **CERTIFIED** (LRAT) |
-| f289_e144_F | 289 | 80 | running | | |
-| f289_e288_F | 289 | 80 | running | | |
-| f361_e180_F | 361 | 99 | queued or running | | |
-| f361_e360_F | 361 | 99 | queued or running | | |
+| f289_e144_F | 289 | 80 | **timeout** at 4 h, 0 zeros found | 14,400 s | no completeness claim |
+| f289_e288_F | 289 | 80 | **timeout** at 4 h, 0 zeros found | 14,400 s | no completeness claim |
+| f361_e180_F | 361 | 99 | **timeout** at 4 h, 0 zeros found | 14,400 s | no completeness claim |
+| f361_e360_F | 361 | 99 | **timeout** at 4 h, 0 zeros found | 14,400 s | no completeness claim |
+
+**Final (2026-12-05):**
+- 2 of 6 are closed and certified (the GF(7³) pair). The other 4 remain OPEN after 4 h each on perm_sat_up, 17.2
+  core-h in all.
+- **Next for them:** sub-family splitting (fix a few parts, as the symsub screens do) or much longer runs.
 
 - The two f343 families have identical clause and check counts (797,308 / 21,071,902), so they are probably the same
   partition.
