@@ -18,15 +18,15 @@ In counts, "K8" means monochromatic 8-cliques.
 - [raw `project_2flip_wall.md`, `project_overview.md`]
 
 **A2. Simulated annealing** (2026-03/04): 45,000+ iterations over three phases, **0 improvements**. Every 2-pair move
-was a cliff of +1,500 to +8,000 K8 at ~980K. [`ramsey-worker-rust/docs/sa-investigation.md`, raw
+was a cliff of +1,500 to +8,000 K8 at ~980K. [`fleet-era/investigations/retired-trajectory-methods.md`, raw
 `project_sa_decision.md`]
 
 **A3. Variable-depth search** (Lin–Kernighan style; 2026-05-03): 51,994 attempts at literature settings, **0
 improvements**. The landscape has no compensating-move chains, so improvements come from changing basin, not from
-deeper chains. [`vds-enhancements.md`, raw `project_vds_history.md`]
+deeper chains. [`fleet-era/investigations/retired-trajectory-methods.md`, raw `project_vds_history.md`]
 
 **A4. Tabu + clique-guided mutation** (2026-05-04/06): 48.5 h, 6.75M iterations, **0 improvements**, at tenure 30–200.
-The bottleneck is the move space, not the trajectory policy. [`tabu-search-investigation.md`, raw
+The bottleneck is the move space, not the trajectory policy. [`fleet-era/investigations/retired-trajectory-methods.md`, raw
 `project_tabu_decision.md`]
 
 **A5. Ordering work by clique participation** (backtest, 2026-06-12): over 4,637 historical improving moves, the

@@ -1,6 +1,6 @@
 # Timeline, 2026
 
-**Sources:** the raw memory snapshot, the dated docs in `../`, the app repos' `docs/investigations/`, and
+**Sources:** the raw memory snapshot, the dated docs in `../`, `fleet-era/` in ramsey-docs (moved there from ramsey-mw on 2026-12-04), and
 `results/repair/HISTORY-2026-11.md`. Times are UTC. Entries from before June are coarser, because the app-era notes
 are summaries.
 

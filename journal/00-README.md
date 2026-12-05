@@ -47,8 +47,8 @@ the map. The other files carry the detail, and every claim points to where its e
 **Deeper sources, oldest first:**
 - `../README.md` (the docs index);
 - the 49 dated docs in `../`;
-- `ramsey-mw/docs/investigations/` in the app repo (git; the early fleet-era investigations: SA, VDS, tabu, SAT,
-  Paley);
+- `fleet-era/investigations/` in ramsey-docs (the early fleet-era investigations: search history, SA/VDS/tabu,
+  Paley, the frozen core, new bases, engine performance; moved from ramsey-mw on 2026-12-04);
 - `../../results/**/README.md` (36 per-experiment READMEs with exact commands and numbers);
 - `../../results/repair/HISTORY-2026-11.md` and `../2026-11-29-plan-v3.md` (the November ladder era, with a
   progress log).

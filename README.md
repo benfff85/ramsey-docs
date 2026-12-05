@@ -40,6 +40,8 @@ that later attempts with far more compute (or far better models) can start where
 | `results-readmes/` | the per-experiment READMEs (exact commands, numbers and verdicts), in their original directory layout |
 | `notes/` | the AI agent's condensed working notes on the research (dense, dated) |
 | `data/` | the record colourings with md5s and verified K8 counts (`data/MANIFEST.md`) |
+| `fleet-era/` | the fleet-era investigations (Apr–Nov 2026), moved here from the app repo on 2026-12-04: search history, the retired SA/VDS/tabu methods, the Paley and frozen-core investigations, new-base screens, engine performance, the fleet specification and the worker internals |
+| `app/` | runbooks for the app stack (single-flip production, graph delta lineage, the Dragonfly upgrade) and the UI design docs |
 
 The research code (a Rust crate of solvers, repair engines and screens) is not included yet. Local paths in these
 documents (`ramsey/…`, `~/…`) refer to it. Some private infrastructure details were replaced with placeholders.
