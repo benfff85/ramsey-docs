@@ -73,6 +73,15 @@ the map. The other files carry the detail, and every claim points to where its e
 - **Not under version control:** `single-flip-check/` is **not a git repository** (as of 2026-12-04). The app repos
   (ramsey-mw, ramsey-queue-manager, ramsey-worker-rust, ramsey-ui) are on GitHub.
 
+## Public mirror
+
+**https://github.com/benfff85/ramsey-docs** (public, CC BY 4.0, since 2026-12-04) is a scrubbed copy of this journal,
+the dated docs, the experiment READMEs, the research notes, and the record colourings (`data/MANIFEST.md`).
+- **Refresh it with** `python3 scripts/publish_ramsey_docs.py --push`.
+- **What the script does:** it copies the sources, scrubs private paths, domains, hosts and the owner's name, then
+  runs an untruncated residual scan that aborts on any hit, then commits with the GitHub no-reply identity.
+- **Data is curated by hand:** `data/` in that repo is maintained there, with md5s and lk-verified counts.
+
 ## Vocabulary
 
 | term | meaning |
