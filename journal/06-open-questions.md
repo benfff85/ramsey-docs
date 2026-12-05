@@ -16,8 +16,10 @@ The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-
 2. **Four open field families** (Cayley colourings of Z17² and Z19² with Frobenius; n = 289 and 361; 80 and 99
    parts).
    - Of the six from October, the two GF(7³) families are certified empty (2026-12-05).
-   - The other four timed out again at 4 h on perm_sat_up (`results/field-screen/open6/`). Split them into
-     sub-families or run them for days.
+   - The other four timed out again at 4 h on perm_sat_up (`results/field-screen/open6/`).
+   - Their 5 symmetric sub-families (40, 40, 33, 54 and 33 parts) are running from 2026-12-05. They cover only
+     colourings with an extra symmetry.
+   - The whole families need a cube split or runs of days.
    - The field families at 513–1024 never ran.
 3. **Remaining structured screens:** the g288 and wave-3 sub-family queues, the OPEN cube families, and the
    automorphism classes not excluded by the automorphism theorem.

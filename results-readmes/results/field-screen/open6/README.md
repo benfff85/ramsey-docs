@@ -20,7 +20,16 @@ Every complete family is certified by lrat-check.
 **Final (2026-12-05):**
 - 2 of 6 are closed and certified (the GF(7³) pair). The other 4 remain OPEN after 4 h each on perm_sat_up, 17.2
   core-h in all.
-- **Next for them:** sub-family splitting (fix a few parts, as the symsub screens do) or much longer runs.
+- **Next for them**, three options:
+  - **Symmetric sub-families**, started 2026-12-05 12:40Z. `scripts/sym_subfamilies.py` gives the colourings fixed
+    by one more prime-order symmetry. That covers only those colourings, not the whole family.
+  - **A cube split** that fixes a few parts' colours and does cover the whole family (no tool yet).
+  - **Runs of days.**
+
+**Sub-family run (subs1):** `open4.txt` (the 4 timeouts) → `open4-subs.txt`, 5 sub-families:
+f289_e144_F_s0_m40, f289_e288_F_s0_m40, f361_e180_F_s0_m33, f361_e180_F_s1_m54 and f361_e360_F_s0_m33. They run at
+1 h each with 2 jobs; the chunks and certificates are on the external NVMe (`subs1.chunks` is a symlink). If every
+sub-family of a family is certified empty, no colouring of that family with a non-trivial symmetry in S is a zero.
 
 - The two f343 families have identical clause and check counts (797,308 / 21,071,902), so they are probably the same
   partition.

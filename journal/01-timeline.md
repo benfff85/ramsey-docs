@@ -96,3 +96,9 @@ are summaries.
   - **published** as https://github.com/benfff85/ramsey-docs (CC BY 4.0, scrubbed);
   - all app-repo docs moved there (ramsey-mw PR #233 removed them);
   - field family f343_e171 complete, no zero.
+- **Dec 5:**
+  - K247 lift chain 22 → **14** (24 rounds; stuck at 14 for the last 11);
+  - field families: the GF(7³) pair certified empty, while the four GF(17²)/GF(19²) families time out again at 4 h,
+    so their 5 symmetric sub-families were started;
+  - the external 4 TB NVMe is attached and proof certificates moved onto it;
+  - g288big at 4–6 lanes, no zeros.
