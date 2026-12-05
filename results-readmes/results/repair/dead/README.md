@@ -273,3 +273,28 @@ ends were dead.
   E1-36 and H1-33, which were restarted at once.
 - **Backups:** `*.bak-20261201-avoid` (repair_ladder.py, test_repair_ladder.py, slots.py, the specs; on both
   machines).
+
+## Near-miss mining, first look (2026-12-05)
+
+**`nearmiss/nearmiss.py`:** tabu over the part assignment of a vertex-transitive family, minimising mono K8 (counted
+through vertex 0 with the C kernel, ×n/8).
+
+**f343_e171 (Cayley colourings of GF(343) with Frobenius, 59 parts)** is certified to have no zero (LRAT). Its best
+member after 4 minutes has **7.67M mono K8** (178,856 through each vertex), only ~5× better than random. **Not a
+near-miss.**
+
+This agrees with earlier evidence:
+- direct 282 circulants floor near 1M;
+- Kuznetsov: (8,8) cyclic colourings die out by ~206–220 vertices;
+- Mathon doubles at 276/300 carry 1.6–1.9M.
+
+**Arithmetic for overshoot-and-delete with a vertex-transitive base:** each vertex lies in 8/n of the K8s, so
+deleting d = n − 282 vertices removes at most 8d/n of them:
+
+| n | max share removed |
+|---|---|
+| 289 | 19% |
+| 343 | 142% |
+| 361 | 175% |
+
+So pure deletion needs n ≥ ~320, plus very few K8s. Otherwise deletion must be followed by repair (Exoo's R(5,5) route).

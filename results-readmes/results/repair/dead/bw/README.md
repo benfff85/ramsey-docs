@@ -44,3 +44,47 @@ CL + x basin), with an engine about 600× slower per step (symcw). The guarded l
 - **Arms:** none, B = 300, 1,000 and 3,000.
 
 Results below.
+
+## Results (2026-12-05)
+
+**Breakout A/B.** s9 and s10 were flat in every arm.
+
+| start | none | B = 300 | B = 1000 | B = 3000 |
+|---|---|---|---|---|
+| s9 | 9 | 9 (5,063 breakouts, top weight 626) | 9 (2,124) | 9 (554) |
+| s10 | 10 | 10 (4,392) | 10 (1,777) | 10 (472) |
+
+| s48 | **47** | 48 (4,272 breakouts; 5.5M cliques remembered, top weight 662) | 48 (1,758) | 48 (436) |
+
+**Verdict: null on all 3 starts × 3 settings.**
+- On these viable plateaus the weights grow large (to ~600) without finding a lower plain count. On s48 no breakout
+  did slightly better.
+- The weight memory also balloons when conflicts churn: 5.5M remembered cliques at B = 300.
+- `--breakout` stays available, but it is not deployed to the ladders. The plan's B2 is tested and closed for this
+  regime.
+
+**Exact window repair on the 9-state** (`repair --window U`; `win/`). The edges inside a vertex window are free, the
+rest fixed, solved by CaDiCaL with lazy clique clauses.
+
+| window (vertices / free edges) | windows | verdict | time |
+|---|---|---|---|
+| 46 / 1,035 (all conflict vertices) | 3 | **unsat** | ~7 s each |
+| 60 / 1,770 | 3 | **unsat** | ~9 s |
+| 80 / 3,160 | 3 | **unsat** | 12–27 s |
+| 120 / 7,140 | 2 | **unsat** | 24–65 s |
+
+**No zero exists that changes only edges inside any 120-vertex window around the conflicts.** That is half the
+graph. The 9-state is far from a zero: reaching one needs changes across most of the colouring, not local repair.
+
+**Exact window repair on the K247 18-state** (`k247-18.txt`, lifted from the 9-state and polished; 18 conflicts
+spanning 73 vertices):
+
+| window (vertices / free edges) | windows | verdict | time |
+|---|---|---|---|
+| 73 / 2,628 | 3 | **unsat** | ~18 s |
+| 90 / 4,005 | 3 | **unsat** | 19–45 s |
+| 120 / 7,140 | 3 | **unsat** | 24–60 s |
+
+**Conclusion for the ladder:** both frontier states (K245 at 9, K247 at 18) are far from a zero. No zero changes only
+the edges inside any 120-vertex window, about half of all edges. Low counts here do not mean "nearly solved". Every
+completion needs changes across most of the colouring.

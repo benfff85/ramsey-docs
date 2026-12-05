@@ -161,3 +161,14 @@ listed set (a member, joined in the set's colour). This closes the guard's gap.
   - 1.09–1.22×. Deployed as `repair-guard3` / `bin/repair-m1-20261204fast`.
 - **Lesson:** both mutants reported *better* counts (48 → 45, 394 → 277). A wrong kernel looks like progress, so
   always run the oracle.
+
+**2026-12-05: compute rebalanced toward the 283 goal.**
+- **Exact windows** (`repair --window`, up to 120 vertices, 7,140 free edges) are UNSAT for the K245 9-state and the
+  K247 18-state. Low counts here are NOT near-solutions.
+- **Breakout weights (B2):** null on all plateaus.
+- **Near-miss mining, first look:** f343_e171's best member has 7.67M K8.
+- **New allocation:**
+  - hunt-lanes.txt 0 → 4 (8 jobs on g288big, 863 batches; a zero means R(8,8) ≥ 289);
+  - M4 ladder slots down to A2/B1/K1/J1; the M1 keeps 8.
+- **Field families:** f343_e171 CERTIFIED empty; the other 5 are running on perm_sat_up (4 h each).
+- **K247 frontier:** 18 (viable, `results/repair/dead/frontier/k247-lift-best.txt`).

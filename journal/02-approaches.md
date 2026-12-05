@@ -180,8 +180,12 @@ min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §
 **D8. Engine work, Dec 2026:**
 - **Branch-free local-row compress and a guard index:** 1.09–1.22×, verified byte-identical against a recorded
   oracle (`dead/speed/README.md`).
-- **Breakout weights in repair.rs** (`--breakout B`, plan v3 B2): built and verified exact; the A/B on plateau
-  states is running.
+- **Breakout weights in repair.rs** (`--breakout B`, plan v3 B2): built and verified exact. **Null** on the viable
+  plateaus: the 9-, 10- and 48-states, at B = 300/1000/3000, 30 min each, none improved.
+- **Exact window repair** (`repair --window U`) of the K245 9-state and the K247 18-state: **unsat for every window
+  up to 120 vertices** (7,140 free edges). Both are far from a zero, so low counts here do not mean nearly solved.
+- **Near-miss mining, first look** (`dead/nearmiss/`): the best member of f343_e171 (Cayley on GF(343)) carries
+  **7.67M** mono K8. Not a near-miss.
 - [`dead/bw/README.md`]
 
 ## E. Ideas considered and rejected without running (and why)
