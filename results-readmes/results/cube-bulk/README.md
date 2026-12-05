@@ -47,3 +47,11 @@ Method and pilots: `results/cube-pilot/README.md`. Here the same thing as a pipe
   (`claims-refine/`). k 10 → 14 needs a different script: `refine.sh` would also re-split prefixes settled at k = 6.
 - `results/coset-families/fill-lanes.sh` starts a coset lane (2 jobs) whenever fewer than 8 lanes run here, so
   lanes this run frees go to the coset timeouts at 900 s (`results/coset-families/README.md`).
+
+## 2026-12-05: the two open field families
+
+- `run-fams.sh FAMS K MAXSEC JOBS` is run-bulk.sh for families given as full lines (with symmetries) in FAMS,
+  instead of being looked up in the fifth-pass batches.
+- Running on `results/field-screen/open6/open2.txt` (f289_e144_F, 80 parts; f361_e180_F, 99 parts): k = 6,
+  1,800 s, 2 jobs. Log: `run-fams-open2.log`.
+- `cert/` is now a symlink to the external NVMe (`ramsey-scratch.noindex/cube-bulk-cert`).

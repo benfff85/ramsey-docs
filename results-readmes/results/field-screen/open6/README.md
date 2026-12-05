@@ -23,7 +23,9 @@ Every complete family is certified by lrat-check.
 - **Next for them**, three options:
   - **Symmetric sub-families**, started 2026-12-05 12:40Z. `scripts/sym_subfamilies.py` gives the colourings fixed
     by one more prime-order symmetry. That covers only those colourings, not the whole family.
-  - **A cube split** that fixes a few parts' colours and does cover the whole family (no tool yet).
+  - **A cube split** that fixes a few parts' colours and covers the whole family. The tool already existed:
+    `results/cube-bulk/` (run-bulk.sh, verdict.py, check_cubes.py). In Nov it settled 33 of 35 99-part
+    timeouts at k = 6.
   - **Runs of days.**
 
 **Sub-family run (subs1):** `open4.txt` (the 4 timeouts) → `open4-subs.txt`, 5 sub-families:
@@ -52,3 +54,12 @@ NVMe (`long1.chunks` is a symlink). Log: `long1.log`.
   These are only 4-9x better than random, against 24,927 for the best known 282-vertex colouring. So a zero in
   either open family is implausible. The 72 h runs are kept for the formal certified closure, which is cheap at
   2 cores.
+
+**Switched to the cube split, 2026-12-05 15:17Z.**
+- The 72 h run long1 was stopped after 2.5 h, with no result (its partial certificates are in `long1.chunks`,
+  NVMe).
+- Both families now go through `results/cube-bulk/run-fams.sh` (a copy of run-bulk.sh that reads the full family
+  lines from `open2.txt`): k = 6 (64 cases each), 1,800 s per case, 2 jobs.
+- The certificates go to the NVMe (`cube-bulk/cert` is a symlink). The cube checker's temp files are on the NVMe
+  too (`check_perm_cert_cube.py` got the same `scratch_dir()` as check_perm_cert.py).
+- The verdicts land in `results/cube-bulk/verdicts.txt`, and the run log is `results/cube-bulk/run-fams-open2.log`.
