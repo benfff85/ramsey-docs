@@ -1,55 +1,84 @@
-# Open questions and untried leads (ranked, 2026-12-04)
+# Open questions and untried leads (ranked, 2026-12-05)
 
-The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-12-04. Re-rank when facts change.
+The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-12-05. Re-rank when facts change.
+The plan that schedules them is `../2026-12-05-plan-v4.md`.
 
 ## For R(8,8) ≥ 283 itself
 
-1. **Near-miss mining** (the literature's actual path to diagonal records).
+1. **Doubled (two-graph) families, solved one descendant per orbit** (new 2026-12-05; plan v4 Track N).
+   - **Why:** D(A) is (8,8)-good iff every descendant of A's two-graph is (7,7)-good (`03-insights.md` §8). That is
+     how R(7,7) ≥ 205 and R(9,9) ≥ 565 were found, and k = 8 is the case where the Paley two-graphs stop short
+     (q = 109). A two-graph on 141 points with all descendants (7,7)-good proves R(8,8) ≥ 283.
+   - **Open families:** d141 (Z141, 71 bits), groups 5, 7, 9 and 11 of order 140 plus ∞, and d141i (Z141 + ∞, 284
+     vertices). After those come twisted families (even-order groups acting up to switching, never screened) and
+     less symmetric ones on 141–143 points.
+   - **Gate:** the new solver must find Mathon's known 220 (d109i), which the old D-level encoding missed in 2 h.
+2. **Exact circulants near 282** (new 2026-12-05; plan v4 C2).
+   - **Why:**
+     - Exoo and Tatarevic searched circulants on 282–286 heuristically.
+     - Our Cayley screen covered only sub-families of ≤ 26 parts.
+     - The October lazy SAT could not recover Paley inside Z281.
+     - So exact circulants on composite n in 282–300 are an old question nobody has closed.
+   - **Steps:**
+     - calibrate on Z281: recover Paley, then enumerate every zero;
+     - every multiplier sub-family on 240–300;
+     - full families at 282–300 where feasible.
+   - **What a hit means:** a second (8,8)-good circulant on 281, or any on 270–280, would be the first non-Paley
+     structured seed near the bound.
+3. **Near-miss mining** (the literature's actual path to diagonal records).
    - **Why:** every diagonal or near-diagonal improvement since 1989 started from a structured colouring with very
-     few bad-clique *orbits*, then deleted vertices and repaired. Examples: Exoo R(5,5) from Cyclic(43) with one
-     orbit of K5s; Exoo–Tatarevic R(5,10); Tatarevic R(12,12).
-   - **The gap:** our exact screens (`02-approaches.md` C) keep only zeros. **They should also record near-misses**:
-     families whose best colouring has 1–3 bad orbits at n ≥ 283, or more vertices than needed so that deletion can
-     help.
-   - **Hard part:** perm_sat_up is a SAT decision procedure; recording near-misses needs MaxSAT-style objectives or
-     relaxed runs.
-2. **Two open field families**, Cayley colourings with Frobenius: Z17² (n = 289, 80 parts) and Z19² (n = 361, 99
+     few bad cliques, then deleted vertices and repaired (Exoo R(5,5) from Cyclic(43); Exoo–Tatarevic R(5,10);
+     Tatarevic R(12,12)).
+   - **What we have measured:**
+     - symmetric Cayley near-misses at 285–290: 24k–63k;
+     - f343_e171: 7.67M;
+     - the open field families: 927K (n = 289) and 11.2M (n = 361);
+     - Cayley sum graphs: 0.74M–3.4M.
+     - Deleting d vertices only helps when the count is about 1,000 or less. Nothing structured is close.
+   - **Still untried:** recording near-misses inside the exact screens (perm_sat_up is a decision procedure, so this
+     needs MaxSAT-style objectives or relaxed runs). Gate 3 of plan v4 repairs any doubled family that leaves ≤ 100
+     coherent sets.
+4. **Two open field families**, Cayley colourings with Frobenius: Z17² (n = 289, 80 parts) and Z19² (n = 361, 99
    parts).
-   - The six October timeouts were three distinct partitions under two names each. Z7³ is certified empty
-     (2026-12-05).
-   - All the symmetric sub-families of the other two are certified empty (2026-12-05), so a zero would have no extra
-     symmetry.
-   - A cube split was tried and stopped (2026-12-05). The k = 6 cases run past 1,800 s, and most k = 10 cases
-     past 600 s, so the estimate is thousands of core-hours per family. They are left OPEN, with strong evidence
-     against a zero (above). To finish them: run-fams.sh at k >= 10 on many cores, or a stronger solver.
-   - Near-miss search (2026-12-05): the best members are 927K (n = 289) and 11.2M (n = 361) mono K8, only 4-9x
-     better than random, so a zero is implausible. The runs are for formal closure, not hope.
+   - All their symmetric sub-families are certified empty (2026-12-05), so a zero would have no extra symmetry.
+   - A cube split was tried and stopped: k = 6 cases ran past 1,800 s, and most k = 10 cases past 600 s. Finishing
+     them would take thousands of core-hours.
+   - Their best members (927K and 11.2M mono K8) are only 4–9× better than random, so a zero is implausible. The runs
+     would be for formal closure, not hope.
    - The field families at 513–1024 never ran.
-3. **Remaining structured screens:** the g288 and wave-3 sub-family queues, the OPEN cube families, and the
-   automorphism classes not excluded by the automorphism theorem.
-4. **A K8-free ~281-vertex base with fewer mono K7s than Paley(281)** (5,979,680). Extensions of such a base could
-   floor far below 25K. None is known.
-5. **Block-circulant colourings** have never been used for R(8,8) (lit scan). There is also no published exhaustive
+5. **The rest of the structured backlog:**
+   - g288big (finishing about 12-06) and its ~7,000 timeouts;
+   - the coset timeouts (rerun900);
+   - the OPEN cube families;
+   - the automorphism classes not excluded by the automorphism theorem.
+6. **A K8-free ~281-vertex base whose best one-vertex extension beats Paley(281) + 1** (24,927 mono K8). None is
+   known. A base's mono-K7 count is not a usable proxy (12-05 null), so each candidate base has to be tested by
+   extending it.
+7. **Block-circulant colourings** have never been used for R(8,8) (lit scan). There is also no published exhaustive
    non-cyclic Cayley screen beyond ours (orbit partitions ≤ 26 parts).
 
-## For the c204 ladder (a record for that construction; cannot reach 282 by §4 of `03-insights.md`)
+## For the c204 ladder (a record for that construction; cannot reach 282 by `03-insights.md` §4)
 
-6. **K247 by lift:** the 9-state lifted to 44, polished to 22 and still falling. A zero means a K247. That is not a
-   bound, but it would show the construction is not yet capped.
-7. **Breakout weights on the viable plateaus** (A/B running on 2026-12-04). A clear win means deploying to the ladder
-   slots.
-8. **A new kind of extra:** both heavy classes are full and copies are capped. Is there a row type compatible with
+8. **K247 by lift:** the 9-state lifted to 44, then polished 44 → 22 → **14** (`dead/frontier/k247-lift-best.txt`).
+   The chain was flat for its last 11 rounds. A zero is not a bound, but it would show the construction is not yet
+   capped. Plan v4 stops half the ladder slots on 12-20 if no new viable low appears.
+9. **A new kind of extra:** both heavy classes are full and copies are capped. Is there a row type compatible with
    many extras? For example, rows that are complements of copies on part of the core, or ∞-like rows for other
    two-graph points.
-9. **Back off to a lower rung and climb capacity-aware:** keep the heavy-class slots unused as long as possible. This
-   is speculative, because rungs would then get expensive earlier.
+10. **Back off to a lower rung and climb capacity-aware:** keep the heavy-class slots unused as long as possible.
+    This is speculative, because rungs would then get expensive earlier.
+
+Closed since the 12-04 ranking: breakout weights (built, verified exact, null on the plateaus).
 
 ## Questions of method
 
-10. **Exact break-cost tooling as a search objective.** `rigid.py` showed counts lie. A search that minimises
-    (count + λ·rigidity) or keeps a pool of states by (count, breaking cost) is untested (plan v3 B3).
-11. **Certify the remaining uncertified claims:**
+11. **Exact break-cost tooling as a search objective.** `rigid.py` showed counts lie. A search that minimises
+    (count + λ·rigidity), or keeps a pool of states by (count, breaking cost), is untested (plan v3 B3).
+12. **Certify the remaining uncertified claims:**
     - the h = 1 case of the completion-uniqueness theorem (not DRAT-certified);
-    - tied perm_sat_up results (certificates don't record ties yet).
-12. **A GPU** is idle on the M4. It suits batch scoring of every flip, not the ladder's sequential search.
+    - tied perm_sat_up results, including the closed doubled families (certificates don't record ties yet).
+13. **Extend the automorphism theorem** (no automorphism of prime order 97 or 149–241) to primes 101–139. Fixed
+    points are joined uniformly to every orbit, which caps them. Each prime ruled out shrinks the families worth
+    screening (plan v4 Track T).
+14. **A GPU** is idle on the M4. It suits batch scoring of every flip, not the ladder's sequential search or CDCL.
     Massively parallel walkers would be a redesign with uncertain value.

@@ -106,3 +106,9 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   restarts.
 - **The M4 sleep trap:** if it looks slow, check `pmset -g systemstate` (DarkWake).
 - **Disk floor 30 GB:** proof certificates from long runs can be large. The M1's disk is small (~16 GB free).
+
+## 9. Quick checks
+
+- `results/quick-checks/sumgraph.py KIND p c0 OUT` writes Paley (`paley`), Cayley sum (`sum`) or punctured sum
+  (`sumstar`) colourings of GF(p) as bit strings for `clique_census`. Results and the dated list of quick checks are
+  in `results/quick-checks/README.md`.

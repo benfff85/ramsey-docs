@@ -1,4 +1,4 @@
-# Research docs: index (updated 2026-11-29)
+# Research docs: index (updated 2026-12-05)
 
 ## Journal (start here, 2026-12-04)
 
@@ -16,8 +16,8 @@ Offline R(8,8) research in `single-flip-check/`, which is not a git repo; nothin
 
 | doc | what it is |
 |---|---|
-| `2026-11-29-plan-v3.md` | **The plan, 2026-11-29 → 2027-01-09.** It replaces v2's last 11 days and adds 30. |
-| `../results/repair/README.md` | **Current best results**: two K245s, the core-plus-extras structure, the ∞ lift, tools, and how to verify a zero |
+| `2026-12-05-plan-v4.md` | **The plan, 2026-12-06 → 2027-01-04.** It replaces v3: exact SAT on doubled (two-graph) families via the descendant criterion, an exact circulant map near 282, the backlog, and the write-up. |
+| `../results/repair/README.md` | **Ladder results**: K246 (the largest non-Paley (8,8)-good colouring found), the core-plus-extras structure, the ∞ lift, the dead basin, tools, and how to verify a zero |
 | `../results/research-2026-11-28/00-synthesis.md` (+ 01–07) | the latest literature and technique scan (Cremer, AlphaEvolve, exact LNS, doubling) |
 | `2026-10-26-prescribed-automorphism-screen.md` + the hunt READMEs below | the exact screens ("island hunting"), all null so far |
 | `2026-10-19-literature-scan.md` | the October literature scan and its leads |
@@ -37,6 +37,7 @@ crate's `clique_census`, and `scripts/repair_seed.py --check` (commands in the r
 | Oct 26 – Nov 18 | `2026-10-26-prescribed-automorphism-screen.md` | Intransitive prescribed automorphisms (Z141×2, Z47×6, Z94×3, Z71×4, sub-families): **0 zeros**, except Paley(281) at order 281 as a control. |
 | Oct 30 | `2026-10-30-symmetric-row-record.md` | **Record count 24,927**: Paley(281) plus a row invariant under the order-7 multipliers. A 2-day fleet run from it found nothing lower. |
 | Nov 11 | `2026-11-11-thirty-day-plan.md` | **Plan v2, superseded by v3 on 11-29.** Its progress log records 11-11 → 11-21. |
+| Nov 29 – Dec 5 | `2026-11-29-plan-v3.md` | **Plan v3, superseded by v4 on 12-05.** K246 by the ∞ lift; symmetric extras (K221, K234); doubled families at 282 (mostly closed); the dead basin and `--guard`; the capacity analysis that ended the ladder as a route to 282. Its progress log records 11-29 → 12-05. |
 
 ## Results directories (`../results/`)
 
@@ -44,7 +45,9 @@ crate's `clique_census`, and `scripts/repair_seed.py --check` (commands in the r
 |---|---|
 | `repair/` | **The ladder program**: README (current), `HISTORY-2026-11.md` (the full notebook), `orchestration/` (supervisor and schedulers), `gspace/` (doubling, the ∞ lift) |
 | `research-2026-11-28/` | reports 01–07 and the synthesis |
-| `coset-families/` | Coset actions on 282–300 points. Of 4,304 families with ≤ 100 parts, 2,841 are complete and CERTIFIED and 1,463 timed out; **0 zeros**. The g288 sub-families are running. |
+| `field-screen/` | Cyclotomic colourings of GF(q), 283–512. 48 of 54 complete in October; of the 6 timeouts (3 distinct partitions), GF(7³) is CERTIFIED empty and GF(17²), GF(19²) stay OPEN with every symmetric sub-family certified (`open6/README.md`) |
+| `quick-checks/` | Minutes-long tests that settled whether an idea deserved a track (12-05: Cayley sum graphs, mono-K7 counts; both null) |
+| `coset-families/` | Coset actions on 282–300 points. Of 4,304 families with ≤ 100 parts, 2,841 are complete and CERTIFIED and 1,463 timed out; **0 zeros**. The g288 sub-families (g288big) are at 3,760 of 4,081 batches on 12-05: 745,095 families certified, 6,905 timeouts, 0 zeros. |
 | `cube-bulk/`, `cube-hunt/`, `cube-pilot/` | Cube-and-conquer on the timeouts: 148 families, 145 certified by cases, **3 OPEN** (e.g. `c288_34_198_m99_s1_m89`), 0 zeros. Refinement is running. |
 | `perm-screen/` | Prescribed-automorphism sub-families (wave 3 running, 2 hunt lanes). The two disk-full certificate rejections of 11-29 were recertified. |
 | `primitive-families/`, `almost-simple-families/` | Non-affine primitive groups on 282–400 points, and almost simple imprimitive actions: **none avoids a mono K8** (certified) |

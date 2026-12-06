@@ -124,9 +124,19 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
   upper bounds alone). [`../../results/automorphism-theorem/README.md`]
 - **Field screen:** cyclotomic colourings of GF(q) for prime powers q = 283…1024, unions of cyclotomic classes, with
   and without Frobenius. In 283–512, **48 of 54 complete with no zero; 6 timed out at 600 s** (n = 289, 343, 361),
-  run on the old solver. Re-running them for 4 h each on `perm_sat_up` since 2026-12-04
-  (`../../results/field-screen/open6/`).
-- **Still running (Dec 2026):** g288 large sub-families, perm wave 3 sub-families, cube refinement.
+  run on the old solver. Re-run for 4 h each on `perm_sat_up` (2026-12-04/05,
+  `../../results/field-screen/open6/`): the 6 are 3 distinct partitions. GF(7³) is **CERTIFIED** empty. GF(17²)
+  and GF(19²) time out again; all 5 of their symmetric sub-families are certified empty, and a 72 h run and a cube
+  split were both stopped as too slow, so they stay **OPEN**.
+- **Doubled (Mathon-type) families at 282** (`../../results/repair/gspace/dcirc/`, 2026-11-30):
+  - every doubled circulant with a multiplier symmetry on N = 110–141 points, with and without ∞: **empty**;
+  - the full Z140 + ∞ family (d140i) and 6 more of the 11 groups of order 140 (+ ∞): **empty**, complete within
+    ties (uncertified, because the certificates do not record ties);
+  - **open after 2-hour timeouts:** Z141 (d141) and groups 5, 7, 9 and 11 of order 140;
+  - the encoding searched for K8 in the 282-vertex double and never found Mathon's known 220 (d109i) in 2 h. Plan v4
+    replaces it with one descendant check per orbit (`03-insights.md` §8).
+- **Status on 2026-12-05:** g288 large sub-families at 3,760 of 4,081 batches (745,095 families certified, 6,905
+  timeouts, 0 zeros); perm wave 3 sub-families done; coset timeouts (rerun900, 42 batches) paused.
 - **Why it might still matter:** the literature's diagonal records since 1989 all came from **near-misses** (a
   structured colouring with very few bad-clique orbits) followed by deletion and repair. The screens keep only exact
   zeros, so they discard exactly those seeds (`06-open-questions.md`).
@@ -197,3 +207,12 @@ min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §
 - **Generalised Paley (k-th power residues) for 2-colour R(8,8):** they bound multicolour numbers. Closed by reading
   Dawsey–McCarthy.
 - **Paley-digraph and Mathon-type 2024 papers:** directed or multicolour results. Not applicable.
+
+## F. Quick checks (minutes each; `../../results/quick-checks/README.md`)
+
+- **Cayley sum graphs** (2026-12-05): x ~ y iff x + y is a nonzero square in GF(p), a family no screen had covered.
+  Mono K8: 2,265,550 on GF(281), 737,289 on GF(283) minus 0 (282 vertices), 3,431,556 on GF(293), against 0 for
+  Paley(281). Not near-misses; dropped.
+- **Mono-K7 count as a ladder capacity predictor** (2026-12-05): a random-row estimate says one-vertex extensions need
+  fewer than ~89n mono K7. n246 carries 7,111,264, more than Paley(281)'s 5,979,680, yet the ladder reached it.
+  Copy rows avoid core K7s by construction, so the count predicts nothing; dropped.

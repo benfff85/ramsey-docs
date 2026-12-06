@@ -1,12 +1,19 @@
 ---
 name: thirty-day-plan-nov2026
-description: "R(8,8) plan: v2 (2026-11-11 to 12-10), superseded on 11-29 by v3 (to 2027-01-09), which centres on the core-plus-extras structure and the ∞ lift; the progress log through K245 is below"
+description: "R(8,8) plan history: v2 (11-11), v3 (11-29, core-plus-extras + ∞ lift), and since 2026-12-05 **v4** (12-06 to 2027-01-04: exact two-graph SAT via the descendant criterion, exact circulants near 282, backlog, write-up; ladder is background); progress log below"
 metadata:
   node_type: memory
   type: project
   originSessionId: 52edb173-8eef-47b8-8b55-55b956d495e6
   modified: 2026-11-21T19:26:48.610Z
 ---
+
+**CURRENT PLAN (2026-12-05): v4, `single-flip-check/docs/2026-12-05-plan-v4.md`, 12-06 → 2027-01-04.** v3 is superseded (header note added).
+- **Why:** the capacity analysis (11-30) says c204 + extras cannot reach 282, so ladders are a background record chase (stop rule 12-20).
+- **Track N (primary):** D(A) is (8,8)-good iff every descendant of A's two-graph is (7,7)-good (journal `03-insights.md` §8). Build a native per-orbit descendant propagator (K7/I7 on 140 vertices). Gate 1 (12-10): it must FIND Mathon's 220 (d109i; the D-level encoding timed out at 2 h). Then settle d141, groups 5/7/9/11 of order 140 + ∞, d141i, and twisted families. N1b: the 2^24 Kronecker sub-family of d141 (χ47·χ3 off the axes).
+- **Track C2:** exact circulants. Calibrate on Z281 (recover Paley, enumerate all zeros), then multiplier sub-families 240–300 and full families 282–300.
+- **the owner's open decisions:** M1 to the timeout backlog? Set up the M2? Share the note? Kuznetsov email.
+- **12-05 quick nulls** (`results/quick-checks/`): Cayley sum graphs (0.74M–3.4M K8), and mono-K7 count as a capacity predictor (n246 has 7.1M K7 > P281's 6.0M).
 
 Plan file: `single-flip-check/docs/2026-11-11-thirty-day-plan.md` (v2, proposed to the owner 2026-11-11; check whether he approved or changed it before executing beyond Track 0). Probe scripts and data: `single-flip-check/results/plan-probes-20261111/`.
 

@@ -19,14 +19,14 @@ All paths are relative to `single-flip-check/` unless they start with `~` or nam
 **Copies on the M1:** `~/ramsey-sat/results/repair/ladder-seeds/` mirrors the ladder seeds (checked by md5 for
 n244/n244-u, 2026-12-01).
 
-## Frontier states (2026-12-04)
+## Frontier states (2026-12-05; counts rechecked by clique_census)
 
 | state | where | conflicts | status |
 |---|---|---|---|
-| rung 245, n244 lineage | scratchpad `k7b/pc/c10-r5.txt`, copy at `results/repair/dead/bw/s9.txt` | **9** (6 red + 3 blue) | viable, 0 rigid; plateau |
+| rung 245, n244 lineage | `results/repair/dead/frontier/v245-9.txt` (md5 7bfec6c0; also `dead/bw/s9.txt`) | **9** (6 red + 3 blue) | viable, 0 rigid; plateau |
 | rung 245 | `results/repair/dead/frontier/m1-I1-22-best.txt` | 10 | viable (M1 I1-22) |
 | rung 245, n244-u | `results/repair/dead/frontier/v245-48.txt` | 48 | viable |
-| **K247 lifted from the 9-state** | `results/repair/dead/bw/lift/s9.lift.txt` (44); chain at scratchpad `k7b/pc/l44*` | 44 → 25 → **22** | viable; polishing |
+| **K247 lifted from the 9-state** | `results/repair/dead/frontier/k247-lift-best.txt` (md5 0a1ee768); the lift itself is `dead/bw/lift/s9.lift.txt` (44) | 44 → 22 → **14** | viable; the chain was flat for its last 11 rounds |
 
 **The scratchpad** (`<scratchpad>`) is **ephemeral**: macOS deletes files unused for 3 days.
 Copy anything that matters into `results/`.

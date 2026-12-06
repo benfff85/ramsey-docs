@@ -103,3 +103,38 @@ needs a new kind of vertex or a new core.** [`dead/README.md`, "Why the core sat
   - Wrong kernels report *better* numbers.
 - **Measure performance A/B alternating,** on the same input and seed, with a noise floor (skill
   `measuring-performance-changes`). Identical builds drift 1.5–5% between windows.
+
+## 8. Mathon doubling in descendant form: one 140-vertex check per orbit (2026-12-05)
+
+**Claim.** For a graph A on N points, the double D(A) = (A Ā; Ā A) on 2N vertices is (8,8)-good **if and only if
+every descendant of A's two-graph is (7,7)-good.** The descendant at p is the graph Δ_p on the other N − 1 points
+with Δ_p(x,y) = A(x,y) ⊕ A(p,x) ⊕ A(p,y).
+
+**Proof.**
+- The anti-twins (v,0) and (v,1) see every other vertex in opposite colours, so no mono clique holds both. A mono K8
+  of D therefore picks 8 distinct points P, one copy of each.
+- The colouring on those copies is A[P] switched by the points taken from copy 1. It is monochromatic exactly when
+  all 56 triples of P have the same parity (P is *coherent*), and each coherent P gives exactly 2 mono K8. This
+  matches the 11-28 count: D(222) had 10,450 = 2 × 5,225 mono K8.
+- Every 4-set has an even number of odd triples. So when every triple through p is odd (or every one even), so is
+  every triple of P. Hence a set P containing p is coherent exactly when P − p is a 7-clique or a 7-coclique of Δ_p.
+
+**Known cases.**
+- Paley(q) + ∞ has every descendant ≅ Paley(q). So the double is (k,k)-good when ω(Paley(q)) ≤ k − 2.
+  - k = 7, q = 101: R(7,7) ≥ 205 (Mathon).
+  - k = 9, q = 281: R(9,9) ≥ 565.
+  - k = 8: needs ω ≤ 6, which stops at q = 109 and gives only R(8,8) > 220.
+- So k = 8 is the open case. A two-graph on 141 points whose 141 descendants are all (7,7)-good would prove
+  R(8,8) ≥ 283. Since R(7,7) ≥ 205, (7,7)-good graphs on 140 vertices are far from their limit; the hard part is
+  making all 141 descendants good at once.
+
+**So, computationally:**
+- With a symmetry group, one check per orbit of points suffices: one descendant for Z141, two for a group of order
+  140 plus ∞.
+- Each check is K7/I7 on 140 vertices instead of K8 on 282, with lazy clauses of at most 28 literals.
+- The November D-level encoding re-found each coherent set about 2N times. It never found Mathon's known 220 in 2
+  hours (`d109i`), which this may explain. Plan v4's Track N rebuilds the solver this way, and its first gate is
+  finding that 220.
+- For odd-order groups every invariant two-graph contains an invariant graph (the cohomology with Z2 coefficients
+  vanishes), so circulant A covers all of Z141. Even-order groups also allow twisted families, which nobody has
+  screened.

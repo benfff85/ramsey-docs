@@ -99,7 +99,12 @@ are summaries.
 - **Dec 5:**
   - K247 lift chain 22 → **14** (24 rounds; stuck at 14 for the last 11);
   - field families: the six October names turn out to be **three distinct partitions**. GF(7³) is certified empty.
-    GF(17²) and GF(19²) time out again at 4 h; all 5 of their symmetric sub-families are certified empty, and a
-    72 h run of each was started at 12:46Z;
-  - the external 4 TB NVMe is attached and proof certificates moved onto it;
-  - g288big at 4–6 lanes, no zeros.
+    GF(17²) and GF(19²) time out again at 4 h, and all 5 of their symmetric sub-families are certified empty.
+    A 72 h run and then a cube split were tried and stopped (cube cases ran past 1,800 s), so both stay OPEN;
+  - the external 4 TB NVMe is attached. Proof certificates and the checker's temporary CNF/LRAT files (the real
+    ~970 GB/day writer) moved onto it, and internal SSD writes fell to 68 GB/day;
+  - g288big at 6 lanes: 3,760 of 4,081 batches by 22Z, 745,095 families certified, 0 zeros;
+  - two quick nulls (`results/quick-checks/`): Cayley sum graphs carry 0.74M–3.4M mono K8 at 281–293 vertices,
+    and mono-K7 counts do not predict ladder capacity (n246 has 7.1M, more than Paley(281));
+  - **plan v4** (`docs/2026-12-05-plan-v4.md`): exact SAT on doubled (two-graph) families through the descendant
+    criterion (`03-insights.md` §8), and an exact circulant map near 282.

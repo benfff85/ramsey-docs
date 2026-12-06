@@ -51,7 +51,8 @@ the map. The other files carry the detail, and every claim points to where its e
   Paley, the frozen core, new bases, engine performance; moved from ramsey-mw on 2026-12-04);
 - `../../results/**/README.md` (36 per-experiment READMEs with exact commands and numbers);
 - `../../results/repair/HISTORY-2026-11.md` and `../2026-11-29-plan-v3.md` (the November ladder era, with a
-  progress log).
+  progress log);
+- **`../2026-12-05-plan-v4.md`, the current plan** (12-06 → 01-04).
 
 ## Conventions (needed to read any file here)
 

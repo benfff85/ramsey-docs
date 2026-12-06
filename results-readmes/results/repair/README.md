@@ -7,20 +7,29 @@ bound, R(8,8) ≥ 282.
   research report 07, K243 already beat the largest in print.
 - **The full dated notebook** for 11-21 → 11-29 is `HISTORY-2026-11.md`, unchanged: every run, number and null,
   with the section names other notes cite.
-- **The plan:** `../../docs/2026-11-29-plan-v3.md`.
+- **The plan:** `../../docs/2026-12-05-plan-v4.md` (v3, `2026-11-29-plan-v3.md`, ran 11-29 → 12-05).
 - **All research docs:** `../../docs/README.md`.
 
-## Status (2026-11-29 21:45Z)
+## Status (2026-12-05)
 
 - **Best: K246**, `ladder-seeds/n246.txt` (md5 84dfa9f3…), found 2026-11-29 22:39Z with 0 mono K8 by four counters.
-  It is n244 + ∞ pair (37 conflicts), cleared by `--risk-descend` in 27 steps, 2 hops and 4,463 s (seed 24612).
   - It is the c204 core (exact) plus 42 extras: Mathon's R(7,7)-record colouring with 42 vertices added.
   - Also **two K245s**: `n245.txt` (md5 39fd5563…) and `n245-b.txt` (md5 904ccc57…).
+- **Frontier** (recounted 12-05 by clique_census):
+  - rung 245: **9** conflicts, viable (`dead/frontier/v245-9.txt`, md5 7bfec6c0);
+  - rung 247: **14** conflicts (`dead/frontier/k247-lift-best.txt`, md5 0a1ee768), the 9-state lifted by ∞ and
+    polished 44 → 22 → 14. The chain was flat for its last 11 rounds.
+- **Why the ladder is now a record chase, not a route to 282:**
+  - **The dead basin (11-30):** every rung-245 state below ~100 held a rigid blue K8, so weeks of finishing went
+    into traps. `--guard-file` and `--avoid` fixed it (`dead/README.md`).
+  - **Capacity (11-30):** every K8 holds ≥ 2 extras, and each kind of extra is capped, at about 35–40 in all against
+    the 78 needed for 282 (`../../docs/journal/03-insights.md` §4).
 - **Running:**
-  - K246 descents on `gspace/inf/st246-37.txt` (n244 + ∞ pair), three runs (the M1's is paused until 23:35Z);
-  - rung-246 ladders on n245 (M4 J1–J3);
-  - c202-core ladders at rung 245 (n244) and rung 244 (K243 seeds), whose zeros can be lifted by +2 (below);
-  - `deepfin` schedulers (M1 jobs 0 during the pause).
+  - M4: 4 guarded slots, `repair-guard3`: A2, B1 and K1 at rung 245 on the n244 lineage, and J1 at rung 247 on
+    n246;
+  - M1: 8 guarded slots (`bin/repair-m1-20261204fast`).
+- **The plan** is now `../../docs/2026-12-05-plan-v4.md`. Its main track is exact SAT on doubled (two-graph)
+  families; the ladders run in the background with a stop rule on 12-20.
 
 ## What the ladder colourings are: a core plus extras
 
