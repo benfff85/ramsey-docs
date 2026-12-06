@@ -183,6 +183,16 @@ Paley(281), lex found the zero in 190 s, while plain had nothing after 3,600 s (
 - The same applies to earlier plain timeouts at 282+. The 14 open pass-4 families and the new 82–113-part pass 5
   run with lex (`results/recall-circulants/mult/lex4/`, `pass5/`).
 
+**Which circulant families lex closes (12-06 18:10Z).** The multiplier group H decides it more than the part count.
+- lex4 closed all seven |H| = 6 or 8 families that plain had left open at 600 s, from 47 to 77 parts (33 s to
+  2,635 s). Pass 5's z297_h6_p82 (82 parts) closed in 15 s.
+- All seven |H| = 4 families of 72–80 parts stayed open at 3,600 s, and pass 5's 83-part |H| = 4 families stayed
+  open at 7,200 s.
+- The part count alone does not explain it: z300_h8_1 closed at 77 parts while z289_h4_0 stayed open at 72. With
+  |H| = 4 the lex group (the unit group modulo H) is also the largest. Why these families are harder is open.
+- So the |H| = 4 band at 282–300 is the hard core of the circulant track (plan v4 C2). Closing it needs hours per
+  family at least (`results/recall-circulants/mult/lex4b/`, 6 h each).
+
 **Why it matters beyond the doubled families.** The coset families carry stabiliser symmetries too: the g288big
 timeouts have 32 to over 4,096 each (4,096 is perm_sat_up's cap). Every earlier "timeout" in those screens is
 therefore a candidate for a lex rerun.

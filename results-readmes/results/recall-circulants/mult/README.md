@@ -49,6 +49,20 @@ colouring must also be invariant under a subgroup H of the units of Z_n, which c
 - **Self-test (`lex4/selftest.log`):** pass 4's `z287_h10_2` (31 parts) closed with lex in 0.15 s (plain: 0.97 s),
   with 2,337 lazy clauses (plain: 13,281). It was CERTIFIED: lrat-check, "lex over 24 symmetries", 5,989 clauses in
   all. This is the first certified lex closure with no ties.
+- **Result (15:05–18:10Z, `lex4/run.log`): 7 of 14 closed, all 7 CERTIFIED, 0 zeros.**
+  - Closed, with lex time: z287_h6_0 (61 parts) 33 s, z299_h6_0 (57) 68 s, z291_h6_0 (49) 68 s, z291_h8_1 (49) 94 s,
+    z283_h6_0 (47) 119 s, z285_h8_4 (59) 626 s, and z300_h8_1 (77) 2,635 s.
+  - Open at 3,600 s: all seven with |H| = 4: z289_h4_0 (72), z290_h4_0 (73), z290_h4_1 (73), z293_h4_0 (73),
+    z298_h4_0 (75), z285_h4_0 (79), z288_h4_0 (80).
+  - So lex closes the |H| = 6 and 8 families that plain left open at 600 s, up to 77 parts. The |H| = 4 families of
+    72+ parts stay open. Pass 5 shows the same split: z297_h6_p82 (82 parts) closed in 15 s, while its first two
+    |H| = 4 families (83 parts) timed out at 7,200 s.
+
+**`lex4b/`: the 7 |H| = 4 timeouts again, at 21,600 s (started 18:13Z).**
+- `lex4b/job.sh` is lex4's job with the cap raised from 3,600 s to 21,600 s. The family files stay in `lex4/fam/`, and
+  the certificates go to the NVMe `mult4lexb/`.
+- `lex4b/run.sh 2` runs `open.txt` on 2 lanes, fewest parts first. If the 72-part z289_h4_0 does not close in 6 h,
+  the larger ones are unlikely to.
 
 **`pass5/`: the 82–113-part band (started 15:07Z).** `make_mult.py` with 81–140 parts gives 22 families at 282–300,
 all with |H| = 4 except z297_h6_p82. Above that band are only the full families, |H| = 2 and 141–150 parts.

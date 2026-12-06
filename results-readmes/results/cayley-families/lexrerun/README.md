@@ -33,4 +33,18 @@ to 300 s.
 - **Chunks:** b0001–b0290's `bNNNN.jsonl.chunks` are links onto the NVMe (`ramsey-scratch.noindex/caylex/`). b0000
   was claimed before the links were made, so its chunk directory is on the internal disk.
 
-**Results.** (to be filled in as batches finish)
+**Results.**
+- **b0000 (lane 590, 120 s, 15:13–16:25Z): 100 families, 49 complete and CERTIFIED, 51 timeouts, 1 zero, 2.0 core-h.**
+  - **The control passed.** The zero is in c281_1_53_m70 and decodes to exactly Paley(281): the red distances are the
+    140 quadratic residues. That is the family that hid Paley through four plain timeouts of up to 300 s in November.
+  - By parts (complete / run): 40s 5/8, 50s 33/37, 60s 6/7, 70s 3/24, 80s 2/16, 90s 0/8. Lex closes most families
+    below 70 parts, which plain had left open at 300 s. Above 70 parts it rarely closes within 120 s.
+  - Completions took a median of 13 s, a 90th percentile of 52 s and at most 110 s. So 86% of the batch's CPU went
+    to timeouts.
+  - By order (complete / run): 282 0/6, 283 0/1, 284 0/1, 285 3/9, 286 7/11, 287 1/2, 289 0/5, 290 3/18, 291 3/6,
+    292 4/11, 293 0/1, 294 28/28.
+- **Consequences (16:28Z):**
+  - New lanes on this directory run a 30 s first pass; the cap in `results/hunt-queue-lex.txt` went from 120 to 30.
+    Lane 590 keeps 120 s.
+  - Timeouts at 282–286 go to `../../long282/` for 2 h lex runs, after removing duplicates of the circulant passes.
+    b0000 gave 12 new families there; its other 6 were circulant families already in pass 4 or pass 5.

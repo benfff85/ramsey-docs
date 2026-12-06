@@ -124,6 +124,10 @@ H. The symmetry section holds generators of the stabiliser of H in Aut(G).
   `subs.txt.skipped`). `subs.txt` (8.8 GB, the same lines unbatched) gzipped. Sample (`g288/big/sample/`, 12
   sub-families, one from the middle of each of 12 batches spread across the m range, m 39–137, 60 s):
   **12 of 12 complete and CERTIFIED**, 0 zeros, in seconds. Queue entry `g288big` (60 s, no lane cap) after `g288r`.
+- **g288big done 2026-12-06 19:30Z: all 816,067 sub-families run. 802,581 complete and CERTIFIED, 13,486 timeouts
+  at 60 s, 0 zeros.** The two counts add up to the build's total. All 4,081 batch logs were audited at the end: none
+  has REJECTED, UNCERTIFIED, FAILED, INCOMPLETE, MISSING or a Traceback, and every one reports 0 zeros. The
+  timeouts went to the lex rerun below.
 - **M1 share of g288/symsub done** 2026-11-21 19:12Z (b5873–b6872, 90 s, perm_sat_up-m1-20261112h): 111,099
   CERTIFIED, 531 timeouts (0 zeros), **0 zeros**. Merged into `g288/symsub/` at ~19:28Z after checking every batch:
   28 identical to the M4's copy, 972 equal to it minus exactly 87,504 lines, every one a sub-family of a listed
@@ -166,19 +170,23 @@ PERM_UP_LEX_MAX=256` gives "4 of 4 families: complete 4; 4 complete and CERTIFIE
 
 **The rerun:**
 - **Batches:** `g288/big/lexrerun/build.py` collects every timeout of the finished g288big batches. At 12-06 07:5xZ
-  that was 9,801 families from 3,951 batches, in 99 batches of 100. Re-run `build.py` after g288big ends to add the
-  rest; `included.txt` prevents duplicates.
+  that was 9,801 families from 3,951 batches, in 99 batches of 100. `included.txt` prevents duplicates.
+  - **Final build, 12-06 19:30Z (after g288big ended):** 3,685 more timeouts in b0099–b0135, so **13,486 families in
+    136 batches**. All 136 chunk directories are NVMe links; no batch had been claimed yet.
 - **Chunks:** the chunk directories are links onto the NVMe (`ramsey-scratch.noindex/lexrerun/`).
 - **Lanes:** `fill-lanes8.sh` (log `fill-lanes8.log`) starts lanes from `results/hunt-queue-lex.txt`, at a 120 s cap,
-  with lex. All hunt lanes together are capped by `results/hunt-lanes-lex.txt` (2), so these lanes start as
-  g288big's lanes finish.
+  with lex. All hunt lanes together are capped by `results/hunt-lanes-lex.txt` (2, raised to 7 at 12-06 15:18Z), so
+  these lanes start as g288big's lanes finish. The first lex lanes started on `rerun900-lex/` from 18:48Z (lanes 601–605).
 
 ## Lex reruns of the timeouts (2026-12-06)
 
 - `rerun900-lex/`: the 1,249 families still OPEN in `rerun900/` (its 42 unrun batches, held at 0 lanes, plus 211
   timeouts at 900 s), in 13 batches. They are the first entry of `results/hunt-queue-lex.txt` (`fill-lanes8.sh`: lex,
   256 elements, 120 s). **Keep `rerun900` at 0 lanes in `results/hunt-queue.txt`**, or the same families run twice.
-- `g288/big/lexrerun/`: the g288big timeouts (99 batches so far), second in the lex queue.
-- `../cayley-families/lexrerun/`: the 29,074 Cayley 300 s timeouts at 281–300, third.
+- `g288/big/lexrerun/`: the g288big timeouts (13,486 in 136 batches, complete since 19:30Z), second in the lex
+  queue.
+- `../cayley-families/lexrerun/`: the 29,074 Cayley 300 s timeouts at 281–300, third (30 s first pass; lane 590 at
+  120 s).
+- `../perm-screen/wave3-lex/`: wave 3's 11,104 timeouts, fourth (30 s).
 - Why: lex found Paley(281) in a 70-part circulant family in 190 s, where plain found nothing in 3,600 s
   (`../circ-exact/README.md`).

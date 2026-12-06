@@ -152,3 +152,17 @@ are summaries.
   - **The d109i timing arms (15:29Z):** neither found Mathon's zero in 4 h with lex (36.8M and 50.4M checks on the
     loaded M4). On doubled families a zero can cost lex hours.
   - Plain runs of d141i and Z142 (both 284, 24 h) started on the freed cores.
+  - **The Cayley lex rerun's first batch (16:25Z):** 49 of 100 old 300 s timeouts closed and CERTIFIED; the control
+    gave exactly Paley(281). The big queues then got a 30 s first pass, and `results/long282/` started (2 h lex runs
+    of open families at 282–286, duplicates of circulant passes removed).
+  - **lex4 done (18:10Z): 7 of 14 CERTIFIED, 0 zeros.** Every |H| = 6 or 8 family closed (up to 77 parts); every
+    |H| = 4 family (72–80 parts) stayed open at 1 h. Those 7 got 6 h lex runs (`mult/lex4b/`, 18:13Z), and
+    semi143 plain (286, 24 h) took the third freed core.
+  - **Two 71-part families at exactly 282 closed in long282:** c282_1_135_m71 in 1,709 s (CERTIFIED) and
+    c282_3_96_m71 in 1,700 s.
+  - bi-D70x2i (282) ended open at its 4 h cap, 0 zeros.
+  - **d141 lex timed out at 12 h (19:23Z)**, 0 zeros, 41.6M checks. Its plain hedge runs to 12-07 11:26Z. Z142 + ∞
+    (286) plain took the core, so every cyclic one-orbit doubled family at 282–286 is closed (d140i) or has a 24 h
+    plain run going (d141, d141i, Z142, Z143, Z142 + ∞).
+  - **g288big finished (19:30Z): 816,067 sub-families, 802,581 CERTIFIED, 13,486 timeouts, 0 zeros.** The timeouts
+    (136 batches) joined the lex queue; lex lanes had already taken g288big's slots from 18:48Z.
