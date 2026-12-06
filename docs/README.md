@@ -46,6 +46,7 @@ crate's `clique_census`, and `scripts/repair_seed.py --check` (commands in the r
 | `repair/` | **The ladder program**: README (current), `HISTORY-2026-11.md` (the full notebook), `orchestration/` (supervisor and schedulers), `gspace/` (doubling, the ∞ lift) |
 | `research-2026-11-28/` | reports 01–07 and the synthesis |
 | `field-screen/` | Cyclotomic colourings of GF(q), 283–512. 48 of 54 complete in October; of the 6 timeouts (3 distinct partitions), GF(7³) is CERTIFIED empty and GF(17²), GF(19²) stay OPEN with every symmetric sub-family certified (`open6/README.md`) |
+| `twograph/` | Plan v4 Track N: doubled (two-graph) families checked one descendant per orbit. `tgcheck.c` is validated against clique_census up to 282 vertices; the 2^24-member Kronecker sub-family of d141 is empty (12-05) |
 | `quick-checks/` | Minutes-long tests that settled whether an idea deserved a track (12-05: Cayley sum graphs, mono-K7 counts; both null) |
 | `coset-families/` | Coset actions on 282–300 points. Of 4,304 families with ≤ 100 parts, 2,841 are complete and CERTIFIED and 1,463 timed out; **0 zeros**. The g288 sub-families (g288big) are at 3,760 of 4,081 batches on 12-05: 745,095 families certified, 6,905 timeouts, 0 zeros. |
 | `cube-bulk/`, `cube-hunt/`, `cube-pilot/` | Cube-and-conquer on the timeouts: 148 families, 145 certified by cases, **3 OPEN** (e.g. `c288_34_198_m99_s1_m89`), 0 zeros. Refinement is running. |

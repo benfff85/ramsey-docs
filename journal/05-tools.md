@@ -112,3 +112,6 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - `results/quick-checks/sumgraph.py KIND p c0 OUT` writes Paley (`paley`), Cayley sum (`sum`) or punctured sum
   (`sumstar`) colourings of GF(p) as bit strings for `clique_census`. Results and the dated list of quick checks are
   in `results/quick-checks/README.md`.
+- `results/twograph/tgcheck.c` (plan v4 Track N): counts the (k−1)-cliques and cocliques of a circulant two-graph's
+  descendant, which gives mono K_k of the double as 2·N·c0/k. Validated against clique_census by
+  `results/twograph/val/oracle.sh N K SEED`. The `kron` mode brute-forces the Kronecker sub-family of d141.

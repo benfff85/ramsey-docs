@@ -108,3 +108,6 @@ are summaries.
     and mono-K7 counts do not predict ladder capacity (n246 has 7.1M, more than Paley(281));
   - **plan v4** (`docs/2026-12-05-plan-v4.md`): exact SAT on doubled (two-graph) families through the descendant
     criterion (`03-insights.md` §8), and an exact circulant map near 282.
+  - first plan-v4 step (N1b): a descendant checker (`results/twograph/`) validated exactly against clique_census
+    (7 of 7, up to 282 vertices; its mutation fails) shows the 2^24-member Kronecker sub-family of d141 is empty,
+    with every double above 35,250 mono K8.
