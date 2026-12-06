@@ -65,10 +65,22 @@ So these runs are certifiable, which clears the old "ties are not recorded" debt
 | cay140-11 (C70 × C2 + ∞), k = 8 | 144 | timeout at 7,200 s | **complete, 0 zeros, 62 s** (54,660 clauses); **CERTIFIED** (certificate rerun 68 s, lrat-check) |
 | cay140-9 (C14 × D10 + ∞), k = 8 | 480 | timeout at 7,200 s | **complete, 0 zeros, 640 s** (204,305 clauses); **CERTIFIED** (certificate rerun 699 s, lrat-check) |
 | d109i (Z109 + ∞), k = 8, the calibration | 108 | timeout at 7,200 s, Mathon's zero never found | **found Mathon's zero: S = QR(109)** (2 zeros, differing only in the irrelevant part 111); four counters give 0 mono K8 on the decoded 220 (`promote.sh --dry`). Full enumeration timed out at 4 h (400,198 clauses). **Gate passed 12-06** |
-| d140i (Z140 + ∞), k = 8 | 48 | complete, 0 zeros, 4,182 s | **timeout at 4 h** (617,162 clauses, ~3 CPU-h on the loaded M4): **slower than without lex**. See "Lex is not uniformly faster" below |
+| d140i (Z140 + ∞), k = 8 | 48 | complete, 0 zeros, 4,182 s; **plain rerun 12-06: complete, 0 zeros, 6,272 s, CERTIFIED** (197,732 clauses, lrat-check, 16 min) | **timeout at 4 h** (617,162 clauses, ~3 CPU-h on the loaded M4): **slower than without lex**. See "Lex is not uniformly faster" below |
 | d141 (Z141), k = 8 | 46 | timeout at 7,200 s | running (12 h cap, certificate); plain hedge running in `lexab/` (24 h cap) |
-| cay140-7 (D10 × D14 + ∞), k = 8 | 1,680 | timeout at 7,200 s | **complete, 0 zeros, 4,520 s** (480,420 clauses); certificate rerun running |
+| cay140-7 (D10 × D14 + ∞), k = 8 | 1,680 | timeout at 7,200 s | **complete, 0 zeros, 4,520 s** (480,420 clauses); **CERTIFIED** (rerun 5,941 s, lrat-check) |
 | cay140-5, k = 8 | 240 | timeout at 7,200 s | **timeout at 4 h** (535,937 clauses); plain rerun with a certificate (12 h cap) running in `lexab/` |
+
+**Where the time goes (12-06 profile; macOS `sample`, 25 s of cay140-3 with lex, 18,836 main-thread samples):**
+- CaDiCaL (with kitten) takes about 90% of the samples: propagate 42%, search_assign 25%, backtrack 7%.
+- The propagator's callbacks (notify_assignment, notify_backtrack) take about 4%.
+- The K8 clique search (`find_clique_budget`) takes **0.4%**.
+- So a faster clique check, such as the descendant formulation, cannot speed these runs up. The cost is CDCL search.
+  - That run (37 s here, on the loaded M4) added 6,282 lazy clauses.
+  - The certified CNF had 643,139 clauses, so the lex-leader clauses over 1,680 symmetries outnumber the lazy ones
+    about 100 to 1.
+  - Shorter lex chains (`PERM_UP_LEX_LEN`) or fewer group elements (`PERM_UP_LEX_MAX`) are the levers, and they need
+    an A/B.
+- The top-of-stack summary is in `lex/prof-cay140-3.txt`.
 
 **Lex is not uniformly faster (12-06).** It turned four 2-hour timeouts into answers (cay140-11, -9, -7 and the
 d109i calibration), but d140i, which the plain search closed in 4,182 s on 11-30, ran past 4 h with lex.
@@ -80,6 +92,39 @@ d109i calibration), but d140i, which the plain search closed in 4,182 s on 11-30
   - d140i plain again, with a certificate;
   - d140i with `PERM_UP_IMAGES=all` (each lazy clause added with its 48 images) and no lex;
   - d141 plain for 24 h, as the hedge for the lex run.
+  - (d140i-images was stopped after 2 min, since the 11-11 benchmark had already found images slower. Its core went to
+    two d109i time-to-first-zero arms and a plain group-5 run.)
+- **d140i plain, rerun (12-06 13:11Z): complete, 0 zeros, 6,272 s** (197,589 clauses, 15.8M checks). The machine
+  was loaded (~30 CPU-bound jobs on 16 cores, ~0.55 core each), so that is roughly 3,500 CPU-s.
+  - The 11-30 plain run took 4,182 s, so the plain arm reproduces.
+  - The lex run timed out at 4 h (~3 CPU-h, at least 10,800 CPU-s).
+  - **So on this small cyclic group (48 elements), lex is about 3× slower than plain, and that is not luck in the
+    plain run.** The larger groups (cay140-11, -9, -7: 144–1,680 elements) went the other way.
+  - Working rule: for the cyclic families (d141, d141i) the plain runs are the better bet, and both keep running.
+  - **Incident:** `lexab/run.sh` was edited at 11:37Z (new arms) while this arm, started 11:26Z, was still running.
+    sh reads its script as it goes, so after perm_sat_up finished the wrapper hit a syntax error (exit 2) and skipped
+    its trailing `date` and `cut`. The result in `d140i-plain.out` is intact.
+    - d141-plain (started 11:26Z) and the two d109i arms (11:29Z) ran from the same older copy, so their wrappers
+      will fail the same way. Read their `.out` files.
+    - Never edit a script that a running job is executing. Copy it instead.
+- **d109i time to first zero (12-06 11:29–15:29Z): neither arm found Mathon's zero in 4 h.** Both used
+  `max_zeros 1`, no certificate, and the N binary.
+  - `d109i-lex1` (lex): timeout, 354,552 clauses, 50.4M checks.
+  - `d109i-lexred1` (lex, `PERM_UP_ORDER=red`): timeout, 376,397 clauses, 36.8M checks.
+  - The wrappers exited 2 as predicted; the `.out` files are intact.
+  - The 07:22–11:22Z lex run (`lex/d109i.k8.out`) did find both zeros inside its 4 h. It ran on the L binary at
+    lighter load and made 63.9M checks; its time to the first zero was not logged.
+  - So with lex the zero lies somewhere past roughly 50M checks: **hours, not minutes**. Plan v4 §11's "Mathon in
+    minutes" trigger is not met.
+  - The circulant contrast stands: Paley(281) in the 70-part z281_h4_0 took lex 190 s
+    (`../../../circ-exact/README.md`). On the 112-part doubled d109i, with ties, a zero costs lex hours. A timeout of
+    a doubled family at 282 therefore still says little; only a certified closure counts.
+- **The 2 freed cores (15:3xZ) went to plain runs of cyclic one-orbit families** (`lexab/run2.sh`, a new copy because
+  `run.sh` is still executing, 24 h caps, certificates on the NVMe `dcirc-lexab/plain/`).
+  - `d141i-plain` (Z141 + ∞, 284) is the hedge for the lex run `lex/d141i`.
+  - `semi142-plain` (Z142, 284) has not run before; the semi queue reaches its lex run last.
+  - `semi143-plain` and `semi142i-plain` are ready for the next free cores.
+  - A second zero watcher covers these certificates and every semi and bicay certificate (self-tests excluded).
 
 ## Multiplier-symmetric doubled circulants (`dscreen.py`, `range.sh`, 2026-11-30)
 
@@ -131,15 +176,15 @@ x → ux. Each runs to completion in well under a second.
 
 | group | parts | result |
 |---|---|---|
-| 1: C7 × (C5 : C4) | 144 | **complete-within-ties, 0 zeros** (4,480 s, 189,844 clauses) |
+| 1: C7 × (C5 : C4) | 144 | **complete-within-ties, 0 zeros** (4,480 s, 189,844 clauses); lex rerun 238 s, **CERTIFIED** |
 | 11: C70 × C2 | 146 | timeout at 7,200 s (411,957 clauses); **with lex (12-06): complete, 0 zeros, 62 s, CERTIFIED** |
-| 2: C5 × (C7 : C4) | 144 | **complete-within-ties, 0 zeros** (4,199 s, 193,944 clauses) |
-| 3: C5 : (C7 : C4) | 144 | **complete-within-ties, 0 zeros** (834 s, 184,760 clauses) |
-| 10: D140 | 214 | **complete-within-ties, 0 zeros** (4,479 s, 188,688 clauses) |
+| 2: C5 × (C7 : C4) | 144 | **complete-within-ties, 0 zeros** (4,199 s, 193,944 clauses); lex rerun 81 s, **CERTIFIED** |
+| 3: C5 : (C7 : C4) | 144 | **complete-within-ties, 0 zeros** (834 s, 184,760 clauses); lex rerun 31 s, **CERTIFIED** |
+| 10: D140 | 214 | **complete-within-ties, 0 zeros** (4,479 s, 188,688 clauses); lex rerun 1,350 s, **CERTIFIED** |
 | 5: C7 × (C5 : C4) (the other one) | 148 | timeout at 7,200 s (631,115 clauses); lex timeout at 4 h (12-06): **open**; plain 12 h run going |
-| 7: D10 × D14 | 190 | timeout at 7,200 s (494,846 clauses); **with lex (12-06): complete, 0 zeros, 4,520 s**; certificate rerun running |
-| 6: C5 : (C7 : C4) (the other one) | 148 | **complete-within-ties, 0 zeros** (7,071 s, 503,669 clauses) |
-| 8: C10 × D14 | 158 | **complete-within-ties, 0 zeros** (5,008 s, 200,047 clauses) |
+| 7: D10 × D14 | 190 | timeout at 7,200 s (494,846 clauses); **with lex (12-06): complete, 0 zeros, 4,520 s, CERTIFIED** |
+| 6: C5 : (C7 : C4) (the other one) | 148 | **complete-within-ties, 0 zeros** (7,071 s, 503,669 clauses); lex rerun 351 s, **CERTIFIED** |
+| 8: C10 × D14 | 158 | **complete-within-ties, 0 zeros** (5,008 s, 200,047 clauses); lex rerun 531 s, **CERTIFIED** |
 | 9: C14 × D10 | 154 | timeout at 7,200 s (549,868 clauses); **with lex (12-06): complete, 0 zeros, 640 s, CERTIFIED** |
 
 **Tally (12-06 11:30Z), 11 groups of order 140, + ∞, 282 vertices:**
@@ -148,15 +193,18 @@ x → ux. Each runs to completion in well under a second.
     and D140 (10);
   - with lex on 12-06: C70 × C2 (11), C14 × D10 (9) and D10 × D14 (7).
 - **Open (1):** group 5. Lex timed out at 4 h (12-06), and a plain 12 h run with a certificate is going.
-- **Certified:** groups 11 and 9 (lrat-check, ties and lex rebuilt by the checker). Group 7's certificate rerun is
-  running, and so is a d140i plain rerun with a certificate (`lexab/`).
-- **Not yet certified:** the 11-30 closures. The checker handles ties now (`check_perm_cert.py ... TIES`), so each
-  needs only a certificate rerun.
+- **Certified (12-06 13:54Z): all 10 closed groups:** 1, 2, 3, 6, 7, 8, 9, 10, 11 and C140 = d140i (lrat-check, with
+  ties and lex rebuilt by the checker; d140i from its plain rerun in `lexab/`). Group 7's certificate rerun closed
+  again in 5,941 s, and its check took 48 min (1,371,677 clauses, lex over 1,680 symmetries).
 - **Certificate reruns (`lex/certq.sh`, lex, N binary, 12-06):** lex makes them cheap. Group 3 took 31 s (834 s
   plain on 11-30) and group 2 took 81 s (4,199 s plain).
   - **Group 3: CERTIFIED** (643,139 clauses, lex over 1,680 symmetries).
   - **Group 2: CERTIFIED** (300,898 clauses, lex over 672).
-  - Groups 10, 1, 8 and 6 are queued.
+  - **Group 10: CERTIFIED**, 1,350 s (4,479 s plain), 2,034,066 clauses, lex over 3,360.
+  - **Group 1: CERTIFIED**, 238 s (4,480 s plain), 310,070 clauses, lex over 480.
+  - **Group 8: CERTIFIED**, 531 s (5,008 s plain), 433,242 clauses, lex over 672.
+  - **Group 6: CERTIFIED**, 351 s (7,071 s plain), 725,033 clauses, lex over 1,680.
+  - All four ran on a machine with about 30 CPU-bound jobs on 16 cores, so the lex times are, if anything, high.
   - (The N binary labels tie runs `complete-within-ties`. The first certq pass expected `complete` and skipped the
     checks, so groups 3 and 2 were checked by hand.)
 
@@ -208,9 +256,87 @@ acts by x → x + 1 on every orbit at once.
 | semi51x2 (Z51, 2 orbits) | 102 | 204 | 101 | **k = 7 calibration passed: lex found a zero in 77 s**; 0 mono K7 on four counters |
 | semi55x2 (Z55, 2 orbits) | 110 | 220 | 109 | k = 8 calibration |
 | **semi47x3** (Z47, 3 orbits) | 141 | **282** | 210 | lex run, `PERM_UP_LEX_MAX=256` (465k lex clauses), 12 h cap, certificate, from 12-06 11:43Z |
-| **semi70x2i** (Z70, 2 orbits, + ∞) | 141 | **282** | 142 | lex run, `PERM_UP_LEX_MAX=256` (270k lex clauses), 12 h cap, certificate, from 12-06 11:43Z |
-| semi71x2 (Z71, 2 orbits) | 142 | 284 | 141 | N3 target |
-| semi47x3i (Z47, 3 orbits, + ∞) | 142 | 284 | 213 | N3 target |
+| **semi70x2i** (Z70, 2 orbits, + ∞) | 141 | **282** | 142 | **complete, 0 zeros, 68 s** (38,839 lazy clauses, lex over 256 of 4,096); **CERTIFIED** (309,284 clauses, lrat-check) |
+| **semi71x2** (Z71, 2 orbits) | 142 | **284** | 141 | **complete within ties, 0 zeros, 7,152 s** (154,067 lazy clauses, lex over 256); **CERTIFIED** 12-06 15:2xZ (432,525 clauses, lrat-check) |
+| semi47x3i (Z47, 3 orbits, + ∞) | 142 | 284 | 213 | queued (`semi/queue.sh`) |
+| semi35x4i (Z35, 4 orbits, + ∞) | 141 | 282 | 282 | queue, started 12-06 15:24Z (4 h cap) |
+| semi28x5i (Z28, 5 orbits, + ∞) | 141 | 282 | 355 | queued |
+| semi71x2i (Z71, 2 orbits, + ∞) | 143 | 286 | 143 | queued |
+| semi142 (Z142, regular) | 142 | 284 | 71 | queued (lex); plain run from 12-06 15:3xZ, 24 h cap (`lexab/run2.sh semi142-plain`) |
+| semi143 (Z143, regular) | 143 | 286 | 71 | queued |
+| semi142i (Z142 + ∞) | 143 | 286 | 72 | queued |
+
+**What a closure means.** A two-graph on P points has an automorphism with R regular orbits of length N and f fixed
+points exactly when it lies in the family (N, R, f). That needs N odd or f ≥ 1, the untwisted case. For regular Z_N
+with N even no twisted case exists. So semi70x2i's certified closure says: **no two-graph on 141 points with an
+automorphism of cycle type 70²·1 has a K8-free double on 282 vertices.**
+
+**Families with 2 or more fixed points are not queued.** In the descendant at one fixed point, another fixed point
+is joined to every orbit in a single colour. So each orbit's circulant must have no K6 in that colour as well as no
+K7 or I7. That is a (6,7)-good circulant on about 139 vertices. Such a graph is also (6,8)-good, so it would beat
+even the best known lower bound for R(6,8), 135 (arXiv 2610.12122, Oct 2026). These families are almost surely
+empty, and not worth the cores.
+
+**The queue (`semi/queue.sh`):**
+- Each family runs with lex, `PERM_UP_LEX_MAX=256`, a 4 h cap and a certificate. A closure is certified at once.
+- A zero is decoded and recounted by `promote.sh --dry` (four counters), and the queue stops.
+- **Self-test (`queue-selftest.log`):** the 20-vertex family Z5 × 2 at k = 8 gave zeros at once; decode and the four
+  counters ran and the queue stopped.
+- A first self-test on semi51x2 at k = 8 was stopped after 10 min: 185k lazy clauses, no zero yet. At k = 7 the
+  same family gave a zero in 77 s.
+
+## Any group on R orbits (`dbicay.py`, `bicay/`, plan v4 N3, 2026-12-06)
+
+**The family.** `dbicay.py` generalises `dsemi.py` (cyclic G, any R) and `dcay.py` (any G, R = 1). A group G of order
+N acts by left multiplication on R orbits (i, g), plus an optional fixed point ∞.
+- The invariant graph is (i, g) ~ (j, h) iff s_ij(g⁻¹h) = 1, with s_ii(x) = s_ii(x⁻¹) and s_ji(x) = s_ij(x⁻¹).
+- For odd N, or with ∞, it covers every G-invariant two-graph. Without ∞ and with N even, it covers only the
+  untwisted ones.
+- Free bits: R·c(G) + C(R,2)·N + R·∞, where c(G) counts the classes {x, x⁻¹} with x ≠ 1.
+- **Symmetries for lex:**
+  - Aut(G) on all orbits at once (brute force over generator images, as in `dcay.py`);
+  - the orbit permutations;
+  - right multiplication of orbit 0 by G's generators, which commutes with every left multiplication;
+  - the switching of orbit 0;
+  - the swap of ∞'s copies.
+- **Groups:** built in Python, with no GAP. Cn, Dn (dihedral of order n), Qn (dicyclic of order n) and products such as
+  C5xD14.
+
+**Tests (`test_dbicay.py`, written first; the RED run failed on the missing module):**
+- The group axioms and hand-derived element-order profiles hold for 12 groups, including all four of order 70.
+- A cyclic G reproduces `dsemi.py` exactly (generators and ties), and R = 1 reproduces `dcay.py`.
+- Every symmetry maps parts to parts and ties to ties.
+- Members are exactly the invariant doubles, and the free-bit count holds.
+- The symmetry generators generate the whole intended group. Their closure on the parts must equal the set of part
+  permutations from every explicit map (i, x, e) → (π(i), α(x)·c_i, e ⊕ ε_i) (plus ∞'s swap). Here Aut(G) comes from
+  brute force over all bijections, independent of `dbicay.py`.
+- **Mutations: 10 of 10 caught.**
+  - The ones caught: left instead of right multiplication on orbit 0, Aut(G) on orbit 0 only, a wrong cross tie, a
+    sign error in the dihedral multiplication, b² = 1 in the dicyclic group, the family built by right
+    multiplication, a dropped switching, a dropped R-cycle and a dropped ∞ tie.
+  - Dropping ∞'s swap first went **missed**, because for R > 1 the orbit switchings generate it (modulo the global
+    layer swap). Test 4 gained R = 1 cases, which then caught it.
+- **Pipeline self-test (`bicay/biqueue-selftest.log`):** D6 × 2 + ∞ (26 vertices) at k = 8 gave a zero at once.
+  `dbicay.py decode` and the four counters ran, and the queue stopped.
+- The Z70 two-orbit family from `dbicay.py` is identical to `semi/semi70x2i` (ties, generators and symmetry section),
+  so it was not rerun. semi70x2i is closed and certified.
+
+**Families (`bicay/`, 2026-12-06):**
+
+| family | group | orbits | n | free bits | aut order |
+|---|---|---|---|---|---|
+| bi-D70x2i | D70 (dihedral of order 70) | 2 × 70 + ∞ | 282 | 176 | 840 |
+| bi-C5xD14x2i | C5 × D14 | 2 × 70 + ∞ | 282 | 148 | 168 |
+| bi-C7xD10x2i | C7 × D10 | 2 × 70 + ∞ | 282 | 146 | 120 |
+| bi-D142i | D142 | 142 + ∞ | 286 | 107 | 4,970 |
+| bi-D142 | D142 (untwisted only) | 142 | 284 | 106 | 4,970 |
+
+With semi70x2i, the three order-70 families cover every two-graph on 141 points that has a group of 70 automorphisms
+acting semiregularly on 140 points (two orbits) and fixing the last point. There are 4 groups of order 70: C35 is
+normal, and the C2 acts on C5 × C7 by ±1 on each factor, giving C70, D70, C5 × D14 and C7 × D10.
+
+**The queue (`bicay/biqueue.sh`):** a copy of `semi/queue.sh` that decodes with `dbicay.py`. Certificates go to the
+NVMe `dcirc-bicay/`, with the same stop-on-zero rule. Started 12-06 13:07Z on the five families above, in that order.
 
 ## Local search in S-space is useless here (`dcls.py`, 2026-11-30)
 

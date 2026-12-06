@@ -90,11 +90,22 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - **Binaries:**
     - `perm-sat-up/bin/perm_sat_up-20261112h` (the hunt);
     - `-20261130t` (ties);
-    - **`-20261206M`** (lex, md5 31d1256e…, built in `target-lex/`). The first lex build was `-20261206L`.
+    - `-20261206M` (lex, md5 31d1256e…, built in `target-lex/`). The first lex build was `-20261206L`.
+    - **`-20261206N`** (md5 f1ed03e0…, the one in use): adds the caps `PERM_UP_LEX_MAX` (group elements; use 256
+      for big groups, since 4,096 elements gave 7.9M lex clauses) and `PERM_UP_LEX_LEN`. It labels a complete run
+      with ties `complete-within-ties`; scripts must accept both that and `complete`.
   - **Writing families with symmetries:**
     - `results/repair/gspace/dcirc/dcirc.py symfamily PREFIX N INF` (multipliers and the ∞ swap);
     - `dcay.py symfamily PREFIX REGREPS INDEX` (Aut(Γ) by brute force, no GAP needed);
-    - `results/circ-exact/circfam.py N…` (full circulants with multipliers).
+    - `results/circ-exact/circfam.py N…` (full circulants with multipliers);
+    - `results/repair/gspace/dcirc/dsemi.py symfamily PREFIX N R INF` (12-06): R orbits of Z_N, plus ∞;
+    - `results/repair/gspace/dcirc/dbicay.py symfamily PREFIX GROUP R INF` (12-06): any group on R orbits, plus ∞.
+      It generalises `dsemi.py` and `dcay.py` and builds Cn, Dn, Qn and their products in Python, with no GAP.
+      `test_dbicay.py` has 6 tests; a mutation harness caught 10 of 10 mutations.
+  - **Queues (stop on a zero after four counters; certify each closure):**
+    - `semi/queue.sh` for `dsemi.py` families;
+    - `bicay/biqueue.sh` for `dbicay.py` families;
+    - `lex/certq.sh GROUP…` for certificate reruns of the order-140 groups.
 - **`results/perm-screen/run-sat.sh CAND JOBS OUT MAXSEC`:** chunking plus certificate checking. Set
   `PERM_SAT_BIN=…` to choose the solver.
 - **`scripts/check_perm_cert.py FAMILIES CERT k [TIES]`:** independent certificate checks. **Only CERTIFIED
@@ -107,6 +118,23 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - **Hunt lanes:** `results/cayley-families/run-batches.sh`, `results/cube-bulk/refine-queue.sh`, and
   `results/coset-families/fill-lanes7.sh` (reads `results/hunt-lanes.txt`; 0 stops new lanes, but running lanes
   continue).
+- **Lex lanes (12-06):** `results/coset-families/fill-lanes8.sh` reads `results/hunt-queue-lex.txt` ("DIR MAXSEC TAG
+  MAXLANES").
+  - It starts `run-batches.sh` lanes with `perm_sat_up-20261206N`, `PERM_UP_LEX=1` and `PERM_UP_LEX_MAX=256`, while
+    the total of run-batches lanes of any kind is below `results/hunt-lanes-lex.txt` (raised 2 → 7 at 15:18Z so lex
+    lanes replace g288big's as they finish).
+  - Any directory of `bNNNN.txt` batches with `name n | gens | syms` lines can be queued. Link each
+    `bNNNN.jsonl.chunks` onto the NVMe first: the certificates are written there.
+  - Builders: `coset-families/rerun900-lex/build.py`, `coset-families/g288/big/lexrerun/build.py`,
+    `cayley-families/lexrerun/build.py` and `perm-screen/wave3-lex/build.py`. Each has a README.
+- **Lex soundness, checked (12-06):** `check_perm_cert.py` regenerates the group from the family's syms section in the
+  solver's order and cap (`lexleader.group_like_perm_sat_up`). It fails if any element splits a part or moves the
+  ties.
+  - So the lex clauses come only from verified symmetries: a vertex permutation that maps parts to parts maps members
+    to members and keeps K8-freeness.
+  - A wrong syms section is rejected, never trusted.
+- **Single-family lex queues:** `results/recall-circulants/mult/lex4/` and `pass5/` (`job.sh` + `run.sh`, a zero stops
+  the queue), and `results/circ-exact/cq.sh`.
 
 ## 7. Older pilots (Jun–Oct; `src/bin/`)
 

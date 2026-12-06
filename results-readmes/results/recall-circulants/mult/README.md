@@ -15,6 +15,50 @@ colouring must also be invariant under a subgroup H of the units of Z_n, which c
 | 3 (`fam3/`, `out3/`, `run3.sh`) | 231–281 | 571 | 120 s | 514 complete with no zero, 42 time-outs, 15 with zeros, **only at the primes 241, 257 and 281, one colouring each, and each is the Paley colouring** (`zeros-pass3.jsonl`, recounted) |
 | long 2 (`out3-long/`, `run3long.sh`) | the 84 time-outs of passes 2 and 3 | 84 | 1,800 s | 25 complete with no zero, 55 time-outs, **4 with zeros: 182, 184 (two families, one after 1,629 s) and 194**, all |H| = 4 with 49–69 parts (`zeros-long2.jsonl`, recounted). Nothing above 218 |
 
+**Pass 4 (2026-12-06, plan v4 C2): orders 282–300**, the direct targets (a zero is R(8,8) ≥ n + 1).
+- **Why now:** the full Z281 family did not give up Paley(281) to lex SAT in 6 h (`../../circ-exact/`), so full
+  circulants at 282+ are out of reach. Passes 1–3 stopped at 281.
+- **The families:** `make_mult.py fam4 6 80 282 … 300` gives 165 families of 6–80 parts (`families4.txt`; the upper
+  limit is 80, not 70, so the |H| = 4 subgroups at 285–298 are in).
+- **The run:** `run4.sh LANES` (3 lanes) runs `job4.sh` per family, fewest parts first:
+  - the N binary, plain (the setting pass 3 calibrated: it found Paley at 241, 257 and 281 within 120 s);
+  - k = 8, stop at the first zero, 600 s;
+  - a certificate on the NVMe (`mult4/`), and every closure certified at once by `check_perm_cert.py`, so closures
+    count as screened (passes 1–3 had no certificates);
+  - a zero is decoded by `scripts/fam_decode.py` and recounted by `promote.sh --dry` (four counters), and the job
+    exits 255, which stops the pass.
+- **Self-tests (`run4-selftest.log`, `out4/selftest/`):**
+  - pass 3's `z281_h10_2` (28 parts) gave Paley in 1.6 s, and the decoded 281-vertex colouring has 0 mono K8 on all
+    four counters;
+  - pass 3's `z231_h10_4` closed and CERTIFIED;
+  - the first self-test failed only because `job4.sh` did not create the NVMe certificate directory (perm_sat_up
+    panics on a missing CERTDIR). Fixed with `mkdir -p` in the job.
+- One line per family goes to `run4.log`.
+- **Result (14:02–15:04Z): 151 of 165 families closed, all 151 CERTIFIED (lrat-check), 0 zeros. 14 timed out at
+  600 s:** z283_h6_0 (47 parts), z291_h6_0 (49), z291_h8_1 (49), z299_h6_0 (57), z285_h8_4 (59), z287_h6_0 (61),
+  z289_h4_0 (72), z290_h4_0 (73), z290_h4_1 (73), z293_h4_0 (73), z298_h4_0 (75), z300_h8_1 (77), z285_h4_0 (79),
+  z288_h4_0 (80).
+
+**`lex4/`: the 14 timeouts again, with lex (started 15:05Z).** On the 70-part `z281_h4_0` lex found Paley(281) in
+190 s where plain found nothing in 3,600 s (`../../circ-exact/README.md`).
+- `lex4/fam/NAME.txt` is `fam4/NAME.txt` plus `circ-exact/cal/addsyms.py`'s `| syms` section: generators of the
+  unit group of Z_n, acting as multipliers. They normalise every H, so lex is sound.
+- `lex4/run.sh 3` runs `lex4/job.sh` per family: `PERM_UP_LEX=1`, 3,600 s cap, otherwise exactly `job4.sh`.
+  - The certificate goes to the NVMe `mult4lex/`. `check_perm_cert.py` rebuilds the lex clauses from the syms section.
+  - A zero gets fam_decode, the four counters and exit 255.
+- **Self-test (`lex4/selftest.log`):** pass 4's `z287_h10_2` (31 parts) closed with lex in 0.15 s (plain: 0.97 s),
+  with 2,337 lazy clauses (plain: 13,281). It was CERTIFIED: lrat-check, "lex over 24 symmetries", 5,989 clauses in
+  all. This is the first certified lex closure with no ties.
+
+**`pass5/`: the 82–113-part band (started 15:07Z).** `make_mult.py` with 81–140 parts gives 22 families at 282–300,
+all with |H| = 4 except z297_h6_p82. Above that band are only the full families, |H| = 2 and 141–150 parts.
+- They are renamed `zN_hK_pPARTS` because make_mult's index names clash with pass 4's. They are listed in
+  `pass5/families.txt` (name, |H|, parts).
+- They include **z282_h4_p95**, the circulants on Z282 fixed by the Klein four-group of multipliers, at exactly 282
+  vertices; also z284_h4_p107 and z286_h4_p83.
+- `pass5/run.sh 2` runs `pass5/job.sh`, the lex4 job with a 7,200 s cap and certificates on the NVMe `mult5/`,
+  fewest parts first.
+
 `check-zeros.py` wants files named `FAMILY.FINDER.jsonl`; copy the results to `NAME.up.jsonl` in a scratch
 directory first.
 

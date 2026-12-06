@@ -13,7 +13,9 @@ The plan that schedules them is `../2026-12-05-plan-v4.md`.
      - d141 (Z141, 71 bits): lex and plain runs going;
      - group 5 of order 140 plus ∞ (groups 7, 9 and 11 were closed by lex on 12-06);
      - d141i (Z141 + ∞, 284 vertices).
-     - After those come less symmetric families on 141–143 points.
+     - After those come less symmetric families on 141–143 points (N3, started 12-06): Z70 × 2 + ∞ closed and
+       certified; Z47 × 3 and seven more semiregular types queued (`dcirc/semi/`); the non-abelian groups of order
+       70 on two orbits + ∞ and D142 at 284/286 queued (`dcirc/bicay/`, `dbicay.py`).
      - Twisted cyclic families add nothing (12-06 analysis): for regular Z_N with N even they are impossible (the
        condition at d = N/2 contradicts itself), and with a fixed point or odd N the twist is trivial.
    - **Gate passed 12-06:** lex-leader symmetry breaking found Mathon's 220 (d109i), which the plain D-level search
@@ -52,7 +54,10 @@ The plan that schedules them is `../2026-12-05-plan-v4.md`.
      would be for formal closure, not hope.
    - The field families at 513–1024 never ran.
 5. **The rest of the structured backlog:**
-   - g288big (finishing about 12-06) and its ~7,000 timeouts;
+   - g288big (finishing about 12-06) and its ~9,800 timeouts, batched for a lex rerun
+     (`results/coset-families/g288/big/lexrerun/`);
+   - the 29,074 Cayley-family 300 s timeouts at 281–300, queued for lex on 12-06
+     (`results/cayley-families/lexrerun/`);
    - the coset timeouts (rerun900);
    - the OPEN cube families;
    - the automorphism classes not excluded by the automorphism theorem.
@@ -82,7 +87,8 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
 12. **Certify the remaining uncertified claims:**
     - the h = 1 case of the completion-uniqueness theorem (not DRAT-certified);
     - tied perm_sat_up results, including the closed doubled families. Since 12-06 the checker verifies ties and
-      lex. Groups 9 and 11 of order 140 + ∞ are certified; reruns for the others are going (`dcirc/lex/certq.sh`).
+      lex. **All 10 closed groups of order 140 + ∞ are certified** (12-06 13:54Z), and so is Z70 × 2 + ∞. Group 5 is
+      still open.
 13. **Extend the automorphism theorem** (no automorphism of prime order 97 or 149–241) to primes 101–139. Fixed
     points are joined uniformly to every orbit, which caps them. Each prime ruled out shrinks the families worth
     screening (plan v4 Track T).

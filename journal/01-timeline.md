@@ -129,3 +129,26 @@ are summaries.
   - **Lex is not uniformly faster:** Z140 + ∞, which the plain search closed in 4,182 s, ran past 4 h with lex. Two
     things are being checked: whether that is luck or the encoding (an A/B in `results/repair/gspace/dcirc/lexab/`),
     and d141 with both settings.
+  - **N3 started a week early** (`dsemi.py`: R orbits of Z_N, plus ∞). The known answers c204 and Mathon's 220 lie
+    inside its two-orbit families, and lex finds a K7-free zero of Z51 × 2 in 77 s.
+    - **Z70 × 2 + ∞ (282) closed in 68 s and is CERTIFIED.** That is a new symmetry type (cycle type 70²·1).
+    - Running: Z47 × 3 (282) and a queue of seven more semiregular types at 282–286.
+  - **Certificates (12:57Z):** lex reruns certified groups 1, 2, 3, 6, 8 and 10 of order 140 + ∞ in 31–1,350 s (the
+    plain closures had taken 834–7,071 s). With 9 and 11, that made 8 of the 10 closed groups certified. **By 13:54Z
+    all 10 were:** group 7's rerun closed again (5,941 s), and C140 + ∞ (d140i) closed again without lex (6,272 s,
+    0 zeros), with both certificates checked. Lex had timed out on d140i at 4 h: on this small cyclic group (48
+    elements) lex is about 3× slower than plain.
+  - **`dbicay.py`: any group on R orbits, plus ∞** (test-first, 10 of 10 mutations caught). Its first families are the
+    three non-abelian groups of order 70 on two orbits + ∞ (282) and D142 at 284 and 286, queued at 13:07Z.
+  - **Lex is decisive for finding zeros (15:03Z).** On z281_h4_0 (70 parts) lex recovered exactly Paley(281) in
+    190 s, and plain found nothing in 3,600 s. Pass 4 (orders 282–300, 165 families of 6–80 parts) ended at 15:04Z:
+    151 closed and all CERTIFIED, 0 zeros, 14 timeouts at 600 s.
+    - Those 14 rerun with lex (`mult/lex4/`, 1 h cap).
+    - Pass 5, the 22 families of 82–113 parts at 282–300 with lex and a 2 h cap, includes z282_h4_p95 (the Klein-four
+      multiplier circulants at exactly 282).
+    - The first certified lex closure without ties came from the self-test (z287_h10_2).
+  - **Z71 × 2 (284) CERTIFIED (15:2xZ):** no two-graph on 142 points with an automorphism of cycle type 71² has a
+    K8-free double.
+  - **The d109i timing arms (15:29Z):** neither found Mathon's zero in 4 h with lex (36.8M and 50.4M checks on the
+    loaded M4). On doubled families a zero can cost lex hours.
+  - Plain runs of d141i and Z142 (both 284, 24 h) started on the freed cores.

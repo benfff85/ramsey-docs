@@ -172,3 +172,13 @@ PERM_UP_LEX_MAX=256` gives "4 of 4 families: complete 4; 4 complete and CERTIFIE
 - **Lanes:** `fill-lanes8.sh` (log `fill-lanes8.log`) starts lanes from `results/hunt-queue-lex.txt`, at a 120 s cap,
   with lex. All hunt lanes together are capped by `results/hunt-lanes-lex.txt` (2), so these lanes start as
   g288big's lanes finish.
+
+## Lex reruns of the timeouts (2026-12-06)
+
+- `rerun900-lex/`: the 1,249 families still OPEN in `rerun900/` (its 42 unrun batches, held at 0 lanes, plus 211
+  timeouts at 900 s), in 13 batches. They are the first entry of `results/hunt-queue-lex.txt` (`fill-lanes8.sh`: lex,
+  256 elements, 120 s). **Keep `rerun900` at 0 lanes in `results/hunt-queue.txt`**, or the same families run twice.
+- `g288/big/lexrerun/`: the g288big timeouts (99 batches so far), second in the lex queue.
+- `../cayley-families/lexrerun/`: the 29,074 Cayley 300 s timeouts at 281–300, third.
+- Why: lex found Paley(281) in a 70-part circulant family in 190 s, where plain found nothing in 3,600 s
+  (`../circ-exact/README.md`).

@@ -168,6 +168,21 @@ lex.
 - **Rule until the A/B (`results/repair/gspace/dcirc/lexab/`) says otherwise:** run important families both ways,
   with and without lex.
 
+**Finding zeros is where lex matters most (12-06 15:03Z).** On the 70-part circulant family z281_h4_0, which hides
+Paley(281), lex found the zero in 190 s, while plain had nothing after 3,600 s (`results/circ-exact/README.md`).
+- That is the same pattern as Mathon's zero at Z109 + ∞: plain missed it in 2 h and lex found it.
+- The working explanation: lex removes all but one member of each symmetry orbit of non-solutions, so the search has
+  far less ground to cover before it meets the solutions that remain.
+- The slowdown on Z140 + ∞ is a closure on a small group (48 elements). There is less to prune, and the lex clauses
+  still cost the solver time.
+- **So the rule:** for any family large enough to hide a zero, run lex first. Keep plain runs only for small-group
+  closures.
+- **But not "minutes" everywhere (15:29Z).** Two 4 h lex runs on d109i (112 parts, with ties, 108 symmetries) did not
+  reach Mathon's zero; they made 36.8M and 50.4M checks on the loaded M4. The earlier run found it within 63.9M
+  checks. On the doubled families a zero can cost lex hours, so their timeouts say little.
+- The same applies to earlier plain timeouts at 282+. The 14 open pass-4 families and the new 82–113-part pass 5
+  run with lex (`results/recall-circulants/mult/lex4/`, `pass5/`).
+
 **Why it matters beyond the doubled families.** The coset families carry stabiliser symmetries too: the g288big
 timeouts have 32 to over 4,096 each (4,096 is perm_sat_up's cap). Every earlier "timeout" in those screens is
 therefore a candidate for a lex rerun.
