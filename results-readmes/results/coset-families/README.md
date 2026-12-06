@@ -147,3 +147,28 @@ H. The symmetry section holds generators of the stabiliser of H in Aut(G).
 - Their batch logs and checks now read 200/200 and 62/62 certified. The originals are kept as `*.orig`.
 - The lane-log alert lines (4) are added to `acknowledged-alerts.txt`; a backup is in `.bak-20261129`.
 - **Space freed:** gzipped ~26 GB of unused text (`g288/subs_s2.txt`, `subs_s3.txt`, `cayley-301-400/*/c320.txt`, `wave3-symsub/subs.txt`, the two-vertex-extension CNFs), taking free space from 6 to 53 GB. No lane reads them; the batches were cut on 11-20.
+
+## Lex rerun of the g288big timeouts (2026-12-06, plan v4 C1)
+
+**Why.** The g288big families carry the stabiliser of H in Aut(G) as their symmetry section, 32 to over 4,096
+elements each. Until 12-06 perm_sat_up used those only to copy clauses, so it searched every member of every
+symmetry orbit. `PERM_UP_LEX=1` keeps one member per orbit (`../../perm-sat-up/README.md`).
+
+**Sample:** 24 random 60 s timeouts from batches b3900–b3939, rerun at the same 60 s cap.
+- With full lex, 15 complete.
+- With `PERM_UP_LEX_MAX=256`, 18 complete (`max256` is the fastest cap on the families with 1,152–4,096 symmetries:
+  4–22 s). The six left have 32–192 symmetries and need more time.
+- All have 0 zeros.
+
+**End-to-end:** `run-sat.sh` with `PERM_SAT_BIN=perm-sat-up/bin/perm_sat_up-20261206N PERM_UP_LEX=1
+PERM_UP_LEX_MAX=256` gives "4 of 4 families: complete 4; 4 complete and CERTIFIED". Each verdict reads "CERTIFIED: …
+(lex over 128–256 symmetries)": `scripts/check_perm_cert.py` rebuilds the lex clauses itself.
+
+**The rerun:**
+- **Batches:** `g288/big/lexrerun/build.py` collects every timeout of the finished g288big batches. At 12-06 07:5xZ
+  that was 9,801 families from 3,951 batches, in 99 batches of 100. Re-run `build.py` after g288big ends to add the
+  rest; `included.txt` prevents duplicates.
+- **Chunks:** the chunk directories are links onto the NVMe (`ramsey-scratch.noindex/lexrerun/`).
+- **Lanes:** `fill-lanes8.sh` (log `fill-lanes8.log`) starts lanes from `results/hunt-queue-lex.txt`, at a 120 s cap,
+  with lex. All hunt lanes together are capped by `results/hunt-lanes-lex.txt` (2), so these lanes start as
+  g288big's lanes finish.

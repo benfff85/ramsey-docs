@@ -111,3 +111,21 @@ are summaries.
   - first plan-v4 step (N1b): a descendant checker (`results/twograph/`) validated exactly against clique_census
     (7 of 7, up to 282 vertices; its mutation fails) shows the 2^24-member Kronecker sub-family of d141 is empty,
     with every double above 3.5M mono K8.
+- **Dec 6:**
+  - The owner put the M2 on hold; the plan runs on the M4 and M1 only.
+  - **Plan v4 N1 ruling: no descendant solver.** A descendant check forbids the same assignments as the D-level
+    encoding. The real gap was that **no exact screen had ever used its symmetries**.
+  - **`PERM_UP_LEX` (lex-leader symmetry breaking) added to perm_sat_up**, test-first: brute-force orbit oracle,
+    3 mutations caught, 13/13 tests pass.
+  - **The certificate checker now handles ties and lex**, with a Python re-implementation tested exhaustively, and
+    corrupted certificates are rejected.
+  - **First results:**
+    - Z101 + ∞ at k = 7 in 7.1 s (was 187 s), CERTIFIED;
+    - **C70 × C2 + ∞ and C14 × D10 + ∞ at k = 8 (282 vertices) closed, 0 zeros, in 62 s and 640 s.** Both had
+      timed out at 2 h.
+  - **Gate 1's calibration passed:** with lex, perm_sat_up **found Mathon's 220** (Z109 + ∞, S = QR(109)), which
+    the plain search had missed in 2 h. Four counters confirm the decoded colouring.
+  - **D10 × D14 + ∞ closed** (4,520 s). **10 of the 11 groups of order 140 + ∞ are now closed;** group 5 is running.
+  - **Lex is not uniformly faster:** Z140 + ∞, which the plain search closed in 4,182 s, ran past 4 h with lex. Two
+    things are being checked: whether that is luck or the encoding (an A/B in `results/repair/gspace/dcirc/lexab/`),
+    and d141 with both settings.

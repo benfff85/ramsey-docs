@@ -12,7 +12,7 @@ metadata:
 - **Why:** the capacity analysis (11-30) says c204 + extras cannot reach 282, so ladders are a background record chase (stop rule 12-20).
 - **Track N (primary):** D(A) is (8,8)-good iff every descendant of A's two-graph is (7,7)-good (journal `03-insights.md` §8). Build a native per-orbit descendant propagator (K7/I7 on 140 vertices). Gate 1 (12-10): it must FIND Mathon's 220 (d109i; the D-level encoding timed out at 2 h). Then settle d141, groups 5/7/9/11 of order 140 + ∞, d141i, and twisted families. N1b: the 2^24 Kronecker sub-family of d141 (χ47·χ3 off the axes).
 - **Track C2:** exact circulants. Calibrate on Z281 (recover Paley, enumerate all zeros), then multiplier sub-families 240–300 and full families 282–300.
-- **the owner's open decisions:** M1 to the timeout backlog? Set up the M2? Share the note? Kuznetsov email.
+- **the owner's open decisions:** M1 to the timeout backlog? Share the note? Kuznetsov email. (M2: answered 2026-12-06, hold off; plan on the M4 and M1 only.)
 - **12-05 quick nulls** (`results/quick-checks/`): Cayley sum graphs (0.74M–3.4M K8), and mono-K7 count as a capacity predictor (n246 has 7.1M K7 > P281's 6.0M).
 
 Plan file: `single-flip-check/docs/2026-11-11-thirty-day-plan.md` (v2, proposed to the owner 2026-11-11; check whether he approved or changed it before executing beyond Track 0). Probe scripts and data: `single-flip-check/results/plan-probes-20261111/`.

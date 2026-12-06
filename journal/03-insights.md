@@ -132,9 +132,48 @@ with Δ_p(x,y) = A(x,y) ⊕ A(p,x) ⊕ A(p,y).
 - With a symmetry group, one check per orbit of points suffices: one descendant for Z141, two for a group of order
   140 plus ∞.
 - Each check is K7/I7 on 140 vertices instead of K8 on 282, with lazy clauses of at most 28 literals.
-- The November D-level encoding re-found each coherent set about 2N times. It never found Mathon's known 220 in 2
-  hours (`d109i`), which this may explain. Plan v4's Track N rebuilds the solver this way, and its first gate is
-  finding that 220.
+- ~~The November D-level encoding re-found each coherent set about 2N times.~~ **Corrected 12-06** (§9): it did
+  not. Translates of a clique fall in the same parts, so they give the same clause. D's red (or blue) neighbourhood
+  of (0,0) *is* Δ_0, so D-level checks already work one descendant at a time. The gap was symmetry breaking.
 - For odd-order groups every invariant two-graph contains an invariant graph (the cohomology with Z2 coefficients
   vanishes), so circulant A covers all of Z141. Even-order groups also allow twisted families, which nobody has
   screened.
+
+## 9. Symmetry breaking was the missing factor in the exact family screens (2026-12-06)
+
+**The observation.** perm_sat_up's family files can list symmetries (vertex permutations that map parts to parts).
+Before 12-06 those were used only to copy clauses (`PERM_UP_IMAGES`, off by default). So no exact screen ever
+searched just one member per symmetry orbit. In the doubled families the unused groups were:
+- the multipliers or Aut(Γ);
+- the swap of ∞'s copies;
+- the colour swap (handled only by fixing part 0).
+
+**The fix.** `PERM_UP_LEX=1` adds lex-leader clauses: at the first part where a colouring and its image differ, the
+colouring is red. These are exact, valid with ties, and certifiable (`scripts/lexleader.py` rebuilds them in the
+checker).
+
+**What it bought on the first day:**
+- Z101 + ∞ at k = 7 completes 26× faster: 7.1 s against 187 s.
+- Two of the four open order-140 groups + ∞ closed in 62 s and 640 s, after 2-hour timeouts.
+
+**Why so much.** A family whose group has G elements has up to 2G members per orbit, and CDCL without symmetry
+breaking refutes each of them separately. Here 2G is 92–3,360.
+
+**But not always (same day).** Lex also closed D10 × D14 + ∞ (4,520 s) and found Mathon's 220 at Z109 + ∞, which
+the plain search had missed. Z140 + ∞, however, which the plain search closed in 4,182 s, ran past 4 h (~3 CPU-h) with
+lex.
+- **The small-group families look the most exposed.** Z140 + ∞ has the smallest group (48), and Z141 is close (46).
+- **A plausible mechanism, not yet tested:** the lex clauses fix which member of each orbit counts. If CaDiCaL's
+  heuristics would have refuted a different member quickly, they now have to work on that one.
+- **Rule until the A/B (`results/repair/gspace/dcirc/lexab/`) says otherwise:** run important families both ways,
+  with and without lex.
+
+**Why it matters beyond the doubled families.** The coset families carry stabiliser symmetries too: the g288big
+timeouts have 32 to over 4,096 each (4,096 is perm_sat_up's cap). Every earlier "timeout" in those screens is
+therefore a candidate for a lex rerun.
+
+**The descendant view (§8) is still the right way to think about these families.** But a descendant-level solver
+would forbid exactly the same assignments as the D-level one (the same 28 difference variables per 8-set, 256
+patterns). Its check would also use less of the symmetry than perm_sat_up's one edge per part. So it was not built
+(plan v4 N1 ruling).
+

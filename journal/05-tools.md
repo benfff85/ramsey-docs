@@ -83,11 +83,27 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 ## 6. Exact family screens
 
 - **`perm-sat-up/`** (crate): `perm_sat_up FAMILY k 0 CERTDIR SECS`, a lazy-clause SAT with IPASIR-UP.
-  - **Environment variables:** `PERM_UP_HINT`, `PERM_UP_HINT_FIX`, `PERM_UP_TIES`.
-  - **Binaries:** `perm-sat-up/bin/perm_sat_up-20261112h` (the hunt) and `-20261130t` (ties).
+  - **Environment variables:** `PERM_UP_HINT`, `PERM_UP_HINT_FIX`, `PERM_UP_TIES`, and **`PERM_UP_LEX=1`**
+    (2026-12-06). `PERM_UP_LEX` adds lex-leader clauses for the family's `| syms` section and the colour swap, so
+    the search keeps one member per symmetry orbit. A complete run keeps the status `complete` and its JSON says
+    `"lex": true`, from binary -20261206M on (-20261206L labelled them `complete-within-lex` instead).
+  - **Binaries:**
+    - `perm-sat-up/bin/perm_sat_up-20261112h` (the hunt);
+    - `-20261130t` (ties);
+    - **`-20261206M`** (lex, md5 31d1256e…, built in `target-lex/`). The first lex build was `-20261206L`.
+  - **Writing families with symmetries:**
+    - `results/repair/gspace/dcirc/dcirc.py symfamily PREFIX N INF` (multipliers and the ∞ swap);
+    - `dcay.py symfamily PREFIX REGREPS INDEX` (Aut(Γ) by brute force, no GAP needed);
+    - `results/circ-exact/circfam.py N…` (full circulants with multipliers).
 - **`results/perm-screen/run-sat.sh CAND JOBS OUT MAXSEC`:** chunking plus certificate checking. Set
   `PERM_SAT_BIN=…` to choose the solver.
-- **`scripts/check_perm_cert.py`:** independent certificate checks. **Only CERTIFIED counts as screened.**
+- **`scripts/check_perm_cert.py FAMILIES CERT k [TIES]`:** independent certificate checks. **Only CERTIFIED
+  counts as screened.**
+  - Since 12-06 it handles ties (the optional TIES file) and lex runs: a `lex E C` certificate line makes it rebuild
+    the lex-leader clauses with `scripts/lexleader.py`.
+  - `scripts/test_lexleader.py` checks those clauses exhaustively on 60 random small groups, and catches 3
+    mutations.
+  - Corrupted lex certificates are REJECTED.
 - **Hunt lanes:** `results/cayley-families/run-batches.sh`, `results/cube-bulk/refine-queue.sh`, and
   `results/coset-families/fill-lanes7.sh` (reads `results/hunt-lanes.txt`; 0 stops new lanes, but running lanes
   continue).

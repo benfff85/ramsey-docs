@@ -1,4 +1,4 @@
-# Open questions and untried leads (ranked, 2026-12-05)
+# Open questions and untried leads (ranked 2026-12-05, updated 12-06)
 
 The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-12-05. Re-rank when facts change.
 The plan that schedules them is `../2026-12-05-plan-v4.md`.
@@ -9,10 +9,15 @@ The plan that schedules them is `../2026-12-05-plan-v4.md`.
    - **Why:** D(A) is (8,8)-good iff every descendant of A's two-graph is (7,7)-good (`03-insights.md` §8). That is
      how R(7,7) ≥ 205 and R(9,9) ≥ 565 were found, and k = 8 is the case where the Paley two-graphs stop short
      (q = 109). A two-graph on 141 points with all descendants (7,7)-good proves R(8,8) ≥ 283.
-   - **Open families:** d141 (Z141, 71 bits), groups 5, 7, 9 and 11 of order 140 plus ∞, and d141i (Z141 + ∞, 284
-     vertices). After those come twisted families (even-order groups acting up to switching, never screened) and
-     less symmetric ones on 141–143 points.
-   - **Gate:** the new solver must find Mathon's known 220 (d109i), which the old D-level encoding missed in 2 h.
+   - **Open families (12-06):**
+     - d141 (Z141, 71 bits): lex and plain runs going;
+     - group 5 of order 140 plus ∞ (groups 7, 9 and 11 were closed by lex on 12-06);
+     - d141i (Z141 + ∞, 284 vertices).
+     - After those come less symmetric families on 141–143 points.
+     - Twisted cyclic families add nothing (12-06 analysis): for regular Z_N with N even they are impossible (the
+       condition at d = N/2 contradicts itself), and with a fixed point or odd N the twist is trivial.
+   - **Gate passed 12-06:** lex-leader symmetry breaking found Mathon's 220 (d109i), which the plain D-level search
+     missed in 2 h. The time to the first zero is being measured.
 2. **Exact circulants near 282** (new 2026-12-05; plan v4 C2).
    - **Why:**
      - Exoo and Tatarevic searched circulants on 282–286 heuristically.
@@ -76,7 +81,8 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
     (count + λ·rigidity), or keeps a pool of states by (count, breaking cost), is untested (plan v3 B3).
 12. **Certify the remaining uncertified claims:**
     - the h = 1 case of the completion-uniqueness theorem (not DRAT-certified);
-    - tied perm_sat_up results, including the closed doubled families (certificates don't record ties yet).
+    - tied perm_sat_up results, including the closed doubled families. Since 12-06 the checker verifies ties and
+      lex. Groups 9 and 11 of order 140 + ∞ are certified; reruns for the others are going (`dcirc/lex/certq.sh`).
 13. **Extend the automorphism theorem** (no automorphism of prime order 97 or 149–241) to primes 101–139. Fixed
     points are joined uniformly to every orbit, which caps them. Each prime ruled out shrinks the families worth
     screening (plan v4 Track T).

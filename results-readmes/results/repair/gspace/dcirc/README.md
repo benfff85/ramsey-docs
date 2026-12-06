@@ -30,9 +30,56 @@ G = Paley(q) + ∞.
 | d109i (Z109 + ∞) | 220 | 8 | **timeout at 7,200 s** (402,916 clauses, 0 complete assignments). It never found Mathon's known zero (S = QR(109)) |
 | d141 (Z141) | 282 | 8 | **timeout at 7,200 s** (699,521 clauses): open |
 | **d140i (Z140 + ∞)** | **282** | 8 | **complete-within-ties, 0 zeros: 4,182 s, 197,589 clauses, 0 complete assignments examined (2026-11-30 03:12Z)** |
-| d141i (Z141 + ∞) | 284 | 8 | queued |
+| d141i (Z141 + ∞) | 284 | 8 | lex run (92 symmetries, 12 h cap, certificate) from 12-06 11:40Z |
 
 Any zero is decoded by `dcirc.py decode` and goes through `../sym/promote.sh` (four counters) before it is believed.
+
+## Lex-leader symmetry breaking (`lex/`, 2026-12-06)
+
+**What was missing.** None of the runs above passed the families' symmetries to perm_sat_up, so each searched every
+member of every symmetry orbit. The symmetries:
+- **The automorphisms of the group:** the multipliers x → ux for Z_N, or Aut(Γ) for the other groups of order 140.
+  They map S to α(S).
+- **The swap of ∞'s two copies:** it flips ∞'s row, which leaves the two-graph unchanged.
+- **The colour swap.**
+
+`perm_sat_up-20261206L` with `PERM_UP_LEX=1` keeps one member per orbit (`../../../../perm-sat-up/README.md`).
+
+**How the families are written:**
+- `dcirc.py symfamily PREFIX N INF` writes generators of Z_N^*/±1 and the ∞ swap.
+- `dcay.py symfamily PREFIX REGREPS INDEX` finds Aut(Γ) by brute force over the generators' images. The orders
+  check out: |Aut(C140)| = φ(140) = 48, C70 × C2 144, C14 × D10 240, D10 × D14 840.
+
+**Certificates.** `scripts/check_perm_cert.py FAMILIES CERT k TIES` now:
+- rebuilds the lex clauses itself (`scripts/lexleader.py`, tested exhaustively by `scripts/test_lexleader.py`);
+- adds the ties from the `.ties` file.
+
+So these runs are certifiable, which clears the old "ties are not recorded" debt.
+- **Z101 + ∞, k = 7:** CERTIFIED within ties, lex over 100 symmetries, 2 zeros.
+- **Corruption tests:** the same certificate without the ties, without its lex line, or with half its clauses is
+  REJECTED (satisfiable).
+
+| family | symmetries (group elements; lex also composes each with the colour swap) | before (no lex) | with lex |
+|---|---|---|---|
+| d101i (Z101 + ∞), k = 7 | 100 | complete, 187 s, 8 zeros | **complete, 7.1 s, 2 zeros (one per orbit), both S = QR(101); CERTIFIED** |
+| cay140-11 (C70 × C2 + ∞), k = 8 | 144 | timeout at 7,200 s | **complete, 0 zeros, 62 s** (54,660 clauses); **CERTIFIED** (certificate rerun 68 s, lrat-check) |
+| cay140-9 (C14 × D10 + ∞), k = 8 | 480 | timeout at 7,200 s | **complete, 0 zeros, 640 s** (204,305 clauses); **CERTIFIED** (certificate rerun 699 s, lrat-check) |
+| d109i (Z109 + ∞), k = 8, the calibration | 108 | timeout at 7,200 s, Mathon's zero never found | **found Mathon's zero: S = QR(109)** (2 zeros, differing only in the irrelevant part 111); four counters give 0 mono K8 on the decoded 220 (`promote.sh --dry`). Full enumeration timed out at 4 h (400,198 clauses). **Gate passed 12-06** |
+| d140i (Z140 + ∞), k = 8 | 48 | complete, 0 zeros, 4,182 s | **timeout at 4 h** (617,162 clauses, ~3 CPU-h on the loaded M4): **slower than without lex**. See "Lex is not uniformly faster" below |
+| d141 (Z141), k = 8 | 46 | timeout at 7,200 s | running (12 h cap, certificate); plain hedge running in `lexab/` (24 h cap) |
+| cay140-7 (D10 × D14 + ∞), k = 8 | 1,680 | timeout at 7,200 s | **complete, 0 zeros, 4,520 s** (480,420 clauses); certificate rerun running |
+| cay140-5, k = 8 | 240 | timeout at 7,200 s | **timeout at 4 h** (535,937 clauses); plain rerun with a certificate (12 h cap) running in `lexab/` |
+
+**Lex is not uniformly faster (12-06).** It turned four 2-hour timeouts into answers (cay140-11, -9, -7 and the
+d109i calibration), but d140i, which the plain search closed in 4,182 s on 11-30, ran past 4 h with lex.
+- On that run d141 and cay140-5 each got about 75% of a core (CPU time over elapsed time), so d140i had roughly
+  3 CPU-hours against 4,182 s. That is at least 2.6× slower.
+- d140i has the smallest group here (48 elements), and d141 is similar (46).
+- One run per arm cannot separate the encoding from SAT luck. `lexab/run.sh` therefore runs three arms on the
+  N binary:
+  - d140i plain again, with a certificate;
+  - d140i with `PERM_UP_IMAGES=all` (each lazy clause added with its 48 images) and no lex;
+  - d141 plain for 24 h, as the hedge for the lex run.
 
 ## Multiplier-symmetric doubled circulants (`dscreen.py`, `range.sh`, 2026-11-30)
 
@@ -85,21 +132,85 @@ x → ux. Each runs to completion in well under a second.
 | group | parts | result |
 |---|---|---|
 | 1: C7 × (C5 : C4) | 144 | **complete-within-ties, 0 zeros** (4,480 s, 189,844 clauses) |
-| 11: C70 × C2 | 146 | timeout at 7,200 s (411,957 clauses): open |
+| 11: C70 × C2 | 146 | timeout at 7,200 s (411,957 clauses); **with lex (12-06): complete, 0 zeros, 62 s, CERTIFIED** |
 | 2: C5 × (C7 : C4) | 144 | **complete-within-ties, 0 zeros** (4,199 s, 193,944 clauses) |
 | 3: C5 : (C7 : C4) | 144 | **complete-within-ties, 0 zeros** (834 s, 184,760 clauses) |
 | 10: D140 | 214 | **complete-within-ties, 0 zeros** (4,479 s, 188,688 clauses) |
-| 5: C7 × (C5 : C4) (the other one) | 148 | timeout at 7,200 s (631,115 clauses): open |
-| 7: D10 × D14 | 190 | timeout at 7,200 s (494,846 clauses): open |
+| 5: C7 × (C5 : C4) (the other one) | 148 | timeout at 7,200 s (631,115 clauses); lex timeout at 4 h (12-06): **open**; plain 12 h run going |
+| 7: D10 × D14 | 190 | timeout at 7,200 s (494,846 clauses); **with lex (12-06): complete, 0 zeros, 4,520 s**; certificate rerun running |
 | 6: C5 : (C7 : C4) (the other one) | 148 | **complete-within-ties, 0 zeros** (7,071 s, 503,669 clauses) |
 | 8: C10 × D14 | 158 | **complete-within-ties, 0 zeros** (5,008 s, 200,047 clauses) |
-| 9: C14 × D10 | 154 | timeout at 7,200 s (549,868 clauses): open |
+| 9: C14 × D10 | 154 | timeout at 7,200 s (549,868 clauses); **with lex (12-06): complete, 0 zeros, 640 s, CERTIFIED** |
 
-**Tally (11-30 12:00Z), 11 groups of order 140, + ∞, 282 vertices:**
-- **Closed, no K8-free colouring (7):** C140 (d140i), C7 × (C5 : C4) (group 1), C5 × (C7 : C4) (2),
-  C5 : (C7 : C4) (3 and 6), C10 × D14 (8), D140 (10).
-- **Open after 2-hour timeouts (4):** groups 5, 7 (D10 × D14), 9 (C14 × D10) and 11 (C70 × C2).
-- **Not certified yet:** the closures rely on perm_sat_up's ties, which the certificate checker cannot verify yet.
+**Tally (12-06 11:30Z), 11 groups of order 140, + ∞, 282 vertices:**
+- **Closed, no K8-free colouring (10):**
+  - on 11-30: C140 (d140i), C7 × (C5 : C4) (group 1), C5 × (C7 : C4) (2), C5 : (C7 : C4) (3 and 6), C10 × D14 (8)
+    and D140 (10);
+  - with lex on 12-06: C70 × C2 (11), C14 × D10 (9) and D10 × D14 (7).
+- **Open (1):** group 5. Lex timed out at 4 h (12-06), and a plain 12 h run with a certificate is going.
+- **Certified:** groups 11 and 9 (lrat-check, ties and lex rebuilt by the checker). Group 7's certificate rerun is
+  running, and so is a d140i plain rerun with a certificate (`lexab/`).
+- **Not yet certified:** the 11-30 closures. The checker handles ties now (`check_perm_cert.py ... TIES`), so each
+  needs only a certificate rerun.
+- **Certificate reruns (`lex/certq.sh`, lex, N binary, 12-06):** lex makes them cheap. Group 3 took 31 s (834 s
+  plain on 11-30) and group 2 took 81 s (4,199 s plain).
+  - **Group 3: CERTIFIED** (643,139 clauses, lex over 1,680 symmetries).
+  - **Group 2: CERTIFIED** (300,898 clauses, lex over 672).
+  - Groups 10, 1, 8 and 6 are queued.
+  - (The N binary labels tie runs `complete-within-ties`. The first certq pass expected `complete` and skipped the
+    checks, so groups 3 and 2 were checked by hand.)
+
+## Semiregular doubled families (`dsemi.py`, `semi/`, plan v4 N3, 2026-12-06)
+
+**The family.** A two-graph on R orbits of Z_N, (i, x) with i < R and x ∈ Z_N, plus an optional fixed point ∞. Z_N
+acts by x → x + 1 on every orbit at once.
+- For odd N, or with ∞, the switching class holds a Z_N-invariant graph G((i,x),(j,y)) = s_ij(y − x). So the family
+  of doubles D(G) is every such two-graph.
+- Without ∞ and with N even, it is only the untwisted ones.
+
+**The perm_sat_up family:**
+- Group: the translation and the layer swap. Ties: each cross part opposite its layer part. The anti-twin parts
+  are free (no monochromatic triangle holds both copies of a point).
+- Free bits: R(N−1)/2 + C(R,2)·N + R·∞.
+- Symmetries for lex:
+  - all of Z_N^* as multipliers (−1 is not trivial once R > 1);
+  - the orbit permutations;
+  - one orbit's translation;
+  - one orbit's switching;
+  - ∞'s swap.
+- That is φ(N)·R!·N^(R−1)·2^(R−1) (×2 with ∞) actions on the parts, so perm_sat_up's cap of 4,096 uses a subset.
+  Any subset is valid.
+- **At the full cap the lex clauses swamp the run:** 4,096 elements gave 7.9M lex clauses for semi47x3 (2.8 GB) and
+  4.7M for semi70x2i. Both were restarted after 2 minutes with `PERM_UP_LEX_MAX=256` (465k and 270k clauses, about
+  0.4 GB). That follows the g288 calibration, where 4,096 stalled and 256 closed the same families in 4–22 s.
+
+**Tests** (`test_dsemi.py`, all pass):
+- R = 1 reproduces `dcirc.py`'s generators and ties exactly.
+- Every symmetry maps parts to parts and ties to ties.
+- Random invariant graphs give colourings that are constant on parts and meet every tie, and the free bits count as
+  above.
+- The symmetry groups have the predicted orders, checked by closure on small cases.
+- **Mutations:** 6 of 6 caught (shifted cross tie, one-layer orbit translation, half-orbit switching, squares-only
+  multipliers, ∞ copies not swapped by the layer swap, dropped ∞ tie).
+
+**Known answers inside the family (`semi/paley_torus.py`).**
+- **The construction:** for q = 101 and 109, an elliptic element of PSL(2,q) of order (q+1)/2 acts on the Paley
+  two-graph's q+1 points with two orbits. Its invariant graph is found by GF(2) elimination and written as a member
+  of the Z_{(q+1)/2}, R = 2 family.
+- **q = 101 (`semi51x2`, 204 vertices):** 0 mono K7 on clique_census, lk and repair_seed. That is c204.
+- **q = 109 (`semi55x2`, 220 vertices):** 0 mono K8 on the same three counters. That is Mathon's 220.
+- So the two-orbit formulation contains the known answers, independent of any solver.
+
+**Families written** (`dsemi.py symfamily`):
+
+| family | two-graph points | double | free bits | status |
+|---|---|---|---|---|
+| semi51x2 (Z51, 2 orbits) | 102 | 204 | 101 | **k = 7 calibration passed: lex found a zero in 77 s**; 0 mono K7 on four counters |
+| semi55x2 (Z55, 2 orbits) | 110 | 220 | 109 | k = 8 calibration |
+| **semi47x3** (Z47, 3 orbits) | 141 | **282** | 210 | lex run, `PERM_UP_LEX_MAX=256` (465k lex clauses), 12 h cap, certificate, from 12-06 11:43Z |
+| **semi70x2i** (Z70, 2 orbits, + ∞) | 141 | **282** | 142 | lex run, `PERM_UP_LEX_MAX=256` (270k lex clauses), 12 h cap, certificate, from 12-06 11:43Z |
+| semi71x2 (Z71, 2 orbits) | 142 | 284 | 141 | N3 target |
+| semi47x3i (Z47, 3 orbits, + ∞) | 142 | 284 | 213 | N3 target |
 
 ## Local search in S-space is useless here (`dcls.py`, 2026-11-30)
 
