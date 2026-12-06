@@ -43,6 +43,8 @@ and 75,945.7 against 47,396 (N = 41; not even an integer).
     off-axis part, this maps (f, ε) to (¬f, ¬ε). So ε = 0 suffices.
 - **Run:** `./tgcheck kron 1000 0 1` (`kron141/run-cap1k.log`), 13.8 s on one core: **all 364,724 have c0 > 1,000**.
   So every member's double has more than 141·1,000/4 = 35,250 mono K8. No zero, and no near-miss.
-- **Exact minimum:** a run at cap 100,000 is in `kron141/run-cap100k.log`.
+- **At cap 100,000** (`kron141/run-cap100k.log`, 19.5 min): **all 364,724 still exceed it.** So every member's double has
+  more than 141·100,000/4 = **3,525,000** mono K8 (a random s gives about 45M). No member is anywhere near a zero.
+  The exact minimum was not pursued.
 - **Speed:** about 37 µs per member at cap 1,000. Brute force is therefore practical for structured sub-families up
   to about 2^36 members after symmetry. The full d141 family (2^71) needs the SAT version (N1).

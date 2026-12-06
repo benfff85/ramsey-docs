@@ -136,8 +136,8 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
   - the encoding searched for K8 in the 282-vertex double and never found Mathon's known 220 (d109i) in 2 h. Plan v4
     replaces it with one descendant check per orbit (`03-insights.md` §8).
   - **the Kronecker sub-family of d141** (2026-12-05, `../../results/twograph/`): s = χ47·χ3 off the axes, free on
-    the axes, 2^24 members. **Empty**, and every double has more than 35,250 mono K8. A brute-force descendant check
-    (37 µs per member) settled it in 14 s.
+    the axes, 2^24 members. **Empty**, and every double has more than 3.5M mono K8. A brute-force descendant check
+    (37 µs per member at cap 1,000) settled it in 14 s.
 - **Status on 2026-12-05:** g288 large sub-families at 3,760 of 4,081 batches (745,095 families certified, 6,905
   timeouts, 0 zeros); perm wave 3 sub-families done; coset timeouts (rerun900, 42 batches) paused.
 - **Why it might still matter:** the literature's diagonal records since 1989 all came from **near-misses** (a

@@ -110,4 +110,4 @@ are summaries.
     criterion (`03-insights.md` §8), and an exact circulant map near 282.
   - first plan-v4 step (N1b): a descendant checker (`results/twograph/`) validated exactly against clique_census
     (7 of 7, up to 282 vertices; its mutation fails) shows the 2^24-member Kronecker sub-family of d141 is empty,
-    with every double above 35,250 mono K8.
+    with every double above 3.5M mono K8.
