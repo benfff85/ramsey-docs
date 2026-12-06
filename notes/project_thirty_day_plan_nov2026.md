@@ -13,7 +13,11 @@ metadata:
 - **Track N (primary):** D(A) is (8,8)-good iff every descendant of A's two-graph is (7,7)-good (journal `03-insights.md` §8). Build a native per-orbit descendant propagator (K7/I7 on 140 vertices). Gate 1 (12-10): it must FIND Mathon's 220 (d109i; the D-level encoding timed out at 2 h). Then settle d141, groups 5/7/9/11 of order 140 + ∞, d141i, and twisted families. N1b: the 2^24 Kronecker sub-family of d141 (χ47·χ3 off the axes).
 - **12-06 status:** N1 was replaced by lex-leader symmetry breaking (`PERM_UP_LEX`, perm_sat_up `-20261206N`), and Gate 1's calibration PASSED: lex found Mathon's 220. 10 of the 11 order-140 groups + ∞ are closed (group 5 open); groups 2, 3, 9 and 11 are certified. Lex is NOT uniformly faster (d140i: 4,182 s plain, >4 h lex), so run key families both ways. N3 started early: `dcirc/dsemi.py` (R orbits of Z_N + ∞, tested, known answers inside); Z70×2+∞ and Z47×3 at 282 are running with `PERM_UP_LEX_MAX=256` (a 4,096 cap gives 5–8M lex clauses).
 - **Track C2:** exact circulants. Calibrate on Z281 (recover Paley, enumerate all zeros), then multiplier sub-families 240–300 and full families 282–300.
-- **the owner's open decisions:** M1 to the timeout backlog? Share the note? Kuznetsov email. (M2: answered 2026-12-06, hold off; plan on the M4 and M1 only.)
+- **the owner's open decisions:** share the note? Kuznetsov email. (M2: answered 2026-12-06, hold off; plan on the M4 and M1 only.)
+- **M1: answered 2026-12-06** ("If the m1 isn't being utilized throw some work at it", then "Proceed with the recommendation").
+  It was busy (8 ladder slots), so the split since 23:36Z is 3 lanes of the largest long282 families (282–286, 2 h lex each)
+  beside 5 ladder slots (G2, I1 and F1 `"off"` in slots-m1.json). It runs from `~/ramsey-sat/lexkit/` (the M4's binary, md5
+  f1ed03e0; controls in selftest/). The M4 mirrors its results to `results/long282/m1/`. Memory (8 GB) caps it at about 3 lanes.
 - **12-05 quick nulls** (`results/quick-checks/`): Cayley sum graphs (0.74M–3.4M K8), and mono-K7 count as a capacity predictor (n246 has 7.1M K7 > P281's 6.0M).
 
 Plan file: `single-flip-check/docs/2026-11-11-thirty-day-plan.md` (v2, proposed to the owner 2026-11-11; check whether he approved or changed it before executing beyond Track 0). Probe scripts and data: `single-flip-check/results/plan-probes-20261111/`.
@@ -180,3 +184,13 @@ listed set (a member, joined in the set's colour). This closes the guard's gap.
   - M4 ladder slots down to A2/B1/K1/J1; the M1 keeps 8.
 - **Field families:** f343_e171 CERTIFIED empty; the other 5 are running on perm_sat_up (4 h each).
 - **K247 frontier:** 18 (viable, `results/repair/dead/frontier/k247-lift-best.txt`).
+
+**Plan v5 (2026-12-06 23:48Z, `single-flip-check/docs/2026-12-07-plan-v5.md`)** replaced v4 after one day. Lex-leader symmetry breaking (`PERM_UP_LEX`) answered v4's gates early: Paley(281) in a 70-part circulant family in 190 s; Mathon's 220 in d109i; z290_h4_0 (73 parts, |H| = 4) closed in 3.3 h. Full circulant families at 282+ are out of reach. v5's tracks:
+- **A** (primary): the 282–286 core, through a depth ladder (2 h → 8 h → 24 h → lex-aware cubes), 282 first.
+- **S**: a week-1 solver A/B in CPU seconds (`PERM_UP_CONFIG=unsat`, `LEX_MAX` 64/1,024, `LEX_LEN` 16).
+- **B**: first passes of the 287–300 backlog.
+- **X**: SL(2,q) homogeneous spaces at 288/320/336/360, and twisted doubled families.
+- **L**: the ladder, background at nice 15.
+- **D**: the certified ledger, then the note.
+- **E**: operations.
+Gates fall on 12-08, 12-10, 12-14, 12-20, 12-27 and 01-04. Wave 3's 282–286 families were split into `results/perm-screen/wave3-lex-282/`, which runs first.

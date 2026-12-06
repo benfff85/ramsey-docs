@@ -16,7 +16,8 @@ Offline R(8,8) research in `single-flip-check/`, which is not a git repo; nothin
 
 | doc | what it is |
 |---|---|
-| `2026-12-05-plan-v4.md` | **The plan, 2026-12-06 → 2027-01-04.** It replaces v3: exact SAT on doubled (two-graph) families via the descendant criterion, an exact circulant map near 282, the backlog, and the write-up. |
+| `2026-12-07-plan-v5.md` | **The plan, 2026-12-07 → 2027-01-05.** It replaces v4 after one day: every structured family at 282–286 taken to a certified closure or the end of a depth ladder (2 h → 8 h → 24 h → cubes), a week-1 solver A/B, the backlog at 287–300, two unscreened family types (SL(2,q) homogeneous spaces, twisted doubled families), and a certified ledger and draft note. |
+| `2026-12-05-plan-v4.md` | The plan for 12-06 only (superseded by v5): lex symmetry breaking replaced the descendant propagator, and its log records 12-05 → 12-06. |
 | `../results/repair/README.md` | **Ladder results**: K246 (the largest non-Paley (8,8)-good colouring found), the core-plus-extras structure, the ∞ lift, the dead basin, tools, and how to verify a zero |
 | `../results/research-2026-11-28/00-synthesis.md` (+ 01–07) | the latest literature and technique scan (Cremer, AlphaEvolve, exact LNS, doubling) |
 | `2026-10-26-prescribed-automorphism-screen.md` + the hunt READMEs below | the exact screens ("island hunting"), all null so far |

@@ -30,7 +30,7 @@ G = Paley(q) + ∞.
 | d109i (Z109 + ∞) | 220 | 8 | **timeout at 7,200 s** (402,916 clauses, 0 complete assignments). It never found Mathon's known zero (S = QR(109)) |
 | d141 (Z141) | 282 | 8 | **timeout at 7,200 s** (699,521 clauses): open |
 | **d140i (Z140 + ∞)** | **282** | 8 | **complete-within-ties, 0 zeros: 4,182 s, 197,589 clauses, 0 complete assignments examined (2026-11-30 03:12Z)** |
-| d141i (Z141 + ∞) | 284 | 8 | lex run (92 symmetries, 12 h cap, certificate) from 12-06 11:40Z |
+| d141i (Z141 + ∞) | 284 | 8 | **timeout at 12 h** (lex, 92 symmetries, 12-06 11:37–23:37Z: 806,196 clauses, 46.0M checks, 0 zeros): open. The plain hedge (`lexab/run2.sh d141i-plain`, 24 h cap) continues |
 
 Any zero is decoded by `dcirc.py decode` and goes through `../sym/promote.sh` (four counters) before it is believed.
 
@@ -68,7 +68,7 @@ So these runs are certifiable, which clears the old "ties are not recorded" debt
 | d140i (Z140 + ∞), k = 8 | 48 | complete, 0 zeros, 4,182 s; **plain rerun 12-06: complete, 0 zeros, 6,272 s, CERTIFIED** (197,732 clauses, lrat-check, 16 min) | **timeout at 4 h** (617,162 clauses, ~3 CPU-h on the loaded M4): **slower than without lex**. See "Lex is not uniformly faster" below |
 | d141 (Z141), k = 8 | 46 | timeout at 7,200 s | **timeout at 12 h** (12-06 07:23–19:23Z, L binary: 865,274 clauses, 41.6M checks, 0 zeros): open. The plain hedge in `lexab/` runs to its 24 h cap (12-07 11:26Z) |
 | cay140-7 (D10 × D14 + ∞), k = 8 | 1,680 | timeout at 7,200 s | **complete, 0 zeros, 4,520 s** (480,420 clauses); **CERTIFIED** (rerun 5,941 s, lrat-check) |
-| cay140-5, k = 8 | 240 | timeout at 7,200 s | **timeout at 4 h** (535,937 clauses); plain rerun with a certificate (12 h cap) running in `lexab/` |
+| cay140-5, k = 8 | 240 | timeout at 7,200 s | **timeout at 4 h** (535,937 clauses); the plain rerun with a certificate (`lexab/`, 12 h cap, 12-06 11:37–23:37Z) **also timed out**: 935,396 clauses, 11.1M checks, 0 zeros. Open |
 
 **Where the time goes (12-06 profile; macOS `sample`, 25 s of cay140-3 with lex, 18,836 main-thread samples):**
 - CaDiCaL (with kitten) takes about 90% of the samples: propagate 42%, search_assign 25%, backtrack 7%.
@@ -126,6 +126,10 @@ d109i calibration), but d140i, which the plain search closed in 4,182 s on 11-30
   - `semi143-plain` (Z143, 286) started 18:13Z on a core freed when `recall-circulants/mult/lex4` finished.
     `semi142i-plain` (Z142 + ∞, 286) started 19:23Z on the core freed by the d141 lex run (12 h timeout).
   - A second zero watcher covers these certificates and every semi and bicay certificate (self-tests excluded).
+- **12-06 23:37–23:39Z, three 12 h runs ended open, 0 zeros:** `cay140-5-plain` (282; 935,396 clauses), the lex
+  `lex/d141i` (284; 806,196) and the lex `semi47x3` (282, 423 parts; 1,067,002). d141i's plain hedge runs on. The
+  freed cores went to two more lanes of `../../../long282/` (`run3.sh`), the 282–286 families that lex closes in
+  minutes to an hour.
 
 ## Multiplier-symmetric doubled circulants (`dscreen.py`, `range.sh`, 2026-11-30)
 
@@ -256,13 +260,13 @@ acts by x → x + 1 on every orbit at once.
 |---|---|---|---|---|
 | semi51x2 (Z51, 2 orbits) | 102 | 204 | 101 | **k = 7 calibration passed: lex found a zero in 77 s**; 0 mono K7 on four counters |
 | semi55x2 (Z55, 2 orbits) | 110 | 220 | 109 | k = 8 calibration |
-| **semi47x3** (Z47, 3 orbits) | 141 | **282** | 210 | lex run, `PERM_UP_LEX_MAX=256` (465k lex clauses), 12 h cap, certificate, from 12-06 11:43Z |
+| **semi47x3** (Z47, 3 orbits) | 141 | **282** | 210 | lex, `PERM_UP_LEX_MAX=256` (465k lex clauses), 12 h cap (12-06 11:39–23:39Z): **timeout**, 1,067,002 clauses, 34.0M checks, 0 zeros. Open |
 | **semi70x2i** (Z70, 2 orbits, + ∞) | 141 | **282** | 142 | **complete, 0 zeros, 68 s** (38,839 lazy clauses, lex over 256 of 4,096); **CERTIFIED** (309,284 clauses, lrat-check) |
 | **semi71x2** (Z71, 2 orbits) | 142 | **284** | 141 | **complete within ties, 0 zeros, 7,152 s** (154,067 lazy clauses, lex over 256); **CERTIFIED** 12-06 15:2xZ (432,525 clauses, lrat-check) |
-| semi47x3i (Z47, 3 orbits, + ∞) | 142 | 284 | 213 | queued (`semi/queue.sh`) |
-| semi35x4i (Z35, 4 orbits, + ∞) | 141 | 282 | 282 | queue, started 12-06 15:24Z (4 h cap) |
-| semi28x5i (Z28, 5 orbits, + ∞) | 141 | 282 | 355 | queued |
-| semi71x2i (Z71, 2 orbits, + ∞) | 143 | 286 | 143 | queued |
+| semi47x3i (Z47, 3 orbits, + ∞) | 142 | 284 | 213 | **open at the 4 h cap** (`semi/queue.sh`, 19:24–23:24Z, lex: 659,511 clauses, 0 zeros) |
+| semi35x4i (Z35, 4 orbits, + ∞) | 141 | 282 | 282 | **open at the 4 h cap** (15:24–19:24Z, lex: 825,507 clauses, 0 zeros) |
+| semi28x5i (Z28, 5 orbits, + ∞) | 141 | 282 | 355 | running from 12-06 23:35Z (4 h cap) |
+| **semi71x2i** (Z71, 2 orbits, + ∞) | 143 | **286** | 143 | **complete within ties, 0 zeros, 339 s** (68,314 lazy clauses, lex over 256); **CERTIFIED** 12-06 23:35Z (347,791 clauses, lrat-check) |
 | semi142 (Z142, regular) | 142 | 284 | 71 | queued (lex); plain run from 12-06 15:3xZ, 24 h cap (`lexab/run2.sh semi142-plain`) |
 | semi143 (Z143, regular) | 143 | 286 | 71 | queued (lex); plain run from 12-06 18:13Z, 24 h cap (`lexab/run2.sh semi143-plain`) |
 | semi142i (Z142 + ∞) | 143 | 286 | 72 | queued |
@@ -339,7 +343,8 @@ normal, and the C2 acts on C5 × C7 by ±1 on each factor, giving C70, D70, C5 �
 **The queue (`bicay/biqueue.sh`):** a copy of `semi/queue.sh` that decodes with `dbicay.py`. Certificates go to the
 NVMe `dcirc-bicay/`, with the same stop-on-zero rule. Started 12-06 13:07Z on the five families above, in that order.
 - **bi-D70x2i (13:06–17:06Z): open at the 4 h cap, 0 zeros** (386,245 lazy clauses, `bicay/biqueue.log`).
-- bi-C5xD14x2i started 17:06Z.
+- **bi-C5xD14x2i (17:06–21:06Z): open at the 4 h cap, 0 zeros** (204,196 lazy clauses).
+- bi-C7xD10x2i started 21:06Z.
 
 ## Local search in S-space is useless here (`dcls.py`, 2026-11-30)
 

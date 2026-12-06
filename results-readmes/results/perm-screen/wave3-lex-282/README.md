@@ -1,0 +1,27 @@
+# Wave 3's families at 282–286, first (plan v5 A1, 2026-12-07)
+
+**What.** These are the 2,674 wave-3 families with 282 ≤ n ≤ 286: 808 at 282, 711 at 283, 585 at 284, 28 at 285 and
+542 at 286.
+- Wave 3 is Z_N on copies of unequal sizes (`docs/2026-10-26-prescribed-automorphism-screen.md`).
+- Each was OPEN at 60 s plain. Their symmetric sub-families were screened from 11-20 (`../wave3-symsub/`).
+- Most have 101–200 parts.
+
+**Why separate.** 282–286 is where a zero is likeliest, and a zero there proves R(8,8) ≥ 283. In `../wave3-lex/` these
+families were spread over all 112 batches and queued fourth, behind days of order-288 work.
+
+**How it was made (`split.py`, 12-06 23:50Z, before any wave3-lex batch was claimed).**
+- `../wave3-lex/`'s 112 batches and their chunk links moved to `../wave3-lex/orig-batches/` (renamed, not deleted).
+- Here: the 2,674 families, ordered by n, then in wave3-lex's order (pass band, then name). They are in 27 batches of
+  100, with chunk links onto the NVMe (`ramsey-scratch.noindex/w3lex282/`).
+- `../wave3-lex/` keeps the other 8,430 (287–300) in 85 batches.
+- The script checks that the two sets together hold exactly the original 11,104 lines.
+
+**The run.**
+- It is the first entry of `results/hunt-queue-lex.txt` (tag `w3lex282`, one lane). The lane cap in
+  `results/hunt-lanes-lex.txt` went from 7 to 8 for it, then to 9. The lane filler read the old queue and the new cap
+  in one pass, so the 8th lane went to g288big (lane 613, 23:50:54Z).
+- `coset-families/fill-lanes8.sh` lanes: `perm_sat_up-20261206N`, `PERM_UP_LEX=1`, `PERM_UP_LEX_MAX=256`, 30 s. Every
+  complete is certified.
+- A watcher reports any zero, REJECTED, UNCERTIFIED, FAILED, INCOMPLETE, MISSING or Traceback in the batch logs, and
+  the end.
+- Timeouts with ≤ 100 parts go to `../../long282/` (`add.py`) for 2 h runs. The larger ones stay open (plan v5 §10).

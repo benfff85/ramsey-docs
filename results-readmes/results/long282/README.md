@@ -34,9 +34,64 @@ and m ≤ 100.
   - at 286: c286_3_13_m82, c286_1_3_m83, c286_2_41_m83.
 - One lane.
 
-**Results** (`run.log`):
-- **c282_1_135_m71 (282 vertices, 71 parts): closed in 1,709 s, CERTIFIED** (187,028 clauses, lrat-check, 0 zeros;
-  16:28–17:34Z with the check).
-- **c282_3_96_m71 (282, 71 parts): closed in 1,700 s** (194,631 lazy clauses, 0 zeros, 17:34–18:03Z). Its certificate
-  check started 18:03Z.
-- Both are 71-part families that b0000 left open at 120 s; with lex they close in under 30 min of wall time.
+**12-06 23:16Z, second fill, from the finished coset lex rerun (`../coset-families/rerun900-lex/`).**
+- Its 60 timeouts at 282–286 (120 s each) gave **36 new families** (14 at 282, 2 at 284, 14 at 285, 6 at 286; 59–95
+  parts). The other 24 were duplicates.
+- They are listed in `queue2.txt` (also appended to `families.txt`). `run2.sh 3 queue2.txt` runs them on 3 lanes from
+  23:18Z, fewest parts first, through the same `job.sh`. `run.sh`'s single lane keeps the first 12: its list was
+  fixed at its start, so the two never share a family.
+- The new lanes run at nice 5, ahead of the lex lanes' nice 10.
+- `families.txt` before the fill is kept as `families.txt.before-r900`.
+
+**Results** (`run.log`), first fill:
+- **Closed and CERTIFIED (lrat-check, 0 zeros):**
+  - c282_1_135_m71 (282 vertices, 71 parts): 1,709 s, 187,028 clauses;
+  - c282_3_96_m71 (282, 71 parts): 1,700 s, 199,209 clauses;
+  - c284_4_3_m71 (284, 71 parts): 138 s, 86,012 clauses;
+  - c286_3_13_m82 (286, 82 parts): 254 s, 164,298 clauses.
+- **Open at 7,200 s (0 zeros):** c285_1_3_m79 (2,046,721 lazy clauses) and c286_1_3_m83 (839,011).
+- So with lex, all three 71-part families close within 30 min. Of the larger ones, the 82-part c286_3_13 closes in
+  4 min, while the 79- and 83-part ones stay open at 2 h.
+- c286_2_41_m83 started at 23:04Z. Five remain after it: c285_1_20_m86, c282_1_5_m94, c282_1_2_m95, c282_2_5_m95
+  and c285_1_22_m95.
+
+**12-06 23:36Z: the M1 takes the 15 largest families (the owner: "Proceed with the recommendation").**
+- **Its share:** the 94–95-part families from both fills, listed in `m1-assigned.txt` (11 at 282 and 4 at 285).
+  - On the M4, each has a placeholder `out/NAME.jsonl` (`"status": "assigned-to-m1"`). So `job.sh` skips it, and the M4
+    and the M1 never run the same family.
+  - The M4's lanes keep the 59–86-part families.
+- **The M1 setup** (`~/ramsey-sat/lexkit/`):
+  - the M4's own `perm_sat_up-20261206N` (md5 f1ed03e0…, built for generic Apple silicon, so no M1 rebuild);
+  - the current `check_perm_cert.py`, `lexleader.py` and `perm_families.py`;
+  - its own `lrat-check` (same source md5) and CaDiCaL 3.1.0, as on the M4.
+- **The scripts:** `long282/run-m1.sh 3 queue-m1.txt` runs `job-m1.sh` per family, most parts first. Each job is
+  exactly `job.sh`'s run (lex, 256 elements, 7,200 s, stop at the first zero), with three differences:
+  - the certificate is deleted after CERTIFIED or a timeout, since the M1 has ~37 GB free;
+  - the job refuses below 15 GB free;
+  - a zero only stops the queue. The M4 decodes and recounts it (fam_decode.py, promote.sh --dry).
+- **Controls on the M1 (23:20Z), both passed:**
+  - z287_h10_2 closed with the M4's exact 2,337 lazy clauses and was CERTIFIED (5,989 clauses, lex over 24
+    symmetries);
+  - the lex z281_h10_2 gave one zero in 0.04 s, which decodes to Paley(281): vertex 0's red neighbours are the 140
+    quadratic residues.
+  - `job-m1.sh` was tested on both outcomes (certify and delete; stop on a zero) and the test files moved to
+    `lexkit/selftest/job-test/`.
+- **Room for it:** the M1's ladder went from 8 slots to 5. Slots G2, I1 and F1 have `"off": true` in `slots-m1.json`
+  (backup `slots-m1.json.bak-20261206-m1lanes`). Their ladders (G2-53, I1-39 and F1-46, best 247, 358 and 213 mono
+  K8 at 245) were stopped at 23:35Z. The M1 has 8 GB of memory, already full: OrbStack's idle VM holds much of it,
+  and 6.4 GB of swap were in use. Long lex runs on the M4 held 0.2–0.8 GB each (23:19Z: 581 MB for c286_2_41_m83 at
+  15 min, 787 MB for semi47x3i at 4 h). So 3 lanes, not 8.
+- **The mirror:** a watcher on the M4 copies the M1's `run.log` and `out/` to `m1/` every 5 min. It reports a ZERO,
+  DISK LOW, an ERROR, a closure not CERTIFIED, a Traceback, the run's end, or 30 min without reaching the M1.
+
+**12-06 23:39Z: two more M4 lanes (`run3.sh 2 queue3.txt`), on cores freed by three 12 h Track N timeouts.**
+- `queue3.txt` holds the 12 families of `queue2.txt` with 79–86 parts. They run most parts first.
+- Each has a placeholder `out/NAME.jsonl` (`"assigned-to-run3"`), so `run.sh` and `run2.sh` skip it.
+- `job3.sh` is `job.sh` with two changes, so the three runners never share a family:
+  - it skips only a real result (a `"seconds"` field);
+  - it writes to `out/NAME.jsonl.part` and moves the file over the placeholder at the end, so the placeholder stays
+    non-empty for the whole run.
+- So the M4 runs `run.sh` (1 lane, the first fill), `run2.sh` (3 lanes, now only the 59–71-part families) and `run3.sh`
+  (2 lanes). The M1 runs 3 lanes on the 94–95-part families.
+- **Second-fill results so far:** the 59-part g285_s4_25_1, g285_s4_24_1 and g285_s4_27_1 closed in 193–206 s and
+  were CERTIFIED.

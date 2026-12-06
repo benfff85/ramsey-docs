@@ -166,3 +166,19 @@ are summaries.
     plain run going (d141, d141i, Z142, Z143, Z142 + ∞).
   - **g288big finished (19:30Z): 816,067 sub-families, 802,581 CERTIFIED, 13,486 timeouts, 0 zeros.** The timeouts
     (136 batches) joined the lex queue; lex lanes had already taken g288big's slots from 18:48Z.
+  - **rerun900-lex finished (23:01Z): 1,249 coset families at 282–300, 288 CERTIFIED, 961 timeouts at 120 s,
+    0 zeros.** Its 60 timeouts at 282–286 became 36 new long282 families (the rest were duplicates). They run on 3
+    more lanes from 23:18Z.
+  - long282 so far: 4 of the first 6 closed and CERTIFIED (c282_1_135_m71, c282_3_96_m71, c284_4_3_m71,
+    c286_3_13_m82); c285_1_3_m79 and c286_1_3_m83 were open at 2 h.
+  - The M1 is fully used by its 8 ladder slots (no new record since K246 on 11-29). It was left alone, but it now
+    holds the M4's lex binary and checker (`~/ramsey-sat/lexkit/`, controls passed: a certified closure and Paley(281)
+    from the lex z281 family), ready to take long282 families.
+  - **The M1 joined the 282–286 runs (23:36Z, the owner's go-ahead):** 3 lanes on the 15 largest long282 families (94–95
+    parts) beside 5 of its 8 ladder slots. It runs the M4's binary and checker, and the M4 mirrors its results to
+    `results/long282/m1/`.
+  - **Three 12 h Track N runs ended open (23:37–23:39Z, 0 zeros):** cay140-5 plain (282), d141i lex (284) and
+    semi47x3 lex (282). The semi queue closed and certified **semi71x2i (286)** in 339 s; semi35x4i, semi47x3i and
+    bi-C5xD14x2i were open at 4 h. The freed cores went to two more long282 lanes (`run3.sh`).
+  - long282 runs 9 lanes in all (6 on the M4, 3 on the M1). The first 59-part families of the second fill closed in
+    about 200 s each, CERTIFIED.

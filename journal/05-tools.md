@@ -135,6 +135,18 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - A wrong syms section is rejected, never trusted.
 - **Single-family lex queues:** `results/recall-circulants/mult/lex4/` and `pass5/` (`job.sh` + `run.sh`, a zero stops
   the queue), and `results/circ-exact/cq.sh`.
+- **`results/long282/`:** one 2 h lex run per open family at 282–286.
+  - `add.py` queues a finished lex batch's timeouts and drops duplicates by edge partition.
+  - `run.sh` runs `families.txt`; `run2.sh LANES LIST` runs only a list.
+  - A family with a non-empty `out/NAME.jsonl` is skipped, so a placeholder there hands it to another machine.
+- **The M1 (12-06): `~/ramsey-sat/lexkit/`.**
+  - It holds the M4's `perm_sat_up-20261206N` (generic Apple silicon, so the same binary and md5 run on the M1), the
+    current checker scripts, and `tools -> ../tools` for `lrat-check`.
+  - `long282/run-m1.sh LANES LIST` + `job-m1.sh` are `job.sh` with certificates deleted after checking, a 15 GB disk
+    floor, and a zero only stopping the queue (the M4 recounts).
+  - Run it from zsh with `( nohup … & )`: zsh's BG_NICE adds 5 to the nice level of background jobs.
+  - Controls before use: `lexkit/selftest/` (z287_h10_2 must close with 2,337 clauses and CERTIFY; the lex
+    z281_h10_2 must give Paley(281)).
 
 ## 7. Older pilots (Jun–Oct; `src/bin/`)
 

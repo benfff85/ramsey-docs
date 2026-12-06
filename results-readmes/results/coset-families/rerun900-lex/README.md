@@ -13,3 +13,15 @@
 - Why lex: on 12-06 it found Paley(281) in a 70-part circulant family in 190 s. Plain found nothing in 3,600 s
   (`results/circ-exact/README.md`).
 - **Chunks:** every `bNNNN.jsonl.chunks` is a link onto the NVMe (`ramsey-scratch.noindex/r900lex/`).
+
+**Result (lanes 601–606, 12-06 18:48–23:01Z, 35.6 core-h): 1,249 families, 288 complete and CERTIFIED, 961 timeouts
+at 120 s, 0 zeros.** No batch log has an error line (REJECTED, UNCERTIFIED, FAILED, INCOMPLETE, MISSING, Traceback).
+- By parts (complete / run): 40s 9/12, 50s 5/16, 60s 5/33, 70s 92/384, 80s 52/290, 90s 125/485, 100 0/29.
+- Closures took a median of 37 s, a 90th percentile of 98 s and at most 119 s.
+- By order (complete / run): 282 0/25, 283 0/2, 284 0/4, 285 1/18, 286 0/12, 287 1/4, 289 2/7, 290 1/23, 291 5/10,
+  292 2/18, 293 0/1, 294 10/148, 295 0/3, 296 37/85, 297 1/39, 298 0/2, 299 2/5, 300 226/843.
+- **The 60 timeouts at 282–286 went to `../../long282/`** (`add.py`, 23:16Z): 36 new families. The other 24 were dropped as
+  duplicates: each has the same edge partition as a family already queued there or already run by the circulant
+  passes. They run there at 2 h each
+  (`run2.sh 3 queue2.txt`, from 23:18Z).
+- The lanes then moved to the g288big lex rerun (lanes 607–612 from 22:09Z).

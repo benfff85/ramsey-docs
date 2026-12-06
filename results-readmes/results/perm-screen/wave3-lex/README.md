@@ -15,3 +15,9 @@
   `PERM_UP_LEX=1`, `PERM_UP_LEX_MAX=256`, 120 s. Every complete is certified.
 - **Why.** On 12-06 lex found Paley(281) in a 70-part circulant family in 190 s, where plain found nothing in 3,600 s
   (`results/circ-exact/README.md`).
+
+**12-06 23:50Z: split (plan v5 A1).** The 2,674 families at 282–286 moved to `../wave3-lex-282/`, which runs first.
+- This directory keeps the other **8,430 (287–300) in 85 batches** (b0000–b0084), in the same order, and reuses the
+  NVMe links.
+- The original 112 batches and their links are in `orig-batches/`, and the original list is `included.txt.orig`.
+- `../wave3-lex-282/split.py` did the split.

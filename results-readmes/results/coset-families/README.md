@@ -183,6 +183,8 @@ PERM_UP_LEX_MAX=256` gives "4 of 4 families: complete 4; 4 complete and CERTIFIE
 - `rerun900-lex/`: the 1,249 families still OPEN in `rerun900/` (its 42 unrun batches, held at 0 lanes, plus 211
   timeouts at 900 s), in 13 batches. They are the first entry of `results/hunt-queue-lex.txt` (`fill-lanes8.sh`: lex,
   256 elements, 120 s). **Keep `rerun900` at 0 lanes in `results/hunt-queue.txt`**, or the same families run twice.
+  **Done 12-06 23:01Z (lanes 601–606): 288 CERTIFIED, 961 timeouts, 0 zeros.** Its 60 timeouts at 282–286 went to
+  `../long282/` (36 new families after duplicates) (`rerun900-lex/README.md`).
 - `g288/big/lexrerun/`: the g288big timeouts (13,486 in 136 batches, complete since 19:30Z), second in the lex
   queue.
 - `../cayley-families/lexrerun/`: the 29,074 Cayley 300 s timeouts at 281–300, third (30 s first pass; lane 590 at
