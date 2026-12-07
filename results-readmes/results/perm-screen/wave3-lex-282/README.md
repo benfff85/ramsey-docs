@@ -25,3 +25,11 @@ families were spread over all 112 batches and queued fourth, behind days of orde
 - A watcher reports any zero, REJECTED, UNCERTIFIED, FAILED, INCOMPLETE, MISSING or Traceback in the batch logs, and
   the end.
 - Timeouts with ≤ 100 parts go to `../../long282/` (`add.py`) for 2 h runs. The larger ones stay open (plan v5 §10).
+
+**Result: the 30 s lex first pass is complete** (it ended before 08:56Z on 12-07).
+- **2,674 families: 640 complete and CERTIFIED, 2,034 timeouts, 0 zeros, and no REJECTED or UNCERTIFIED
+  certificate.**
+- **By n** (closed / open): 282: 218 / 590; 283: 161 / 550; 284: 130 / 455; 285: 5 / 23; 286: 126 / 416.
+- **Where the timeouts went:** all have more than 100 parts, so none went to long282. The 590 open at 282 have a
+  300 s second pass (`../wave3-lex-282-t300/`, running since about 07Z), and the open sets at 283–286 wait.
+- **Isomorphism:** almost none are copies; the 20 copies are all at 286 (`../../dedupe-282/`).

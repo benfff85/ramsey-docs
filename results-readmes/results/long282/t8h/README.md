@@ -24,6 +24,7 @@ Each 282–286 isomorphism class still open after its 2 h first pass gets one le
 | list1 | 4 | 03:00Z | c285_1_3_m79, z286_h4_p83, z285_h4_p86, g285_s2_2_1_m86, g285_s4_16_1_m59 (c286_1_3_m83 and c286_2_41_m83 stopped as copies of z286_h4_p83; g285_s2_6_1_m86 skipped as a copy of z285_h4_p86) |
 | list2 | 2 | 03:09Z | z282_h4_p95, c285_1_22_m95 |
 | list3 | 1 | 04:55Z | z285_h4_0 (pass 4's circulant, 79 parts; taken from lex4b's queue, whose dispatcher was stopped) |
+| list4 | 2 | 05:40Z | g286_s2_5_1_m80, g286_s2_6_1_m85 (the last two long282 classes, open at 2 h in run3) |
 
 **The M1 (from 04:15Z; `~/ramsey-sat/lexkit/long282/`, `job-m1-t8h.sh` + `run-m1-t8h.sh`, results in `out-t8h/`, log
 lines prefixed `t8h`):**
@@ -31,3 +32,11 @@ lines prefixed `t8h`):**
   placeholder is in `out/`).
 - **t8h-list2:** `chain-t8h.sh` waits for the M1's 2 h runs of c282_1_5_m94, g282_s2_6_1_m94 and g282_s6_18_1_m94 (all
   282, about 05:09Z). Any of them still open then gets an 8 h run there, one lane each.
+
+**Results so far:**
+- **g285_s4_16_1_m59 (M1, t8h-list1): CLOSED and CERTIFIED.** It closed in 6,812.54 s with 561,066 lazy clauses
+  (563,893 in all, lrat-check). It had been open at 7,200 s on the M4's 2 h tier, at about 0.45 of a core; the M1 ran
+  it at about 0.9. The check ended 08:55Z.
+- **g282_s6_18_1_m94 (M1, t8h-list2): CLOSED, 0 zeros, certificate check running.** It closed in 13,748 s (282
+  vertices, 94 parts, 629,253 lazy clauses, 2,162 symmetries, lex over 256), and the check started about 08:58Z. It is
+  the first 282-vertex closure of the 8 h tier.

@@ -43,3 +43,15 @@ The cap is about 3× the slowest known run of the class.
 **The second list (`pairs2.txt`, queued 04:54Z).** Early pairs showed len16 at 0.85× and unsat at 0.91× of the base's
 CPU (5 pairs each). So the arm "both" (unsat + len16) runs on all 30 family–labelling pairs, through `pair2.sh` (pair.sh
 plus that arm; pair.sh was running, so it was not edited) and `run2.sh`. It starts when `run.sh 1 pairs.txt` ends.
+
+**Interim, 12-07 05:45Z (17 pairs; see `summarize.py`):**
+- **len16:** 0.915× the base's CPU over 8 pairs (95% CI 0.81–1.04), none lost.
+- **unsat:** lost 2 pairs. It timed out on c284_4_3_m71 r1 and r2, where the base finished, at ratios of at least 1.09
+  and 1.21. Counted conservatively it runs at 1.04× (slower) over 9 pairs, so it fails the adoption rule unless the
+  larger families reverse it.
+- **The noise floors:**
+  - run to run: 1% (identical clause and check counts);
+  - labelling: up to 3.24× (c284_4_3_m71: 65, 211 and 190 CPU-s for r0, r1 and r2).
+- **A caveat on the caps.** The caps were set from the original labelling's time. Relabelled copies can be 3× slower,
+  so "lost" can mean "slower than a tight cap" rather than "cannot close". The summary therefore counts a lost pair at
+  its lower-bound ratio instead of dropping it.

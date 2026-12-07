@@ -150,3 +150,11 @@ lex run at 28,800 s.
   `t8h/job.sh` skips.
 - **The script:** `job-m1-t8h.sh` is `job-m1.sh` with a 28,800 s cap, results in `out-t8h/`, and run.log lines
   prefixed `t8h `.
+
+**12-07 05:39Z: the first passes here are done.**
+- run3's two class representatives, g286_s2_5_1_m80 (1,771,952 clauses) and g286_s2_6_1_m85 (820,165), were open at
+  7,200 s. They went to the 8 h tier as `t8h/list4.txt` at 05:40Z.
+- **All 14 long282 classes have had their 2 h run:**
+  - 6 classes (16 families) are CERTIFIED closed;
+  - the 8 open classes are all in the 8 h tier: 6 on the M4 (`t8h/list1`, `list2`, `list4`) and 4 on the M1 (`t8h-list1`,
+    `t8h-list2`).

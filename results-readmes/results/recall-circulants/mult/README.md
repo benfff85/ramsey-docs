@@ -71,6 +71,11 @@ colouring must also be invariant under a subgroup H of the units of Z_n, which c
   - z290_h4_1 and z293_h4_0 were already running and go on to their caps.
   - z285_h4_0, the one family at 282–286, moved to the 8 h tier (`../../long282/t8h/list3.txt`).
   - z298_h4_0 and z288_h4_0 wait.
+- **The two that ran on:**
+  - **z290_h4_1 (73 parts) closed in 17,563 s and is CERTIFIED** (715,472 clauses in all, lrat-check, lex). It is the
+    second 73-part |H| = 4 family at 290.
+  - z293_h4_0 (73 parts) was open at 21,600 s (626,238 clauses).
+  - **The multiplier circulants at 282–300 now stand at 161 of 187 CERTIFIED.**
 
 **`pass5/`: the 82–113-part band (started 15:07Z).** `make_mult.py` with 81–140 parts gives 22 families at 282–300,
 all with |H| = 4 except z297_h6_p82. Above that band are only the full families, |H| = 2 and 141–150 parts.

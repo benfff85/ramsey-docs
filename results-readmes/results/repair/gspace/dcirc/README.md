@@ -355,6 +355,12 @@ NVMe `dcirc-bicay/`, with the same stop-on-zero rule. Started 12-06 13:07Z on th
 - **Not yet run (12-07):** the five-orbit families bi-D28x5i (390 free bits), bi-Q28x5i (355) and bi-C14xC2x5i
   (360), all at 282. Their cyclic cousin semi28x5i was open at 4 h, so they will not close. Each gets a 2 h
   zero-hunting pass when Track N's current runs free cores.
+  - **12-07 11Z: these run on the M1** (`~/ramsey-sat/lexkit/bicay/`, `job-bicay.sh`, `chain-bicay.sh`).
+    - 2 h each, fewest free bits first (bi-Q28x5i, bi-C14xC2x5i, bi-D28x5i), with ties and lex 256. Certificates
+      are kept.
+    - They start after g282_s6_18_1_m94's certificate check frees the core.
+    - Results go to the M1's `long282/run.log`, prefixed `bicay`. A zero stops the chain; the M4 decodes it with
+      `dbicay.py` and recounts with four counters.
 
 ## Local search in S-space is useless here (`dcls.py`, 2026-11-30)
 

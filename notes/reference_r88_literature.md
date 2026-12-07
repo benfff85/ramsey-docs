@@ -72,7 +72,7 @@ Authoritative R(8,8) literature, scanned 2026-06-23/25 (Radziszowski *Small Rams
   prints Mackey's 1870. Cite it as unpublished.
 - **New 2026 items:**
   - Przybocki–Mackey–Heule–Subercaseaux, arXiv 2604.21187 (doubly saturated Paley graphs; confirmed);
-  - Kejriwal, arXiv 2612.04412 (CONFIRMED: the owner supplied the PDF 12-07; Lean small Ramsey numbers; §6.1 sweep to order 1024 finds nothing past Paley(281) for (8,8); §6.2 WalkSAT extension of Paley(281) best 34,600 conflicts vs our 24,927 + exact non-extension; repo github.com/mayankkejriwal/small-ramsey-lean has 324 undecided graphs);
+  - Kejriwal, arXiv 2612.04412 (CONFIRMED: the owner supplied the PDF 12-07; Lean small Ramsey numbers; §6.1 sweep to order 1024 finds nothing past Paley(281) for (8,8); §6.2 WalkSAT extension of Paley(281) best 34,600 conflicts vs our 24,927 + exact non-extension; repo github.com/mayankkejriwal/small-ramsey-lean; ALL 346 of his undecided graphs at n >= 282 checked 12-07: each has an explicit verified mono K8 — results/kejriwal-undecided/, don't redo);
   - Epoch's FrontierMath open problem on R(6,6) (watch it);
   - ErvinXie/ramsey55 (R(5,5) analogue of our completion-uniqueness theorem).
 - **No nontrivial regular two-graph exists on 141–143 points** (multiplicity argument).

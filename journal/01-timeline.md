@@ -213,3 +213,8 @@ are summaries.
     its Paley(281) extension attempt (34,600 conflicts) is the heuristic version of our exact non-extension result.
   - **Kejriwal's 346 undecided graphs at 282+ (05:26Z):** each holds an explicit monochromatic K8, checked with our own
     code. None can give R(8,8) ≥ 283 (`results/kejriwal-undecided/`).
+  - **The 8 h tier's first closures:** g285_s4_16_1_m59 CERTIFIED (M1), and g282_s6_18_1_m94 (282 vertices, 94 parts)
+    closed with its certificate check running. lex4b's z290_h4_1 CERTIFIED (161 of 187 multiplier circulants).
+  - **Wave 3 at 282–286, first pass done:** 640 CERTIFIED, 2,034 open, 0 zeros.
+  - **The 288 dedupe was stopped** after 6.6 h with no result: phase 2 blew up on big groups of families it could not
+    decide.
