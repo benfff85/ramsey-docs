@@ -30,7 +30,7 @@ the docs and adds our own checks.
 |---|---|---|---|
 | Tatarevic, [arXiv 2608.06531](https://arxiv.org/abs/2608.06531) (Aug) | R(k+1,s+1) ≥ R(k,s) + 2k + 2s for 5 ≤ k ≤ s, Lean-checked and AI-assisted; R(12,12) ≥ 1641 | For (8,8) it gives only 205 + 28 = 233. Its clone-and-switch "connector" vertices resemble our ladder's one-vertex extensions | in our notes |
 | Przybocki, Mackey, Heule and Subercaseaux, [arXiv 2604.21187](https://arxiv.org/abs/2604.21187) (Apr) | Doubly saturated Ramsey graphs: flipping any one edge creates a forbidden clique. About 75% of prime-order Paley graphs are doubly saturated; the smallest doubly saturated (8,8)-good Paley graph is p = 137 | The same rigidity we measured for Paley(281), in weaker form. Our results (completion uniqueness, windowed MaxSAT locks of up to 128 edges) are stronger statements | confirmed |
-| Kejriwal, arXiv 2612.04412 (1 Dec), "Small Ramsey numbers in Lean" | No new bounds. Its §6 lists failed cheap experiments: Cayley sweeps, random geometric graphs, Hermitian unital graphs. Its literature check of 30 Nov found nothing new; its Lean checker is impractical at 500+ vertices | Read §6 before any new screen, to avoid repeats | reported; the arXiv listing was not found on 12-07 |
+| Kejriwal, arXiv 2612.04412 (1 Dec), "Small Ramsey Numbers in Lean" | Lean 4 proofs of the small values, including R(3,6) = 18 with no computer search. Kernel-checked witnesses up to 58 vertices, compiled checks up to 173. §6 records experiments that improved no bound. Literature check repeated 30 Nov. **Read in full 12-07, §2.1 below** | An independent, differently built confirmation that cyclotomic and small-multiplier circulant graphs up to order 1024 give nothing past Paley(281) for (8,8). His heuristic one-vertex extension of Paley(281) is weaker than our exact result | **confirmed** (the owner supplied the PDF 12-07) |
 | Leaps in Bounds, PR #35 (2 Nov) | A Paley(281) certificate for R(8,8) ≥ 282 (about 10 s in their checker) | An independent public check of the witness | reported |
 | The AlphaEvolve repository | New off-diagonal claims: R(3,17) ≥ 93, R(4,15) ≥ 163, R(4,16) ≥ 174, R(4,18) ≥ 209, R(4,19) ≥ 219, R(4,20) ≥ 237, R(4,21) ≥ 244 | Still no diagonal result for k ≥ 5. Not peer reviewed | reported |
 | Epoch AI, FrontierMath: Open Problems, "The Ramsey Number R(6,6)" (pilot, Jan) | An AI benchmark task: submit a K6-free colouring of K_n for some n ≥ 102. Unsolved | AI labs are being tested on our proxy problem: watch it for the first diagonal movement | reported |
@@ -41,6 +41,54 @@ Also reported, of low value here:
 - SqueezeBench (arXiv 2610.13461) lags the literature on Ramsey problems;
 - Wouters et al. (J. Stat. Mech. 2022) is not competitive with our near-miss tooling;
 - the connectivity and Hamiltonicity of critical graphs (DS1 2.3(m)–(n)) matter only if R(8,8) = 283.
+
+### 2.1 Kejriwal's paper against our work (read 12-07)
+
+**The paper.** M. Kejriwal, "Small Ramsey Numbers in Lean", arXiv 2612.04412, dated 1 December 2026. The code, data
+and raw outputs are at github.com/mayankkejriwal/small-ramsey-lean (commit 8b95565). It states that "No result in this
+paper is a new bound on any Ramsey number", and that its Lean work and drafting were done with Claude (Anthropic).
+
+**What bears on R(8,8):**
+- **§6.1, a sweep of algebraic graphs on orders 5–1024: 149,773 graphs.** For each, exact clique and independence
+  numbers, compared with the survey's bounds.
+  - **(i) Finite fields:** x ~ y when x − y lies in a union of cosets of the d-th powers, d ≤ 12 (Paley included). That
+    is our cyclotomic field screen, at up to d = 12.
+  - **(ii) Circulants on composite orders** whose connection set is invariant under a multiplier group with at most 10
+    orbits. Our multiplier screen covers 6–140 parts, but only at 171–300; his covers only ≤ 10 orbits, but up to 1024.
+  - **For (8,8) the only hit is a tie at 282, Paley(281).**
+  - 324 graphs (all cells) were left undecided at his node limit of 3×10^7. A partial re-run at 10^9 resolved 9, all
+    ties in other cells.
+  - **So he independently confirms, with a different method, that these families give no (8,8)-good graph on 282 or
+    more vertices.** The confirmation is modulo his undecided graphs.
+- **§6.2, one-vertex extensions of record-tying graphs** (WalkSAT, 4 minutes per graph).
+  - A new vertex with neighbourhood X extends the graph exactly when X contains no maximum clique and meets every
+    maximum independent set. Each violated constraint is a monochromatic K8 through the new vertex, which is exactly
+    what our record counts.
+  - **His best extension of the 281-vertex record graph left about 34,600 violated constraints.** Our best, Paley(281)
+    plus a symmetric row, has **24,927** (`data/k282-best-24927.txt`).
+  - He notes that "a complete method (an exact solver, or a symmetric ansatz for X) was not tried". **Our
+    completion-uniqueness result is that complete method:** Paley(281) has no one-vertex extension at all
+    (`2026-10-10-completion-uniqueness.md`; the h = 1 case is not yet DRAT-certified).
+- **The limits of formal verification (§5, §7).**
+  - The Lean kernel checks witnesses up to about 50 vertices; it is limited by memory, with more than 36 GB at 60
+    vertices.
+  - Compiled evaluation reaches about 170 vertices in hours. Graphs on 500 or more vertices are out of reach of his
+    method.
+  - So a Lean-checked K282 witness would need new pruning. Our standard of evidence is independent counters plus LRAT
+    for closures (`2026-12-07-note-r88-draft.md` §2).
+- **The literature check:** his searches of Lean, Isabelle, Coq and HOL were repeated on 30 November 2026, and the
+  Leaps in Bounds entries on 1 December. It is the freshest independent confirmation that no formal or verified R(8,8)
+  result has appeared.
+- **Not relevant to (8,8):**
+  - random sphere graphs and the R(3,10) annealing (orders ≤ 100);
+  - Hermitian unital graphs for R(4,k);
+  - the probabilistic edge-counting constraints;
+  - the corollary R(7,16) ≥ 633.
+
+**A possible follow-up (cheap, not done).** His public repository lists the 324 undecided graphs. Any of order ≥ 282
+whose clique or independence number might be ≤ 7 would be an (8,8) candidate, checkable in seconds with our counters.
+With at most 10 orbits such graphs are coarse, so a hit is very unlikely. Our multiplier screen covers the 6–10-part
+circulants at 282–300 (pass 4: all closed); families of 1–5 parts were below its minimum, and his sweep covers them.
 
 ## 3. No nontrivial regular two-graph exists on 141, 142 or 143 points [checked]
 
@@ -136,7 +184,7 @@ R(4,8) ≤ C(10,3) = 120 suffices. The multiplicity count above shows that this 
 
 - Epoch's R(6,6) open problem;
 - the AlphaEvolve repository;
-- Kejriwal's paper, once its arXiv listing can be confirmed;
+- Kejriwal's repository (the 324 undecided graphs);
 - Leaps in Bounds.
 
 ## 7. What changed in these docs
