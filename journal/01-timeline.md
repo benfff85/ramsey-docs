@@ -207,3 +207,5 @@ are summaries.
     - A December deep-research report was checked against the docs (`docs/2026-12-07-literature-update.md`): the
       1518 attribution, new 2026 items, a proof that no regular two-graph exists on 141–143 points, and distance
       colourings as a lead.
+  - **The note is public (the owner's call):** `docs/2026-12-07-note-r88-draft.md`, a living draft linked from the public
+    README. `data/` gains the 217 and 218 circulants and the K247 14-state.

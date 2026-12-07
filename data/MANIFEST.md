@@ -21,6 +21,9 @@ recounted by three other independent counters before being claimed.
 | `k241.txt` | 241 | 0 | `00eab3d3c01b03f8592e1204c482e699` | ladder rung seed, K8-free |
 | `k234-c204-order3-orbits.txt` | 234 | 0 | `bb789496600dd58d02e27775844c98c7` | c204 + 10 orbits of 3 symmetric extras, K8-free |
 | `k221-c204-orbit17.txt` | 221 | 0 | `3da3de8b727a2ac0b85963029f441a5f` | c204 + one orbit of 17 symmetric extras, K8-free |
+| `frontier-k247-14conflicts.txt` | 247 | 14 | `0a1ee7686f739184e3d370d365d44b87` | best K247 state: the lifted 9-state after the chain reached 14 (10 red + 4 blue); four counters on two machines agree (2026-12-07, `results-readmes/results/verification-pack/README.md`) |
+| `c217-circulant.txt` | 217 | 0 | `a97c9d8b262834c2b3a6c4f0e50b017a` | **K8-free circulant on Z217**, fixed by a multiplier group of order 18; the one colouring (up to isomorphism and colour swap) behind the multiplier screen's five zeros at 217. Red distances in `docs/2026-12-07-outreach-options.md` Appendix A. Published cyclic tables list none at 207–219. Counted 2026-12-07 by `lk` and `clique_census` |
+| `c218-circulant.txt` | 218 | 0 | `aed0f4249b83100ef4aecb6a37e7dc9d` | **K8-free circulant on Z218**, fixed by a multiplier group of order 54 (index 2). Red distances in `docs/2026-12-07-outreach-options.md` Appendix A. Counted 2026-12-07 by `lk` and `clique_census` |
 | `frontier-k247-lifted.txt` | 247 | 22 | `25934876596515c902ce6ce91dc0c0fa` | K247 from the 9-state by the ∞ lift (44), then guarded polishing (22), 2026-12-04 |
 | `frontier-k245-9conflicts.txt` | 245 | 9 | `7bfec6c09c643ea697fbf35ca57ee4ed` | best viable rung-245 state (no rigid conflicts), 2026-12-03 |
 

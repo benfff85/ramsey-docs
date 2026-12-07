@@ -130,8 +130,8 @@ and blue otherwise.
 - clique_census recounted them on 12-07, which also confirmed that each seed file is circulant and matches its pass-2
   record.
 
-The full seed files (`results/repair/ladder-seeds/c217_1.txt`, md5 a97c9d8b…; `c218_1.txt`, md5 aed0f424…) are kept
-privately. They follow from the red sets above.
+The colourings are public: `data/c217-circulant.txt` (md5 a97c9d8b…) and `data/c218-circulant.txt` (md5 aed0f424…),
+listed in `data/MANIFEST.md`.
 
 **Context.** Neither raises a bound: Paley(281) gives 282, and 220 colourings are known. Their interest is that
 Kuznetsov's published table lists no K8-free circulant at 207–219.
@@ -143,7 +143,7 @@ Kuznetsov's published table lists no K8-free circulant at 207–219.
 - **The isomorphism classes and the dedupe:** `../results/long282/iso/README.md` and `../results/dedupe-288/`.
 - **The K246, the K245s and the K247 14-state:** `../results/repair/README.md` (construction, ladder, lessons). The
   verification pack (`../results/verification-pack/README.md`) gives md5s and four-counter recounts on both machines.
-  The colouring files are private and available on request.
+  The colouring files are public in `data/` (`data/MANIFEST.md`: md5s and verified counts).
 - **Paley(281):** one-vertex extensions and completion uniqueness, `2026-10-10-completion-uniqueness.md`.
 - **No regular two-graph on 141–143 points:** `2026-12-07-literature-update.md` §3.
 - **The plan and its log:** `2026-12-07-plan-v5.md`. The journal is `journal/` (timeline, insights, open questions).

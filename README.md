@@ -1,7 +1,8 @@
 # R(8,8) ≥ 283? An open research log
 
 The diagonal Ramsey number R(8,8) is known to lie between **282 and 1518**. The lower bound comes from the Paley graph
-on 281 vertices (Burling & Reyner, 1972) and has not moved in over fifty years.
+on 281 vertices (Burling & Reyner, 1972) and has not moved in over fifty years. The upper bound is Angeltveit–McKay's
+unpublished one; the survey's published table gives 1870.
 
 This repository is the complete, honest log of an independent attempt, 2026 onward, to push it to **R(8,8) ≥ 283**:
 to find a 2-colouring of the edges of K282 with no monochromatic K8. The work is AI-assisted, with one person
@@ -10,7 +11,15 @@ directing and AI agents doing the analysis, engineering and writing. It runs on 
 **It has not succeeded yet.** It records, with numbers, what was tried, what failed and why, and what was learned, so
 that later attempts with far more compute (or far better models) can start where this one stopped.
 
-## Status (2026-12-04)
+**The note:** [`docs/2026-12-07-note-r88-draft.md`](docs/2026-12-07-note-r88-draft.md) is a living draft, updated as
+runs finish. It covers:
+- certified negative results for structured colourings at 282+ vertices;
+- the rigidity of Paley(281);
+- a K8-free K246;
+- K8-free circulants on 217 and 218 vertices;
+- what remains open.
+
+## Status (2026-12-07)
 
 - **Best 282-vertex colouring: 24,927 monochromatic K8.** It is Paley(281) plus one vertex. That route is now
   **provably closed**: the quadratic-residue colouring is the unique K8-free completion of Paley(281) minus a vertex.
@@ -18,11 +27,22 @@ that later attempts with far more compute (or far better models) can start where
   - It comes from a ladder of exact-repair vertex extensions plus Mathon's ∞-pair lift.
   - A structural analysis shows this construction saturates well short of 282.
 - **Exact SAT screens** of many structured families at 282+ vertices found no zero other than Paley(281) itself:
-  Cayley colourings, prescribed automorphism groups, primitive and coset actions, and cyclotomic field colourings.
-  Every complete verdict is independently certified.
+  - Cayley colourings, prescribed automorphism groups, and primitive and coset actions;
+  - circulants with a multiplier group (160 of 187 at 282–300 closed);
+  - Mathon-type doubled two-graph families, and SL(2,q) homogeneous spaces;
+  - cyclotomic field colourings.
+
+  Every SAT closure is independently certified (LRAT).
+- **Many differently presented families turn out to be isomorphic** (34 of 48 at 282–286), and the labelling alone
+  changes solve times by up to 3.2×. Results are now counted per isomorphism class.
+- **No nontrivial regular two-graph exists on 141–143 points,** so the regular-two-graph doubling route is empty at
+  282–286.
+- **Running:** 8-hour runs on the hardest open classes at 282–286, a 300 s pass over 590 distinct open families at
+  exactly 282, and a solver-settings comparison.
 
 ## Where to start
 
+0. **`docs/2026-12-07-note-r88-draft.md`:** the note, a summary of what is established, with pointers to the evidence.
 1. **`journal/00-README.md`:** the self-contained entry point (conventions, vocabulary, a map).
 2. **`journal/02-approaches.md`:** every approach tried, with outcomes and reasons.
 3. **`journal/03-insights.md`:** the transferable lessons, for example:
