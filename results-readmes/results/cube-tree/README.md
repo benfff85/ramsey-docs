@@ -300,3 +300,10 @@ dies at once.
   - semi47x3: probably about 570.
 - **The medium 282 families together come to about 750 CPU-h,** roughly two days of both machines' spare cores.
   That is within reach well before Gate 5 (12-27).
+
+**semi35x4i (M1), phase 2 (19:59–22:59Z): all 18 hard cases still open at 30 min** (about 1,740 M1 CPU-s each,
+260k–479k clauses). That gives a lower bound of **242 CPU-h**, and the real cost is likely far higher.
+- **The pattern:** doubled families with about 72 free bits are cheap at depth 14 (semi142 and semi142i closed at
+  0.35 and 0.47 CPU-h), while those with 210–390 free bits (semi47x3, semi35x4i, and by extension semi28x5i and the
+  five-orbit families) are out of reach there.
+- **Deferred.** Deeper splits would multiply the cases; the cost to close does not obviously fall.

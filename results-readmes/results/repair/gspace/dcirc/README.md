@@ -66,7 +66,7 @@ So these runs are certifiable, which clears the old "ties are not recorded" debt
 | cay140-9 (C14 × D10 + ∞), k = 8 | 480 | timeout at 7,200 s | **complete, 0 zeros, 640 s** (204,305 clauses); **CERTIFIED** (certificate rerun 699 s, lrat-check) |
 | d109i (Z109 + ∞), k = 8, the calibration | 108 | timeout at 7,200 s, Mathon's zero never found | **found Mathon's zero: S = QR(109)** (2 zeros, differing only in the irrelevant part 111); four counters give 0 mono K8 on the decoded 220 (`promote.sh --dry`). Full enumeration timed out at 4 h (400,198 clauses). **Gate passed 12-06** |
 | d140i (Z140 + ∞), k = 8 | 48 | complete, 0 zeros, 4,182 s; **plain rerun 12-06: complete, 0 zeros, 6,272 s, CERTIFIED** (197,732 clauses, lrat-check, 16 min) | **timeout at 4 h** (617,162 clauses, ~3 CPU-h on the loaded M4): **slower than without lex**. See "Lex is not uniformly faster" below |
-| d141 (Z141), k = 8 | 46 | timeout at 7,200 s | **timeout at 12 h** (12-06 07:23–19:23Z, L binary: 865,274 clauses, 41.6M checks, 0 zeros): open. The plain hedge in `lexab/` runs to its 24 h cap (12-07 11:26Z) |
+| d141 (Z141), k = 8 | 46 | timeout at 7,200 s | **CERTIFIED BY CUBE TREE 12-07 23:18Z** (`../../../cube-tree/a3/tree14-d141lex`): 16,384 lex cubes on 14 parts, every leaf LRAT-certified within units and ties, the leaves partitioning the colourings; 9.74 CPU-h of solving. Before that: open at 12 h lex (865,274 clauses) and 24 h plain (1,315,914) |
 | cay140-7 (D10 × D14 + ∞), k = 8 | 1,680 | timeout at 7,200 s | **complete, 0 zeros, 4,520 s** (480,420 clauses); **CERTIFIED** (rerun 5,941 s, lrat-check) |
 | cay140-5, k = 8 | 240 | timeout at 7,200 s | **timeout at 4 h** (535,937 clauses); the plain rerun with a certificate (`lexab/`, 12 h cap, 12-06 11:37–23:37Z) **also timed out**: 935,396 clauses, 11.1M checks, 0 zeros. Open |
 
@@ -425,3 +425,13 @@ One S-bit recolours ~4N edges of the double, the landscape is rugged and the zer
 - Z142 + ∞, doubled, 286 vertices: 16,384 leaves, 0.47 CPU-h of solving.
 - With ∞ every invariant two-graph is covered, because the descendant at ∞ is invariant. So **no two-graph on 143
   points with an automorphism of cycle type 142·1 has a K8-free double on 286 vertices.**
+
+**12-07 23:18Z: d141 (Z141 doubled, 282 vertices) CERTIFIED BY CUBE TREE: the first 282 family closed by cubes,
+answering plan v5 Gate 5 "yes".**
+- 16,384 leaves at depth 14, lex 256 and ties in every case. Solving took 9.74 CPU-h (20:07–22:28Z, 8 then 11
+  lanes); the largest case took 94.5 CPU-s, and 10,922 cases were refuted before any K8 clause.
+- The batched certificate checks took 22:28–23:18Z.
+- Before that it was open after a 2 h first pass, 12 h with lex and 24 h plain.
+- **141 is odd, so every Z141-invariant two-graph holds a Z141-invariant graph, and the family covers them all.
+  Therefore no two-graph on 141 points with an automorphism that is a single 141-cycle has a K8-free double: no
+  Mathon-type colouring of K282 comes from a regular cyclic two-graph on 141 points.**
