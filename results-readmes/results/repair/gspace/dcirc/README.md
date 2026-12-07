@@ -269,7 +269,7 @@ acts by x → x + 1 on every orbit at once.
 | **semi71x2i** (Z71, 2 orbits, + ∞) | 143 | **286** | 143 | **complete within ties, 0 zeros, 339 s** (68,314 lazy clauses, lex over 256); **CERTIFIED** 12-06 23:35Z (347,791 clauses, lrat-check) |
 | semi142 (Z142, regular) | 142 | 284 | 71 | **CERTIFIED BY CUBE TREE 12-07 22:34Z** (`../../../cube-tree/a3/tree14-semi142`): 16,384 lex cubes on 14 parts, every leaf LRAT-certified within units and ties, the leaves partitioning the colourings; 1,276 CPU-s of solving. Before that it was open after 4 h lex (491,445 clauses) and 24 h plain (813,594) |
 | semi143 (Z143, regular) | 143 | 286 | 71 | **open**: lex at 4 h (queue, 474,230 clauses) and plain at 24 h (to 12-07 18:13Z: 1,347,602 clauses, 15.1M checks), 0 zeros |
-| semi142i (Z142 + ∞) | 143 | 286 | 72 | **open** at the 4 h lex cap (queue: 238,969 clauses, 0 zeros); plain 24 h run to 12-07 19:23Z |
+| semi142i (Z142 + ∞) | 143 | 286 | 72 | **CERTIFIED BY CUBE TREE 12-07 22:41Z** (`../../../cube-tree/a3/tree14-semi142i`): 16,384 lex cubes, every leaf certified within units and ties; 1,709 CPU-s of solving. Before that it was open after 4 h lex (238,969 clauses) and 24 h plain (645,417) |
 
 **What a closure means.** A two-graph on P points has an automorphism with R regular orbits of length N and f fixed
 points exactly when it lies in the family (N, R, f). That needs N odd or f ≥ 1, the untwisted case. For regular Z_N
@@ -420,3 +420,8 @@ One S-bit recolours ~4N edges of the double, the landscape is rugged and the zer
   leaves' units partition the colourings.
 - **With `../../../x2-twisted/`** (no twisted classes when the Sylow 2-subgroup is cyclic), this says: **no two-graph
   on 142 points with a regular cyclic automorphism has a K8-free double on 284 vertices.**
+
+**12-07 22:41Z: semi142i CERTIFIED BY CUBE TREE.**
+- Z142 + ∞, doubled, 286 vertices: 16,384 leaves, 0.47 CPU-h of solving.
+- With ∞ every invariant two-graph is covered, because the descendant at ∞ is invariant. So **no two-graph on 143
+  points with an automorphism of cycle type 142·1 has a K8-free double on 286 vertices.**
