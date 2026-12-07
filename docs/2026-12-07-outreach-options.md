@@ -1,105 +1,155 @@
-# Outreach: possible future emails (recorded 2026-12-07, none sent)
+# Outreach: a possible future email (documented 2026-12-07; nothing sent)
 
-**Status.** Nothing has been sent. the owner's call on 12-07 was to record the option here for now. Each entry gives:
-- who the message would go to;
-- when it would be most useful;
-- what we would ask;
-- what we hope to learn;
-- what we can offer in return.
+**Decision (the owner, 12-07).** Send nothing for now. Document everything here, and note the email as an option for later,
+with the target recipient, what we might share and what we might hope to learn. Everything such an email would point
+to is in these docs. The two small colourings it would offer are written out in full in Appendix A, and the rest is
+indexed in Appendix B. The sender address is chosen when (and if) a message goes out; nothing here depends on it.
 
-Any message would go out under a sender address chosen at the time. Nothing here depends on who sends it.
+## The option at a glance
 
-## 1. Kuznetsov: cyclic (8,8) colourings (the most useful one, any time)
+| target recipient | when | what we might share | what we might hope to learn |
+|---|---|---|---|
+| **Kuznetsov**, author of the systematic study of cyclic Ramsey colourings ([arXiv 1505.07186](https://arxiv.org/abs/1505.07186); code github.com/ekuznetsov139/ramsey) | any time; most useful before the note is drafted | the K8-free circulants on 217 and 218 vertices (Appendix A); the certified screens at 282–300; the isomorphism dedupe | an independent completeness check of our circulant screens; whether 217 and 218 are new; which searches above 220 are already done; whether his data cover distance colourings |
+| **Radziszowski**, maintainer of "Small Ramsey Numbers" (EJC Dynamic Survey DS1, revision 18) | with the draft note (plan v5 D3, week 4) | the draft note: certified negative results at 282–300 per isomorphism class, the K246, the 217 and 218 circulants, the regular-two-graph remark | whether any of it is new or worth recording; other unpublished attempts at R(8,8) ≥ 283; how the 1518 bound should be cited; advice on an arXiv submission |
+| **Exoo and Tatarevic**, diagonal record-holders; Tatarevic's 2026 increment theorem ([arXiv 2608.06531](https://arxiv.org/abs/2608.06531)) | optional, after the note | our near-miss data (24,927 mono K8 at 282; the K246 and K247 states); the dead-basin and capacity lessons | their unpublished near-miss data near 282; whether their clone-and-switch "connector" vertices could extend a non-Paley graph like the K246 |
+| **Przybocki, Mackey, Heule and Subercaseaux** (doubly saturated Ramsey graphs, [arXiv 2604.21187](https://arxiv.org/abs/2604.21187)) | low priority | the hard 282 families and our lex-cube tooling | advice on splitting the hardest families into balanced cubes (plan v5 A3) |
+| **Kejriwal** ("Small Ramsey numbers in Lean", reported as arXiv 2612.04412; listing not yet confirmed) | low priority, once the paper is confirmed | our screen catalogue (Appendix B) | overlap between his failed experiments and our screens |
 
-**Who.** The author of "Computational lower limits on small Ramsey numbers" ([arXiv 1505.07186](https://arxiv.org/abs/1505.07186),
-2015; code at github.com/ekuznetsov139/ramsey). The paper says his lists of colourings are available on request.
+## 1. Kuznetsov: details
 
-**What his paper reports for (8,8).** K8-free circulants by order:
+**Target recipient.** The author of the systematic computational study of cyclic Ramsey colourings ("Computational
+lower limits on small Ramsey numbers", [arXiv 1505.07186](https://arxiv.org/abs/1505.07186), 2015). The paper says the
+lists of colourings are available on request. For (8,8) it reports these K8-free circulant counts:
 - 933 at 195, 5,177 at 196, 1,453 at 203 and one at 206;
-- **none from 207 to 219**;
+- **none at 207–219**;
 - 130 at 220;
 - then only Paley(281).
 
-**What we would ask:**
-1. **His (8,8) lists,** above all the orders 195–206 and the 130 colourings at 220.
-2. **Whether his data include distance (Toeplitz) colourings,** where an edge's colour depends only on |i − j|, as well
-   as cyclic ones. His prefix-growth method enumerates these, and none of our screens covers them at 282+
-   (`2026-12-07-literature-update.md`).
-3. **Whether our circulants at 217 and 218 are known to him.**
-   - Our multiplier-group screen found K8-free circulants at both orders (`results/recall-circulants/mult/`, pass 2;
-     recounted by independent counters), where his table lists none.
-   - They are multiplier-fixed ("degenerate") colourings, which his paper says a neighbourhood search misses.
-4. **What he searched above 220 and found empty:** orders, method and time. Has he ever seen a non-Paley (8,8)-good
-   colouring between 221 and 281?
+**What we might share:**
+- **The K8-free circulants on 217 and 218 vertices** (Appendix A). There is one colouring at each order, up to
+  isomorphism and colour swap, at orders where his table lists none. Both are fixed by a multiplier group, which is the
+  "degenerate" kind his paper says a neighbourhood search can miss.
+- **Our certified screens at 282–300:** 195 certified closures from the per-family runs, plus the lex-rerun batches
+  (Appendix B). Of the 187 circulant families at 282–300 with a multiplier group of order 4 or more (generated by −1
+  and up to two more units), 160 are CERTIFIED closed and the rest are open after 1–6 h or still running
+  (`../results/recall-circulants/mult/README.md`).
+- **The isomorphism dedupe:** many differently presented families are one family, and labelling alone moves solve
+  times by up to 3.2× (`../results/long282/iso/README.md`).
 
-**What we hope to learn:**
-- **An independent recall test of our circulant screens.** Every colouring in his lists, at orders we screened, should
-  appear among our zeros. It would be the strongest check of our tooling: an answer set we did not compute.
-- **Whether the 217 and 218 colourings are new.** If they are, they are a small, citable data point for the note.
-- **Which searches above 220 we need not repeat.**
-- **Any seed near 281.** By plan v5 §11, a non-Paley (8,8)-good circulant on 270–281 vertices would have its one-vertex
-  extension tested at once.
+**What we might hope to learn:**
+- **An independent completeness check of our circulant screens.** Every colouring in his lists, at the orders and
+  multiplier groups we screened, should be among our zeros. That would be an answer set we did not compute ourselves.
+- **Whether the 217 and 218 colourings are new.** If so, they are a small, citable data point for the note.
+- **What he searched above 220 and found empty** (orders, methods, time), so we do not repeat it. Did he ever see a
+  non-Paley (8,8)-good colouring at 221–281? By plan v5 §11 one at 270–281 would have its one-vertex extension tested
+  at once.
+- **Whether his data include distance (Toeplitz) colourings,** where the colour depends only on |i − j|. None of our
+  screens covers them at 282+ (`2026-12-07-literature-update.md` §4).
 
-**What we can offer:** the public docs (github.com/benfff85/ramsey-docs), the certified screen results at 282–300, and
-the 217 and 218 colourings.
-
-**A draft (to adapt when sending):**
+**A draft, to adapt if it is ever sent:**
 
 > Dear Dr Kuznetsov,
 >
 > Your 2015 paper on computational lower limits for small Ramsey numbers mentions that the lists of colourings are
 > available on request. We are running exact (SAT, with LRAT-certified closures) screens of structured 2-colourings
-> for R(8,8) at 282–300 vertices, and would be grateful for your (8,8) cyclic lists, especially at 195–206 and the
-> 130 at 220. They would give us an independent completeness check of our circulant screens.
+> for R(8,8) at 282–300 vertices. We would be grateful for your (8,8) cyclic lists, especially at 195–206 and the 130
+> at 220. They would give us an independent completeness check of our circulant screens.
 >
 > Two questions, if you have a moment:
 > - Our multiplier-fixed circulant screen found K8-free circulants on 217 and 218 vertices, where your table lists
->   none. Are these known to you? We can send them.
+>   none (one colouring at each order up to isomorphism; the red distance sets are at the link below). Are these known
+>   to you?
 > - Did your searches above 220 also cover distance (Toeplitz) colourings, and did they ever find a non-Paley
 >   (8,8)-good colouring above 220?
 >
-> Our results so far are public at github.com/benfff85/ramsey-docs.
+> Our results are public at github.com/benfff85/ramsey-docs.
 
-## 2. Radziszowski: the survey (after the note exists, plan v5 D3, week 4)
+## 2. Radziszowski: details
 
-**Who.** The maintainer of "Small Ramsey Numbers" (Electronic Journal of Combinatorics, Dynamic Survey DS1; revision
-18, 2026).
+**Target recipient.** The maintainer of "Small Ramsey Numbers" (Electronic Journal of Combinatorics, Dynamic Survey
+DS1). Revision 18 (2026) is current.
 
-**What we would send:**
-- the draft note: certified negative screens at 282–300, counted per isomorphism class;
-- the K246, the largest (8,8)-good graph outside Paley(281) that we know of;
+**What we might share:**
+- the draft note (plan v5 D3): certified negative screens at 282–300, counted per isomorphism class;
+- the K246, the largest (8,8)-good graph outside Paley(281) that we know of (Appendix B);
 - the 217 and 218 circulants;
-- the remark that no nontrivial regular two-graph exists on 141–143 points.
+- the remark that no nontrivial regular two-graph exists on 141–143 points, so no regular-two-graph double exists at
+  282–286.
 
-**What we hope to learn:**
-- whether any of this is new or worth a line in DS1;
+**What we might hope to learn:**
+- whether any of it is new or worth a line in DS1;
 - whether he knows of other unpublished attempts at R(8,8) ≥ 283;
-- the right citation for the upper bound 1518. As reported, it appears only in DS1 rev. 18 Table Ib as unpublished
-  Angeltveit–McKay work, while Table Ia still prints Mackey's 1870.
+- the right citation for the upper bound 1518. As reported, it appears only in Table Ib, as unpublished
+  Angeltveit–McKay work, and Table Ia still prints Mackey's 1870;
+- advice on an arXiv submission, which likely needs an endorser.
 
-He may also advise on, or endorse, an arXiv submission.
+## 3. Exoo and Tatarevic: details
 
-## 3. Exoo and Tatarevic: diagonal record-holders (optional, after the note)
+**Target recipient.** The authors of diagonal and near-diagonal records by block-circulant search with repair. In 2026
+Tatarevic proved R(k+1,s+1) ≥ R(k,s) + 2k + 2s, adding "connector" vertices by cloning and switching
+([arXiv 2608.06531](https://arxiv.org/abs/2608.06531)).
 
-**Who.** Authors of the R(5,…) and R(6,…) records by block-circulant search and repair. Tatarevic's 2026 increment
-theorem ([arXiv 2608.06531](https://arxiv.org/abs/2608.06531)) adds "connector" vertices by cloning and switching.
+**What we might share:**
+- our near-misses: 24,927 mono K8 on K282 (Paley(281) plus one vertex, the app's best);
+- the K246 (K8-free) and the K247 with 14 mono K8, both recounted by four counters on two machines
+  (`../results/verification-pack/README.md`);
+- why the ladder stalls: dead basins and the capacity of the c204 core.
 
-**What we would ask:**
-- Do they have unpublished attempt data near 282, such as the best mono-K8 counts their near-misses reached?
-- Has the clone-and-switch connector been tried on a non-Paley (8,8)-good graph such as our K246?
+**What we might hope to learn:**
+- their unpublished near-miss data near 282, such as the best mono-K8 counts their searches reached;
+- whether the clone-and-switch connector has been, or could be, applied to a non-Paley (8,8)-good graph like the K246,
+  and how many vertices it could add.
 
-**What we hope to learn:** whether our near-misses (24,927 mono K8 at 282; the K246) are competitive with what
-others have seen, and whether connectors could extend the K246 by a few vertices.
+## Appendix A: the K8-free circulants on 217 and 218 vertices
 
-## 4. Lower priority
+**The convention.** Vertices are Z_n. Edge {i, j} is red exactly when min(|i − j|, n − |i − j|) is in the red set R,
+and blue otherwise.
 
-- **Przybocki, Mackey, Heule and Subercaseaux** ([arXiv 2604.21187](https://arxiv.org/abs/2604.21187), doubly
-  saturated Ramsey graphs). They are experts in SAT and cube-and-conquer, and could advise on splitting the hardest
-  282 families (plan v5 A3).
-- **Kejriwal** (arXiv 2612.04412, "Small Ramsey numbers in Lean", as reported; not yet confirmed on arXiv). It catalogues
-  failed cheap experiments; worth checking against our screens first.
+**n = 217 (= 7 · 31).** R has 54 of the 108 distances:
+
+> 1 2 3 4 6 7 8 9 12 13 16 17 18 24 25 26 27 31 32 34 35 36 39 42 48 50 51 52 54 55 56 61 62 63 64 67 68 71 72 73 75
+> 78 81 83 89 93 95 96 98 100 102 104 107 108
+
+- **The multipliers fixing R** (u·R = R up to sign) form a group of order 18:
+  {1, 6, 25, 26, 32, 36, 61, 67, 68, 149, 150, 156, 181, 185, 191, 192, 211, 216}.
+- **Found 5 times.** The multiplier screen found it in 5 families (`../results/recall-circulants/mult/`, pass 2). The
+  five are one colouring: four are multiplier images of the first, and one is its colour swap composed with the
+  multiplier 5.
+- **One colouring up to isomorphism and colour swap.** By Muzychuk's theorem, for squarefree n the multipliers are the
+  only isomorphisms between circulants.
+
+**n = 218 (= 2 · 109).** R has 55 of the 109 distances:
+
+> 1 2 3 5 6 7 8 9 10 14 15 18 21 24 25 27 29 30 31 32 35 40 42 43 44 45 49 50 52 54 56 58 61 62 63 68 70 71 72 73 75
+> 76 81 83 86 87 89 90 92 93 96 97 98 105 109
+
+- **The multipliers fixing R** form a group of order 54, index 2 in the units mod 218.
+
+**Verification.** Both colourings have 0 mono K8:
+- the cyclic-ladder checker recounted them in pass 2 (11-12);
+- clique_census recounted them on 12-07, which also confirmed that each seed file is circulant and matches its pass-2
+  record.
+
+The full seed files (`results/repair/ladder-seeds/c217_1.txt`, md5 a97c9d8b…; `c218_1.txt`, md5 aed0f424…) are kept
+privately. They follow from the red sets above.
+
+**Context.** Neither raises a bound: Paley(281) gives 282, and 220 colourings are known. Their interest is that
+Kuznetsov's published table lists no K8-free circulant at 207–219.
+
+## Appendix B: where the rest is documented
+
+- **Certified screens at 282+:** `../results/ledger/README.md`, with 195 certified closures from the per-family runs
+  (version 1). Each screen has its own README under `results/`. The lex-rerun batches come in ledger version 2.
+- **The isomorphism classes and the dedupe:** `../results/long282/iso/README.md` and `../results/dedupe-288/`.
+- **The K246, the K245s and the K247 14-state:** `../results/repair/README.md` (construction, ladder, lessons). The
+  verification pack (`../results/verification-pack/README.md`) gives md5s and four-counter recounts on both machines.
+  The colouring files are private and available on request.
+- **Paley(281):** one-vertex extensions and completion uniqueness, `2026-10-10-completion-uniqueness.md`.
+- **No regular two-graph on 141–143 points:** `2026-12-07-literature-update.md` §3.
+- **The plan and its log:** `2026-12-07-plan-v5.md`. The journal is `journal/` (timeline, insights, open questions).
 
 ## When to revisit
 
-- Kuznetsov: whenever the owner wants. It costs nothing to our runs, and the recall test is worth having before the note.
-- The rest: with the draft note, around 01-03 (plan v5 Gate 6).
+- **Kuznetsov:** whenever the owner chooses. It costs our runs nothing, and the completeness check is worth having before the
+  note is written.
+- **The others:** with the draft note, around 01-03 (plan v5 Gate 6).

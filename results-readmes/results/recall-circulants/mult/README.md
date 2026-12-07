@@ -91,3 +91,12 @@ so 217 and 218 are inside the known range; nothing here is a new bound.
 
 A ladder started from the order-202 colouring (`results/cyclic-ladder/run8-…`, `run9-…`, depth 2 and 3, six orders
 down) finds nothing: the queue empties after one parent.
+
+**The 217 and 218 zeros, rechecked 12-07.**
+- The 5 zeros at 217 are **one colouring** up to isomorphism and colour swap: four are multiplier images of the first,
+  and one is its colour swap composed with the multiplier 5. For squarefree n = 217 the multipliers are the only
+  circulant isomorphisms (Muzychuk).
+- The 218 zero is a second, separate colouring.
+- Both have 0 mono K8 on clique_census.
+- Their red distance sets are written out in `docs/2026-12-07-outreach-options.md`, Appendix A. Kuznetsov's table
+  lists no K8-free circulant at 207–219.
