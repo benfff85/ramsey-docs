@@ -40,3 +40,9 @@ lines prefixed `t8h`):**
 - **g282_s6_18_1_m94 (M1, t8h-list2): CLOSED, 0 zeros, certificate check running.** It closed in 13,748 s (282
   vertices, 94 parts, 629,253 lazy clauses, 2,162 symmetries, lex over 256), and the check started about 08:58Z. It is
   the first 282-vertex closure of the 8 h tier.
+- **list1 on the M4 (03:00–11:08Z): all four open at 28,800 s.** z286_h4_p83 (1,355,792 clauses), c285_1_3_m79
+  (3,518,665), z285_h4_p86 (1,284,184) and g285_s2_2_1_m86 (2,328,413).
+  - The M4 was saturated, so each got about 0.31–0.35 of a core: roughly 2.6 CPU-hours.
+  - The M1's two closures ran at about 0.9 of a core.
+- **The tier so far: 2 closed of the 6 runs finished.** That passes Gate 3's quarter, so the 24 h tier comes next for
+  the four open here.

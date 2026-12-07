@@ -382,3 +382,15 @@ NVMe `dcirc-bicay/`, with the same stop-on-zero rule. Started 12-06 13:07Z on th
 
 One S-bit recolours ~4N edges of the double, the landscape is rugged and the zeros are isolated. This matches report
 07 ("naive tabu found nothing, even below Paley size"). Exact SAT is the only test.
+
+**d141-plain (Z141 doubled, 282, plain, certificate, 24 h cap; 12-06 11:26Z – 12-07 11:26Z): open, 0 zeros**
+(1,315,914 lazy clauses, 15,730,839 checks).
+- With the 12 h lex run, Z141 is open after 36 h. It is the full cyclic doubled family at 282, and a candidate for
+  lex-aware cubes (plan v5 A3) rather than more depth.
+- **An incident.** The runner `lexab/run.sh` was edited at 11:37Z on 12-06 (an arm was added), 11 minutes after this
+  job started. When the solver ended, `sh` resumed reading the edited file at its old offset and stopped with a syntax
+  error (exit 2). So the end-time line and the summary never ran. The solver's own output (`d141-plain.out`) was
+  already complete, and that is the result above.
+- The other four 24 h runs use `run2.sh`, whose last edit (10:30:43 local) came before all of their starts, so they
+  are safe.
+- This is the rule "never edit a script a running job is executing", shown by example.
