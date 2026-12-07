@@ -85,6 +85,17 @@ all with |H| = 4 except z297_h6_p82. Above that band are only the full families,
   vertices; also z284_h4_p107 and z286_h4_p83.
 - `pass5/run.sh 2` runs `pass5/job.sh`, the lex4 job with a 7,200 s cap and certificates on the NVMe `mult5/`,
   fewest parts first.
+- **Result (12-06 15:07Z – 12-07 13:07Z, `pass5/run.log`): 1 of 22 closed, 21 open at 7,200 s, 0 zeros.**
+  - z297_h6_p82 closed in 15 s and is CERTIFIED (27,516 clauses in all, lrat-check, lex). It was already in the
+    161 of 187.
+  - The 21 open ones held 620k–1.27M clauses each at 2 h.
+  - **Their 282–286 members are in the depth tiers (plan v5 A2):**
+    - z286_h4_p83, z285_h4_p86 and z282_h4_p95 were open at 8 h and are in the 24 h tier
+      (`../../long282/t24h/list1.txt`);
+    - z285_h4_p95 and z284_h4_p107 run in the 8 h tier from 13:10Z (`../../long282/t8h/list5.txt`).
+  - The 16 at 287–300 wait for spare cores (Track B, weeks 3–4).
+  - **The tally is unchanged: 161 of 187 CERTIFIED, 26 open** (21 from pass 5, plus z289_h4_0, z293_h4_0,
+    z285_h4_0, z288_h4_0 and z298_h4_0 from pass 4).
 
 `check-zeros.py` wants files named `FAMILY.FINDER.jsonl`; copy the results to `NAME.up.jsonl` in a scratch
 directory first.

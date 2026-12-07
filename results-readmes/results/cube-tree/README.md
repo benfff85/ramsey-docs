@@ -1,0 +1,161 @@
+# Adaptive lex-aware cube trees (plan v5 A3, 2026-12-07)
+
+**What.** `scripts/cube_tree.py` splits one family into cubes (cases with some parts fixed) and runs each case with
+the lex-leader clauses.
+- **Adaptive.** A case that reaches its cap is split again on more parts, so the hard cases get deeper splits.
+- **Static.** A large cap gives a plain fixed split: every case runs to its end.
+- **The check.** It certifies every leaf's LRAT proof with check_perm_cert_cube.py, which rebuilds the lex clauses.
+  It then checks, from the checker's own UNITS lines, that the leaves partition the colourings of their parts.
+
+The tooling it builds on is `../cubes-lex/README.md`: binary 20261207C/D (`PERM_UP_LEX_CUBE=1`) and the cube checker.
+
+## Use
+
+```
+python3 scripts/cube_tree.py run FAMILY OUTDIR --bin perm-sat-up/bin/perm_sat_up-20261207D --k 8 --cap SECS \
+    --lanes J --k0 K0 [--split 1] [--order clauses|size] [--prior CERT] [--preload] [--certroot NVME_DIR]
+python3 scripts/cube_tree.py check FAMILY OUTDIR --k 8 [--certroot NVME_DIR]
+```
+
+- **Output:** `OUTDIR/nodes.json` (the tree, resumable), `run.log`, `hint/`, `out/` (each case's JSON and `time -l`).
+  Certificates go to `--certroot`; use the NVMe for anything at 282.
+- **Exit codes:**
+  - 0: CERTIFIED BY TREE;
+  - 1: the check failed;
+  - 2: a case is OPEN at the depth or node limit;
+  - 3: a ZERO (`OUTDIR/ZERO-<id>.txt`; decode and recount it at once, plan §11);
+  - 4: an error;
+  - 5: stopped by a signal (rerun to resume).
+- **Split parts:** never part 0, which the solver fixes red.
+  - `--order clauses` (the default) takes the parts that occur in the most K-clauses of the timed-out case's own
+    certificate; the first split uses `--prior CERT` (an earlier run's certificate) if given.
+  - `--order size` takes the largest parts.
+
+## Soundness
+
+- The solver fixes part 0 red, and the lex clauses come first in part order, so every zero's orbit (with colour swap)
+  has a member that is lex-least with part 0 red.
+- That member satisfies every lex clause and lies in exactly one leaf.
+- So all leaves UNSAT means no zero.
+- **What the check enforces:**
+  - every leaf's certificate is CERTIFIED WITHIN UNITS (LRAT, with the lex clauses rebuilt);
+  - the checker's units equal the tree's;
+  - `covers()` holds: the leaves partition the colourings of the parts they fix.
+- `covers()` first requires the leaves' measures 2^−depth to sum to 1. It then splits the set on the part that most
+  leaves fix (a leaf without that part goes into both halves), and requires each half to end in exactly one empty
+  cube.
+
+## Tests (`scripts/test_cube_tree.py`; add `--slow` for the solver runs)
+
+**The suite:** 13 tests (11 fast, 2 slow), all pass (about 13 s with `--slow`).
+- **covers():**
+  - full trees and flat splits cover; a missing leaf, overlapping leaves with full measure, a duplicated leaf and the
+    empty set do not;
+  - **a brute-force oracle:** 4,000 random cube sets over 4 parts, half of them random splitting trees, are each
+    compared with "every colouring lies in exactly one cube". Both answers occur more than 300 times.
+- **Part choice:** part 0 and fixed parts are never chosen; the most frequent part comes first; clause counts are read
+  from R/B lines.
+- **Slow, a family with no zero:** `tfam/t102_h101` at k = 6 with a 0.3 s cap. Cases time out and are re-split, and
+  the tree ends CERTIFIED BY TREE. One leaf certificate cut to 3 clause lines then makes `check` fail.
+- **Slow, a family with a zero:** `tfam/t17_h16` (Paley(17), k = 4) and `tfam/t41_h40` (k = 5). The tree stops with
+  exit 3, and its zero equals the whole lex run's only zero.
+
+**Mutations, each caught** (in a sandbox copy):
+- no measure check, and an empty cube always covers: 2 failures;
+- either half suffices: 2 failures;
+- the checker's verdict ignored: the corrupted certificate's test fails;
+- part 0 may be split: 2 failures.
+
+The unmutated copy at first also failed 2 tests. That was a stale `.pyc`: mutant d has the same size as the original
+and was written in the same second, so Python reused its bytecode. Clearing `__pycache__` made it pass. When
+mutation-testing Python, run with `-B` or clear the cache between mutants.
+
+**Test families** (`tfam/`, made in this directory): circulants on Z_n with multiplier group {±1} (one part per
+distance), and every unit mod n as a lex symmetry. `time_fams.sh K FAM...` times whole lex runs.
+
+| family | k | parts | whole run (wall, at M4 load) | CPU | result |
+|---|---|---|---|---|---|
+| t17_h16 | 4 | 8 | 0.0 s | | 1 zero (Paley(17)) |
+| t41_h40 | 5 | 20 | 0.01 s | | 1 zero |
+| t102_h101 | 6 | 51 | 2.7 s | 1.3 s | no zero |
+| t103_h102 | 6 | 51 | 80.7, 81.6 s | 37.5, 37.4 s | no zero |
+| t104_h103 | 6 | 52 | 7.5 s | 3.6 s | no zero |
+| t105_h104 | 6 | 52 | 40.2, 42.2 s | 18.9, 19.1 s | no zero |
+| t106_h105 | 6 | 53 | 12.1 s | 5.7 s | no zero |
+
+## Small calibration (k = 6, 2 lanes, every tree CERTIFIED BY TREE)
+
+The total CPU counts every case, timed-out ones included. The whole run's CPU is 37.4 s for t103 and 19.1 s for t105.
+
+| family | split | total CPU | × whole | leaves' CPU |
+|---|---|---|---|---|
+| t103 | adaptive, cap 5 s, clauses order | 57.1 | 1.53 | 19.2 |
+| t103 | adaptive, cap 5 s, size order | 58.4 | 1.56 | 19.2 |
+| t103 | adaptive, cap 2 s | 47.0 | 1.26 | 17.9 |
+| t103 | adaptive, cap 1 s | 45.6 | 1.22 | 18.5 |
+| t103 | **fixed, 4 parts (16 cases)** | 34.6 | 0.93 | 34.6 |
+| t103 | **fixed, 6 parts (64 cases)** | **24.2** | **0.65** | 24.2 |
+| t103 | **fixed, 8 parts (256 cases)** | 27.4 | 0.73 | 27.4 |
+| t105 | adaptive, cap 5 s | 28.9 | 1.51 | 10.4 |
+| t105 | adaptive, cap 2.5 s | 24.1 | 1.26 | 8.9 |
+| t105 | adaptive, cap 1 s | 22.1 | 1.16 | 8.2 |
+| t105 | **fixed, 4 parts** | 13.8 | 0.72 | 13.8 |
+| t105 | **fixed, 6 parts** | **10.7** | **0.56** | 10.7 |
+| t105 | **fixed, 8 parts** | 12.3 | 0.64 | 12.3 |
+
+**What it says:**
+- **Splitting cuts the solving work.** The leaves of a deep split cost about half a whole run.
+- **Adaptive splitting loses that saving.** Every case that runs to its cap is thrown away, and there are as many of
+  them as leaves. That waste is 1.2–1.5× the whole run's cost.
+- **A fixed split at depth 6 wins:** 0.56–0.65× of the whole run's CPU, and every case can run in parallel.
+- **Depth 8 is a little worse:** each case has a fixed cost, from starting the process and building the lex group.
+- **Unlike `../cubes-lex/`'s 2-part split of c284_4_3_m71,** where one case carried all the difficulty, the difficulty
+  here spreads over both children of a split.
+
+**Still open:** whether this holds at 282 vertices. That is the calibration below.
+
+## The 282 calibration (`cal.sh`, from 12-07 13:27Z)
+
+c282_1_135_m71 (71 parts) closed whole in 1,709 s in the long282 first pass and was CERTIFIED. Three arms run at the
+same time, each wrapped in `/usr/bin/time -l`, so its CPU includes its certificate checks:
+- **A:** one whole run, then `check_perm_cert.py`;
+- **B:** a fixed split on 6 parts by size (64 cases), cap 3,600 s;
+- **C:** the same, with the parts chosen from the first pass's certificate (`--prior`).
+
+**Result (12-07 13:27–14:45Z): cubes cost 0.37–0.38× the CPU of the whole run, certification included. Every arm
+was CERTIFIED.**
+
+| arm | solving CPU | solving + certifying CPU | wall | lanes | verdict |
+|---|---|---|---|---|---|
+| A, whole | 886 s | 2,073 s (check 1,187 s) | 4,687 s | 1 | CERTIFIED (187,028 clauses, lex over 23) |
+| B, 6 parts by size | 382 s (**0.43×**) | 779 s (**0.38×**) | 996 s | 2 | FAMILY CERTIFIED BY TREE, 64 leaves |
+| C, 6 parts by prior clauses | 393 s (**0.44×**) | 769 s (**0.37×**) | 984 s | 2 | FAMILY CERTIFIED BY TREE, 64 leaves |
+
+- **The whole run reproduced the first pass exactly:** 182,450 clauses, complete, 0 zeros.
+- **The largest case** took 37 CPU-s in B and 24 in C. Choosing the parts from the prior clauses balances the cases
+  better, at the same total.
+- **The checks are cheaper too:** 64 small LRAT proofs cost about a third of one large proof.
+- **Noise.** The three arms ran at the same time on the same machine, so they shared its load. The solver is
+  deterministic, and machine noise between identical runs is about 1%. A 2.3× effect is far outside it.
+- **Caveat:** this is one family. The small calibration (t103, t105) agrees, at 0.56–0.65×, so splitting helped in
+  all three families tried.
+
+**Decision (12-07 18:15Z).** New depth work at 282 goes to cube trees, not to longer whole runs. The running 24 h runs
+continue to their caps. The first trees (`a3/`) are the doubled families d141 (plain) and semi47x3 (lex). Each:
+- splits first on 8 parts (256 cases), chosen by clause frequency in its longest certificate;
+- re-splits a case past 3,600 s on 2 more parts.
+
+## Ties and plain mode (12-07)
+
+- **`--ties FILE`** is for the doubled families. Each case runs with `PERM_UP_TIES`, and `check` passes the file to
+  `check_perm_cert_cube.py`, which now takes ties as an optional sixth argument (backup `.bak-20261207-preties`). The
+  checker adds the tie clauses, requires every lex symmetry to keep the ties, and reports "within ties".
+- **Split parts skip whole tie classes.** A part whose tie class is already fixed (by a split, or as part 0's class)
+  would give one empty child and one copy of its parent. The first ties test found this: it ran to the depth limit.
+- **`--plain`** gives cubes without lex, for the families that run faster plain. It is kept in `nodes.json`.
+- **Tests:** 17 pass (`--slow`). They include ds13x3 (Z13 on 3 orbits, doubled, k = 6), which must close within
+  ties and must fail its check once the ties are removed, and ds15x2, whose tree zero must be a whole-run zero.
+- **Mutations, each caught:**
+  - tie classes ignored (after the test was strengthened to ask for every part);
+  - part 0's class not blocked (likewise);
+  - the checker's tie clauses dropped, which turns the leaf check SATISFIABLE.

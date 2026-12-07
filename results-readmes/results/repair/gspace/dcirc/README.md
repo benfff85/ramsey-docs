@@ -30,7 +30,7 @@ G = Paley(q) + ∞.
 | d109i (Z109 + ∞) | 220 | 8 | **timeout at 7,200 s** (402,916 clauses, 0 complete assignments). It never found Mathon's known zero (S = QR(109)) |
 | d141 (Z141) | 282 | 8 | **timeout at 7,200 s** (699,521 clauses): open |
 | **d140i (Z140 + ∞)** | **282** | 8 | **complete-within-ties, 0 zeros: 4,182 s, 197,589 clauses, 0 complete assignments examined (2026-11-30 03:12Z)** |
-| d141i (Z141 + ∞) | 284 | 8 | **timeout at 12 h** (lex, 92 symmetries, 12-06 11:37–23:37Z: 806,196 clauses, 46.0M checks, 0 zeros): open. The plain hedge (`lexab/run2.sh d141i-plain`, 24 h cap) continues |
+| d141i (Z141 + ∞) | 284 | 8 | **timeout at 12 h** (lex, 92 symmetries, 12-06 11:37–23:37Z: 806,196 clauses, 46.0M checks, 0 zeros): open. The plain hedge (`lexab/run2.sh d141i-plain`, 24 h, 12-06 15:30Z – 12-07 15:30Z) **also timed out**: 1,203,903 clauses, 18.9M checks, 0 zeros. Open after 36 h |
 
 Any zero is decoded by `dcirc.py decode` and goes through `../sym/promote.sh` (four counters) before it is believed.
 
@@ -267,9 +267,9 @@ acts by x → x + 1 on every orbit at once.
 | semi35x4i (Z35, 4 orbits, + ∞) | 141 | 282 | 282 | **open at the 4 h cap** (15:24–19:24Z, lex: 825,507 clauses, 0 zeros) |
 | semi28x5i (Z28, 5 orbits, + ∞) | 141 | 282 | 355 | **open at the 4 h cap** (12-06 23:35Z–12-07 03:35Z, lex: 635,139 clauses, 0 zeros) |
 | **semi71x2i** (Z71, 2 orbits, + ∞) | 143 | **286** | 143 | **complete within ties, 0 zeros, 339 s** (68,314 lazy clauses, lex over 256); **CERTIFIED** 12-06 23:35Z (347,791 clauses, lrat-check) |
-| semi142 (Z142, regular) | 142 | 284 | 71 | queued (lex); plain run from 12-06 15:3xZ, 24 h cap (`lexab/run2.sh semi142-plain`) |
-| semi143 (Z143, regular) | 143 | 286 | 71 | queued (lex); plain run from 12-06 18:13Z, 24 h cap (`lexab/run2.sh semi143-plain`) |
-| semi142i (Z142 + ∞) | 143 | 286 | 72 | queued |
+| semi142 (Z142, regular) | 142 | 284 | 71 | **open**: lex at 4 h (queue, 491,445 clauses) and plain at 24 h (`lexab/run2.sh semi142-plain`, to 12-07 15:30Z: 813,594 clauses, 18.0M checks), 0 zeros |
+| semi143 (Z143, regular) | 143 | 286 | 71 | **open**: lex at 4 h (queue, 474,230 clauses) and plain at 24 h (to 12-07 18:13Z: 1,347,602 clauses, 15.1M checks), 0 zeros |
+| semi142i (Z142 + ∞) | 143 | 286 | 72 | **open** at the 4 h lex cap (queue: 238,969 clauses, 0 zeros); plain 24 h run to 12-07 19:23Z |
 
 **What a closure means.** A two-graph on P points has an automorphism with R regular orbits of length N and f fixed
 points exactly when it lies in the family (N, R, f). That needs N odd or f ≥ 1, the untwisted case. For regular Z_N
@@ -361,6 +361,14 @@ NVMe `dcirc-bicay/`, with the same stop-on-zero rule. Started 12-06 13:07Z on th
     - They start after g282_s6_18_1_m94's certificate check frees the core.
     - Results go to the M1's `long282/run.log`, prefixed `bicay`. A zero stops the chain; the M4 decodes it with
       `dbicay.py` and recounts with four counters.
+  - **Result (12-07 11:37–17:37Z): all three open at 2 h, 0 zeros.** They started early, at 11:37Z, when two ladder
+    slots were switched off.
+    - bi-Q28x5i: 1,036,412 clauses;
+    - bi-C14xC2x5i: 526,362;
+    - bi-D28x5i: 1,003,592.
+
+    With semi28x5i they are now the 282 five-orbit family set, all open. They wait for cube trees after the
+    shallower doubled families (`../../../cube-tree/a3/`).
 
 ## Local search in S-space is useless here (`dcls.py`, 2026-11-30)
 
@@ -394,3 +402,12 @@ One S-bit recolours ~4N edges of the double, the landscape is rugged and the zer
 - The other four 24 h runs use `run2.sh`, whose last edit (10:30:43 local) came before all of their starts, so they
   are safe.
 - This is the rule "never edit a script a running job is executing", shown by example.
+
+**12-07: the semi queue and the plain 24 h runs ended (`semi/queue.log`, `lexab/`).**
+- **Open at the 4 h lex cap, 0 zeros:** semi35x4i, semi47x3i, semi28x5i, semi142, semi143, semi142i.
+- **Closed and CERTIFIED earlier:** semi71x2 and semi71x2i.
+- **Open at 24 h plain, 0 zeros:** d141i (with its 12 h lex run, open after 36 h), semi142, semi143.
+- **Next, plan v5 A3** (`../../../cube-tree/README.md`). Cubes cut total CPU 2.7× at 282 on c282_1_135_m71, and
+  every case can run in parallel. So the 282 doubled families go to cube trees, not more depth:
+  - d141 (plain) and semi47x3 (lex) started at 18:2xZ (`../../../cube-tree/a3/`);
+  - semi35x4i and semi28x5i follow.
