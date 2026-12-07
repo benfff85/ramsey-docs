@@ -46,3 +46,11 @@ lines prefixed `t8h`):**
   - The M1's two closures ran at about 0.9 of a core.
 - **The tier so far: 2 closed of the 6 runs finished.** That passes Gate 3's quarter, so the 24 h tier comes next for
   the four open here.
+
+**List 5 (z285_h4_p95, z284_h4_p107; 12-07 13:10–21:10Z): both open at 8 h, 0 zeros.**
+- z285_h4_p95: 1,703,926 clauses; z284_h4_p107: 1,246,640.
+
+**The 8 h tier's final record: 2 of 15 closed, 13%**, against Gate 3's bar of a quarter.
+- Closed and CERTIFIED: g285_s4_16_1_m59 and g282_s6_18_1_m94.
+- The whole-run depth ladder ends here. Families open at 8 h go to lex cube trees once they are screened
+  (`../../cube-tree/README.md`). The |H| = 4 circulants look expensive: z282_h4_p95 priced at about 446 CPU-h.

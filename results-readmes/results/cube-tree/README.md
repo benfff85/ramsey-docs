@@ -253,3 +253,50 @@ Plain d141 has no such pruning: every depth-14 cube does real work (10 so far: 3
   - The screen was stopped after 31 cases. A uniform random sample's first cases are themselves a uniform random
     sample.
   - Its 17 unfinished cases rerun with a 30 min cap to price the hard ones.
+
+**z282_h4_p95, lex, depth 14: about 446 CPU-h** (phase 2 ended 21:03Z).
+- All 31 cases of the prefix closed. The 17 hard ones took 25–517 CPU-s (50k–145k clauses).
+- Mean 98.1 CPU-s per case, so the whole split is about 1.6M CPU-s ≈ **446 ± 114 CPU-h**.
+- Lex prunes nothing here: Z282's multipliers modulo the Klein four-group give only about 23 symmetries.
+- It is affordable (about 1.2 days of both machines' spare capacity) but 40× d141. It waits until the other open 282
+  families are priced (each screen costs under 1 CPU-h).
+
+**Where lex puts d141's work (from the 600-case sample, by the colours of the first 4 split parts, 1 = red):**
+
+| prefix | mean CPU-s | share of all CPU |
+|---|---|---|
+| 1111 | 13.9 | 29% |
+| 1110 | 15.2 | 38% |
+| 1101 | 7.6 | 16% |
+| 1100 | 5.1 | 14% |
+| any 10xx | 0.00 | 0% |
+| any 0xxx | ≤ 0.3 | 1.6% in all |
+
+The lex-leader clauses push the leading parts to red. A cube that fixes them otherwise contradicts the lex order and
+dies at once.
+- **This explains the tree's early rate.** It walks cases in product order, starting at 1111, so its first 1,128
+  cases averaged 10.5 CPU-s against the sample's 2.5.
+- **By prefix, the sample predicts 12 CPU-h,** consistent with the 11.5 estimated before. About 28% was done at
+  21:04Z.
+- **A design note for later trees:** a split that runs the 1x/0x halves separately, or tests the leading parts for
+  pruning first, would find the small live region at once. Here that is unnecessary, because a pruned case costs
+  only its process start-up (about 0.5 CPU-s).
+
+**M1 screens of the two 94-part 282 classes** (40 cases, 60 s, then 30 min for the open ones; M1 CPU-s):
+
+| family | pruned | open at 60 s | open cases at 30 min | whole split |
+|---|---|---|---|---|
+| c282_1_5_m94 | 0 | 5 | 79–218 CPU-s | about **95 CPU-h** |
+| g282_s2_6_1_m94 | 23 | 3 | 129, 132 and 1,551 CPU-s | about **211 CPU-h**, very uncertain: the 1,551 s case is 84% of the sample |
+
+- **c282_1_5_m94's full tree runs on the M1 from 21:53Z** (2 lanes, `cubes/treef.sh`; its prior is the stopped 24 h
+  certificate).
+- **Costs so far, at depth 14 with lex:**
+  - cay140-5: 1.6 CPU-h;
+  - d141: 11.5;
+  - c282_1_5_m94: about 95;
+  - g282_s2_6_1_m94: about 211;
+  - z282_h4_p95: about 446;
+  - semi47x3: probably about 570.
+- **The medium 282 families together come to about 750 CPU-h,** roughly two days of both machines' spare cores.
+  That is within reach well before Gate 5 (12-27).

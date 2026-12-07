@@ -267,7 +267,7 @@ acts by x → x + 1 on every orbit at once.
 | semi35x4i (Z35, 4 orbits, + ∞) | 141 | 282 | 282 | **open at the 4 h cap** (15:24–19:24Z, lex: 825,507 clauses, 0 zeros) |
 | semi28x5i (Z28, 5 orbits, + ∞) | 141 | 282 | 355 | **open at the 4 h cap** (12-06 23:35Z–12-07 03:35Z, lex: 635,139 clauses, 0 zeros) |
 | **semi71x2i** (Z71, 2 orbits, + ∞) | 143 | **286** | 143 | **complete within ties, 0 zeros, 339 s** (68,314 lazy clauses, lex over 256); **CERTIFIED** 12-06 23:35Z (347,791 clauses, lrat-check) |
-| semi142 (Z142, regular) | 142 | 284 | 71 | **open**: lex at 4 h (queue, 491,445 clauses) and plain at 24 h (`lexab/run2.sh semi142-plain`, to 12-07 15:30Z: 813,594 clauses, 18.0M checks), 0 zeros |
+| semi142 (Z142, regular) | 142 | 284 | 71 | **CERTIFIED BY CUBE TREE 12-07 22:34Z** (`../../../cube-tree/a3/tree14-semi142`): 16,384 lex cubes on 14 parts, every leaf LRAT-certified within units and ties, the leaves partitioning the colourings; 1,276 CPU-s of solving. Before that it was open after 4 h lex (491,445 clauses) and 24 h plain (813,594) |
 | semi143 (Z143, regular) | 143 | 286 | 71 | **open**: lex at 4 h (queue, 474,230 clauses) and plain at 24 h (to 12-07 18:13Z: 1,347,602 clauses, 15.1M checks), 0 zeros |
 | semi142i (Z142 + ∞) | 143 | 286 | 72 | **open** at the 4 h lex cap (queue: 238,969 clauses, 0 zeros); plain 24 h run to 12-07 19:23Z |
 
@@ -411,3 +411,12 @@ One S-bit recolours ~4N edges of the double, the landscape is rugged and the zer
   every case can run in parallel. So the 282 doubled families go to cube trees, not more depth:
   - d141 (plain) and semi47x3 (lex) started at 18:2xZ (`../../../cube-tree/a3/`);
   - semi35x4i and semi28x5i follow.
+
+**12-07 22:34Z: semi142 CERTIFIED BY CUBE TREE**, the first family closed by plan v5 A3.
+- Z142 regular, doubled, 284 vertices. It had been open after 4 h lex and 24 h plain.
+- The tree split on 14 parts (16,384 cases), with lex 256 and ties in every case. Solving took 1,276 CPU-s
+  (0.35 CPU-h); the largest case took 1.1 s.
+- Every leaf was certified (`check_perm_cert_cube.py --batch`: LRAT, with the lex and tie clauses rebuilt), and the
+  leaves' units partition the colourings.
+- **With `../../../x2-twisted/`** (no twisted classes when the Sylow 2-subgroup is cyclic), this says: **no two-graph
+  on 142 points with a regular cyclic automorphism has a K8-free double on 284 vertices.**
