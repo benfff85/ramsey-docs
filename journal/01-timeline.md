@@ -211,3 +211,5 @@ are summaries.
     README. `data/` gains the 217 and 218 circulants and the K247 14-state.
   - **Kejriwal's paper (arXiv 2612.04412) read in full:** it confirms our field and circulant results independently, and
     its Paley(281) extension attempt (34,600 conflicts) is the heuristic version of our exact non-extension result.
+  - **Kejriwal's 346 undecided graphs at 282+ (05:26Z):** each holds an explicit monochromatic K8, checked with our own
+    code. None can give R(8,8) ≥ 283 (`results/kejriwal-undecided/`).

@@ -85,10 +85,13 @@ paper is a new bound on any Ramsey number", and that its Lean work and drafting 
   - the probabilistic edge-counting constraints;
   - the corollary R(7,16) ≥ 633.
 
-**A possible follow-up (cheap, not done).** His public repository lists the 324 undecided graphs. Any of order ≥ 282
-whose clique or independence number might be ≤ 7 would be an (8,8) candidate, checkable in seconds with our counters.
-With at most 10 orbits such graphs are coarse, so a hit is very unlikely. Our multiplier screen covers the 6–10-part
-circulants at 282–300 (pass 4: all closed); families of 1–5 parts were below its minimum, and his sweep covers them.
+**The follow-up, done 12-07 (`results/kejriwal-undecided/README.md`): none of his undecided graphs is (8,8)-good.**
+- His two runs list 347 distinct undecided graphs, 346 of them of order ≥ 282.
+- We rebuilt each from its tag with our own code, which matches his exact clique numbers on 12 of 12 sampled tags.
+- In every one of the 346 we found an explicit monochromatic K8, verified pair by pair (55 CPU-seconds).
+- So his sweep contains no (8,8)-good graph on 282+ vertices, with no exception left.
+- Our multiplier screen covers the 6–10-part circulants at 282–300 (pass 4: all closed); his sweep covers the 1–5-part
+  ones and orders up to 1024.
 
 ## 3. No nontrivial regular two-graph exists on 141, 142 or 143 points [checked]
 
@@ -184,7 +187,6 @@ R(4,8) ≤ C(10,3) = 120 suffices. The multiplicity count above shows that this 
 
 - Epoch's R(6,6) open problem;
 - the AlphaEvolve repository;
-- Kejriwal's repository (the 324 undecided graphs);
 - Leaps in Bounds.
 
 ## 7. What changed in these docs
