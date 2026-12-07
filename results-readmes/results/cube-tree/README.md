@@ -159,3 +159,97 @@ continue to their caps. The first trees (`a3/`) are the doubled families d141 (p
   - tie classes ignored (after the test was strengthened to ask for every part);
   - part 0's class not blocked (likewise);
   - the checker's tie clauses dropped, which turns the leaf check SATISFIABLE.
+
+## A3, first hour (12-07 18:15–19:33Z): every non-trivial depth-8 case hit its 1 h cap
+
+The trees came from `a3/run.sh`: an 8-part first split chosen by prior clause frequency, a 1 h cap and a 2-part
+re-split.
+
+| family | closed | split at 1 h | each split case |
+|---|---|---|---|
+| d141 (plain) | 4 (all 0 s: a red K8 among the short distances) | 4 | about 1,240 CPU-s and 271k clauses at the cap |
+| semi47x3 (lex) | 0 | 3 | 1,239 CPU-s, 317k clauses |
+| semi35x4i (lex, M1) | 28 (about 0.9 s each) | 3 | |
+
+So these families are far harder than the calibration family. The trees were stopped at 19:33Z (exit 5, resumable
+with the same `run.sh` line) so that each family's whole cost could be estimated before committing cores.
+
+## Estimating a family's cost by sampling (`--sample`, `--reopen`; `a3/sample.sh`, M1 `cubes/sample-cube.sh`)
+
+**The method.**
+- Run S uniformly random cubes of the top D split parts, with no re-splitting.
+- The whole D-part split costs about 2^D times the mean case CPU (an unbiased estimate).
+- Cases at their cap count at their CPU so far, which makes the estimate a lower bound.
+
+**Checked on t103 (depth 6).** Two 16-case samples estimated 25.6 and 32 CPU-s against the true 24.2. The expected
+spread is about ±14: the case costs are heavy-tailed (median 0, maximum 3–5 s).
+
+**Lex changes the picture.** Under lex, most random cubes are refuted before any K-clause, because the fixed parts
+contradict the lex-leader order. At depth 14:
+- semi35x4i: 24 of 24 sampled cubes closed in about 0.8 s with 0 clauses;
+- semi47x3: 16 of 18 closed in about 0.5 s with 0–25 clauses, and 2 were real.
+
+A small uniform sample then badly underestimates the cost, because the rare real cubes carry all of it. So lex
+families get a **two-phase** estimate:
+1. Screen hundreds of random cubes with a short cap. That measures the real fraction, and the pruned ones cost only
+   process start-up.
+2. `--reopen` the open ones with a long cap.
+
+The estimate line reports how many cubes were "pruned before any K-clause".
+
+Plain d141 has no such pruning: every depth-14 cube does real work (10 so far: 3–65 CPU-s, 23k–72k clauses).
+
+**An editing slip (12-07 19:4xZ), caught in time.**
+- I edited `a3/sample.sh` in place (same inode) while two runs of it were blocked inside it, on their `python3` line.
+  When that line ended, sh would have resumed reading at a byte offset that pointed into shifted text. The
+  misread tail could have run as a command with `> $O.log`, truncating a sample log.
+- The original bytes were restored in place within about two minutes, before either run resumed (both were still in
+  Python), and the lex variant went into a copy, `a3/sample2.sh`.
+- **Rule, now structural:** new runner scripts wrap their body in `{ ... }`. The shell parses the whole group before
+  running any of it, so later edits cannot reach a running instance. Note also that `sed -i ''` writes a new inode
+  (safe for running readers), but Python's `open(p, 'w')` rewrites the same inode (unsafe).
+
+**d141, plain, depth 14: about 236 CPU-h** (`a3/sample-d141-d14-s1`, 12-07 19:33–19:49Z; 24 cases, 30 min cap).
+- All 24 closed: mean 51.8 CPU-s, median 33.2, maximum 288.5, with 23k–134k clauses. One case was a red K8 at once.
+- Whole split: 16,384 × 51.8 ≈ 849,000 CPU-s ≈ **236 CPU-h**. The standard error is about ±27% from the sample alone,
+  and a heavier tail than seen would raise it.
+- That is feasible (about 2.5 days on every free core of both machines) but heavy. A lex tree is the alternative if
+  its screen shows enough pruning.
+
+**Two-phase screens at depth 14 (60 s cap; open cases then get 30 min).**
+
+| family | mode | screened | pruned before any K-clause | open at 60 s | lower bound so far |
+|---|---|---|---|---|---|
+| d141 | lex | 600 | 402 (67%) | 16 (2.7%) | 9.2 CPU-h |
+| semi35x4i (M1) | lex | 600 | 506 (84%) | 18 (3.0%) | 11.7 CPU-h |
+| semi47x3 | lex | 18 (30 min cap) | most | 2 of 18, at about 760 CPU-s each | 386 CPU-h |
+
+- **In cubes, lex is the lever.** It slows whole runs of doubled cyclic families (d140i, about 3×, which is why A2 ran
+  them plain), yet in cubes it refutes about 97% of the cases almost at once. A family's whole-run setting does not
+  carry over to its cubes.
+- **For d141 that is the difference between about 236 CPU-h plain and, if its open lex cases are modest, a few tens
+  of CPU-h.**
+- **semi47x3 has 210 free bits, so a depth-14 case still leaves 196 free,** and its hard cases are each above
+  760 CPU-s. It looks far beyond d141. Its 600-case screen (seed 2) runs to firm up the lower bound.
+
+**12-07 20:07–20:19Z: the full d141 lex tree started, crashed when stopped, and resumed on 11 lanes.**
+- **What happened.** Stopping its driver (to add lanes and pick up the batched check) raised PermissionError in the
+  SIGTERM handler. macOS `killpg` returns EPERM for a group whose leader has exited unreaped. The handler caught only
+  ProcessLookupError, so it aborted: two cases ran on, orphaned, and `nodes.json` was not saved on exit.
+- **The fix.** The orphans were killed by their certificate path. `stop_processes()` now carries on past any OSError
+  and waits for every case. A unit test fakes EPERM and ESRCH, and the old handler fails it.
+- **Nothing was lost.** `nodes.json` had been saved within 30 s, and the cases it shows as running simply run again.
+- **Resumed at 20:19Z** with 16,178 cases pending (`a3/run2.sh d141lex 11`).
+
+**Other screens (12-07 20:15Z).**
+- **semi47x3:** 181 cases screened, 151 closed (89 pruned before any K-clause) and 30 open at 60 s, so 16.6% are
+  hard.
+  - The strict lower bound is about 15 CPU-h, counting each open case at its 60 s.
+  - If its hard cases are like the two measured at depth 14 (both above 760 CPU-s), the whole split is about
+    570 CPU-h.
+  - **Deferred:** out of reach at this depth with the cores available.
+- **z282_h4_p95:** about 45% of cases open at 60 s, and none pruned. Lex prunes far less here than in the doubled
+  families.
+  - The screen was stopped after 31 cases. A uniform random sample's first cases are themselves a uniform random
+    sample.
+  - Its 17 unfinished cases rerun with a 30 min cap to price the hard ones.

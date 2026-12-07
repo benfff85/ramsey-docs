@@ -15,3 +15,10 @@
 `run-sat.sh`: a closure is certified, and timeout certificates are reaped. The chunks go to the NVMe
 (`ramsey-scratch.noindex/w3lex282t300/`). It gets lanes as the g288big lanes stop for the isomorphism rebatch. A
 watcher reports any zero, failure or REJECTED certificate.
+
+**Result (ended 12-07 about 20:10Z): 37 of 590 closed and CERTIFIED, 553 open at 300 s, 0 zeros.**
+- The 6 batches closed 2, 2, 3, 18, 9 and 3.
+- Each batch's `.check` file holds a CERTIFIED line for every closure.
+- The 553 open families (102–200 parts) are the bulk of what is open at exactly 282. They are candidates for lex cube
+  screens (`../../cube-tree/README.md`), after the natural 282 families: d141, z282_h4_p95, the M1's two 94-part
+  classes, and the doubled semi families.

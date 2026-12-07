@@ -202,3 +202,20 @@ check missed them). Every new queue must be deduplicated by isomorphism first: `
 3.2×, so Track S must average over relabelled copies. Also measured: the M4 runs ~0.45 core per job (35 jobs / 16
 cores) and nice levels barely matter on macOS, so priorities are set by lane counts (lex lane cap cut 9 → 5 on 12-07).
 The 8 h tier (A2) runs in results/long282/t8h/ (z282_h4_p95 first). The M1 fleet was stopped 12-07 for memory.
+
+**12-07 evening: cubes beat depth, so A3 started early (read before any depth run).** On c282_1_135_m71, a fixed
+6-part split (`single-flip-check/scripts/cube_tree.py`) cost 0.37× the CPU of one whole run, certification included,
+and all arms were CERTIFIED (`results/cube-tree/README.md`). Small circulants agree (0.56–0.65×).
+- **What works:** fixed splits of 6–8 parts, chosen by clause frequency in an earlier certificate (`--prior`).
+- **What does not:** adaptive re-splitting from a short cap (1.2–1.5×, every capped case is wasted) and 2-part
+  shallow splits (one case carries everything).
+- **Doubled families:** use `--ties`, and splits skip tie classes.
+- **Trees from 18:15Z:**
+  - the M4 runs d141 (plain) and semi47x3 (lex) via `results/cube-tree/a3/run.sh NAME LANES`;
+  - the M1 runs semi35x4i via `~/ramsey-sat/lexkit/cubes/run-cube.sh`;
+  - rerunning the same command resumes a tree.
+- **Gate 3 recounted:** 2 of 13 8 h runs closed (15%). So new depth work at 282 goes to cubes, and the 24 h runs
+  already started finish their caps.
+- **X2 was closed by a theorem:** no twisted doubled families exist at 282–286 (`results/x2-twisted/`); only 288 can
+  twist.
+- **The M1 runs M4-built perm_sat_up binaries unchanged** (identical md5).

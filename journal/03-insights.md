@@ -247,3 +247,48 @@ So the regular two-graph route, Mathon-style, is empty at 282–286. Every two-g
 by necessity. The first regular cases open at 288 ({11, −13}) and 292 (a conference matrix of order 146 is allowed).
 A December deep-research report reached the same conclusion through R(4,8) ≤ 79; the multiplicity count needs no
 Ramsey bound. Details: `docs/2026-12-07-literature-update.md` §3.
+
+## 12. Cubes beat depth, if the split is deep enough and fixed (2026-12-07)
+
+**The measurement** (`results/cube-tree/README.md`). c282_1_135_m71 (282 vertices, 71 parts) ran three ways at the same
+time:
+
+| arm | solving | with certificates |
+|---|---|---|
+| whole | 886 CPU-s | 2,073 CPU-s |
+| 6-part split | 382–393 CPU-s | 769–779 CPU-s |
+
+That is 2.3× less solving and 2.7× less in all. On k = 6 circulants (t103, t105) the split also helped: 0.56–0.65×.
+
+**Why, as far as we can tell.** Each case fixes six parts, and the solver's search inside a case is much shallower.
+The lazy K8 clauses a case needs are a small subset, and so are its proofs: 64 small LRAT proofs cost a third of one
+large one.
+
+**What does not work:**
+- **Shallow splits:** a 2-part split on the largest parts put all the difficulty into one case (`../../results/cubes-lex/`).
+- **Adaptive re-splitting from a short cap:** every case that hits the cap is wasted, and there are about as many
+  of those as leaves, which made it 1.2–1.5× the whole run on small tests.
+
+**So:** fix a split of 6–8 parts, chosen by clause frequency in an earlier certificate. Keep re-splitting only as a
+fallback past a long cap.
+
+**For doubled families, choose split parts by tie class.** Splitting on a part whose tie partner is already fixed
+gives one empty child and one copy of the parent. A tree that did this descended to its depth limit.
+
+## 13. Twisting needs a Sylow 2-subgroup that is neither cyclic nor elementary abelian (2026-12-07)
+
+**The setting.** A G-invariant two-graph, with G semiregular and no fixed point, may hold no G-invariant graph in its
+switching class.
+- The obstruction lives in H¹(G, F₂^P/F₂) ≅ H²(G, F₂). The isomorphism holds because the action is free.
+- It is realised by a central extension of G by the layer swap ι, acting on the double.
+- An element squaring to ι contradicts the twin property, and one always exists if the class survives on a cyclic or
+  elementary abelian Sylow 2-subgroup.
+
+**At 282–286** every free G has Sylow order ≤ 2, so twisting is impossible there. Within 282–300 only 288 can twist.
+
+**Brute force on every two-graph on ≤ 8 points:**
+- C4 × C2 and Q8 have twisted classes;
+- D8, C8, C2³ and every cyclic or multi-orbit case tried have none.
+
+**The general lesson:** a cohomology class that dies on every cyclic subgroup is the only way to get a twisted
+family. That test is cheap to run before building any new doubled family.

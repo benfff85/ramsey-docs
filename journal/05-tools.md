@@ -186,3 +186,16 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - `results/twograph/tgcheck.c` (plan v4 Track N): counts the (k−1)-cliques and cocliques of a circulant two-graph's
   descendant, which gives mono K_k of the double as 2·N·c0/k. Validated against clique_census by
   `results/twograph/val/oracle.sh N K SEED`. The `kron` mode brute-forces the Kronecker sub-family of d141.
+- **`scripts/cube_tree.py`** (2026-12-07), lex-aware cube trees for one family.
+  - **`run`:** first split K0, re-split past a cap, `--prior CERT` (split parts by clause frequency), `--ties`,
+    `--plain`, `--preload`. Resumable from `nodes.json`. Exit codes: 3 = ZERO, 2 = OPEN at a limit.
+  - **`check`:** every leaf goes through check_perm_cert_cube.py, and the leaves' units must partition the colourings.
+  - **Wrappers:** `results/cube-tree/a3/run.sh NAME LANES` (M4) and `~/ramsey-sat/lexkit/cubes/run-cube.sh NAME LANES`
+    (M1).
+  - **Lesson:** mutation-test Python with `-B`. A same-size mutant written in the same second reuses the stale `.pyc`.
+- **Runner scripts (rule, 12-07):** wrap the body of every new sh runner in `{ ... }`. sh reads a script lazily, at
+  the byte offset after the current command, so an edit while a run is blocked inside it is read as shifted text.
+  - This broke d141-plain's end line on 12-06 and nearly truncated a sample log on 12-07.
+  - A brace group is parsed whole before it runs.
+  - Python's `open(p, 'w')` rewrites the same inode, so a running shell sees the change. `sed -i ''` writes a new
+    inode, which a running shell does not see.

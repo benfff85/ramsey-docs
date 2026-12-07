@@ -111,3 +111,11 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
     free bits at 282, no symmetry, and none of our screens covers them. Is there any K8-free one above 220 that is not
     a circulant? Prefix growth adds one bit per vertex, Kuznetsov's method. Ask him first
     (`docs/2026-12-07-outreach-options.md`).
+- **(12-07) How hard are the 282 doubled families in cubes?**
+  - d141, semi47x3 and semi35x4i are in 8-part cube trees.
+  - If they close, every open 282 family goes to cubes (Gate 5), and the 283–286 families follow.
+  - If cases hit the 1 h cap en masse, the families are beyond reach at this scale. Then record the open list as the
+    result.
+- **(12-07) Twisted doubled families at 288.** They exist only for groups whose Sylow 2-subgroup carries a class that
+  dies on every cyclic subgroup (C4 × C2 and Q8 do, D8 does not). Is any such family small enough to screen? This is
+  Track B.

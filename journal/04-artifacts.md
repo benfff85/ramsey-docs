@@ -55,3 +55,14 @@ Copy anything that matters into `results/`.
   - `oracle.end` / `oracle.md5`;
   - the inputs `i1`–`i4`.
 - Any rebuilt `repair` must reproduce both files byte for byte. The same runs reproduce on the M1 build.
+- **2026-12-07, A3 and X2:**
+  - `scripts/cube_tree.py` (md5 689975baa4250096ad2ebd5ae8728df7) and `scripts/test_cube_tree.py` (md5 33214b84704951d0e57a186ec2d2acb5): 17 tests, 4 slow.
+  - `scripts/check_perm_cert_cube.py` with ties (md5 dfb2df76990103e66a2cca08414aa074); backup `.bak-20261207-preties`.
+  - `results/cube-tree/`:
+    - `tfam/`, the test families: circulants t17–t106 and doubled ds/dd families;
+    - `mini/`, the small calibration;
+    - `cal-c282/`, the 282 calibration (A.jsonl, A.time, A.check, B/, C/; certificates on the NVMe `cube-tree/cal-c282/`);
+    - `a3/`, the A3 runs.
+  - On the M1: `~/ramsey-sat/lexkit/cubes/` (run-cube.sh, semi35x4i/), with `bin/perm_sat_up-20261207D` copied
+    (md5 3b1314ce…, identical).
+  - `results/x2-twisted/x2_twist_check.py` (md5 d228ba7ddd7d051031ea622beb6551bd) and `run8.log`, the 8-point brute force.

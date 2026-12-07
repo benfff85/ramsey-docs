@@ -218,3 +218,15 @@ are summaries.
   - **Wave 3 at 282–286, first pass done:** 640 CERTIFIED, 2,034 open, 0 zeros.
   - **The 288 dedupe was stopped** after 6.6 h with no result: phase 2 blew up on big groups of families it could not
     decide.
+- **2026-12-07, afternoon and evening (M4 + M1):**
+  - **A3 cube trees built, test-first** (`scripts/cube_tree.py`, 17 tests, mutants caught). It does adaptive or fixed
+    splits, ties, plain mode, and a partition check tested against brute force.
+  - **Cubes calibrated at 282:** on c282_1_135_m71, a 6-part split cost 0.37× the CPU of the whole run, certification
+    included. Every arm was CERTIFIED.
+  - **Cube trees started:** d141 (plain) and semi47x3 (lex) on the M4, semi35x4i (lex) on the M1, from 18:15Z.
+  - **X2 closed by a theorem:** no twisted doubled families exist at 282–286. Brute force over every two-graph on
+    ≤ 8 points confirms it and its converse.
+  - **Track N ended open with 0 zeros:** the 24 h plain runs (d141i, semi142, semi143), the semi queue's 4 h lex runs
+    and the three five-orbit hunts (2 h each).
+  - **g282_s6_18_1_m94 CERTIFIED** (M1). Gate 3 recounted: 2 of 13 8 h runs closed (15%). The A2 depth ladder stops
+    at the running 24 h runs, and cubes take over.
