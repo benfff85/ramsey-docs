@@ -139,6 +139,21 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - `add.py` queues a finished lex batch's timeouts and drops duplicates by edge partition.
   - `run.sh` runs `families.txt`; `run2.sh LANES LIST` runs only a list.
   - A family with a non-empty `out/NAME.jsonl` is skipped, so a placeholder there hands it to another machine.
+  - **`add2.py` (12-07) replaces `add.py`:** it drops a family that is isomorphic to any known one (circulant pass 4/5
+    families, `fam/`, earlier in the same call). `add.py` missed 34 of 48 copies.
+  - `t8h/` is the 8 h tier: `job.sh NAME FAMFILE` and `run.sh LANES LIST` (plan v5 A2).
+- **Lex cubes (12-07, `results/cubes-lex/`):** `perm_sat_up-20261207C` with `PERM_UP_LEX_CUBE=1` runs one case of
+  a full split with the lex clauses (PERM_UP_HINT + PERM_UP_HINT_FIX fix the case's parts). `check_perm_cert_cube.py`
+  rebuilds the lex clauses, and `check_cubes.py` certifies the family by its cases. Splits on the largest parts are
+  unbalanced: split adaptively.
+- **Isomorphism of families (12-07, `scripts/`):**
+  - `fam_iso.py inv FAM...` prints a label-free invariant: parts refined by triangle statistics.
+  - `fam_iso.py iso A B` gives ISOMORPHIC (with a vertex map checked on every edge), NOT ISOMORPHIC or UNDECIDED.
+    The search is bounded (50,000 steps, then 30 refinements), and UNDECIDED never merges.
+  - `fam_classes.py MAPDIR FAM...` groups families into classes.
+  - `dedupe_batches.py OUT WORKERS BATCH...` does the same for whole lex-rerun batch files in parallel, at about 0.2
+    CPU-s per family.
+  - `test_fam_iso.py` checks relabelled copies, the edge check and a corrupted map.
 - **The M1 (12-06): `~/ramsey-sat/lexkit/`.**
   - It holds the M4's `perm_sat_up-20261206N` (generic Apple silicon, so the same binary and md5 run on the M1), the
     current checker scripts, and `tools -> ../tools` for `lrat-check`.

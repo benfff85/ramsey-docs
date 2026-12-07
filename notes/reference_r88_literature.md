@@ -66,3 +66,14 @@ Authoritative R(8,8) literature, scanned 2026-06-23/25 (Radziszowski *Small Rams
 - Built since in `repair`: risk chains, deep descent and `--risk-hops` (won K244). Block moves were measured as perturbation-only (+1,004 to +14,665).
 - Still unbuilt: breakout per-conflict weights (plan v3 B2) and the max-clique loss.
 - Report 07's doubling lead became the Mathon ∞ lift (K245).
+
+**Update 2026-12-07 (a deep-research report the owner supplied, checked; `single-flip-check/docs/2026-12-07-literature-update.md`):**
+- **Upper bound attribution:** 1518 is Angeltveit–McKay's UNPUBLISHED bound (DS1 rev. 18 Table Ib); Table Ia still
+  prints Mackey's 1870. Cite it as unpublished.
+- **New 2026 items:**
+  - Przybocki–Mackey–Heule–Subercaseaux, arXiv 2604.21187 (doubly saturated Paley graphs; confirmed);
+  - Kejriwal, arXiv 2612.04412 (Lean, §6 failed experiments; NOT found on 12-07);
+  - Epoch's FrontierMath open problem on R(6,6) (watch it);
+  - ErvinXie/ramsey55 (R(5,5) analogue of our completion-uniqueness theorem).
+- **No nontrivial regular two-graph exists on 141–143 points** (multiplicity argument).
+- **Distance (Toeplitz) colourings** are an unscreened family (plan v5 X3).

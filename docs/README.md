@@ -19,7 +19,9 @@ Offline R(8,8) research in `single-flip-check/`, which is not a git repo; nothin
 | `2026-12-07-plan-v5.md` | **The plan, 2026-12-07 → 2027-01-05.** It replaces v4 after one day: every structured family at 282–286 taken to a certified closure or the end of a depth ladder (2 h → 8 h → 24 h → cubes), a week-1 solver A/B, the backlog at 287–300, two unscreened family types (SL(2,q) homogeneous spaces, twisted doubled families), and a certified ledger and draft note. |
 | `2026-12-05-plan-v4.md` | The plan for 12-06 only (superseded by v5): lex symmetry breaking replaced the descendant propagator, and its log records 12-05 → 12-06. |
 | `../results/repair/README.md` | **Ladder results**: K246 (the largest non-Paley (8,8)-good colouring found), the core-plus-extras structure, the ∞ lift, the dead basin, tools, and how to verify a zero |
-| `../results/research-2026-11-28/00-synthesis.md` (+ 01–07) | the latest literature and technique scan (Cremer, AlphaEvolve, exact LNS, doubling) |
+| `2026-12-07-literature-update.md` | **The latest literature check (12-07):** a December deep-research report checked against these docs. The 1518 attribution, new 2026 items, a proof that no nontrivial regular two-graph exists on 141–143 points, distance colourings as a new lead, and SAT methods (dynamic symmetry handling, cube re-splitting) |
+| `2026-12-07-outreach-options.md` | Possible future emails, none sent: Kuznetsov, Radziszowski, Exoo–Tatarevic. To whom, what we would ask, and what we hope to learn |
+| `../results/research-2026-11-28/00-synthesis.md` (+ 01–07) | the 11-28 literature and technique scan (Cremer, AlphaEvolve, exact LNS, doubling); private notes, partly superseded by the 12-07 update |
 | `2026-10-26-prescribed-automorphism-screen.md` + the hunt READMEs below | the exact screens ("island hunting"), all null so far |
 | `2026-10-19-literature-scan.md` | the October literature scan and its leads |
 

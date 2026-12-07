@@ -94,3 +94,20 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
     screening (plan v4 Track T).
 14. **A GPU** is idle on the M4. It suits batch scoring of every flip, not the ladder's sequential search or CDCL.
     Massively parallel walkers would be a redesign with uncertain value.
+15. **Is the solve time over labellings heavy-tailed for the hard families (12-07)?** Isomorphic copies of easy
+    families varied 1.6–3.2×. Every hard class run more than once at 2 h was open every time (z282_h4_p95 ×3,
+    z286_h4_p83 ×3, z285_h4_p86 ×4). If the tail is heavy, restarting under random relabellings (`fam_relabel.py`)
+    beats one long run. If not, depth is the only lever. A test: 8 relabellings of one 2 h-open class at 2 h each.
+16. **How to split a hard family into balanced cubes (12-07).** Splitting c284_4_3_m71 on its two largest parts put
+    the whole difficulty into one case (208 s; the other three took under 1 s). Options: adaptive re-splitting of the
+    cases that time out; parts chosen by lookahead (`tools/CnC`); or splitting on lex-relevant parts. This needs a
+    pilot before A3's runs.
+17. **How much of the 288 backlog is isomorphic copies (12-07)?** Two g288big batches held 19% copies within
+    themselves. The full classification (`results/dedupe-288/`) decides how far the backlog shrinks.
+18. **Wave 3's 590 open classes at 282 (100–200 parts).** They are distinct, and open at 30 s. The 300 s pass may
+    find a zero if one hides there; if not, they are the largest open set at 282 and need a cheaper depth tool than
+    2 h runs.
+19. **Distance (Toeplitz) colourings at 282+ (12-07, plan v5 X3).** The colour depends only on |i − j|. That gives 281
+    free bits at 282, no symmetry, and none of our screens covers them. Is there any K8-free one above 220 that is not
+    a circulant? Prefix growth adds one bit per vertex, Kuznetsov's method. Ask him first
+    (`docs/2026-12-07-outreach-options.md`).

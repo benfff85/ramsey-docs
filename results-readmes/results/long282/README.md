@@ -95,3 +95,58 @@ and m ≤ 100.
   (2 lanes). The M1 runs 3 lanes on the 94–95-part families.
 - **Second-fill results so far:** the 59-part g285_s4_25_1, g285_s4_24_1 and g285_s4_27_1 closed in 193–206 s and
   were CERTIFIED.
+- **run2 ended 02:42Z.** It ran 13 families: 12 closed and CERTIFIED, and g285_s4_16_1_m59 (59 parts) was open at
+  7,200 s with 550,095 clauses.
+  - CERTIFIED: g285_s4_25_1, g285_s4_24_1, g285_s4_27_1 (59 parts, 193–206 s); g286_s4_32_2_m65 (552 s);
+    g282_s4_31_1 (504 s) and g282_s4_33_1 (808 s); g282_s6_17_1 (2,011 s), g282_s6_17_2 (3,244 s), g282_s6_21_1
+    (2,081 s) and g282_s6_19_1 (2,216 s); g284_s3_6_1 (162 s) and g284_s6_31_1 (167 s), all 71 parts.
+- **run.sh ended 03:03Z.** Its last family, c285_1_20_m86, was open at 7,200 s.
+- **run3 (79–86 parts, 2 lanes):** g285_s2_6_1, g285_s2_2_1, g285_s2_9_1 and g285_s4_28_1 (86 parts) were all open at
+  7,200 s.
+
+**12-07 03:05Z: most of these families are isomorphic copies (`iso/README.md`).**
+- Some families gave identical clause and check counts: c282_1_135_m71 and g282_s6_21_1_m71 (182,450 / 19,932,361),
+  and g284_s3_6_1 and g284_s6_31_1. That is the same problem under another labelling.
+- `scripts/fam_iso.py` decides isomorphism. ISOMORPHIC comes with an explicit vertex map, checked on every edge.
+- **The 48 families here hold only 14 new classes.** 18 are isomorphic to a circulant family of pass 4/5, and 16 to
+  another family here. All 56 families at 282–286 (with the 8 circulant ones) make 22 classes.
+- **Copies that are no longer run:**
+  - run3's queued copies have placeholders (`"status": "duplicate"`, with the map's path), which `job3.sh` skips. So
+    run3 now runs only g286_s2_6_1_m85 and g286_s2_5_1_m80.
+  - The M1's three running copies were stopped, and its queued copies got placeholders. It now runs only
+    c282_1_5_m94, g282_s2_6_1_m94 and g282_s6_18_1_m94, from 03:09Z.
+  - A copy's result is its class representative's. For example, g286_s3_3_1_m82 is settled by c286_3_13_m82's
+    certificate and the map.
+- **From now on new families come through `add2.py`** (same arguments as `add.py`). It adds a family only if it is
+  isomorphic to no circulant family of pass 4/5, no family in `fam/` and nothing added before it. It was tested in a
+  scratch copy:
+  - Cayley b0000: all 18 skipped, the 6 that `add.py` caught now found as isomorphic.
+  - rerun900-lex b0000, with the four g282_s6 copies removed from the copy's `fam/`: all four skipped as isomorphic to
+    c282_1_135_m71.
+- **Labelling alone changes the solve time by up to 3.2×** (the z285_h8_4 class: 193, 206, 206 and 626 s). Track S
+  has to average over relabelled copies.
+
+**12-07 03:00Z: the 8 h tier (`t8h/`, plan v5 A2).** Every 282–286 class that was open after its 2 h pass gets one
+lex run at 28,800 s.
+- **The scripts:** `t8h/job.sh NAME FAMFILE` is `job3.sh`'s run with the higher cap, results in `t8h/out/` and
+  certificates on the NVMe (`long282-t8h/`). `t8h/run.sh LANES LIST` runs a list in file order.
+- **list1, 4 lanes from 03:00Z:** c285_1_3_m79, z286_h4_p83 (pass 5), z285_h4_p86 (pass 5) and g285_s2_2_1_m86 (the
+  c285_1_20_m86 class), then g285_s4_16_1_m59.
+  - g285_s4_16_1_m59 went last on purpose: a symmetry check was pending.
+  - c286_1_3_m83 and c286_2_41_m83 were in list1, but they are copies of z286_h4_p83 and were stopped at 7.5 min.
+    g285_s2_6_1_m86 is skipped as a copy.
+- **list2, 2 lanes from 03:1xZ:** z282_h4_p95 (282 first; its class was open at 2 h three times), then c285_1_22_m95.
+- The lex4b queue still has z285_h4_0 (6 h), whose class includes g285_s2_10_1 and g285_s2_5_1.
+- **Is lex missing symmetries? No, for the families checked.** GAP (`tools/gap-4.16.1`, 12-07) computed N_Sn(G) for
+  the family group G. In c285_1_3_m79, c286_1_3_m83 and c286_2_41_m83 the syms section already generates the whole
+  normaliser over G (index 36, 60 and 60). So stronger lex from more normaliser elements is not available there.
+  g285_s4_16_1_m59's normaliser did not finish in 30 min. Its lex group acts on the parts with 18 elements, like the
+  closed 59-part families (a different class), so it stays last in list1 with no change.
+
+**12-07 04:12Z: the M1's fleet was stopped (the owner's call) to free memory for exact lanes.**
+- The M1 went from about 70 MB free to about 0.9 GB free plus 1.5 GB inactive.
+- **Its fourth lane (04:15Z):** `lexkit/long282/run-m1-t8h.sh 1 t8h-list1.txt` runs g285_s4_16_1_m59's 8 h run, moved
+  from the end of the M4's `t8h/list1.txt`. The M4 has an `"assigned-to-m1"` placeholder in `t8h/out/`, which
+  `t8h/job.sh` skips.
+- **The script:** `job-m1-t8h.sh` is `job-m1.sh` with a 28,800 s cap, results in `out-t8h/`, and run.log lines
+  prefixed `t8h `.

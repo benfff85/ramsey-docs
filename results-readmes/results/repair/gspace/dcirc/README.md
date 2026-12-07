@@ -265,7 +265,7 @@ acts by x → x + 1 on every orbit at once.
 | **semi71x2** (Z71, 2 orbits) | 142 | **284** | 141 | **complete within ties, 0 zeros, 7,152 s** (154,067 lazy clauses, lex over 256); **CERTIFIED** 12-06 15:2xZ (432,525 clauses, lrat-check) |
 | semi47x3i (Z47, 3 orbits, + ∞) | 142 | 284 | 213 | **open at the 4 h cap** (`semi/queue.sh`, 19:24–23:24Z, lex: 659,511 clauses, 0 zeros) |
 | semi35x4i (Z35, 4 orbits, + ∞) | 141 | 282 | 282 | **open at the 4 h cap** (15:24–19:24Z, lex: 825,507 clauses, 0 zeros) |
-| semi28x5i (Z28, 5 orbits, + ∞) | 141 | 282 | 355 | running from 12-06 23:35Z (4 h cap) |
+| semi28x5i (Z28, 5 orbits, + ∞) | 141 | 282 | 355 | **open at the 4 h cap** (12-06 23:35Z–12-07 03:35Z, lex: 635,139 clauses, 0 zeros) |
 | **semi71x2i** (Z71, 2 orbits, + ∞) | 143 | **286** | 143 | **complete within ties, 0 zeros, 339 s** (68,314 lazy clauses, lex over 256); **CERTIFIED** 12-06 23:35Z (347,791 clauses, lrat-check) |
 | semi142 (Z142, regular) | 142 | 284 | 71 | queued (lex); plain run from 12-06 15:3xZ, 24 h cap (`lexab/run2.sh semi142-plain`) |
 | semi143 (Z143, regular) | 143 | 286 | 71 | queued (lex); plain run from 12-06 18:13Z, 24 h cap (`lexab/run2.sh semi143-plain`) |
@@ -344,7 +344,17 @@ normal, and the C2 acts on C5 × C7 by ±1 on each factor, giving C70, D70, C5 �
 NVMe `dcirc-bicay/`, with the same stop-on-zero rule. Started 12-06 13:07Z on the five families above, in that order.
 - **bi-D70x2i (13:06–17:06Z): open at the 4 h cap, 0 zeros** (386,245 lazy clauses, `bicay/biqueue.log`).
 - **bi-C5xD14x2i (17:06–21:06Z): open at the 4 h cap, 0 zeros** (204,196 lazy clauses).
-- bi-C7xD10x2i started 21:06Z.
+- **bi-C7xD10x2i (21:06Z–01:06Z): open at the 4 h cap, 0 zeros** (193,273 lazy clauses).
+- **bi-D142i (01:06–01:16Z): closed in 317 s and CERTIFIED** (58,814 lazy clauses; 268,859 in all; lrat-check; within
+  ties, lex over 256 symmetries).
+- **bi-D142 (01:16–03:28Z): closed in 4,743 s and CERTIFIED** (284,889 lazy clauses; 496,594 in all; within ties, lex
+  over 256).
+- **The queue ended 03:28Z.** Both D142 families at 284 and 286 are settled. The three order-70 two-orbit families at
+  282 stay open at 4 h: bi-D70x2i (176 free bits), bi-C5xD14x2i (148) and bi-C7xD10x2i (146). They are A2 candidates,
+  but with 146–176 free bits they are much larger than the long282 families (59–95 parts).
+- **Not yet run (12-07):** the five-orbit families bi-D28x5i (390 free bits), bi-Q28x5i (355) and bi-C14xC2x5i
+  (360), all at 282. Their cyclic cousin semi28x5i was open at 4 h, so they will not close. Each gets a 2 h
+  zero-hunting pass when Track N's current runs free cores.
 
 ## Local search in S-space is useless here (`dcls.py`, 2026-11-30)
 

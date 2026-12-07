@@ -7,7 +7,9 @@ the map. The other files carry the detail, and every claim points to where its e
 
 - **The goal:** prove **R(8,8) ≥ 283** by exhibiting a 2-colouring of the edges of K282 with **no monochromatic K8**
   (a "zero", a K8-free colouring).
-- **Known bounds (unchanged since 1972, re-checked against DS1.18 in Apr 2026):** 282 ≤ R(8,8) ≤ 1518.
+- **Known bounds (unchanged since 1972, re-checked against DS1.18 in Apr 2026):** 282 ≤ R(8,8) ≤ 1518. The 1518 is
+  Angeltveit–McKay's unpublished bound (DS1 rev. 18 Table Ib); Table Ia still prints Mackey's 1870
+  (`../docs/2026-12-07-literature-update.md`).
   - The lower bound is the Paley graph P(281): the quadratic residues mod 281, which is K8-free in both colours
     (Burling & Reyner 1972).
   - The upper bound is Angeltveit–McKay.

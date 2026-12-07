@@ -63,6 +63,14 @@ colouring must also be invariant under a subgroup H of the units of Z_n, which c
   the certificates go to the NVMe `mult4lexb/`.
 - `lex4b/run.sh 2` runs `open.txt` on 2 lanes, fewest parts first. If the 72-part z289_h4_0 does not close in 6 h,
   the larger ones are unlikely to.
+- **Results:**
+  - z289_h4_0 (72 parts) was open at 21,600 s (763,255 clauses).
+  - **z290_h4_0 (73 parts) closed in 11,934 s and is CERTIFIED** (707,795 clauses in all, lrat-check, lex over 28
+    symmetries; the check ended 12-07 02:55Z).
+- **12-07 04:56Z: the dispatcher was stopped.** Plan v5 runs second passes at 287–300 only on spare cores in weeks 3–4.
+  - z290_h4_1 and z293_h4_0 were already running and go on to their caps.
+  - z285_h4_0, the one family at 282–286, moved to the 8 h tier (`../../long282/t8h/list3.txt`).
+  - z298_h4_0 and z288_h4_0 wait.
 
 **`pass5/`: the 82–113-part band (started 15:07Z).** `make_mult.py` with 81–140 parts gives 22 families at 282–300,
 all with |H| = 4 except z297_h6_p82. Above that band are only the full families, |H| = 2 and 141–150 parts.

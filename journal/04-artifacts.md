@@ -16,6 +16,9 @@ All paths are relative to `single-flip-check/` unless they start with `~` or nam
 | K243 seeds | `ladder-seeds/n243*.txt` (n243, -b … -n, -u*) | see `ls` | -u* = n244-u minus one red-heavy vertex |
 | K221 / K234 symmetric zeros | `results/repair/gspace/sym/z17a.zero.txt`, `o3-10.zero.txt` | bb789496… (o3-10) | c204 + orbits of extras |
 
+**Verification pack (12-07):** `results/verification-pack/` holds n246, n245, n245-b and the K247 14-state with md5s and four-counter
+recounts from both machines (0, 0, 0 and 14 mono K8).
+
 **Copies on the M1:** `~/ramsey-sat/results/repair/ladder-seeds/` mirrors the ladder seeds (checked by md5 for
 n244/n244-u, 2026-12-01).
 

@@ -194,3 +194,11 @@ listed set (a member, joined in the set's colour). This closes the guard's gap.
 - **D**: the certified ledger, then the note.
 - **E**: operations.
 Gates fall on 12-08, 12-10, 12-14, 12-20, 12-27 and 01-04. Wave 3's 282–286 families were split into `results/perm-screen/wave3-lex-282/`, which runs first.
+
+**12-07: isomorphic copies (read before queueing any family run).** `single-flip-check/scripts/fam_iso.py` showed the
+48 long282 families were only 14 new classes (34 copies of circulant or other long282 families; add.py's partition
+check missed them). Every new queue must be deduplicated by isomorphism first: `results/long282/add2.py`, and
+`scripts/dedupe_batches.py` for lex-rerun batches (running on the 288 backlog). Labelling alone moves solve times up to
+3.2×, so Track S must average over relabelled copies. Also measured: the M4 runs ~0.45 core per job (35 jobs / 16
+cores) and nice levels barely matter on macOS, so priorities are set by lane counts (lex lane cap cut 9 → 5 on 12-07).
+The 8 h tier (A2) runs in results/long282/t8h/ (z282_h4_p95 first). The M1 fleet was stopped 12-07 for memory.

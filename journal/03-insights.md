@@ -202,3 +202,48 @@ would forbid exactly the same assignments as the D-level one (the same 28 differ
 patterns). Its check would also use less of the symmetry than perm_sat_up's one edge per part. So it was not built
 (plan v4 N1 ruling).
 
+
+## 10. Many "different" families are one family, and the labelling changes the solve time (2026-12-07)
+
+**The observation.** In long282, c282_1_135_m71 and g282_s6_21_1_m71 gave identical clause and check counts
+(182,450 and 19,932,361). The solver is deterministic, so that is one problem under two labellings.
+
+**How common.** `scripts/fam_iso.py` decides isomorphism: equal label-free invariants, then an explicit vertex map,
+checked on every edge. The 56 families at 282–286 make only 22 classes:
+- 18 long282 families are copies of a circulant family (pass 4/5);
+- 16 are copies of another long282 family;
+- the deduplication in `add.py` compared partitions only up to relabelling along an n-cycle, so it missed them.
+
+Different presentations, for example a coset family on a non-cyclic group of order 2n and a circulant family with a
+multiplier group, often give the same orbital partition up to relabelling.
+
+**Labelling noise.** Copies of one family closed in 193, 206, 206 and 626 s (z285_h8_4's class), and in 1,700–3,244 s
+(c282_1_135's class). So:
+- **A solver comparison needs several relabelled copies per family.** One run per setting cannot resolve a change
+  smaller than about 2×.
+- **Restarting under a random relabelling is a free portfolio.** It is worth it only if the run time has a heavy tail.
+  For the hard classes it does not seem to: every class that was run several times at 2 h was open every time.
+
+**Not isomorphic despite equal invariants.** g285_s4_16_1_m59 is not z285_h8_4's class. So the 59-part family that is
+open at 2 h is genuinely different from the easy 59-part one, not an unlucky labelling.
+
+**Rules from now on:**
+- **One run per class.** A copy's result is its representative's, through the map: φ maps cliques to cliques, so a
+  K8-free colouring of one family transfers to the other.
+- **The ledger lists classes.**
+- **Every new queue is deduplicated by isomorphism first:** `add2.py` for long282, `dedupe_batches.py` for lex-rerun
+  batches.
+
+## 11. No regular two-graph can give a doubled colouring at 282–286 (2026-12-07)
+
+A doubled colouring on 2N vertices comes from a two-graph on N points. For N = 141, 142 and 143 no nontrivial regular
+two-graph exists:
+- **141 and 143:** odd n allows neither the conference type (n ≡ 2 mod 4) nor the integral type (odd eigenvalues force n
+  even);
+- **142:** the conference type needs 141 to be a sum of two squares, which it is not. The integral pairs {3, −47} and
+  {47, −3} give non-integer multiplicities (426/50 and 6674/50) from the trace condition.
+
+So the regular two-graph route, Mathon-style, is empty at 282–286. Every two-graph Track N screens there is non-regular
+by necessity. The first regular cases open at 288 ({11, −13}) and 292 (a conference matrix of order 146 is allowed).
+A December deep-research report reached the same conclusion through R(4,8) ≤ 79; the multiplicity count needs no
+Ramsey bound. Details: `docs/2026-12-07-literature-update.md` §3.

@@ -182,3 +182,28 @@ are summaries.
     bi-C5xD14x2i were open at 4 h. The freed cores went to two more long282 lanes (`run3.sh`).
   - long282 runs 9 lanes in all (6 on the M4, 3 on the M1). The first 59-part families of the second fill closed in
     about 200 s each, CERTIFIED.
+- **Dec 7:**
+  - **run2 ended (02:42Z):** 12 of 13 CERTIFIED. g285_s4_16_1_m59 was open at 2 h, though three 59-part families of
+    the same shape closed in about 200 s.
+  - **The M4 was 2.2× oversubscribed** (35 solver jobs on 16 cores, 0.45 of a core each), and nice levels barely
+    change shares on macOS (46% at nice 5, 43% at nice 15). So the lex lane cut planned for 12-08 came forward: the
+    cap went 9 → 5, and g288big's 7 lanes drain to 2 by pre-claiming.
+  - **The 8 h tier (A2) started 03:00Z** (`results/long282/t8h/`), with z282_h4_p95 first in its second list.
+  - **Isomorphic copies (03:05Z).** Identical solver counts in two "different" families led to
+    `scripts/fam_iso.py` (a label-free invariant, then an explicit vertex map checked on every edge). The 48 long282
+    families are only 14 new classes; 34 are copies of a circulant family or of each other. The copies were stopped
+    or skipped on both machines, and `long282/add2.py` now keeps them out.
+  - **Labelling alone moves solve times by up to 3.2×** (193–626 s for one class). So the solver A/B has to average
+    over relabelled copies.
+  - **Track N:** bi-D142 and bi-D142i CERTIFIED; the three order-70 two-orbit families at 282 are open at 4 h.
+  - **dedupe-288 (03:50Z):** all ~42,000 g288big and Cayley lex-rerun families are being classed, so the 288 backlog
+    can be rebatched to one family per class. Two sample batches held 19% copies.
+  - **X1 (04:23Z):** the SL(2,q) homogeneous spaces at 288, 320, 336 and 360 are closed and CERTIFIED with 0 zeros, in
+    under 0.01 s each (8–18 parts, `results/sl2/`).
+  - **The M1's fleet was stopped (04:12Z, the owner's call)** to free memory for exact lanes, which now number 4–5 there.
+  - **Track S started (04:18Z):** a paired A/B over relabelled copies (`results/solver-ab/`).
+  - **The outreach and the literature (05:06Z, the owner):**
+    - The Kuznetsov email is recorded as a possible future action, not sent (`docs/2026-12-07-outreach-options.md`).
+    - A December deep-research report was checked against the docs (`docs/2026-12-07-literature-update.md`): the
+      1518 attribution, new 2026 items, a proof that no regular two-graph exists on 141–143 points, and distance
+      colourings as a lead.

@@ -6,7 +6,9 @@ other leads?
 
 ## Current status of R(8,8)
 
-**282 ≤ R(8,8) ≤ 1518** in Radziszowski's survey DS1, revision 18 (24 April 2026).
+**282 ≤ R(8,8) ≤ 1518** in Radziszowski's survey DS1, revision 18 (24 April 2026). (12-07 correction: 1518 is
+Angeltveit–McKay's unpublished bound from Table Ib; Table Ia prints Mackey's 1870. See
+`2026-12-07-literature-update.md`.)
 - The lower bound is Burling–Reyner (1972), from Paley(281).
 - The upper bound is Angeltveit–McKay.
 - Survey item 2.1(q): "Some lower bounds in Table Ia, like for R(6,8) or R(8,8), may seem rather weak, yet
