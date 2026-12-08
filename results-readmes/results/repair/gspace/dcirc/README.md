@@ -268,7 +268,7 @@ acts by x → x + 1 on every orbit at once.
 | semi28x5i (Z28, 5 orbits, + ∞) | 141 | 282 | 355 | **open at the 4 h cap** (12-06 23:35Z–12-07 03:35Z, lex: 635,139 clauses, 0 zeros) |
 | **semi71x2i** (Z71, 2 orbits, + ∞) | 143 | **286** | 143 | **complete within ties, 0 zeros, 339 s** (68,314 lazy clauses, lex over 256); **CERTIFIED** 12-06 23:35Z (347,791 clauses, lrat-check) |
 | semi142 (Z142, regular) | 142 | 284 | 71 | **CERTIFIED BY CUBE TREE 12-07 22:34Z** (`../../../cube-tree/a3/tree14-semi142`): 16,384 lex cubes on 14 parts, every leaf LRAT-certified within units and ties, the leaves partitioning the colourings; 1,276 CPU-s of solving. Before that it was open after 4 h lex (491,445 clauses) and 24 h plain (813,594) |
-| semi143 (Z143, regular) | 143 | 286 | 71 | **open**: lex at 4 h (queue, 474,230 clauses) and plain at 24 h (to 12-07 18:13Z: 1,347,602 clauses, 15.1M checks), 0 zeros |
+| semi143 (Z143, regular) | 143 | 286 | 71 | **CERTIFIED BY CUBE TREE 12-08 02:05Z** (`../../../cube-tree/a3/tree14-semi143`): 16,384 lex cubes, every leaf certified within units and ties; 8.1 CPU-h of solving. Before that it was open after 4 h lex (474,230 clauses) and 24 h plain (1,347,602) |
 | semi142i (Z142 + ∞) | 143 | 286 | 72 | **CERTIFIED BY CUBE TREE 12-07 22:41Z** (`../../../cube-tree/a3/tree14-semi142i`): 16,384 lex cubes, every leaf certified within units and ties; 1,709 CPU-s of solving. Before that it was open after 4 h lex (238,969 clauses) and 24 h plain (645,417) |
 
 **What a closure means.** A two-graph on P points has an automorphism with R regular orbits of length N and f fixed
@@ -449,3 +449,10 @@ answering plan v5 Gate 5 "yes".**
 - **So all 11 groups of order 140 + ∞ are now closed at 282**: 10 by whole runs and group 5 by a cube tree. With ∞
   every invariant two-graph is covered. **No two-graph on 141 points with a group of order 140 acting regularly on
   140 of them has a K8-free double on 282 vertices.**
+
+**12-08 02:05Z: semi143 (Z143 doubled, 286) CERTIFIED BY CUBE TREE.**
+- 8.1 CPU-h of solving; the largest case took 204.5 CPU-s, and 12,240 were refuted before any K-clause.
+- 143 is odd, so the family covers every Z143-invariant two-graph.
+- **Every one-orbit cyclic doubled family at 282–286 is now closed:** Z141, Z142 and Z143, and Z140, Z141 and Z142
+  each with a fixed point. **No two-graph on 141–143 points with a cyclic automorphism acting regularly on all points,
+  or on all but one, has a K8-free double.**
