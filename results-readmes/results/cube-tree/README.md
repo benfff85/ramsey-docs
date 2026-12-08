@@ -352,3 +352,19 @@ depth-14 lex cubes, a 30 s cap each, and parts by size; the 300 s pass kept no c
   depth 12 and 14, where they close in seconds. The safety net worked, at about 5 extra CPU-h.
 - **So triage gives a ranking, not a budget.** Lex concentrates the work in a corner that a 10-case sample usually
   misses, so a cheap estimate is a lower guide.
+
+## Containment among the wave-3 282 families: no free closures (12-08 08:5xZ)
+
+A wave-3 family `y{N}_{sizes}[_f{f}]_a{a}` is the set of colourings invariant under G = <translation, x → a·x>. If
+<b> ⊆ <a> in Z_N^*, then G_b ≤ G_a, so Fam(a) ⊆ Fam(b) on the same labelling. So a closed family on the same
+base would close every open one whose multiplier subgroup contains its own. `a3/ycontain.py` checks this:
+- It reads the 175,621 certified y-names in every `*.check` under `results/` (`a3/y-certified-20261208.txt.gz`).
+- 3,243 of them are plain families at 282, on 162 bases.
+- **No open family lies inside a closed one.** A superset has more parts, and these were not the ones that closed.
+- **Among the open ones, 3 contain others:**
+  - y336_168-112_f2_a169 contains 6;
+  - y1680_140-80-60_f2_a841 contains 6;
+  - y400_200-80_f2_a201 contains 4.
+
+  Closing one of the 3 would close its set of 5–7. But they are the bases' largest families (175–197 parts, 10 of 10
+  sampled cases open, at least 55–64 CPU-h), so it does not change the order.

@@ -47,3 +47,36 @@ Columns: machine, family, parts, leaves, depth, solve CPU-s, last case (UTC), sc
 
 Rerun `python3 scripts/ledger_cubes.py` after each tree ends. M1 trees are read from `../long282/m1/cubes/` once
 copied there. Version 2 of the per-family ledger will merge this table.
+
+## Closures by restriction (`implied-fixedpoint.tsv`, `scripts/implied_closures.py`, 2026-12-08)
+
+**The argument.** Suppose every generator of family A fixes its last d vertices. Deleting them maps each colouring
+in A to a colouring invariant under the restricted generators, and a K8-free colouring stays K8-free. So if the
+restricted generators are exactly family B's generators, and B is CERTIFIED, then A has no K8-free colouring.
+
+For wave 3, `y{N}_{sizes}_f{f}_a{a}` restricts to the same name with fewer fixed points, so a closure at 282
+also closes its siblings at 283, 284 and above.
+
+**The check does not trust the names.** For each pair it compares the actual family lines: A's from its batch input,
+and B's from the input next to B's `.check` file (or `cube-tree/a3/fam/` for a cube-tree closure). Columns: family,
+n, implied_by, n_B, deleted_fixed_points, evidence (B's `.check` file, or its tree log).
+
+**Tests** (`scripts/test_implied_closures.py`, 8 tests):
+- restriction is accepted for 1 and for 2 fewer fixed points;
+- it is refused for a different multiplier, a missing multiplier, a moved last vertex, a perturbed generator, and
+  the wrong direction;
+- **an independent oracle:** brute force over every colouring of 7 small families at k = 4. Every good colouring of
+  A restricts to a good colouring of B. The cases include B open with A closed, and both open.
+
+Three mutants of `restricts_to` (no generator comparison, comparing only shared generators, comparing only the first)
+each fail the tests.
+
+**12-08 08:5xZ: 84 implied closures, from 0 CPU.**
+- 50 at 283 and 34 at 284, among the 1,990 wave-3 families at 282–286 that were open after their first pass.
+- **Where the implying closures came from:**
+  - 43 from the 300 s pass at 282;
+  - 33 from the 30 s first pass;
+  - 7 from tonight's cube trees: y124_124-124-31_f3_a5 implies its f4 sibling, and y160_160-80-40_f2_a111,
+    y168_168-84-28_f2_a13 and y560_140-112-28_f2_a251 each imply their f3 and f4 siblings;
+  - 1 from an October batch.
+- Rerun after each closure at 282: every new one implies its siblings.
