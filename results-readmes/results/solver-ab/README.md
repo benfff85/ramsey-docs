@@ -55,3 +55,44 @@ plus that arm; pair.sh was running, so it was not edited) and `run2.sh`. It star
 - **A caveat on the caps.** The caps were set from the original labelling's time. Relabelled copies can be 3× slower,
   so "lost" can mean "slower than a tight cap" rather than "cannot close". The summary therefore counts a lost pair at
   its lower-bound ratio instead of dropping it.
+
+## Final, 12-08 08:31Z: Gate 2 is "keep the base settings"
+
+The first list ended at 08:31Z: 66 pairs over 10 families × 3 labellings, about 11 CPU-h. The full table is in
+`final-summary-20261208.txt`.
+
+| arm | pairs | geo-mean CPU ratio (arm / base) | 95% CI | lost (timed out where the base closed) |
+|---|---|---|---|---|
+| len16 | 25 | **0.850** (1.18× faster) | 0.705–1.002 | 1: z285_h8_4 r1, ratio > 2.39 |
+| unsat | 17 | **1.116** (slower) | 0.991–1.259 | **9**, including the positive control |
+| m1024 | 1 | 0.775 | — | 0 |
+| m64 | 1 | 1.692 | — | 0 |
+
+- **No arm meets the adoption rule** (at least 1.3× faster, nothing lost):
+  - len16 is about 15% faster but short of 1.3×. Its interval reaches 1.00, and it lost one closure inside the cap.
+    Counting that loss at its lower bound gives 0.884 over 26 pairs.
+  - unsat is slower and lost 9 pairs:
+    - c284_4_3_m71 r1 and r2;
+    - z285_h8_4 r0 and r1;
+    - g286_s4_32_2_m65 r1;
+    - z300_h8_1 r0 and r1 (> 12.1×);
+    - **z281_h4_0 r0 and r1, the Paley(281) control.** The base found Paley in 1 CPU-s on r1, and unsat had not found
+      it after 559 times that.
+
+    CaDiCaL's UNSAT preset costs the search the satisfying assignments it exists to find, so it is out on that
+    ground alone.
+  - m64 and m1024 have one usable pair each. On c286_3_13_m82 r1 and r2 both the base and the arm hit the 1,000 s cap,
+    so those pairs say nothing. One pair cannot resolve 1.3× against labelling noise of up to 6×, so LEX_MAX stays
+    at 256.
+- **The combined arm "both" (unsat + len16) was cancelled before it started** (`pairs2.txt`, `pair2.sh` and `run2.sh`
+  are kept and unused). It was queued because unsat looked like 0.91× after 5 pairs, and that premise reversed. Its
+  2 lanes go back to closures, per the owner's 12-08 "every core on closures".
+- **Gate 2 verdict, two days early: keep the base settings.** These are `PERM_UP_LEX=1` and `PERM_UP_LEX_MAX=256`,
+  with no LEX_LEN cut and the default CaDiCaL configuration. No 282-family rerun is triggered.
+- **The lasting results are the noise floors:**
+  - run to run, the median spread is 1.009 (worst 1.30), and the clause and check counts are identical;
+  - **labelling moves a lex run's CPU by up to 6.4×** (z300_h8_1: 1,571 against 247 CPU-s; g282_s4_31_1_m71: 4.5×).
+    Any future solver A/B needs several labellings per family, and a single labelling's time is not a budget.
+- **What len16 might still be good for:** a small speedup on cube-tree leaves, where a slow leaf re-splits instead of
+  being lost. It is not adopted. It weakens lex, which does most of the work in cube trees (it prunes about two
+  thirds of the cubes before any K-clause), so it would need its own A/B on tree leaves first.
