@@ -219,3 +219,15 @@ and all arms were CERTIFIED (`results/cube-tree/README.md`). Small circulants ag
 - **X2 was closed by a theorem:** no twisted doubled families exist at 282–286 (`results/x2-twisted/`); only 288 can
   twist.
 - **The M1 runs M4-built perm_sat_up binaries unchanged** (identical md5).
+
+**12-07 23:18Z: GATE 5 = YES. d141 (Z141 doubled, 282) CERTIFIED BY CUBE TREE.** It took 9.74 CPU-h, after 38 h of
+whole runs left it open. semi142 (284) and semi142i (286) closed too, in under 0.5 CPU-h each.
+- **The rule now:** cubes for every open 282 family, each priced first by a two-phase sample (`a3/samplef.sh`,
+  `samplef-reopen.sh`; the tree via `a3/treef.sh`).
+- **The 24 h whole runs were stopped (all open). Don't restart whole-run depth tiers.**
+- **Costs at depth 14:**
+  - z282_h4_p95: about 446 CPU-h;
+  - c282_1_5_m94: about 95 (M1 tree running);
+  - g282_s2_6_1_m94: about 211;
+  - doubled families with 210+ free bits: 240 CPU-h or more each, so deferred;
+  - wave-3 y-families: 8 to over 132 CPU-h each (`a3/triage.tsv`).

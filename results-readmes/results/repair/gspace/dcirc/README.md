@@ -30,7 +30,7 @@ G = Paley(q) + ∞.
 | d109i (Z109 + ∞) | 220 | 8 | **timeout at 7,200 s** (402,916 clauses, 0 complete assignments). It never found Mathon's known zero (S = QR(109)) |
 | d141 (Z141) | 282 | 8 | **timeout at 7,200 s** (699,521 clauses): open |
 | **d140i (Z140 + ∞)** | **282** | 8 | **complete-within-ties, 0 zeros: 4,182 s, 197,589 clauses, 0 complete assignments examined (2026-11-30 03:12Z)** |
-| d141i (Z141 + ∞) | 284 | 8 | **timeout at 12 h** (lex, 92 symmetries, 12-06 11:37–23:37Z: 806,196 clauses, 46.0M checks, 0 zeros): open. The plain hedge (`lexab/run2.sh d141i-plain`, 24 h, 12-06 15:30Z – 12-07 15:30Z) **also timed out**: 1,203,903 clauses, 18.9M checks, 0 zeros. Open after 36 h |
+| d141i (Z141 + ∞) | 284 | 8 | **CERTIFIED BY CUBE TREE 12-08 00:38Z** (`../../../cube-tree/a3/tree14-d141i`): 16,384 lex cubes, every leaf certified within units and ties; 3.53 CPU-h of solving. Before that it was open after 12 h lex (806,196 clauses) and 24 h plain (1,203,903) |
 
 Any zero is decoded by `dcirc.py decode` and goes through `../sym/promote.sh` (four counters) before it is believed.
 
@@ -435,3 +435,11 @@ answering plan v5 Gate 5 "yes".**
 - **141 is odd, so every Z141-invariant two-graph holds a Z141-invariant graph, and the family covers them all.
   Therefore no two-graph on 141 points with an automorphism that is a single 141-cycle has a K8-free double: no
   Mathon-type colouring of K282 comes from a regular cyclic two-graph on 141 points.**
+
+**12-08 00:38Z: d141i (Z141 + ∞ doubled, 284) CERTIFIED BY CUBE TREE.**
+- 16,384 leaves, 3.53 CPU-h of solving; the largest case took 28 CPU-s, and 10,922 were refuted before any K-clause.
+- With ∞ every invariant two-graph is covered. So **no two-graph on 142 points with an automorphism of cycle type
+  141·1 has a K8-free double on 284 vertices.**
+- **Every one-orbit cyclic doubled family at 282–286 is now closed, except Z143 (286, tree running):**
+  - Z141 (282), Z141 + ∞ (284), Z142 (284) and Z142 + ∞ (286) by cube trees;
+  - Z140 + ∞ (d140i, 282) by a whole run.

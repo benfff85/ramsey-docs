@@ -292,3 +292,24 @@ switching class.
 
 **The general lesson:** a cohomology class that dies on every cyclic subgroup is the only way to get a twisted
 family. That test is cheap to run before building any new doubled family.
+
+## 14. Lex cube trees close what whole runs cannot (2026-12-07)
+
+**What happened.** Z141's doubled family at 282 resisted 38 h of whole runs (2 h, then 12 h lex, then 24 h plain).
+A depth-14 lex cube tree closed it in 9.74 CPU-h, every leaf certified. Z142 and Z142 + ∞ closed in under 0.5
+CPU-h each.
+
+**The mechanism, from the samples.**
+- **Splitting alone** cuts solving to about 0.4× (the 282 calibration).
+- **Lex inside the cubes** then removes most cases outright. A cube whose fixed parts contradict the lex order dies
+  before any K-clause: 10,922 of d141's 16,384. Lex leaves the live work in the corner where the leading parts are
+  red.
+- **Whole runs feel lex as a cost:** it made doubled cyclic families about 3× slower. The cost shows up in the
+  search, and the pruning shows up only once the space is split.
+
+**Where it stops.** Families with about 72 free bits are cheap. Those with 94–95 parts and few symmetries need
+95–450 CPU-h (c282_1_5_m94, z282_h4_p95). Doubled families with 210–390 free bits have depth-14 cases past 30 min
+each.
+
+**The habit:** price a family by a two-phase random sample (under 1 CPU-h) before committing cores. Under lex the
+live cases are rare, so the screen needs hundreds of cases and a short cap, followed by a long cap on the open ones.

@@ -230,3 +230,8 @@ are summaries.
     and the three five-orbit hunts (2 h each).
   - **g282_s6_18_1_m94 CERTIFIED** (M1). Gate 3 recounted: 2 of 13 8 h runs closed (15%). The A2 depth ladder stops
     at the running 24 h runs, and cubes take over.
+- **2026-12-07 22:34–23:18Z: the first cube-tree closures. Plan v5's Gate 5 answered yes.**
+  - semi142 (Z142 doubled, 284), semi142i (Z142 + ∞, 286) and **d141 (Z141 doubled, 282)** are CERTIFIED BY CUBE
+    TREE: 16,384 lex cubes each, every leaf LRAT-certified, the leaves partitioning the colourings.
+  - Solving cost 0.35, 0.47 and 9.74 CPU-h, after 28–38 h of whole runs had left them open.
+  - The 24 h whole runs were stopped (all open, 0 zeros). The 553 open wave-3 282 families are in triage.
