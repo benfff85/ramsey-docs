@@ -594,3 +594,10 @@ So "lower bound" families are not all as hard as a85.
   - Children that are only somewhat easier than their parent would then close instead of splitting again.
   - Heavy-tailed families lose nothing, because their children close in seconds.
   - Untested, so the running trees keep growth 1.
+
+**The cap-growth A/B (20:2x–20:50Z), on the same 32 a85 children:** extended symmetries and cap 30 throughout, with
+growth 2 against Ax30's growth 1.
+- Growth 2 had used **1,992 CPU-s with 9 cases still pending**, against **1,327 in all** for growth 1. It split less
+  (42 against 75), but the longer caps at deeper levels went on cubes that one more split would have made trivial.
+- Stopped. **Growth stays 1**, and the runners are unchanged. Splitting is cheap and deep cubes get easy fast, so the
+  wasted capped attempts in y210 cost less than giving every deeper attempt more time.
