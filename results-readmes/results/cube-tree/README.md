@@ -559,3 +559,22 @@ hard ones, so **all three runners stay at cap 30**.
 - y600_120-100-60_f2_a401 (priced at 14.55) finished solving at about 1.2 CPU-h.
 
 So "lower bound" families are not all as hard as a85.
+
+## TREE OPEN at cap 30 under load, and the reopener (12-08 15:59–16:2xZ)
+
+- **What happened.** y600_120-100-60_f2_a401 (reverse runner) ended **exit 2, TREE OPEN, 8 cubes open at depth 30**.
+  Each open cube was the end of a chain of 10 splits (depth 10 → 30). Every attempt got only about 9–11 CPU-s, which
+  is what a 30 s wall cap buys at load 160. They needed a longer solve, not more splitting.
+- **The fix, `a3/yreopen.sh TREEDIR NAME LANES CAP`:** reruns a tree's OPEN cubes at cap CAP with `--max-depth 40`.
+  At cap 900 the stuck cubes close in 15–57 CPU-s.
+- **`a3/reopener.sh LANES CAP`** (running, 4 lanes, cap 900):
+  - every 5 min it reopens one tree whose last `ytrees.tsv` result is exit 2;
+  - after 2 reopens it logs "reopener gave up … needs a person";
+  - it stops on a zero.
+- **A watcher gap.** The run.log monitor did not deliver the 15:59Z exit-2 line, although its filter matches it.
+  `a3/tally.py` now prints NEEDS ATTENTION for every family whose last recorded result is not exit 0, so the
+  bookkeeping pass catches what a watcher misses.
+- **Also 15:59–16:20Z:**
+  - CERTIFIED BY TREE: y168_168-56-56_f2_a13 and y336_168-112_f2_a29 (the last fam/ cap-120 tree, finished on its own);
+  - a379 rerun at cap 120 with extended symmetries: also FAMILY CERTIFIED BY TREE, an independent second closure that
+    agrees.
