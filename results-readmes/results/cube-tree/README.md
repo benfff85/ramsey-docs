@@ -537,3 +537,25 @@ starting cases. So `treef.sh` trees could never re-split, and a capped case woul
 
 **The base trees** (stopped at 12:28Z) could be retried with relative symmetries. For a pure Z_N base every shift is
 valid, so the lex group grows by up to the copy size. Not yet tested.
+
+**Base families with the extended symmetries (14:24–14:50Z):** the same 40 children of the y240 base
+(`capab/y240basex-kids40`), now with relative-translation lex symmetries at cap 30, still fragmented: 732 nodes, 32
+closed, 173 split, 527 pending, at depth 22 after 0.45 CPU-h. Stopped. **The base families stay out of reach**, and
+the members are the route.
+
+**Cap 30 on an easy family** (`capab/y840_140-120-20_f2_a379-x-cap120`, 15:0x–15:33Z), with extended symmetries in
+both runs:
+
+| a379 | solve CPU | leaves | splits |
+|---|---|---|---|
+| cap 30 (ytrees3) | 2,749 s | 1,303 | 93 |
+| cap 120 | 2,859 s | 1,078 | 18 |
+
+A tie: cap 30 does not hurt an easy family. It adds about 20% more (cheap) leaves to certify and was 2× better on the
+hard ones, so **all three runners stay at cap 30**.
+
+**The first results of the new configuration:**
+- y560_140-80-40-20_f2_a29, a lower-bound family priced at 7.96+ CPU-h, was CERTIFIED BY TREE in **0.75 CPU-h**;
+- y600_120-100-60_f2_a401 (priced at 14.55) finished solving at about 1.2 CPU-h.
+
+So "lower bound" families are not all as hard as a85.
