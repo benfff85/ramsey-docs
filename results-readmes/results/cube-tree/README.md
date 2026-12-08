@@ -449,3 +449,20 @@ starting cases. So `treef.sh` trees could never re-split, and a capped case woul
   - y168_168-84-28_f2_a97 (new code, 24 chunks) solved in 8 min, then checked for **4 min**.
 
   The forward runner now turns a family around in about a quarter of the time.
+
+## Base families, final for now (12-08 12:28Z): they fragment at both caps; stopped, resumable
+
+- **Long cap, no re-split:** y1680_140-80-60_f2_a1's 4 reopened cases ran 770 CPU-s each at 1,800 s wall and stayed
+  open (213k–436k clauses).
+- **Short cap, with re-splits:** y240_240-40_f2_a1 at cap 120 (`tree14-y240_240-40_f2_a1`, 6 lanes, 09:52–12:28Z).
+  After its 262 lex-trivial roots it split about 93% of the non-trivial ones (401 of about 430), at about 44 CPU-s
+  each.
+- **The children, run early** (`capab/y240base-kids40`: the 40 pending children of its first 10 split roots):
+  - half closed at once (lex), and half split again;
+  - by 20 minutes, 128 nodes down to depth 20 had taken 879 CPU-s, with no sign of closing.
+  - That is z282's fragmenting regime, not a91's, where the children closed in 2 s.
+- **So a base costs hundreds of CPU-h or more,** against its members, which also close the 283/284 siblings by
+  restriction. The base tree was stopped at 12:28Z with its state saved (5.2 CPU-h spent), resumable if the members
+  turn out dearer.
+- **Open question:** do the lower-bound members fragment too? An A/B on y336_168-112_f2_a85 (`capab/a85ab.sh`) runs
+  the 32 children of 8 split roots at cap 120 (A) against the same 8 roots whole at cap 3,600 (B).
