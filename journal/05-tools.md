@@ -205,3 +205,16 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - **`scripts/ledger_cubes.py`** (2026-12-08): writes `results/ledger/cube-tree-closures.tsv` from the tree logs; a row
   only for a log ending in FAMILY CERTIFIED BY TREE. It reads the part count from the tree's append-only `run.log`,
   because a resumed tree truncates its stdout log.
+- **`scripts/implied_closures.py OUT [--all]`** (2026-12-08): closures by restriction.
+  - It accepts a pair only if A's generators fix A's last d vertices and restrict exactly to B's generators, read from
+    the real family lines (A's batch input, B's input beside its `.check`, or `cube-tree/a3/fam/`).
+  - Tests: `scripts/test_implied_closures.py` (8, including a k = 4 brute-force oracle over 7 small families).
+    3 mutants are caught.
+- **`results/cube-tree/a3/basefam.py`** (2026-12-08): writes the pure Z_N base family of each open wave-3 282 family
+  to `fam/y{N}_{sizes}_f{f}_a1.txt`, with mixed_syms for lex, and the list to `basefam.tsv`.
+  - It checks every member from its file: its first generator is the base's translation, and every member part is a
+    union of base parts. Mutation: wrong bases give "generator differs" or "part split".
+- **`a3/triage-base.sh LIST`** (triage.sh writing `triage-base.tsv`), **`a3/reopen-base.sh NAME LANES CAP`** (phase 2
+  for a base sample) and **`a3/ycontain.py`** (containment between slices).
+- **`a3/ytreesr.py LANES DEPTH MAXEST MINLEFT`**: ytrees.py from the expensive end. It shares `ytrees.tsv` and writes
+  to `ytree{D}r-NAME`.

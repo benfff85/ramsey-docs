@@ -251,3 +251,11 @@ are summaries.
     6.4×.
   - z282_h4_p95 is past its red-leading corner: 1,060 cases in 62.8 CPU-h, and the sample's estimate of about
     350–450 CPU-h stands.
+- **2026-12-08 08:4x–09:1xZ: closures by restriction (602 at 283–300, 0 CPU) and base families for wave 3.**
+  - Deleting fixed points restricts a family onto its fewer-fixed-point sibling, and K8-freeness survives. Checked
+    from the family lines, this closes 84 open wave-3 families at 283–284 (87 counting other sources) and 515 at
+    287–300.
+  - The 1,906 open wave-3 families at 282–286 lie on 135 (N, sizes) groups. Each group's pure Z_N family, never
+    generated before, contains all of them. The 72 bases at 282 were built, checked and are being priced: at 30 s
+    the top 4 are open in all 10 cases, and the two y240 bases in 5 of 10. The top base is being reopened at 1,800 s.
+  - Track S's combined arm and ytreesr.py's member tree were stopped in favour of this.

@@ -248,3 +248,14 @@ config).
 - Lasting lesson: labelling moves a lex run's CPU by up to 6.4×, so any solver A/B needs several labellings.
 - Cube-tree closures: 13 at 08:13Z (7 of them wave-3 282 families, via `a3/ytrees.py` depth-10 trees).
 - z282_h4_p95 is on track (about 350–450 CPU-h).
+
+**12-08 ~09Z, two structural levers (0 CPU), worth remembering in any later screen.**
+- **Restriction:** a family whose last d vertices are fixed by every generator restricts onto the family with d fewer
+  fixed points, and K8-freeness survives. So a closure at n closes its `_f` siblings at n+1, n+2, …
+  `scripts/implied_closures.py --all` (line-checked, brute-force tested) closed 602 open families at 283–300,
+  ledger in `results/ledger/implied-fixedpoint-all.tsv`. Rerun it after closures.
+- **Base families:** each wave-3 slice `y{N}_{sizes}_f{f}_a{a}` lies inside the pure Z_N family `..._a1`, which the
+  generator never built. The 1,906 open wave-3 families at 282–286 lie on 135 bases (the 72 at 282 cover 1,473).
+  `a3/basefam.py` built them; `triage-base.sh` and `reopen-base.sh` price them. The rule: run the base instead of its
+  members when it is cheaper than their sum.
+

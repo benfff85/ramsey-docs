@@ -322,3 +322,24 @@ y720_180-80-20_f2_a91 was priced at 0.6 CPU-h from 10 trivial sampled cubes. Its
   98% in the 11xx prefixes). A small uniform sample usually misses it.
 - **The rule:** triage ranks families but does not budget them. Keep the re-split safety net on every tree, and
   expect cheap estimates to be low.
+
+## 16. Restriction and base families: closures that cost nothing, and a way to close many at once (2026-12-08)
+
+- **Restriction.** Suppose every generator of a family fixes its last d vertices. Deleting them maps each colouring
+  to one invariant under the restricted generators, and K8-freeness survives.
+  - So if the restricted generators are exactly a certified family's, the bigger family is closed. Wave 3's `_f{f}`
+    siblings are the standard case.
+  - It closed **602 open families at 283–300, 87 of them at 283–284**, with no solver time
+    (`scripts/implied_closures.py --all`).
+  - **The lesson:** a closure at n also closes its fixed-point extensions at n+1, n+2, … The screens had counted each
+    n separately and never used this.
+- **Base families.** A wave-3 family is the multiplier-subgroup slice <t, μ_a> of the pure Z_N family <t> on the same
+  copies. The generator never emitted that family, because it skips the trivial subgroup and most have more than
+  160 parts.
+  - The base contains every slice, and by restriction its fixed-point extensions too.
+  - **The 1,906 open wave-3 families at 282–286 lie on 135 (N, sizes) groups**, and the 72 with a base at 282 cover
+    1,473 of them.
+  - A base has a few more parts than its largest member (often 207 against 197–199), so pricing it decides whether
+    one run can replace dozens.
+- **Containment between slices** (<b> ⊆ <a> means Fam(a) ⊆ Fam(b)) gave no free closures. The closed slices are the
+  smaller families, and the containment runs the other way.

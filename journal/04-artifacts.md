@@ -66,3 +66,8 @@ Copy anything that matters into `results/`.
   - On the M1: `~/ramsey-sat/lexkit/cubes/` (run-cube.sh, semi35x4i/), with `bin/perm_sat_up-20261207D` copied
     (md5 3b1314ce…, identical).
   - `results/x2-twisted/x2_twist_check.py` (md5 d228ba7ddd7d051031ea622beb6551bd) and `run8.log`, the 8-point brute force.
+  - 2026-12-08:
+    - `results/ledger/implied-fixedpoint.tsv` (84 rows, md5 fa35d7a398474049318e0abd0ce64c92) and `implied-fixedpoint-all.tsv` (602 rows, md5 ba5c6006f5ef66c9ed282603b83e8af6);
+    - `scripts/implied_closures.py` (md5 16cbe51be12c19180374ec7d2506eb21);
+    - `results/cube-tree/a3/basefam.py` (md5 424dcf90fb94fae10e943530ecdb58b3), with `basefam.tsv` and the 72 base family files `fam/*_a1.txt`;
+    - `a3/ycontain.py` (md5 e1f1fb080795935b5a2391a74cb97ed8), with `y-certified-20261208.txt.gz` (175,621 certified y-names).
