@@ -308,7 +308,7 @@ dies at once.
   five-orbit families) are out of reach there.
 - **Deferred.** Deeper splits would multiply the cases; the cost to close does not obviously fall.
 
-## Closures, 12-07 22:34Z – 12-08 02:10Z (all FAMILY CERTIFIED BY TREE; table in `../ledger/cube-tree-closures.tsv`)
+## Closures, 12-07 22:34Z – 12-08 08:13Z (all FAMILY CERTIFIED BY TREE; table in `../ledger/cube-tree-closures.tsv`)
 
 | family | vertices | leaves | solve CPU | whole runs that had left it open |
 |---|---|---|---|---|
@@ -320,6 +320,11 @@ dies at once.
 | semi143 (Z143) | 286 | 16,384 | 8.1 h | 4 h lex, 24 h plain |
 | y720_180-80-20_f2_a19 (wave 3) | 282 | 1,024 | 100 s | 30 s, then 300 s |
 | y124_124-124-31_f3_a5 (wave 3) | 282 | 1,024 | 72 s | 30 s, then 300 s |
+| y720_180-80-20_f2_a91 (wave 3) | 282 | 1,063 (depth 10–14) | 5.7 h | 30 s, then 300 s |
+| y560_140-112-28_f2_a251 (wave 3) | 282 | 1,024 | 0.78 h | 30 s, then 300 s |
+| y168_168-84-28_f2_a13 (wave 3) | 282 | 1,027 (depth 10–12) | 0.97 h | 30 s, then 300 s |
+| y105_105-105-35-35_f2_a16 (wave 3) | 282 | 1,024 | 449 s | 30 s, then 300 s |
+| y160_160-80-40_f2_a111 (wave 3) | 282 | 1,024 | 0.29 h | 30 s, then 300 s |
 
 ## The wave-3 families at 282: triage and cheap trees (from 12-07 21:5xZ)
 
@@ -328,6 +333,12 @@ depth-14 lex cubes, a 30 s cap each, and parts by size; the 300 s pass kept no c
 - **At 12-08 05:18Z, 387 were priced:**
   - 86 closed all 10 sampled cases, 79 of them estimated under 15 CPU-h;
   - 301 had at least one case open at 30 s, so only a lower bound.
+- **At 08:31Z, 543 were priced:** 138 closed all 10 sampled cases (126 estimated under 15 CPU-h, the ytrees queue);
+  405 are lower bounds.
+- **Estimate against actual solve CPU, for the 7 trees closed by 08:13Z:** 0.27 against 0.03 CPU-h, 0.28 against
+  0.02, 0.60 against 5.7 (a91), 0.98 against 0.78, 1.06 against 0.97, 0.33 against 0.12, and 0.62 against 0.29. The
+  estimate is 2^14 × the mean sampled case, start-up included, so cheap families come in under it unless a hard
+  corner hides from the sample.
 
 **Cheap trees** (`a3/ytrees.py LANES DEPTH MAXEST`, verdicts in `a3/ytrees.tsv`, 6 lanes).
 - Each round takes the cheapest unclaimed family whose sampled cases all closed, and runs a **depth-10** lex tree.

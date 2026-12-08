@@ -241,3 +241,13 @@ are summaries.
   - Triage priced 387 of the 553 open wave-3 282 families. Depth-10 trees closed the first two cheap ones.
   - z282_h4_p95 (about 446 CPU-h) runs on 18 lanes, and c282_1_5_m94 (about 95) on the M1.
   - `results/ledger/cube-tree-closures.tsv` lists the 8 cube-tree closures.
+- **2026-12-08 05:23–08:31Z: wave-3 closures, and Track S ends with Gate 2 = keep the base settings.**
+  - Depth-10 trees CERTIFIED 5 more wave-3 282 families (7 in all, 13 cube-tree closures). One of them,
+    y720_180-80-20_f2_a91, cost 5.7 CPU-h against a 0.6 CPU-h triage price: the hard-corner lesson.
+  - Track S (66 pairs, about 11 CPU-h):
+    - len16 ran at 0.85× the base's CPU (CI to 1.00) and lost 1 pair;
+    - unsat ran at 1.12× and lost 9, including the Paley(281) control.
+    No setting is adopted, and the combined arm was cancelled unrun. Relabelling a family moves a run's CPU by up to
+    6.4×.
+  - z282_h4_p95 is past its red-leading corner: 1,060 cases in 62.8 CPU-h, and the sample's estimate of about
+    350–450 CPU-h stands.

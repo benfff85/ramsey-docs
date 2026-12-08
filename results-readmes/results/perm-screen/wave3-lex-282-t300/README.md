@@ -27,4 +27,8 @@ watcher reports any zero, failure or REJECTED certificate.
 - **Triage:** 387 of the 553 open families priced by 05:18Z.
 - **First closures:** y720_180-80-20_f2_a19 and y124_124-124-31_f3_a5, CERTIFIED BY TREE (depth 10, 1,024 leaves
   each, 100 and 72 CPU-s).
+- **By 12-08 08:13Z, 7 CERTIFIED BY TREE:** also y720_180-80-20_f2_a91 (5.7 CPU-h), y560_140-112-28_f2_a251,
+  y168_168-84-28_f2_a13, y105_105-105-35-35_f2_a16 and y160_160-80-40_f2_a111. That leaves 546 of the 590 distinct
+  wave-3 families at 282 open. Triage had priced 543 of the 553 by 08:31Z: 138 closed all sampled cases, and 405
+  are lower bounds.
 - The cheapest priced families follow in `../../cube-tree/a3/ytrees.tsv`.

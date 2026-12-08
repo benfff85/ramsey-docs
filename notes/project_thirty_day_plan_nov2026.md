@@ -240,3 +240,11 @@ Every one-orbit cyclic doubled family at 282–286 is closed, and all 11 groups 
 **12-08 (the owner's decision): keep every core on closures.** Near-miss mining (a 282 colouring under 24,000 mono K8, the
 record being 24,927) is plan v5 X4: backlog, low priority, a small budget, spare cores only. Don't invest much time in
 it.
+
+**12-08 08:31Z: Gate 2 decided, keep the base solver settings** (`PERM_UP_LEX=1`, `LEX_MAX=256`, no `LEX_LEN`, default
+config).
+- len16 ran at 0.85× the base's CPU and lost 1 pair; unsat ran at 1.12× and lost 9, including the Paley control.
+- The combined arm was cancelled unrun.
+- Lasting lesson: labelling moves a lex run's CPU by up to 6.4×, so any solver A/B needs several labellings.
+- Cube-tree closures: 13 at 08:13Z (7 of them wave-3 282 families, via `a3/ytrees.py` depth-10 trees).
+- z282_h4_p95 is on track (about 350–450 CPU-h).
