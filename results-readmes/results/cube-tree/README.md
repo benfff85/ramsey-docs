@@ -391,3 +391,39 @@ base would close every open one whose multiplier subgroup contains its own. `a3/
   depth-14 tree on 6 lanes from 09:01Z.
   - Its 262 lex-trivial cubes closed in 30 s. The first 6 hard ones had run 21 min each (about 8 CPU-min) by 09:22Z.
   - Verdict when they resolve.
+
+## The re-split cap: 120 s, not 3,600 s, for wave-3 member trees (12-08 09:2x–09:5xZ, `a3/capab/`)
+
+**The finding.** In the 8 finished depth-10 member trees, 73% of the solve CPU (6.37 of 8.67 CPU-h) went to 15 cases
+that hit the 3,600 s wall cap. Under this load that is about 1,500 CPU-s each. Their 54 re-split children then took
+108 CPU-s in all, about 2 s each. The cap was buying nothing: past a minute or so, a case is better split than ground.
+
+**The A/B** (`capab/run.sh`): y720_180-80-20_f2_a91 rerun with everything the same (depth 10, 2-part splits, parts
+by size, the same binary, every leaf certified) except the cap.
+
+| cap | solve CPU | leaves | splits | CPU in capped cases | verdict |
+|---|---|---|---|---|---|
+| 3,600 s | 5.693 h | 1,063 | 13 | 5.472 h | FAMILY CERTIFIED BY TREE |
+| **120 s** | **0.292 h** | 1,066 | 14 | 0.151 h | FAMILY CERTIFIED BY TREE (the check took about 2 min) |
+
+That is **19.5× less solve CPU**, and smaller leaves also make the check cheaper.
+
+**Applied at 09:51Z:**
+- `a3/ytrees2.py` (ytrees.py and ytreesr.py with a cap argument and `--max-nodes 65536`) runs both member queues
+  at cap 120.
+- The two member trees in flight were stopped, their pending cases' caps rewritten to 120, and resumed
+  (`a3/yresume2.sh`). The cap only decides when a case is split, never what is certified.
+
+**Not for every family.** The z282_h4_p95 test (`capab/z282sub.sh`: 10 sampled cubes the tree has not reached, whose
+CPU is known) behaves differently at cap 30.
+- Its cubes are uniformly moderate (50–500 CPU-s of real work, not a heavy tail). Splitting fragments them: after
+  15 min there were 326 nodes at depth up to 20, 1,059 CPU-s spent, and no root finished, against 2,066 s for the 10
+  in the sample.
+- z282 keeps the 3,600 s cap. **The rule:** a low cap pays where the case costs are heavy-tailed (wave-3 members),
+  not where every case is genuinely hard.
+
+**A latent limit, also fixed.** `cube_tree.py`'s `--max-nodes` defaults to 4,096, below a depth-14 tree's 16,384
+starting cases. So `treef.sh` trees could never re-split, and a capped case would end OPEN.
+- Pass `"--max-nodes 65536"` as treef.sh's 6th argument; the y240 base tree now does.
+- z282_h4_p95 has had no capped case yet (its largest is 1,420 CPU-s), but it must get the same flag when next
+  resumed.

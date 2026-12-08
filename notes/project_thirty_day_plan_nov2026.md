@@ -259,3 +259,14 @@ config).
   `a3/basefam.py` built them; `triage-base.sh` and `reopen-base.sh` price them. The rule: run the base instead of its
   members when it is cheaper than their sum.
 
+**12-08 09:50Z, the re-split cap matters more than depth:**
+- **The finding:** in the wave-3 member trees (depth 10), 73% of the CPU went to cases that hit the 3,600 s wall cap,
+  whose re-split children then closed in about 2 s.
+  - a91 at cap 120: 0.29 against 5.69 CPU-h (19.5×), the same leaves, CERTIFIED.
+  - z282-like uniformly hard cubes FRAGMENT at a low cap (cap 30: no root done after 1,059 s, against 2,066 s for the
+    same 10 cubes in the sample), so they keep 3,600.
+- **Rule:** use a low cap where case costs are heavy-tailed. `a3/ytrees2.py LANES DEPTH MAXEST CAP [--reverse MINLEFT]`;
+  `yresume2.sh` rewrites the pending caps of a stopped tree.
+- **Gotcha:** `cube_tree.py --max-nodes` defaults to 4,096 < 16,384, so depth-14 trees cannot re-split. Pass
+  `"--max-nodes 65536"` as treef.sh's 6th argument.
+
