@@ -578,3 +578,19 @@ So "lower bound" families are not all as hard as a85.
   - CERTIFIED BY TREE: y168_168-56-56_f2_a13 and y336_168-112_f2_a29 (the last fam/ cap-120 tree, finished on its own);
   - a379 rerun at cap 120 with extended symmetries: also FAMILY CERTIFIED BY TREE, an independent second closure that
     agrees.
+
+## Split rates by depth (12-08 20:2xZ): the case for cap growth
+
+| tree | depth 10 | depth 12 | depth 14 |
+|---|---|---|---|
+| y210_210-35-35_f2_a139 (reverse, priced at 14.3) | 0.50 (513 closed, 511 split) | 0.92 (75, 810) | 3,240 pending |
+| y336_168-112_f2_a85 (lower bound) | 0.49 | 0.42 | 0.37 (1,078 pending), then 3,404 pending at depth 16 |
+
+- **y210 is not exploding.** Triage priced its depth-14 cubes at 3.1 s on average. A depth-12 cube needs about
+  12 CPU-s, and cap 30 gives about 10 at load 160, so nearly all split once more. The cost is about 2 CPU-h of capped
+  attempts, and the depth-14 level should mostly close.
+- **a85 converges slowly.** The split rate falls about 0.05 per level.
+- **The next A/B: `--cap-growth 2`** (the cap doubles at each re-split level: 30, 60, 120 s …).
+  - Children that are only somewhat easier than their parent would then close instead of splitting again.
+  - Heavy-tailed families lose nothing, because their children close in seconds.
+  - Untested, so the running trees keep growth 1.
