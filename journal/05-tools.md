@@ -228,3 +228,6 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   mini-tree whose roots are sampled cubes of known CPU): the cap A/B harnesses.
 - **`a3/tally.py`:** one-screen status (cube-tree and implied closures; wave 3 at 282–286 by n: certified, tree,
   implied, open; the member queues). Run it after `scripts/ledger_cubes.py` and `scripts/implied_closures.py --all`.
+- **`scripts/cube_tree.py`** (12-08 11:5xZ, md5 c440d8dc…, on both machines): the leaf check uses auto chunks
+  (`check_chunk_size`: about 4 per job, between 25 and 200 leaves; `--chunk N` still forces a size). Before, a
+  1,000-leaf tree's check ended with one process working through 200 leaves alone.

@@ -427,3 +427,20 @@ starting cases. So `treef.sh` trees could never re-split, and a capped case woul
 - Pass `"--max-nodes 65536"` as treef.sh's 6th argument; the y240 base tree now does.
 - z282_h4_p95 has had no capped case yet (its largest is 1,420 CPU-s), but it must get the same flag when next
   resumed.
+
+## Leaf-check chunks sized to the lanes (12-08 11:5xZ; `scripts/cube_tree.py` md5 c440d8dc…, M1 the same)
+
+- **The problem.** A member tree's ~1,030 leaves went to `check_perm_cert_cube.py --batch` in chunks of 200, so
+  6 chunks for 6 jobs. The tail was one process checking its last 200 leaves for about 20 minutes, while the
+  runner's other lanes idled (y168_168-84-28_f2_a125: solved 11:06–11:22Z, then 20 min or more of single-process
+  checking). The CPU went to other jobs, but the cheapest closures moved half as fast.
+- **The change.** `check_chunk_size(n_leaves, jobs, chunk)`: an explicit chunk is kept, and auto (the default now)
+  aims at about 4 chunks per job, between 25 and 200 leaves. So it is never coarser than the old 200: 1,027 leaves
+  on 6 jobs give chunks of 43, and 16,384 leaves keep 200.
+- **The tests** (`scripts/test_cube_tree.py`, 30 with `--slow`):
+  - 4 unit tests of the size;
+  - a solver test that a finished tree's verdict is identical with one leaf per chunk, auto chunks and a single
+    chunk, and that a truncated leaf certificate is rejected under all three.
+
+  A mutant that drops the last partial chunk fails that test. The change was staged in `scripts-staging-20261208/`
+  and the full suite passed there before an atomic swap; backups are `*.bak-20261208-prechunk`.
