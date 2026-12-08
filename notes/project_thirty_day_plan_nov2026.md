@@ -270,3 +270,15 @@ config).
 - **Gotcha:** `cube_tree.py --max-nodes` defaults to 4,096 < 16,384, so depth-14 trees cannot re-split. Pass
   `"--max-nodes 65536"` as treef.sh's 6th argument.
 
+**12-08 14:19Z, two more levers, and the cost of the hard tail:**
+- **Missing lex symmetries.** Shifting one copy relative to the others is often a genuine symmetry of wave-3 members.
+  - `perm_families.mixed_syms(relative=True)` adds it (opt-in; tests include an end-to-end brute-force lex check).
+  - a85: 48 → 1,344 symmetries.
+- **Best member-tree configuration:** extended syms, lex-max 256 (using all is WORSE), cap 30, `--max-depth 30`
+  (`a3/ytrees3.py` on `a3/famx/`). It measured 3.0× cheaper than cap 120 with the old syms on a85's hard cubes.
+- **The lower-bound members are genuinely hard:** a85 projects to about 25 CPU-h even with the new configuration.
+  The 412 such families exceed the plan's budget, so they go easiest first.
+- **Base families fragment** at both caps (stopped, resumable); a retry with relative syms is untested.
+- **The general rule:** A/B cap, symmetries and lex limit on the SAME hard cubes before scaling. Three A/Bs today
+  each moved the cost by 2–20×.
+

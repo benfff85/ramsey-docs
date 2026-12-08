@@ -360,3 +360,19 @@ y720_180-80-20_f2_a91 was priced at 0.6 CPU-h from 10 trivial sampled cubes. Its
 - **What it changes:** every triage price taken at a long cap or without re-splits (wave-3 members, base families)
   overstates heavy-tailed families. The 412 "lower-bound" wave-3 members are being rerun at cap 120 to find out by
   how much.
+
+## 18. The lex group was missing the relative translations, and the hard members are hard (2026-12-08)
+
+- **The missing symmetries.** For Z_N on several copies, shifting one copy against the others normalises the
+  translation group. With a multiplier it still maps a member's parts to parts for many shifts.
+  - Every part-preserving vertex permutation is a genuine symmetry of the K8 problem on the family.
+  - The generator had offered lex only the uniform multipliers and the fixed-point swaps. For a85 the true group is
+    1,344, not 48.
+- **Measured:** on 32 hard cubes, cap 30 with lex 256 of the enlarged group cost 3.0× less than cap 120 with the old
+  48. Lex over all 1,344 was worse, since more lex clauses slow every case.
+- **Hardness is uniform for the lower-bound members.** a85 splits about 54% of its depth-10 roots in every id block,
+  not just a red corner. Triage counted each hard depth-14 cube at 30 s, while its true cost with fragments is about
+  270 CPU-s. So the "lower bounds" were roughly 10× too low.
+- **Base families fragment** (children split again by half, to depth 20), unlike the members' capped cases in a91.
+- **The general lesson:** before scaling a solver run over hundreds of families, A/B the knobs (cap, symmetries, lex
+  limit) on the same hard cubes. Each of today's three A/Bs moved the cost by 2–20×.

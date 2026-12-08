@@ -231,3 +231,8 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - **`scripts/cube_tree.py`** (12-08 11:5xZ, md5 c440d8dc…, on both machines): the leaf check uses auto chunks
   (`check_chunk_size`: about 4 per job, between 25 and 200 leaves; `--chunk N` still forces a size). Before, a
   1,000-leaf tree's check ended with one process working through 200 leaves alone.
+- **`scripts/perm_families.py` `mixed_syms(..., relative=True)`** (12-08, opt-in): adds the smallest part-preserving
+  shift of each later copy. **`a3/famx.py`** writes `famx/NAME.txt` (same name and generators, extended symmetries)
+  for the open members. **`a3/ytrees3.py`** runs member trees on famx at cap 30 with `--max-depth 30`, into
+  `ytree10x*`. **`a3/yfresh.sh`** reruns an already-claimed family fresh on famx. **`a3/capab/a85ab*.sh`** are the
+  a85 A/B harnesses.
