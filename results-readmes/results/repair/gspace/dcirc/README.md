@@ -68,7 +68,7 @@ So these runs are certifiable, which clears the old "ties are not recorded" debt
 | d140i (Z140 + ∞), k = 8 | 48 | complete, 0 zeros, 4,182 s; **plain rerun 12-06: complete, 0 zeros, 6,272 s, CERTIFIED** (197,732 clauses, lrat-check, 16 min) | **timeout at 4 h** (617,162 clauses, ~3 CPU-h on the loaded M4): **slower than without lex**. See "Lex is not uniformly faster" below |
 | d141 (Z141), k = 8 | 46 | timeout at 7,200 s | **CERTIFIED BY CUBE TREE 12-07 23:18Z** (`../../../cube-tree/a3/tree14-d141lex`): 16,384 lex cubes on 14 parts, every leaf LRAT-certified within units and ties, the leaves partitioning the colourings; 9.74 CPU-h of solving. Before that: open at 12 h lex (865,274 clauses) and 24 h plain (1,315,914) |
 | cay140-7 (D10 × D14 + ∞), k = 8 | 1,680 | timeout at 7,200 s | **complete, 0 zeros, 4,520 s** (480,420 clauses); **CERTIFIED** (rerun 5,941 s, lrat-check) |
-| cay140-5, k = 8 | 240 | timeout at 7,200 s | **timeout at 4 h** (535,937 clauses); the plain rerun with a certificate (`lexab/`, 12 h cap, 12-06 11:37–23:37Z) **also timed out**: 935,396 clauses, 11.1M checks, 0 zeros. Open |
+| cay140-5, k = 8 | 240 | timeout at 7,200 s | **CERTIFIED BY CUBE TREE 12-08 00:52Z** (`../../../cube-tree/a3/tree14-cay140-5`): 16,384 lex cubes, every leaf certified within units and ties; 2.77 CPU-h of solving. Before that it was open at 4 h lex (535,937 clauses) and 12 h plain (935,396) |
 
 **Where the time goes (12-06 profile; macOS `sample`, 25 s of cay140-3 with lex, 18,836 main-thread samples):**
 - CaDiCaL (with kitten) takes about 90% of the samples: propagate 42%, search_assign 25%, backtrack 7%.
@@ -443,3 +443,9 @@ answering plan v5 Gate 5 "yes".**
 - **Every one-orbit cyclic doubled family at 282–286 is now closed, except Z143 (286, tree running):**
   - Z141 (282), Z141 + ∞ (284), Z142 (284) and Z142 + ∞ (286) by cube trees;
   - Z140 + ∞ (d140i, 282) by a whole run.
+
+**12-08 00:52Z: cay140-5 (group 5 of order 140 + ∞, doubled, 282) CERTIFIED BY CUBE TREE.**
+- 16,384 leaves, 2.77 CPU-h of solving; the largest case took 22.5 CPU-s, and 8,704 were refuted before any K-clause.
+- **So all 11 groups of order 140 + ∞ are now closed at 282**: 10 by whole runs and group 5 by a cube tree. With ∞
+  every invariant two-graph is covered. **No two-graph on 141 points with a group of order 140 acting regularly on
+  140 of them has a K8-free double on 282 vertices.**
