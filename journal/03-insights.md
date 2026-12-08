@@ -313,3 +313,12 @@ each.
 
 **The habit:** price a family by a two-phase random sample (under 1 CPU-h) before committing cores. Under lex the
 live cases are rare, so the screen needs hundreds of cases and a short cap, followed by a long cap on the open ones.
+
+## 15. A 10-case triage misses hard corners (2026-12-08)
+
+y720_180-80-20_f2_a91 was priced at 0.6 CPU-h from 10 trivial sampled cubes. Its tree then met 12 depth-10 cases past
+1 h each, which the re-split had to break down to depth 14.
+- **The cause:** lex concentrates the real work in a small corner of the cube space (seen first in d141's sample, at
+  98% in the 11xx prefixes). A small uniform sample usually misses it.
+- **The rule:** triage ranks families but does not budget them. Keep the re-split safety net on every tree, and
+  expect cheap estimates to be low.

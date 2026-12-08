@@ -235,3 +235,9 @@ are summaries.
     TREE: 16,384 lex cubes each, every leaf LRAT-certified, the leaves partitioning the colourings.
   - Solving cost 0.35, 0.47 and 9.74 CPU-h, after 28–38 h of whole runs had left them open.
   - The 24 h whole runs were stopped (all open, 0 zeros). The 553 open wave-3 282 families are in triage.
+- **2026-12-08 00:38–05:18Z: three more doubled families closed by cube trees, and the wave-3 282 families started.**
+  - d141i (284, 3.5 CPU-h), cay140-5 (282, 2.8; all 11 groups of order 140 + ∞ are now closed) and semi143 (286,
+    8.1) were CERTIFIED BY TREE. Every one-orbit cyclic doubled family at 282–286 is closed.
+  - Triage priced 387 of the 553 open wave-3 282 families. Depth-10 trees closed the first two cheap ones.
+  - z282_h4_p95 (about 446 CPU-h) runs on 18 lanes, and c282_1_5_m94 (about 95) on the M1.
+  - `results/ledger/cube-tree-closures.tsv` lists the 8 cube-tree closures.

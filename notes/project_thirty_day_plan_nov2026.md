@@ -231,3 +231,8 @@ whole runs left it open. semi142 (284) and semi142i (286) closed too, in under 0
   - g282_s2_6_1_m94: about 211;
   - doubled families with 210+ free bits: 240 CPU-h or more each, so deferred;
   - wave-3 y-families: 8 to over 132 CPU-h each (`a3/triage.tsv`).
+
+**12-08 05Z:** 8 cube-tree closures (`results/ledger/cube-tree-closures.tsv`, regenerate with `scripts/ledger_cubes.py`).
+Every one-orbit cyclic doubled family at 282–286 is closed, and all 11 groups of order 140 + ∞.
+- **Wave-3 282 families:** `a3/triage.sh` prices them, and `a3/ytrees.py` runs depth-10 trees cheapest first.
+- **Triage underestimates hard corners**, so keep the re-split on.

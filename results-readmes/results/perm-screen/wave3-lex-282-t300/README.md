@@ -22,3 +22,9 @@ watcher reports any zero, failure or REJECTED certificate.
 - The 553 open families (102–200 parts) are the bulk of what is open at exactly 282. They are candidates for lex cube
   screens (`../../cube-tree/README.md`), after the natural 282 families: d141, z282_h4_p95, the M1's two 94-part
   classes, and the doubled semi families.
+
+**Cube trees (12-08, plan v5 A3; `../../cube-tree/README.md`, "The wave-3 families at 282").**
+- **Triage:** 387 of the 553 open families priced by 05:18Z.
+- **First closures:** y720_180-80-20_f2_a19 and y124_124-124-31_f3_a5, CERTIFIED BY TREE (depth 10, 1,024 leaves
+  each, 100 and 72 CPU-s).
+- The cheapest priced families follow in `../../cube-tree/a3/ytrees.tsv`.

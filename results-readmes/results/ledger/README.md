@@ -27,3 +27,23 @@ A family certified by two sources appears once.
 **Version 2** will add the lex-rerun batch logs (`run-sat.sh`), which hold most of the closures: 18,254 logs with
 CERTIFIED lines, mostly at 288 and 301–400. Every class needs its isomorphism information: the long282 and 288
 classifications are in `../long282/iso/` and `../dedupe-288/`.
+
+## Cube-tree closures (`cube-tree-closures.tsv`, `scripts/ledger_cubes.py`, 2026-12-08)
+
+**What it lists.** One row per family closed by a lex cube tree (plan v5 A3). A family counts only if its tree's log
+ends with `FAMILY CERTIFIED BY TREE`, which requires:
+- every leaf CERTIFIED WITHIN UNITS by `check_perm_cert_cube.py` (LRAT, with the lex and tie clauses rebuilt);
+- the checker's units equal to the tree's;
+- the leaves partitioning the colourings of their parts.
+
+Columns: machine, family, parts, leaves, depth, solve CPU-s, last case (UTC), scope, tree log.
+
+**8 rows on 12-08 05:19Z:**
+- **Doubled families:**
+  - d141 and cay140-5 (282);
+  - d141i and semi142 (284);
+  - semi142i and semi143 (286).
+- **Wave-3 families at 282:** y720_180-80-20_f2_a19 and y124_124-124-31_f3_a5.
+
+Rerun `python3 scripts/ledger_cubes.py` after each tree ends. M1 trees are read from `../long282/m1/cubes/` once
+copied there. Version 2 of the per-family ledger will merge this table.

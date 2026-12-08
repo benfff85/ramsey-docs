@@ -199,3 +199,9 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - A brace group is parsed whole before it runs.
   - Python's `open(p, 'w')` rewrites the same inode, so a running shell sees the change. `sed -i ''` writes a new
     inode, which a running shell does not see.
+- **`results/cube-tree/a3/triage.sh LIST`** (2026-12-07): prices each family with a 10-cube depth-14 sample, rows
+  in `a3/triage.tsv`. **`a3/ytrees.py LANES DEPTH MAXEST`**: cheapest-first depth-10 trees, verdicts in
+  `a3/ytrees.tsv`, stops on a zero.
+- **`scripts/ledger_cubes.py`** (2026-12-08): writes `results/ledger/cube-tree-closures.tsv` from the tree logs; a row
+  only for a log ending in FAMILY CERTIFIED BY TREE. It reads the part count from the tree's append-only `run.log`,
+  because a resumed tree truncates its stdout log.

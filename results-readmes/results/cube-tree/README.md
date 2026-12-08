@@ -307,3 +307,37 @@ dies at once.
   0.35 and 0.47 CPU-h), while those with 210–390 free bits (semi47x3, semi35x4i, and by extension semi28x5i and the
   five-orbit families) are out of reach there.
 - **Deferred.** Deeper splits would multiply the cases; the cost to close does not obviously fall.
+
+## Closures, 12-07 22:34Z – 12-08 02:10Z (all FAMILY CERTIFIED BY TREE; table in `../ledger/cube-tree-closures.tsv`)
+
+| family | vertices | leaves | solve CPU | whole runs that had left it open |
+|---|---|---|---|---|
+| d141 (Z141 doubled) | 282 | 16,384 | 9.74 h | 2 h, 12 h lex, 24 h plain |
+| cay140-5 (group 5 of order 140 + ∞) | 282 | 16,384 | 2.77 h | 4 h lex, 12 h plain |
+| d141i (Z141 + ∞) | 284 | 16,384 | 3.53 h | 12 h lex, 24 h plain |
+| semi142 (Z142) | 284 | 16,384 | 0.35 h | 4 h lex, 24 h plain |
+| semi142i (Z142 + ∞) | 286 | 16,384 | 0.47 h | 4 h lex, 24 h plain |
+| semi143 (Z143) | 286 | 16,384 | 8.1 h | 4 h lex, 24 h plain |
+| y720_180-80-20_f2_a19 (wave 3) | 282 | 1,024 | 100 s | 30 s, then 300 s |
+| y124_124-124-31_f3_a5 (wave 3) | 282 | 1,024 | 72 s | 30 s, then 300 s |
+
+## The wave-3 families at 282: triage and cheap trees (from 12-07 21:5xZ)
+
+**Triage** (`a3/triage.sh`, results in `a3/triage.tsv`). Each of the 553 families open after 300 s gets 10 random
+depth-14 lex cubes, a 30 s cap each, and parts by size; the 300 s pass kept no certificates.
+- **At 12-08 05:18Z, 387 were priced:**
+  - 86 closed all 10 sampled cases, 79 of them estimated under 15 CPU-h;
+  - 301 had at least one case open at 30 s, so only a lower bound.
+
+**Cheap trees** (`a3/ytrees.py LANES DEPTH MAXEST`, verdicts in `a3/ytrees.tsv`, 6 lanes).
+- Each round takes the cheapest unclaimed family whose sampled cases all closed, and runs a **depth-10** lex tree.
+- **Why depth 10:** at depth 14 the start-up of 16,384 solver processes (about 0.5 CPU-s each, 2–4 CPU-h) would
+  dwarf the real work.
+- **The first two families closed in about 2 minutes each.**
+
+**A lesson: triage misses hard corners.**
+- y720_180-80-20_f2_a91 was priced at 0.6 CPU-h, because all 10 sampled cases were trivial.
+- In its tree, 12 depth-10 cases hit the 1 h cap (about 1,480 CPU-s each, 311k–315k clauses). They were re-split to
+  depth 12 and 14, where they close in seconds. The safety net worked, at about 5 extra CPU-h.
+- **So triage gives a ranking, not a budget.** Lex concentrates the work in a corner that a 10-case sample usually
+  misses, so a cheap estimate is a lower guide.
