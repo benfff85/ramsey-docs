@@ -236,3 +236,7 @@ whole runs left it open. semi142 (284) and semi142i (286) closed too, in under 0
 Every one-orbit cyclic doubled family at 282–286 is closed, and all 11 groups of order 140 + ∞.
 - **Wave-3 282 families:** `a3/triage.sh` prices them, and `a3/ytrees.py` runs depth-10 trees cheapest first.
 - **Triage underestimates hard corners**, so keep the re-split on.
+
+**12-08 (the owner's decision): keep every core on closures.** Near-miss mining (a 282 colouring under 24,000 mono K8, the
+record being 24,927) is plan v5 X4: backlog, low priority, a small budget, spare cores only. Don't invest much time in
+it.
