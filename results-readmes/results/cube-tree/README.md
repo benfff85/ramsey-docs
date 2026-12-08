@@ -368,3 +368,26 @@ base would close every open one whose multiplier subgroup contains its own. `a3/
 
   Closing one of the 3 would close its set of 5–7. But they are the bases' largest families (175–197 parts, 10 of 10
   sampled cases open, at least 55–64 CPU-h), so it does not change the order.
+
+## Base families of wave 3 (12-08 08:4x–09:2xZ): the top base is too dear; the members win
+
+- **What a base is.** A wave-3 family `y{N}_{sizes}_f{f}_a{a}` is one slice of its pure Z_N base `..._a1`. The base
+  contains every slice, and by restriction their fixed-point siblings.
+  - `a3/basefam.py` built the 72 bases at 282. It checked all 546 open members from their files (the first
+    generator is the base's translation, and every member part is a union of base parts); wrong bases fail.
+  - Together the bases cover 1,473 open families at 282–284.
+- **30 s triage** (`a3/triage-base.sh`, `a3/triage-base.tsv`). Most bases had 0 of 10 cases closed at 30 s wall, about
+  13 CPU-s under this load. The two y240 bases were the exceptions, at 5 of 10.
+- **Reopen at 1,800 s** (`a3/reopen-base.sh`). The top base, y1680_140-80-60_f2_a1 (207 parts, 107 open families),
+  had its first 4 reopened cases all hit the cap at about 770 CPU-s, still open with 213k–436k clauses.
+  - So it costs at least 16,384 × 770 s ≈ 3,500 CPU-h, against at least 1,196 CPU-h of triage prices for its
+    37 members at 282.
+  - It was stopped at 09:22Z, and the y840_140-120-20_f2_a1 reopen with it.
+- **Why the members win.** A base has 2^8 or more times the colourings of its largest member. Lex over Z_N^* does
+  not win that back here.
+  - Closing the 282 members also closes the 283 and 284 siblings by restriction. The 546 open 282 members carry
+    927 open siblings, so the 119 queued member trees are worth about 311 closures.
+- **The most promising base,** y240_240-40_f2_a1 (185 parts, 45 open families, 5 of 10 cases closed at 30 s), has a
+  depth-14 tree on 6 lanes from 09:01Z.
+  - Its 262 lex-trivial cubes closed in 30 s. The first 6 hard ones had run 21 min each (about 8 CPU-min) by 09:22Z.
+  - Verdict when they resolve.
