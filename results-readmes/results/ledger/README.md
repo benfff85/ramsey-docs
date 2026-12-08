@@ -80,3 +80,14 @@ each fail the tests.
     y168_168-84-28_f2_a13 and y560_140-112-28_f2_a251 each imply their f3 and f4 siblings;
   - 1 from an October batch.
 - Rerun after each closure at 282: every new one implies its siblings.
+
+**12-08 09:1xZ, `--all` (`implied-fixedpoint-all.tsv`): 602 implied closures at 283–300, from 0 CPU.** This mode reads
+every `*.jsonl` under `results/` with n ≥ 283 and any family type. B is A's name with its `_f{f}` token lowered, and
+A's line comes from the input next to the `.jsonl` that recorded it.
+- **By n:** 283: 52, 284: 35, 287: 107, 288: 96, 289: 90, 290: 91, then 6–20 each at 291–300. 593 are wave-3
+  families and 9 are block families (z).
+- **Refused: 98 pairs, all symmetric sub-families** (`_s{k}_m{m}`). Their index k picks a symmetry from a list that
+  differs between f values, so the names do not correspond. The line comparison caught every one, with no false
+  accepts.
+- **98 skipped,** because A's or B's input line could not be found. They stay open.
+- The 287–300 rows shorten Track B's wave-3 backlog (`perm-screen/wave3-lex/`, not running now) by 515 families.
