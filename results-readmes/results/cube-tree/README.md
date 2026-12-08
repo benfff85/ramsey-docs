@@ -466,3 +466,74 @@ starting cases. So `treef.sh` trees could never re-split, and a capped case woul
   turn out dearer.
 - **Open question:** do the lower-bound members fragment too? An A/B on y336_168-112_f2_a85 (`capab/a85ab.sh`) runs
   the 32 children of 8 split roots at cap 120 (A) against the same 8 roots whole at cap 3,600 (B).
+
+## The lower-bound members are genuinely hard: a85 (12-08 12:3x–13:2xZ, `capab/a85*`)
+
+- **y336_168-112_f2_a85** has the lowest triage bound of the 412 lower-bound families (9 of 10 sampled cases closed
+  at 30 s; bound 6.4 CPU-h). Its depth-10 tree at cap 120 splits **about 54% of its roots, evenly across the ids**
+  (45–60% in every block of 128). So it is hard everywhere, not just in a red corner.
+- **The A/B on 8 of its split roots:**
+
+| variant | what | CPU |
+|---|---|---|
+| A | the 32 children at cap 120, re-split to depth 20 | 3,986 s, plus the 8 parents' 362 s capped = **about 540 per root**; 224 leaves, 64 splits |
+| B | the same 8 roots whole at cap 3,600 | none of the first 4 closed in 49 min (more than 1,030 CPU-s each); stopped |
+
+- **So the low cap is still right,** but a85 projects to about **80 CPU-h**: 1,024 × 0.54 split roots × 540 s, plus
+  cheap roots. That is 12× its triage bound.
+- **Why the bound misled.** About 10% of its depth-14 cubes are hard, each about 270 CPU-s with its fragments. Triage
+  counted them at 30 s. Families with more open cases in triage will be dearer still.
+- **The budget consequence.**
+  - At the old cap the 412 lower-bound families looked like 14k CPU-h of bounds. Measured, the easiest of them is
+    about 80 CPU-h, so the queue is likely well over 20k CPU-h, beyond this plan's budget.
+  - Each one closed still closes its 283/284 siblings, at about 27 CPU-h per family closed, which is better than
+    z282's roughly 350.
+- **One more lever under test:** 72% of A's CPU went to capped attempts (64 splits × about 45 s). A reruns at cap 30
+  (`capab/a85-kids32-cap30`).
+
+## Extended lex symmetries plus cap 30: 3× on the hard members (12-08 13:2x–14:2xZ, `capab/a85*`)
+
+**The missing symmetries.**
+- Shifting one copy against the others normalises the translation group. For many multipliers it also maps a
+  member's parts to parts, so it is a genuine symmetry of the K8 problem on the family. Any vertex permutation that
+  maps parts to parts preserves both the family and K8-freeness.
+- The wave-3 lex group used only the uniform multipliers Z_N^* and the fixed-point swaps.
+- **For y336_168-112_f2_a85, one extra generator (copy 2 shifted by 2) grows the lex group from 48 to 1,344.**
+- `perm_families.mixed_syms(..., relative=True)` adds, per copy after the first, the smallest part-preserving shift.
+  The valid shifts form a subgroup of Z_q, so it generates them all.
+- Opt-in, so existing family files and their certificates are untouched.
+
+**The A/B** (the same 32 hard children of 8 a85 roots, same cubes and labelling):
+
+| variant | cap | lex symmetries used | solve CPU |
+|---|---|---|---|
+| A (the ytrees2 configuration) | 120 | 48 | 3,986 s |
+| A30 | 30 | 48 | 1,855 s, 1 cube OPEN at depth 24 |
+| Ax | 120 | 256 of 1,344 | 2,545 s |
+| **Ax30** | **30** | **256 of 1,344** | **1,327 s (3.0× less), depth 22, nothing open** |
+| Ax30L | 30 | all 1,344 | stopped at 2,085 s with 139 cases left; more lex clauses cost more than they prune |
+
+**Soundness and tests.**
+- `scripts/test_perm_families.py` has 18 tests, 6 of them new:
+  - the default is unchanged;
+  - a base family gets the unit shift;
+  - every relative symmetry preserves the edge orbits;
+  - the listed shift is the smallest valid one, and divides every valid one;
+  - a85's group goes 48 → 1,344;
+  - **end to end:** `perm_sat_up` with lex over the extended symmetries returns only good colourings, and exactly
+    one in every orbit of the good colourings (symmetries plus the colour swap), against brute force on 5 small
+    families. A lex limit of 1 makes that test fail.
+- `test_lexleader.py` passes. The certificate checker rebuilds the lex group and rejects any element that splits a
+  part.
+
+**Applied 14:19Z.**
+- `a3/famx.py` wrote `famx/NAME.txt` for the 534 open members: the same names and generators (checked against
+  `mixed_family`), with extended symmetries. 520 of them gained some.
+- `a3/ytrees3.py` (ytrees2.py on famx/, cap 30, `--max-depth 30`, trees `ytree10x*-NAME`) runs forward (6 lanes),
+  reverse (4) and the lower-bound queue (4).
+- a85 is rerun fresh on famx (`a3/yfresh.sh`). Its cap-120 tree, at about 5.5 CPU-h and two thirds of its roots, was
+  stopped and kept.
+- Trees started on fam/ finish on fam/, because a certificate names its lex count.
+
+**The base trees** (stopped at 12:28Z) could be retried with relative symmetries. For a pure Z_N base every shift is
+valid, so the lex group grows by up to the copy size. Not yet tested.
