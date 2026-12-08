@@ -343,3 +343,20 @@ y720_180-80-20_f2_a91 was priced at 0.6 CPU-h from 10 trivial sampled cubes. Its
     one run can replace dozens.
 - **Containment between slices** (<b> ⊆ <a> means Fam(a) ⊆ Fam(b)) gave no free closures. The closed slices are the
   smaller families, and the containment runs the other way.
+
+## 17. The re-split cap, not the depth, set the cost of the wave-3 member trees (2026-12-08)
+
+- **What we saw.** Across the 8 depth-10 member trees run at cap 3,600 s, 73% of the solve CPU went to 15 cases that
+  hit the wall cap, at about 1,500 CPU-s each under 2.5× oversubscription. Their 54 re-split children (2 more parts,
+  chosen by the case's own clause counts) took 108 CPU-s in all.
+- **The A/B, a91 at cap 120:** 0.292 against 5.693 CPU-h (19.5×), 1,066 leaves against 1,063, and FAMILY
+  CERTIFIED BY TREE. Small leaves also certify fast (about 2 min against about 27 min for a49's heavy leaf).
+- **Not universal.** z282_h4_p95's cubes each hold 50–500 CPU-s of genuine work. At cap 30, 10 known cubes
+  fragmented to depth 20 and cost more than in the sample.
+  - **The rule:** cap low where the case costs are heavy-tailed (most cases instant, a few enormous); cap high where
+    every case is moderately hard. A short sample with re-splits tells which.
+- **A latent limit:** `--max-nodes` defaulted to 4,096, below a depth-14 tree's 16,384 cases, so treef.sh trees
+  could never re-split. A capped case would have ended OPEN. Pass `--max-nodes 65536`.
+- **What it changes:** every triage price taken at a long cap or without re-splits (wave-3 members, base families)
+  overstates heavy-tailed families. The 412 "lower-bound" wave-3 members are being rerun at cap 120 to find out by
+  how much.

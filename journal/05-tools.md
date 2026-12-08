@@ -218,3 +218,13 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   for a base sample) and **`a3/ycontain.py`** (containment between slices).
 - **`a3/ytreesr.py LANES DEPTH MAXEST MINLEFT`**: ytrees.py from the expensive end. It shares `ytrees.tsv` and writes
   to `ytree{D}r-NAME`.
+- **`a3/ytrees2.py LANES DEPTH MAXEST CAP [--reverse MINLEFT | --lb]`** (2026-12-08 09:5xZ): the member-tree runner
+  with the re-split cap as a parameter, and `--max-nodes 65536`. `--lb` takes the lower-bound families, lowest bound
+  first. Tree directories are `ytree{D}-`, `ytree{D}r-` and `ytree{D}b-`. All modes share `ytrees.tsv` (claims and
+  verdicts).
+- **`a3/yresume2.sh NAME DEPTH LANES SUFFIX CAP`:** rewrites the pending cases' cap of a STOPPED tree, then resumes
+  it and records the end.
+- **`a3/capab/run.sh NAME CAP LANES`** (rerun a finished member tree at another cap) and **`capab/z282sub.sh`** (a
+  mini-tree whose roots are sampled cubes of known CPU): the cap A/B harnesses.
+- **`a3/tally.py`:** one-screen status (cube-tree and implied closures; wave 3 at 282–286 by n: certified, tree,
+  implied, open; the member queues). Run it after `scripts/ledger_cubes.py` and `scripts/implied_closures.py --all`.
