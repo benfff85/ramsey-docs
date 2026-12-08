@@ -444,3 +444,8 @@ starting cases. So `treef.sh` trees could never re-split, and a capped case woul
 
   A mutant that drops the last partial chunk fails that test. The change was staged in `scripts-staging-20261208/`
   and the full suite passed there before an atomic swap; backups are `*.bak-20261208-prechunk`.
+- **Measured:**
+  - y168_168-84-28_f2_a125 (old chunks) solved in 16 min, then checked for **38 min**;
+  - y168_168-84-28_f2_a97 (new code, 24 chunks) solved in 8 min, then checked for **4 min**.
+
+  The forward runner now turns a family around in about a quarter of the time.
