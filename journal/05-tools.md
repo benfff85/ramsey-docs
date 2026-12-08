@@ -241,3 +241,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   wave-3 README (`<!-- w3status -->` block), the ledger README (`<!-- ctstatus -->` block) and three sentences of the
   public note. It refuses unless each pattern matches once, and asserts no family appears twice in the cube-tree
   ledger.
+- **Operational note (12-08): the `Monitor` run.log watcher is best-effort.** It did not deliver 2 of the 5 matching
+  lines that day (a 15:59Z exit 2 and a 21:51Z exit 5), although its filter matches both. The cause was not found.
+  **The reliable net is `results/cube-tree/a3/tally.py`'s NEEDS ATTENTION line,** which every `bookkeep.sh` pass
+  prints: every family whose last `ytrees.tsv` result is not exit 0.
