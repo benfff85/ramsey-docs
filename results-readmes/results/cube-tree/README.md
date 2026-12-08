@@ -601,3 +601,19 @@ growth 2 against Ax30's growth 1.
   (42 against 75), but the longer caps at deeper levels went on cubes that one more split would have made trivial.
 - Stopped. **Growth stays 1**, and the runners are unchanged. Splitting is cheap and deep cubes get easy fast, so the
   wasted capped attempts in y210 cost less than giving every deeper attempt more time.
+
+## OPEN trees, continued (12-08 22:5xZ)
+
+- **Four of about 15 cap-30 trees have ended OPEN at depth 30:** a401 (8 cubes), a139 (6), a41 (48) and a161 (14).
+  The reopener closes them, one at a time.
+- **a41's profile.** It splits about 25% of its cases at every depth from 12 to 28. At cap 900, the reopened depth-30
+  cubes then mostly closed directly (split rate 0.04; max depth 34; 7.6 CPU-h in all).
+- **The hidden cost.** After a reopen, the check re-certifies every leaf, not just the new ones: a41's 3,199 leaves
+  are certified twice. With about a quarter of trees reopened, that is roughly 6% overhead.
+- **Next restart of the runners: `--max-depth 40`.** With a split rate near 0.25 per level, 5 more levels leave about
+  0.1% of chains open, so few trees need a reopen. (Not done mid-run: the runners hard-code 30, and restarting them
+  orphans their current trees.)
+- **A possible later optimisation:** cache per-leaf verdicts (keyed by the certificate's checksum), so a reopen
+  certifies only new leaves. Not done: it touches the trust anchor and needs its own tests.
+- **y210_210-35-35_f2_a139 converges.** Its depth-14 level splits about 30% (67 closed, 29 split so far), against 92%
+  at depth 12.
