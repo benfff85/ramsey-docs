@@ -259,3 +259,14 @@ are summaries.
     generated before, contains all of them. The 72 bases at 282 were built, checked and are being priced: at 30 s
     the top 4 are open in all 10 cases, and the two y240 bases in 5 of 10. The top base is being reopened at 1,800 s.
   - Track S's combined arm and ytreesr.py's member tree were stopped in favour of this.
+- **2026-12-08 09:1x–19Z: the member-tree engine gets 3–20× cheaper, and wave 3 moves.**
+  - **Re-split cap:** 120 s instead of 3,600 s. A91 cost 0.29 against 5.69 CPU-h, still certified. Leaf-check chunks
+    were sized to the lanes (certification 38 → 4 min).
+  - **Base Z_N families tested and dropped:** they fragment at every cap and with every symmetry set.
+  - **The lower-bound members are genuinely hard.** a85 projected to about 80 CPU-h at cap 120.
+  - **Relative-translation lex symmetries** (a85: 48 → 1,344) and cap 30: 3× on hard cases. Production from 14:19Z
+    (`ytrees3.py` on `famx/`).
+  - **OPEN trees.** Two trees ended OPEN at the depth limit (about 10 CPU-s per attempt under load). The reopener
+    (cap 900, depth 40) closed them. A watcher once missed an exit-2 line, so the tally now lists NEEDS ATTENTION.
+  - **By 19Z:** 36 cube-tree closures (30 in wave 3) and 635 by restriction. Wave 3 at 282–286 has 824 of 2,674
+    closed. No zeros.

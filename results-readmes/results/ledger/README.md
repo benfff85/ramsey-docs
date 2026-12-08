@@ -48,6 +48,12 @@ Columns: machine, family, parts, leaves, depth, solve CPU-s, last case (UTC), sc
 Rerun `python3 scripts/ledger_cubes.py` after each tree ends. M1 trees are read from `../long282/m1/cubes/` once
 copied there. Version 2 of the per-family ledger will merge this table.
 
+**12-08 19Z: 36 rows.**
+- **Doubled families:** 6 (d141, cay140-5, d141i, semi142, semi142i, semi143).
+- **Wave-3 families at 282:** 30 (`ytree10*-`, `ytree10x*-` trees in `results/cube-tree/a3/`).
+- **Count check:** every tree log ending in a verdict has a row and no family appears twice (re-verified 18:2xZ,
+  after a bookkeeping pass at 17:2xZ over-reported by one).
+
 ## Closures by restriction (`implied-fixedpoint.tsv`, `scripts/implied_closures.py`, 2026-12-08)
 
 **The argument.** Suppose every generator of family A fixes its last d vertices. Deleting them maps each colouring

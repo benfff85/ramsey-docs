@@ -32,3 +32,20 @@ watcher reports any zero, failure or REJECTED certificate.
   wave-3 families at 282 open. Triage had priced 543 of the 553 by 08:31Z: 138 closed all sampled cases, and 405
   are lower bounds.
 - The cheapest priced families follow in `../../cube-tree/a3/ytrees.tsv`.
+
+**Status 12-08 19Z (all of wave 3 at 282–286; `results/cube-tree/a3/tally.py`).**
+
+| n | families | certified (first or 300 s pass) | cube tree | restriction | open |
+|---|---|---|---|---|---|
+| 282 | 808 | 255 | 30 | 0 | 523 |
+| 283 | 711 | 161 | 0 | 70 | 480 |
+| 284 | 585 | 130 | 0 | 47 | 408 |
+| 285 | 28 | 5 | 0 | 0 | 23 |
+| 286 | 542 | 126 | 0 | 0 | 416 |
+| **all** | **2,674** | **677** | **30** | **117** | **1,850** |
+
+- The cube trees run from `results/cube-tree/a3/`:
+  - since 14:19Z, `ytrees3.py` with extended lex symmetries, cap 30, and the reopener for OPEN trees;
+  - before that, `ytrees.py` and `ytrees2.py`.
+- Restriction closes the 283 and 284 siblings of each 282 closure (`results/ledger/implied-fixedpoint-all.tsv`).
+- Every count is a certified closure; there are no zeros.

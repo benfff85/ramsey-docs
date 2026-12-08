@@ -71,3 +71,10 @@ Copy anything that matters into `results/`.
     - `scripts/implied_closures.py` (md5 16cbe51be12c19180374ec7d2506eb21);
     - `results/cube-tree/a3/basefam.py` (md5 424dcf90fb94fae10e943530ecdb58b3), with `basefam.tsv` and the 72 base family files `fam/*_a1.txt`;
     - `a3/ycontain.py` (md5 e1f1fb080795935b5a2391a74cb97ed8), with `y-certified-20261208.txt.gz` (175,621 certified y-names).
+  - 2026-12-08 (afternoon):
+    - `scripts/cube_tree.py` (md5 c440d8dc3cb4a4eaccf5db6aaf00e4a6; M1 identical) and `scripts/test_cube_tree.py` (c001e64ad37d2ffeb68e5ba6e69fd528);
+    - `scripts/perm_families.py` (93e2a80d85100bca1f96a371c5999fa9) and `scripts/test_perm_families.py` (20ed2e654c74ffb81f5850f3b03e93b9);
+    - `scripts/implied_closures.py` (a1503ed1a4ed37bf01db22fbdd9eb06a);
+    - `results/cube-tree/a3/ytrees3.py` (f180ebbef3b9ffcd429400432835dc08), `results/cube-tree/a3/famx.py` (b8c41bd14bc30480567e704837a8293d) with `results/cube-tree/a3/famx/` (534 files) and `results/cube-tree/a3/famx.tsv`;
+    - `results/cube-tree/a3/reopener.sh` (6c5e8fbff21c3eb49f1d649c565bb0e1), `results/cube-tree/a3/yreopen.sh` (20bbb269defcf061c90b9e2f6df4f755), `results/cube-tree/a3/yfresh.sh` (cb0a51a75f112cd550a8dd8c075820f2), `results/cube-tree/a3/tally.py` (35edff4dc5e559ccce92061ebb51f262);
+    - the A/B data in `results/cube-tree/a3/capab/`.
