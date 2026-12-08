@@ -236,3 +236,8 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   for the open members. **`a3/ytrees3.py`** runs member trees on famx at cap 30 with `--max-depth 30`, into
   `ytree10x*`. **`a3/yfresh.sh`** reruns an already-claimed family fresh on famx. **`a3/capab/a85ab*.sh`** are the
   a85 A/B harnesses.
+- **`results/cube-tree/a3/bookkeep.sh [--no-push]`** (12-08): one bookkeeping pass (`ledger_cubes.py`,
+  `implied_closures.py --all`, `tally.py`, `docsync.py`, publish). **`docsync.py [--dry]`** rewrites the counts in the
+  wave-3 README (`<!-- w3status -->` block), the ledger README (`<!-- ctstatus -->` block) and three sentences of the
+  public note. It refuses unless each pattern matches once, and asserts no family appears twice in the cube-tree
+  ledger.

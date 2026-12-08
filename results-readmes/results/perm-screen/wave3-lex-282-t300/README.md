@@ -33,19 +33,20 @@ watcher reports any zero, failure or REJECTED certificate.
   are lower bounds.
 - The cheapest priced families follow in `../../cube-tree/a3/ytrees.tsv`.
 
-**Status 12-08 19Z (all of wave 3 at 282–286; `results/cube-tree/a3/tally.py`).**
+<!-- w3status:begin -->
+**Status 12-08 20:03Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
 
 | n | families | certified (first or 300 s pass) | cube tree | restriction | open |
 |---|---|---|---|---|---|
-| 282 | 808 | 255 | 30 | 0 | 523 |
-| 283 | 711 | 161 | 0 | 70 | 480 |
-| 284 | 585 | 130 | 0 | 47 | 408 |
+| 282 | 808 | 255 | 32 | 0 | 521 |
+| 283 | 711 | 161 | 0 | 72 | 478 |
+| 284 | 585 | 130 | 0 | 49 | 406 |
 | 285 | 28 | 5 | 0 | 0 | 23 |
 | 286 | 542 | 126 | 0 | 0 | 416 |
-| **all** | **2,674** | **677** | **30** | **117** | **1,850** |
+| **all** | **2,674** | **677** | **32** | **121** | **1,844** |
 
-- The cube trees run from `results/cube-tree/a3/`:
-  - since 14:19Z, `ytrees3.py` with extended lex symmetries, cap 30, and the reopener for OPEN trees;
-  - before that, `ytrees.py` and `ytrees2.py`.
+- The cube trees run from `results/cube-tree/a3/`: `ytrees3.py` with extended lex symmetries and cap 30,
+  plus the reopener for OPEN trees.
 - Restriction closes the 283 and 284 siblings of each 282 closure (`results/ledger/implied-fixedpoint-all.tsv`).
 - Every count is a certified closure; there are no zeros.
+<!-- w3status:end -->
