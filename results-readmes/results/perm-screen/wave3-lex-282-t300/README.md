@@ -34,16 +34,16 @@ watcher reports any zero, failure or REJECTED certificate.
 - The cheapest priced families follow in `../../cube-tree/a3/ytrees.tsv`.
 
 <!-- w3status:begin -->
-**Status 12-09 07:26Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
+**Status 12-09 07:55Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
 
 | n | families | certified (first or 300 s pass) | cube tree | restriction | open |
 |---|---|---|---|---|---|
-| 282 | 808 | 255 | 43 | 0 | 510 |
-| 283 | 711 | 161 | 0 | 81 | 469 |
-| 284 | 585 | 130 | 0 | 54 | 401 |
+| 282 | 808 | 255 | 45 | 0 | 508 |
+| 283 | 711 | 161 | 0 | 83 | 467 |
+| 284 | 585 | 130 | 0 | 55 | 400 |
 | 285 | 28 | 5 | 0 | 0 | 23 |
 | 286 | 542 | 126 | 0 | 0 | 416 |
-| **all** | **2,674** | **677** | **43** | **135** | **1,819** |
+| **all** | **2,674** | **677** | **45** | **138** | **1,814** |
 
 - The cube trees run from `results/cube-tree/a3/`: `ytrees3.py` with extended lex symmetries and cap 30,
   plus the reopener for OPEN trees.
