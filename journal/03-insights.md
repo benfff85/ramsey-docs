@@ -376,3 +376,10 @@ y720_180-80-20_f2_a91 was priced at 0.6 CPU-h from 10 trivial sampled cubes. Its
 - **Base families fragment** (children split again by half, to depth 20), unlike the members' capped cases in a91.
 - **The general lesson:** before scaling a solver run over hundreds of families, A/B the knobs (cap, symmetries, lex
   limit) on the same hard cubes. Each of today's three A/Bs moved the cost by 2–20×.
+
+## 19. Certification can cost as much as the solve (2026-12-09)
+
+`check_perm_cert_cube.py` rebuilds each leaf's clause set and re-solves it with cadical to get an LRAT proof. For
+cheap leaves that is seconds. For c282_1_5_m94's 16,384 leaves (142 CPU-h of solving) it is 10–90 CPU-s per leaf,
+about 20 h on the M1's 5 lanes. **Budget expensive trees at about 2× their solve.** The fix is a proof emitted during
+the solve itself.
