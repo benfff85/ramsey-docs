@@ -245,3 +245,5 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   lines that day (a 15:59Z exit 2 and a 21:51Z exit 5), although its filter matches both. The cause was not found.
   **The reliable net is `results/cube-tree/a3/tally.py`'s NEEDS ATTENTION line,** which every `bookkeep.sh` pass
   prints: every family whose last `ytrees.tsv` result is not exit 0.
+- **`scripts/cube_tree.py`** (12-09, md5 8d731bb1…, both machines): leaf-check chunks are dealt round-robin
+  (`chunk_leaves`), so expensive late leaves do not pile into one final chunk.

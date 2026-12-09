@@ -617,3 +617,18 @@ growth 2 against Ax30's growth 1.
   certifies only new leaves. Not done: it touches the trust anchor and needs its own tests.
 - **y210_210-35-35_f2_a139 converges.** Its depth-14 level splits about 30% (67 closed, 29 split so far), against 92%
   at depth 12.
+
+## Round-robin leaf-check chunks (12-09 01:0xZ; `scripts/cube_tree.py` md5 8d731bb1…, M1 the same)
+
+- **The problem.** After a41's reopen, its check ran for over two hours, the last hour as one process. Chunks were
+  contiguous id ranges, and the expensive leaves (the reopened cases, the deepest splits) all have the highest ids, so
+  they landed together in the final chunk, at about 20 s per leaf.
+- **The change.** `chunk_leaves(leaves, size)` deals the leaves round-robin into ceil(n/size) chunks of at most `size`.
+  Every leaf is still in exactly one chunk, and each leaf's verdict is still required.
+- **The tests** (32 with `--slow`):
+  - interleaving;
+  - partitioning across sizes 0–3,199 and chunk sizes 1–200;
+  - the existing verdict-invariance test across chunkings.
+
+  A mutant that drops a chunk fails. Staged in `scripts-staging-20261209/` and swapped atomically; backups are
+  `*.bak-20261209-prestride`.
