@@ -632,3 +632,13 @@ growth 2 against Ax30's growth 1.
 
   A mutant that drops a chunk fails. Staged in `scripts-staging-20261209/` and swapped atomically; backups are
   `*.bak-20261209-prestride`.
+
+**Fragmentation A/B on y210 (12-09 03:25–03:30Z, `capab/y210-d16-c30` and `-c300`):** 16 random pending depth-16
+cases of y210_210-35-35_f2_a139.
+- At cap 300 all 16 closed directly in **115 CPU-s** (about 7 s each). At cap 30 three split, for **142 CPU-s**.
+- So y210's deep cases are cheap and the tree converges. Its 92% split rate at depth 12 was cap 30 falling just short
+  of about 12 CPU-s cases.
+- A longer cap saves about 20% at this depth. a85's A/B went 2× the other way at depth 12, so the best cap depends on
+  the family and the depth.
+- The runners keep cap 30 (no churn for 20%). **A depth-aware cap is a candidate for the next runner version:** cap 30
+  at depth 10–12 and about 120–300 below, to be A/B'd on both families first.
