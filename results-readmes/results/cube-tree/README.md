@@ -645,5 +645,17 @@ cases of y210_210-35-35_f2_a139.
 
 **a85 is paused by agreement (12-09 04:1xZ).** y336_168-112_f2_a85 (state saved in
 `a3/ytree10xb-y336_168-112_f2_a85/`, 10.2 CPU-h; it projects to 40–60) resumes when the cheaper lower-bound families
-thin out. Finished lower-bound families so far cost 0.75–6 CPU-h each. To resume, run `a3/yresume2.sh` with suffix
-`xb`, or a famx-aware equivalent: the tree must finish on its own famx family file.
+thin out. Finished lower-bound families so far cost 0.75–6 CPU-h each.
+
+**To resume, it must stay on its famx file.** `yresume2.sh` reads `fam/`, which has different lex symmetries; its new
+leaves would then mismatch and be rejected at the check. The command, from single-flip-check/:
+
+```
+python3 -u scripts/cube_tree.py run results/cube-tree/a3/famx/y336_168-112_f2_a85.txt \
+  results/cube-tree/a3/ytree10xb-y336_168-112_f2_a85 --bin perm-sat-up/bin/perm_sat_up-20261207D --k 8 --cap 30 \
+  --lanes 4 --k0 10 --split 2 --max-nodes 65536 --max-depth 40 --prior results/cube-tree/a3/empty.cert \
+  --certroot /Volumes/crucial-p3-nvme/ramsey-scratch.noindex/cube-tree/a3/ytree10xb-y336_168-112_f2_a85 \
+  >> results/cube-tree/a3/ytree10xb-y336_168-112_f2_a85.log 2>&1
+```
+
+Then append its end line to `a3/ytrees.tsv`, as `yfresh.sh` does.
