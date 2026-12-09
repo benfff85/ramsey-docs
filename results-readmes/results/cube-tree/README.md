@@ -642,3 +642,8 @@ cases of y210_210-35-35_f2_a139.
   the family and the depth.
 - The runners keep cap 30 (no churn for 20%). **A depth-aware cap is a candidate for the next runner version:** cap 30
   at depth 10–12 and about 120–300 below, to be A/B'd on both families first.
+
+**a85 is paused by agreement (12-09 04:1xZ).** y336_168-112_f2_a85 (state saved in
+`a3/ytree10xb-y336_168-112_f2_a85/`, 10.2 CPU-h; it projects to 40–60) resumes when the cheaper lower-bound families
+thin out. Finished lower-bound families so far cost 0.75–6 CPU-h each. To resume, run `a3/yresume2.sh` with suffix
+`xb`, or a famx-aware equivalent: the tree must finish on its own famx family file.
