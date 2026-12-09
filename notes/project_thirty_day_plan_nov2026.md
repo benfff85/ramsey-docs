@@ -282,3 +282,13 @@ config).
 - **The general rule:** A/B cap, symmetries and lex limit on the SAME hard cubes before scaling. Three A/Bs today
   each moved the cost by 2–20×.
 
+**12-09 06:37Z: member runners are `a3/ytrees5.py` (cap 30, famx syms, `--max-depth 40`, `--budget 12` CPU-h per
+family).**
+- Past the budget a tree is paused with state saved and marked `B` (deferred) in `ytrees.tsv`; `tally.py` lists
+  DEFERRED separately.
+- **Deferred, needing a later pass** (resume each on its OWN famx file, not fam/): y660 a131, y210 a139, y360 a199,
+  y440 a351 and a85 (59 CPU-h saved).
+- **Dead ends A/B'd:** split 3 is a wash, cap growth 2 is worse, lex over all symmetries is worse, and base Z_N
+  families fragment.
+- **Certification costs about the same as the solve for expensive trees** (M1 c282: about 20 h on 5 lanes).
+
