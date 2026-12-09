@@ -78,3 +78,10 @@ Copy anything that matters into `results/`.
     - `results/cube-tree/a3/ytrees3.py` (f180ebbef3b9ffcd429400432835dc08), `results/cube-tree/a3/famx.py` (b8c41bd14bc30480567e704837a8293d) with `results/cube-tree/a3/famx/` (534 files) and `results/cube-tree/a3/famx.tsv`;
     - `results/cube-tree/a3/reopener.sh` (6c5e8fbff21c3eb49f1d649c565bb0e1), `results/cube-tree/a3/yreopen.sh` (20bbb269defcf061c90b9e2f6df4f755), `results/cube-tree/a3/yfresh.sh` (cb0a51a75f112cd550a8dd8c075820f2), `results/cube-tree/a3/tally.py` (35edff4dc5e559ccce92061ebb51f262);
     - the A/B data in `results/cube-tree/a3/capab/`.
+  - 2026-12-09:
+    - `scripts/cube_tree.py` (md5 8d731bb138dc33dfa38f9c8759d2ef15; round-robin `chunk_leaves`; M1 identical);
+    - `scripts/implied_closures.py` (043645eea38b1a0193f87bdb4f86acbc);
+    - `results/cube-tree/a3/ytrees5.py` (34bd97a5bb7e588618aa18216f2b6bba) and `results/cube-tree/a3/tally.py` (f4cafe50ddabed1a9e8ab70686a92188);
+    - `results/cube-tree/a3/docsync.py` (f5e6449d80e1692e39c45e5187ad244a) and `results/cube-tree/a3/bookkeep.sh` (9fd645d0a08c4e2a7cf280ca51dbd970);
+    - `results/cube-tree/a3/ytrees.tsv`, which holds the deferred (`B`) records; backup `ytrees.tsv.bak-20261209-0637`.
+    - On the M1: `~/ramsey-sat/lexkit/cubes/chain-g282c.sh`.

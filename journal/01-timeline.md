@@ -270,3 +270,12 @@ are summaries.
     (cap 900, depth 40) closed them. A watcher once missed an exit-2 line, so the tally now lists NEEDS ATTENTION.
   - **By 19Z:** 36 cube-tree closures (30 in wave 3) and 635 by restriction. Wave 3 at 282–286 has 824 of 2,674
     closed. No zeros.
+- **2026-12-09 00–19Z: budgeted member trees, and the M1's certification bottleneck.**
+  - **Round-robin leaf-check chunks:** contiguous chunks had left a reopened tree's expensive leaves in one final
+    chunk, about 2 h alone.
+  - **A/Bs:** split 3 against split 2 was a wash; a longer cap saved about 20% at depth 16 on y210 but lost 2× on a85.
+  - **`ytrees5.py`:** a 12 CPU-h budget per family. 7 costly families are deferred with state saved (about 83 CPU-h).
+  - **M1:** c282_1_5_m94 solved all 16,384 cases (142 CPU-h). Its in-run check (5 jobs) projected to 45 h, so it was
+    restarted standalone on 8 jobs (about 16 h). g282 is chained behind it.
+  - **By 19Z:** 64 cube-tree closures (58 in wave 3) and 676 by restriction. Wave 3 at 282–286 has 893 of 2,674
+    closed. z282_h4_p95 is 56% done. No zeros.

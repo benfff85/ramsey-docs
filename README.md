@@ -19,7 +19,7 @@ runs finish. It covers:
 - K8-free circulants on 217 and 218 vertices;
 - what remains open.
 
-## Status (2026-12-07)
+## Status (2026-12-09)
 
 - **Best 282-vertex colouring: 24,927 monochromatic K8.** It is Paley(281) plus one vertex. That route is now
   **provably closed**: the quadratic-residue colouring is the unique K8-free completion of Paley(281) minus a vertex.
@@ -33,12 +33,36 @@ runs finish. It covers:
   - cyclotomic field colourings.
 
   Every SAT closure is independently certified (LRAT).
+- **Lex-aware cube trees close families that whole SAT runs could not,** with every leaf LRAT-certified and the
+  leaves checked to partition the search. Among them:
+  - every one-orbit cyclic doubled family at 282–286;
+  - all 11 groups of order 140 plus a fixed point at 282;
+  - by 12-09, 58 "wave 3" families at 282 (Z_N acting on copies of unequal sizes).
+
+  That is 64 cube-tree closures in all.
+- **Closure by restriction.** Deleting fixed points maps a family onto a smaller certified one, and a K8-free
+  colouring stays K8-free. That closes 676 more families at 283–300 with no solver time.
+- **Wave 3 at 282–286: 893 of 2,674 families are closed.**
+- **Method findings (12-08 and 12-09):**
+  - a short re-split cap made heavy-tailed cube trees up to 19.5× cheaper;
+  - lex symmetry breaking was missing symmetries (relative translations between copies), and adding them cut hard
+    cases 3×;
+  - a per-family CPU budget now defers the rare very costly family;
+  - certifying an expensive tree costs about as much as solving it.
 - **Many differently presented families turn out to be isomorphic** (34 of 48 at 282–286), and the labelling alone
-  changes solve times by up to 3.2×. Results are now counted per isomorphism class.
+  changes solve times by up to 6.4×. Results are counted per isomorphism class.
 - **No nontrivial regular two-graph exists on 141–143 points,** so the regular-two-graph doubling route is empty at
   282–286.
-- **Running:** 8-hour runs on the hardest open classes at 282–286, a 300 s pass over 590 distinct open families at
-  exactly 282, and a solver-settings comparison.
+- **Running:**
+  - budgeted cube trees through the remaining wave-3 families at 282;
+  - z282_h4_p95, a 95-part circulant family with a multiplier group of order 4, more than half done;
+  - c282_1_5_m94, solved and being certified.
+
+  **No zero (K8-free colouring) has been found at 282+.**
+- **Live counts,** refreshed with every sync:
+  - [`results-readmes/results/perm-screen/wave3-lex-282-t300/README.md`](results-readmes/results/perm-screen/wave3-lex-282-t300/README.md)
+    (wave-3 status table);
+  - [`results-readmes/results/ledger/README.md`](results-readmes/results/ledger/README.md) (closure ledgers).
 
 ## Where to start
 
