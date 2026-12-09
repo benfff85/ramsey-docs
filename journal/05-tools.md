@@ -247,3 +247,6 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   prints: every family whose last `ytrees.tsv` result is not exit 0.
 - **`scripts/cube_tree.py`** (12-09, md5 8d731bb1…, both machines): leaf-check chunks are dealt round-robin
   (`chunk_leaves`), so expensive late leaves do not pile into one final chunk.
+- **`a3/ytrees5.py ... --budget CPU_H`** (12-09, production): member runner with a per-family CPU budget (pause past it
+  with state saved, exit field `B`) and `--max-depth 40`. **`tally.py`** prints `DEFERRED at budget` separately.
+  Reminder: shell loops over multi-word items must use Python or `sh`; zsh does not word-split (12-09 incident).

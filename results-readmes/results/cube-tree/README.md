@@ -659,3 +659,41 @@ python3 -u scripts/cube_tree.py run results/cube-tree/a3/famx/y336_168-112_f2_a8
 ```
 
 Then append its end line to `a3/ytrees.tsv`, as `yfresh.sh` does.
+
+## Split 3 vs split 2, and a per-family budget (12-09 05:56–06:38Z)
+
+**The split A/B** (16 random pending depth-14 cases of y440_220-40-20_f2_a351, cap 30; `capab/a351ab.sh`):
+
+| split | solve CPU | splits | leaves |
+|---|---|---|---|
+| 2 | 2,730 s | 108 | 340 |
+| 3 | 2,391 s (−12%) | 62 | 450 (+32%) |
+
+The extra leaves cost roughly the saved CPU again at certification, so **splitting stays at 2**.
+
+**What the A/B also showed:** a351's pending cases cost about 160 CPU-s each with their subtrees, and it had about
+8,000 pending, so it projects past 100 CPU-h. Together with a85, that makes the cost per family heavy-tailed too.
+
+**`a3/ytrees5.py LANES DEPTH MAXEST CAP --budget CPU_H [--reverse M | --lb] [--nth K]`** (production from 06:37Z,
+budget 12 CPU-h, `--max-depth 40`):
+- every 60 s it sums the tree's solve CPU from its atomically saved nodes.json;
+- past the budget it pauses the tree (SIGTERM, state saved) and records exit field `B` ("deferred at budget") in
+  `ytrees.tsv`, then moves on;
+- tested in a scratch copy (`results/cube-tree/a3test/`): with a 36 s budget it paused at 127 CPU-s, the overshoot
+  being one 60 s poll, recorded `B`, and moved on.
+- `tally.py` lists `DEFERRED` separately from NEEDS ATTENTION.
+
+**Deferred at the switch** (states saved; for a later deferred pass, each resumed on its own famx file):
+
+| family | solve CPU so far |
+|---|---|
+| y660_220-60_f2_a131 | 11.5 CPU-h |
+| y210_210-35-35_f2_a139 | 19.0 |
+| y360_180-60-40_f2_a199 | 6.0 |
+| y440_220-40-20_f2_a351 | 12.4 |
+| y336_168-112_f2_a85 | 10.2 |
+
+The total is 59 CPU-h of saved work.
+
+**An incident in the switch.** A zsh loop (`set -- $pair` does not word-split in zsh) appended 5 malformed lines to
+`ytrees.tsv`. They were replaced from Python (backup `ytrees.tsv.bak-20261209-0637`) before any runner read the file.
