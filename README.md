@@ -37,12 +37,12 @@ runs finish. It covers:
   leaves checked to partition the search. Among them:
   - every one-orbit cyclic doubled family at 282–286;
   - all 11 groups of order 140 plus a fixed point at 282;
-  - by 12-10, 63 "wave 3" families at 282 (Z_N acting on copies of unequal sizes).
+  - by 12-10, 65 "wave 3" families at 282 (Z_N acting on copies of unequal sizes).
 
-  That is 69 cube-tree closures in all.
+  That is 71 cube-tree closures in all.
 - **Closure by restriction.** Deleting fixed points maps a family onto a smaller certified one, and a K8-free
-  colouring stays K8-free. That closes 685 more families at 283–300 with no solver time.
-- **Wave 3 at 282–286: 907 of 2,674 families are closed.**
+  colouring stays K8-free. That closes 689 more families at 283–300 with no solver time.
+- **Wave 3 at 282–286: 913 of 2,674 families are closed.**
 - **Method findings (12-08 and 12-09):**
   - a short re-split cap made heavy-tailed cube trees up to 19.5× cheaper;
   - lex symmetry breaking was missing symmetries (relative translations between copies), and adding them cut hard
@@ -55,8 +55,10 @@ runs finish. It covers:
   282–286.
 - **Running:**
   - budgeted cube trees through the remaining wave-3 families at 282;
-  - z282_h4_p95, a 95-part circulant family with a multiplier group of order 4, 58% done;
-  - c282_1_5_m94, solved and being certified.
+  - z282_h4_p95, a 95-part circulant family with a multiplier group of order 4, 59% done;
+  - c282_1_5_m94, solved and being certified;
+  - 120 s lex reruns of earlier timeouts, which have so far certified 8,045 more coset families on 288 points
+    and 3,223 more Cayley families at 281–300.
 
   **No zero (K8-free colouring) has been found at 282+.**
 - **Live counts,** refreshed with every sync:
