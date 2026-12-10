@@ -21,7 +21,8 @@ So a short `sat` pass is the missing half of a portfolio (`docs/journal/03-insig
 |---|---|---|---|
 | `w3-282-286` | all 1,756 open wave-3 families at 282–286 | 20 s, 6 jobs | done 06:46Z: 0 zeros, 1,754 timeouts; 2 refuted, both CERTIFIED (below) |
 | `g288-timeouts` | the 3,977 open g288 coset families (120 s lex timeouts) | 10 s, 4 jobs | done 15:27Z: **0 zeros**; 1 refuted (CERTIFIED), 3,976 timeouts |
-| `g288-timeouts-2` | the 157 coset timeouts from the rerun's last batches | 10 s, 4 jobs | chained, from 15:2xZ |
+| `g288-timeouts-2` | the 157 coset timeouts from the rerun's last batches | 10 s, 4 jobs | done 15:34Z: 0 zeros, 0 refuted |
+| `cay288-timeouts` | the 5,643 Cayley 288 timeouts of the lex rerun so far | 10 s, 4 jobs | done 19:32Z: **0 zeros**; 2 refuted |
 | `big282` | 6 hard 282-level families: z282_h4_p95, g282_s2_6_1_m94, semi28x5i, semi35x4i, semi47x3, semi47x3i | 900 s | 0 zeros |
 | `w3-287-300` | the 7,921 open wave-3 families at 287–300 | 10 s, 2 jobs, then 4 from 07:5xZ | done 12:36Z: **0 zeros**; 513 refuted (certified by `certloop.sh`), 7,332 timeouts, 76 skipped as already closed |
 
@@ -49,3 +50,9 @@ Their `.check` files are in `w3-282-286/certified/`, where the ledger tools pick
   as status `implied`.
 - **`certify.py`** skips them as well (backups `.bak-20261210-preskip`).
 - **Certification now runs in `certloop.sh`,** every 10 minutes in the background, and no longer inside `bookkeep.sh`.
+
+**First round complete (12-10 19:32Z): 19,461 open families swept with `sat`, and 0 zeros.**
+- The families: wave 3 at 282–286 (1,756), the six hard 282-level families, wave 3 at 287–300 (7,921), the g288
+  cosets (4,134) and Cayley 288 (5,643).
+- 518 were refuted and certified as closures.
+- **Still to sweep:** the Cayley 288 timeouts of the batches still running, after the default pass ends (about 12-12).
