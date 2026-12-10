@@ -19,7 +19,7 @@ runs finish. It covers:
 - K8-free circulants on 217 and 218 vertices;
 - what remains open.
 
-## Status (2026-12-09)
+## Status (2026-12-10)
 
 - **Best 282-vertex colouring: 24,927 monochromatic K8.** It is Paley(281) plus one vertex. That route is now
   **provably closed**: the quadratic-residue colouring is the unique K8-free completion of Paley(281) minus a vertex.
@@ -37,12 +37,12 @@ runs finish. It covers:
   leaves checked to partition the search. Among them:
   - every one-orbit cyclic doubled family at 282–286;
   - all 11 groups of order 140 plus a fixed point at 282;
-  - by 12-09, 58 "wave 3" families at 282 (Z_N acting on copies of unequal sizes).
+  - by 12-10, 63 "wave 3" families at 282 (Z_N acting on copies of unequal sizes).
 
-  That is 64 cube-tree closures in all.
+  That is 69 cube-tree closures in all.
 - **Closure by restriction.** Deleting fixed points maps a family onto a smaller certified one, and a K8-free
-  colouring stays K8-free. That closes 676 more families at 283–300 with no solver time.
-- **Wave 3 at 282–286: 893 of 2,674 families are closed.**
+  colouring stays K8-free. That closes 685 more families at 283–300 with no solver time.
+- **Wave 3 at 282–286: 907 of 2,674 families are closed.**
 - **Method findings (12-08 and 12-09):**
   - a short re-split cap made heavy-tailed cube trees up to 19.5× cheaper;
   - lex symmetry breaking was missing symmetries (relative translations between copies), and adding them cut hard
@@ -55,7 +55,7 @@ runs finish. It covers:
   282–286.
 - **Running:**
   - budgeted cube trees through the remaining wave-3 families at 282;
-  - z282_h4_p95, a 95-part circulant family with a multiplier group of order 4, more than half done;
+  - z282_h4_p95, a 95-part circulant family with a multiplier group of order 4, 58% done;
   - c282_1_5_m94, solved and being certified.
 
   **No zero (K8-free colouring) has been found at 282+.**
