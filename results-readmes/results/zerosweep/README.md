@@ -38,3 +38,12 @@ Their `.check` files are in `w3-282-286/certified/`, where the ledger tools pick
   restriction total went from 699 to 759.
 - **Per CPU-hour,** that is about 100 closures, against under 1 for the 282 cube trees. These are 287–300 families, so
   the sweep stays a small slice (4 jobs).
+
+**12-10 10:1xZ: skip what restriction has already closed.**
+- **The waste:** the sweep works up by n, so from 289 on it re-proved siblings that restriction had already closed
+  using its own certified 287/288 families. The certifier then spent time on them too, and a bookkeeping pass grew to
+  30+ minutes.
+- **`sweep.py`** now reloads `results/ledger/implied-fixedpoint-all.tsv` every 100 families and records those it skips
+  as status `implied`.
+- **`certify.py`** skips them as well (backups `.bak-20261210-preskip`).
+- **Certification now runs in `certloop.sh`,** every 10 minutes in the background, and no longer inside `bookkeep.sh`.
