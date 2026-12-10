@@ -420,18 +420,21 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
 - **Conclusion: the member-tree engine is near a local optimum.** The levers that moved cost by 2–20× were
   structural: symmetries, isomorphism dedupe and restriction. That is where to look next.
 
-## 21. The default solver configuration is a weak zero-finder (2026-12-10)
+## 21. Zero-finding depends on the solver configuration, and the two configurations are complementary (2026-12-10)
 
 - **The Paley(281) control** (z281_h4_0 in three labellings, lex 256): CaDiCaL's `sat` configuration found the zero
   in 0.2–0.6 CPU-s every time. The default took 1.3 s and 106 s, and missed it entirely within 900 s on r2.
+- **Five circulant controls at 180–217** (results/recall-circulants/mult): both configurations found every zero.
+  Default was the faster one here, 0.00–2.35 s against `sat`'s 0.01–24 s (z180_h4_2: 0.35 s against 24 s).
+- **So neither configuration dominates at finding zeros.** The time depends on the instance and the labelling, and a
+  family searched only with one configuration has a blind spot. Paley-r2 sat in default's.
 - **Gate 2's solver A/B measured only refutation speed,** on families that are UNSAT. Its `unsat` arm lost the Paley
-  control, which was the hint, and `sat` was never an arm.
-- **The two goals want different configurations.**
-  - Closing: default is better on easy cubes (`sat` is 1.30× slower and lost 4 of 40). `sat` is slightly better on
-    hard ones (12 against 9 closed, 0.86× the time).
-  - Finding zeros: `sat` is far better on the control.
-  - Certification is unaffected either way: every UNSAT leaf is re-proved independently.
-- **The lesson:** test zero-finding with positive controls separately from closing speed. Every family that only
-  timed out was searched for zeros with the default, so it gets a short `sat` sweep (`results/zerosweep/`).
+  control, and `sat` was never an arm.
+- **Closing:** default is better on easy cubes (`sat` is 1.30× slower and lost 4 of 40). `sat` is slightly better on
+  hard ones (12 against 9 closed, 0.86× the time). Certification is unaffected: every UNSAT leaf is re-proved
+  independently.
+- **The lesson:** test zero-finding with positive controls separately from closing speed, and search open families with
+  a portfolio. Every family that only timed out was searched with the default, so it gets a short `sat` sweep
+  (`results/zerosweep/`).
 - **A side effect:** two depth-40 cubes of y168_a83, open at 900 s three times under default, were refuted under `sat`
   in 12–13 s. Stubborn cubes deserve a `sat` attempt before a person is called.
