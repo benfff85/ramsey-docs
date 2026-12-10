@@ -292,3 +292,8 @@ are summaries.
     - `reopener2` (a `sat` reopen before giving up);
     - the `sat` zero sweeps: 0 zeros in all 1,756 open 282–286 families and six hard 282 families. The 287–300 sweep
       refutes about 6% of its families, all certified, and restriction extends them.
+- **2026-12-10, end of day.**
+  - **Closures:** cube trees 87 (+18, among them c282_1_5_m94). Restriction passed 1,000.
+  - **The `sat` zero sweeps** covered 19,461 open families with 0 zeros and 518 certified refutations.
+  - **Track B** is close to its first passes.
+  - **The M1** runs g282, with a wave-3 runner queued behind it.
