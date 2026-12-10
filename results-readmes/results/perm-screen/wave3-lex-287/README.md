@@ -18,3 +18,5 @@ for the weeks-3–4 second passes.
 **Queue** (`results/hunt-queue-lex.txt`, 12-10): after the Cayley 288 rerun, MAXLANES 2.
 
 **12-10 13:1xZ:** before its lanes started, the unclaimed batches dropped 580 families that the `sat` sweep had refuted and certified, or restriction had closed (`results/zerosweep/`). 5857 remain.
+
+**12-10 20:1xZ:** a second prune dropped 11 more families from the unclaimed batches (closed by restriction or certified since 13Z). 2323 remain unclaimed.
