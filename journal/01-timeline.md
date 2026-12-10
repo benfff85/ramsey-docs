@@ -283,3 +283,12 @@ are summaries.
   and certification takes 21% of runner time. A lower cap, preload, a faster rebuild and proofs during the solve are
   each worth at most about 5% (proofs: 1.27× here, more on expensive trees; corrected 04Z: they would not cost the checker's independence). The engine is near a local
   optimum.
+- **2026-12-10: c282_1_5_m94 closed, and the zero search covers default's blind spot.**
+  - **c282_1_5_m94** (282, 94 parts) CERTIFIED BY CUBE TREE at 11:33Z: 16,384 leaves, 142 CPU-h of solving and about
+    as much to certify.
+  - **The plan review** (insights §20–21):
+    - Track B un-stalled (5 of 5 lanes, a restriction-pruned 287–300 pass);
+    - the M1 gets a wave-3 runner after g282;
+    - `reopener2` (a `sat` reopen before giving up);
+    - the `sat` zero sweeps: 0 zeros in all 1,756 open 282–286 families and six hard 282 families. The 287–300 sweep
+      refutes about 6% of its families, all certified, and restriction extends them.
