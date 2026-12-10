@@ -20,8 +20,9 @@ So a short `sat` pass is the missing half of a portfolio (`docs/journal/03-insig
 | sweep | families | cap | result |
 |---|---|---|---|
 | `w3-282-286` | all 1,756 open wave-3 families at 282–286 | 20 s, 6 jobs | done 06:46Z: 0 zeros, 1,754 timeouts; 2 refuted, both CERTIFIED (below) |
+| `g288-timeouts` | the 3,977 open g288 coset families (120 s lex timeouts) | 10 s, 4 jobs | chained after `w3-287-300` (12:3xZ) |
 | `big282` | 6 hard 282-level families: z282_h4_p95, g282_s2_6_1_m94, semi28x5i, semi35x4i, semi47x3, semi47x3i | 900 s | 0 zeros |
-| `w3-287-300` | the 7,921 open wave-3 families at 287–300 | 10 s, 2 jobs, then 4 from 07:5xZ | running from 06:4xZ; by 07:5xZ about 6% refuted (52 CERTIFIED), 0 zeros |
+| `w3-287-300` | the 7,921 open wave-3 families at 287–300 | 10 s, 2 jobs, then 4 from 07:5xZ | done 12:36Z: **0 zeros**; 513 refuted (certified by `certloop.sh`), 7,332 timeouts, 76 skipped as already closed |
 
 **Closures it produced:**
 - y104_104-52-26-26-26-26-26_a23 (286): CERTIFIED, lrat-check, lex over 256 symmetries.
