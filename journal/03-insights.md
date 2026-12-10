@@ -409,7 +409,29 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   - **Proofs emitted during the solve** could recover at most 1.27×, and only if the CNF stays independent of the
     solver. Today the checker rebuilds every clause from its 8 vertices, so a solver bug cannot forge a certificate.
   - **A faster Python rebuild** would save 3–5%.
-  - So §19's "proof during the solve" pays only for trees of expensive leaves like c282.
+  - So §19's "proof during the solve" pays mainly on trees of expensive leaves like c282, where certification is
+    about 0.85× the solve.
+  - **Correction (12-10 04Z): a solver-emitted proof would not cost the checker its independence.**
+    - The checker would still build the CNF from each certificate line's 8 vertices and verify the proof against it.
+      The proof is untrusted data.
+    - The obstacle is the format. The external propagator adds clauses mid-search, so plain LRAT clause IDs do not
+      line up with the checker's CNF. FRAT, which declares each original clause, would.
 - **Preload** (children start from the parent's clauses) measured 0.96× on 12-07; at most about 10% is savable.
 - **Conclusion: the member-tree engine is near a local optimum.** The levers that moved cost by 2–20× were
   structural: symmetries, isomorphism dedupe and restriction. That is where to look next.
+
+## 21. The default solver configuration is a weak zero-finder (2026-12-10)
+
+- **The Paley(281) control** (z281_h4_0 in three labellings, lex 256): CaDiCaL's `sat` configuration found the zero
+  in 0.2–0.6 CPU-s every time. The default took 1.3 s and 106 s, and missed it entirely within 900 s on r2.
+- **Gate 2's solver A/B measured only refutation speed,** on families that are UNSAT. Its `unsat` arm lost the Paley
+  control, which was the hint, and `sat` was never an arm.
+- **The two goals want different configurations.**
+  - Closing: default is better on easy cubes (`sat` is 1.30× slower and lost 4 of 40). `sat` is slightly better on
+    hard ones (12 against 9 closed, 0.86× the time).
+  - Finding zeros: `sat` is far better on the control.
+  - Certification is unaffected either way: every UNSAT leaf is re-proved independently.
+- **The lesson:** test zero-finding with positive controls separately from closing speed. Every family that only
+  timed out was searched for zeros with the default, so it gets a short `sat` sweep (`results/zerosweep/`).
+- **A side effect:** two depth-40 cubes of y168_a83, open at 900 s three times under default, were refuted under `sat`
+  in 12–13 s. Stubborn cubes deserve a `sat` attempt before a person is called.

@@ -281,5 +281,5 @@ are summaries.
     closed. z282_h4_p95 is 56% done. No zeros.
 - **2026-12-10 00:4xZ: a cost breakdown of the member trees** (insight §20). Capped attempts take 53% of solve CPU,
   and certification takes 21% of runner time. A lower cap, preload, a faster rebuild and proofs during the solve are
-  each worth at most about 5% (proofs: 1.27×, at the cost of the checker's independence). The engine is near a local
+  each worth at most about 5% (proofs: 1.27× here, more on expensive trees; corrected 04Z: they would not cost the checker's independence). The engine is near a local
   optimum.
