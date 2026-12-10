@@ -37,18 +37,24 @@ runs finish. It covers:
   leaves checked to partition the search. Among them:
   - every one-orbit cyclic doubled family at 282–286;
   - all 11 groups of order 140 plus a fixed point at 282;
-  - by 12-10, 65 "wave 3" families at 282 (Z_N acting on copies of unequal sizes).
+  - by 12-10, 68 "wave 3" families at 282 (Z_N acting on copies of unequal sizes).
 
-  That is 71 cube-tree closures in all.
+  That is 74 cube-tree closures in all.
 - **Closure by restriction.** Deleting fixed points maps a family onto a smaller certified one, and a K8-free
-  colouring stays K8-free. That closes 689 more families at 283–300 with no solver time.
-- **Wave 3 at 282–286: 913 of 2,674 families are closed.**
+  colouring stays K8-free. That closes 699 more families at 283–300 with no solver time.
+- **Wave 3 at 282–286: 923 of 2,674 families are closed.**
 - **Method findings (12-08 and 12-09):**
   - a short re-split cap made heavy-tailed cube trees up to 19.5× cheaper;
   - lex symmetry breaking was missing symmetries (relative translations between copies), and adding them cut hard
     cases 3×;
   - a per-family CPU budget now defers the rare very costly family;
   - certifying an expensive tree costs about as much as solving it.
+- **A blind spot in the zero search, checked (12-10).**
+  - Finding a zero depends on the SAT solver's configuration. On the Paley(281) control, CaDiCaL's default missed
+    the zero in one labelling within 900 s, while its `sat` configuration found it in under a second in all three.
+    On five other known-zero controls the default was the faster one.
+  - So every open wave-3 family at 282–286 (1,756) was swept with the `sat` configuration, along with six hard
+    282-level families. There were no zeros, and the sweep refuted and certified two more families.
 - **Many differently presented families turn out to be isomorphic** (34 of 48 at 282–286), and the labelling alone
   changes solve times by up to 6.4×. Results are counted per isomorphism class.
 - **No nontrivial regular two-graph exists on 141–143 points,** so the regular-two-graph doubling route is empty at
