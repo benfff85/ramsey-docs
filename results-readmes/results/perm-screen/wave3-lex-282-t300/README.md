@@ -34,7 +34,7 @@ watcher reports any zero, failure or REJECTED certificate.
 - The cheapest priced families follow in `../../cube-tree/a3/ytrees.tsv`.
 
 <!-- w3status:begin -->
-**Status 12-10 00:29Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
+**Status 12-10 00:41Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
 
 | n | families | certified (first or 300 s pass) | cube tree | restriction | open |
 |---|---|---|---|---|---|
@@ -45,8 +45,9 @@ watcher reports any zero, failure or REJECTED certificate.
 | 286 | 542 | 126 | 0 | 0 | 416 |
 | **all** | **2,674** | **677** | **63** | **167** | **1,767** |
 
-- The cube trees run from `results/cube-tree/a3/`: `ytrees3.py` with extended lex symmetries and cap 30,
-  plus the reopener for OPEN trees.
+- The cube trees run from `results/cube-tree/a3/`: `ytrees5.py` (extended lex symmetries, cap 30, depth 40
+  and a 12 CPU-h budget per family; a family over budget is deferred with its state saved), plus the
+  reopener for OPEN trees.
 - Restriction closes the 283 and 284 siblings of each 282 closure (`results/ledger/implied-fixedpoint-all.tsv`).
 - Every count is a certified closure; there are no zeros.
 <!-- w3status:end -->

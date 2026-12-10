@@ -383,3 +383,33 @@ y720_180-80-20_f2_a91 was priced at 0.6 CPU-h from 10 trivial sampled cubes. Its
 cheap leaves that is seconds. For c282_1_5_m94's 16,384 leaves (142 CPU-h of solving) it is 10–90 CPU-s per leaf,
 about 20 h on the M1's 5 lanes. **Budget expensive trees at about 2× their solve.** The fix is a proof emitted during
 the solve itself.
+
+## 20. Where the member-tree CPU goes, and three levers not worth pulling (2026-12-10)
+
+These numbers come from the 53 wave-3 tree logs at cap 30 (203 CPU-h of solving) and the 20 closures timed end to
+end. The scripts are in `results/cube-tree/a3/analysis/`.
+
+- **53% of solve CPU (108 h) goes to capped attempts, which are then split.**
+  - Most of it is at depths 12–14, where only 62–66% of cubes close within the cap, against 87% at the root depth 10.
+  - These attempts are not wasted: the split parts come from the attempt's own K8-clauses (`--order clauses`).
+- **Clause count looks like a predictor, but it is circular.**
+  - It separates capped from closed cubes at AUC 0.96–0.99 (median per family and depth).
+  - But `clauses` counts the K8-clauses the solver generates lazily, and those grow with run time, so the count is
+    unknown before the attempt.
+  - Check any predictor read from a solver log for this.
+- **The cap is wall-clock.**
+  - About 40 CPU-bound processes share 16 cores, so a capped attempt burns 11.5 CPU-s, not 30.
+  - The effective cap rises when lanes free up (for example when z282_h4_p95 ends).
+- **A lower cap is not a clear win.**
+  - At depths 12–14, 12–19% of closures need between a 20 s and a 30 s cap, and 24–32% need more than 15 s.
+  - The estimated net gain at cap 20 is at most 5%, inside the noise. That agrees with the 12-08 A/Bs: the cost curve
+    is flat near 30.
+- **Certification is 21% of runner wall time** (11–29% per family).
+  - Per leaf it costs 1.1 CPU-s: cadical 56%, the Python clause rebuild 34% and lrat-check 10%.
+  - **Proofs emitted during the solve** could recover at most 1.27×, and only if the CNF stays independent of the
+    solver. Today the checker rebuilds every clause from its 8 vertices, so a solver bug cannot forge a certificate.
+  - **A faster Python rebuild** would save 3–5%.
+  - So §19's "proof during the solve" pays only for trees of expensive leaves like c282.
+- **Preload** (children start from the parent's clauses) measured 0.96× on 12-07; at most about 10% is savable.
+- **Conclusion: the member-tree engine is near a local optimum.** The levers that moved cost by 2–20× were
+  structural: symmetries, isomorphism dedupe and restriction. That is where to look next.
