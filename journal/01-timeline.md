@@ -279,3 +279,7 @@ are summaries.
     restarted standalone on 8 jobs (about 16 h). g282 is chained behind it.
   - **By 19Z:** 64 cube-tree closures (58 in wave 3) and 676 by restriction. Wave 3 at 282–286 has 893 of 2,674
     closed. z282_h4_p95 is 56% done. No zeros.
+- **2026-12-10 00:4xZ: a cost breakdown of the member trees** (insight §20). Capped attempts take 53% of solve CPU,
+  and certification takes 21% of runner time. A lower cap, preload, a faster rebuild and proofs during the solve are
+  each worth at most about 5% (proofs: 1.27×, at the cost of the checker's independence). The engine is near a local
+  optimum.
