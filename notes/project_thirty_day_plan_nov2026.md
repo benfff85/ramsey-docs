@@ -292,3 +292,21 @@ family).**
   families fragment.
 - **Certification costs about the same as the solve for expensive trees** (M1 c282: about 20 h on 5 lanes).
 
+**12-10 optimization review (the owner: "think creatively...").** Details in the plan log at 04:2x–06:2xZ and journal §20–21.
+- **Track B un-stalled:** 5 of 5 lanes; caylex has 3; `wave3-lex-287` is pruned by restriction (509 closed, 1,384
+  deferred, 6,537 to run).
+- **CaDiCaL `sat` config** (never in Gate 2):
+  - refuted y168_a83's stuck depth-40 cubes in 13 s;
+  - found Paley(281) in 0.2–0.6 s where default missed it on one labelling;
+  - but default was faster on five circulant zero controls, so the two are COMPLEMENTARY;
+  - and it is worse for closures (easy cubes 1.3× slower; whole families 0 vs 4 of 40 closed at 30 s).
+- **Hence:**
+  - `reopener2.sh` (two default reopens, then a `sat` reopen);
+  - a `results/zerosweep/` `sat` sweep of open families. All 1,756 open wave-3 282–286 families are running; six
+    282-level hard families were probed for 900 s each with 0 zeros.
+- **Certification of z282-class leaves costs about their solve,** so z282's certification is about 325 CPU-h.
+  Proofs-during-solve (FRAT or LRAT) are worth it only for expensive-leaf trees; prototype in week 2.
+- **Wave-3 282 projection:** lower-bound families cost about 0.31× their triage estimate, so the first pass fits the
+  month (about 12-20).
+- **The M1 joins wave 3 after g282** (`m1trees.py`); the 283–286 long282 classes move to the final phase.
+
