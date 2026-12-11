@@ -297,3 +297,11 @@ are summaries.
   - **The `sat` zero sweeps** covered 19,461 open families with 0 zeros and 518 certified refutations.
   - **Track B** is close to its first passes.
   - **The M1** runs g282, with a wave-3 runner queued behind it.
+- **2026-12-11, early.**
+  - **A correction:** z282's solve needs about a day more (4,104 cubes, about 104 CPU-h at about 4.4 cores), not the
+    "12-11 02–03Z" estimated on 12-10.
+  - **Vast.ai** is now a tested option:
+    - the skill is rewritten and a safety net is installed, for $0.0043;
+    - the measured lessons are bidding at `min_bid` or above, counting real cores not vCPUs, building for linux/amd64
+      at `x86-64-v2`, and the 255-vCPU VM cap;
+    - it is not used for the search.
