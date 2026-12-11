@@ -108,6 +108,36 @@ reuse them.
   - bids of $0.0175 and then $0.05 were accepted, but the instance came up `intended_status=stopped` (parked) from
     the first poll, while the host pre-pulled the image;
   - `vprobe.sh` now logs the raw state fields and gives up after 45 s parked;
-  - both attempts cost $0.00. The listed price was not winnable, and on-demand is $0.816/h, so this offer is no
-    value at any speed.
+  - both attempts cost $0.00.
+  - **Retracted at 18:10Z:** this was not a parked bid. Vast shows `cur_state` = `intended_status` = `stopped`
+    while an image loads, even on demand (run 2's first try, 18:05Z). Our old rule killed both instances while they
+    loaded, so whether $0.014 wins is untested. The rule is fixed in the guard, `vprobe.sh` and the run launcher.
+
+## Run 2, 12-11 from 18:06Z ($1 more, the owner: "a little more is ok if work is in-flight")
+- **Box:** Ryzen 9 9900X, Virginia, offer 48942499, on demand at $0.128/h (min bid $0.117), 80 GB disk at
+  $0.02/GB-month. Gate: 0.706 per thread, all correct.
+- **Work:** the 14 parked trees, 3 at a time × 7 lanes. Tools in the session scratchpad `vast-run2/` (see the skill).
+  - No new trees after 01:36Z (~$1.00); all stopped by 02:36Z (~$1.12); self-destruct at 02:51Z.
+- **By 20:05Z, 4 closures** (a15, a169, a21, a199), each merged and 5% sample-certified, for ~$0.25.
+  - y168_168-56-56_f2_a83 ended OPEN (225 cubes at depth 40) and went to the home reopener.
+- **Bugs found and fixed:**
+  - "stopped" while loading killed healthy boxes (guard and drivers);
+  - `drive.sh` always logged exit 0;
+  - `finish_tree.sh` matched pulls by time of day, which breaks across midnight;
+  - remote starts could block (now bounded by `timeout 20`);
+  - a launcher's destroy trap could fire on a healthy box.
+
+## Dual-socket lane sweep, 12-11 22:40Z ($0.167; the owner: "don't write off dual socket hosts yet, our sample is small")
+`vprobe.sh OFFER BID NAME scaling`: 120-s probes at 46, 96, 192 and all lanes, staggered starts, 20-s warm-up.
+
+| lanes | dual 9654 (offer 48544090) per thread | box M4-eq | dual 7B12 (offer 60206123) per thread | box M4-eq |
+|---|---|---|---|---|
+| 46 | 0.823 | 37.9 | 0.629 | 28.9 |
+| 96 | 0.556 | **53.3** | 0.500 | **48.0** |
+| 192 | 0.125 | 24.0 | 0.139 | 26.7 |
+| all | 0.057 | 21.1 | 0.103 | 25.3 |
+
+- Both peak near 96 lanes and halve at full load, on Zen 4 + DDR5 and on Zen 2 + DDR4 alike. The cause is unknown.
+- Box 2's 0.04 (no warm-up) was a little pessimistic, but the cliff is real.
+- Run big hosts at ~96 lanes. `--sat` still assumes every lane runs; ranking by peak throughput is proposed.
 
