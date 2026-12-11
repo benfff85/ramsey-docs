@@ -75,7 +75,11 @@ reuse them.
   - Tested on a copy of y224_224-56_f2_a209: 140 of 143 moved, the 3 held back kept, no leaf moved.
 - **`sat-factors.tsv`:** the three trial boxes (from their validation trees) and the M4 self-test.
 - **`vprobe.sh OFFER BID NAME whole|slice` + `bundle-scripts/probe_box.sh`:** rent, build, probe, bring the result
-  home, destroy on exit. It uses the 32 KB `probe-bundle.tgz` (solver source, setup, probe, `probe-ref/`).
+  home, destroy on exit.
+  - It first rebuilds the 32 KB bundle from the kit (`make_probe_bundle.sh`: solver source, setup, probe,
+    `probe-ref/`), so the box never gets a stale probe.
+  - It warns if `main.rs` is not the baseline's source (`probe-ref/ref.json` `source_md5`, checked by mutation).
+  - It logs the raw instance states and gives up after 45 s parked.
 - **Probe fixes before the first paid use:**
   - lanes from the cgroup v2 or v1 quota and the affinity set;
   - `--pin-smt` onto the idlest complete SMT cores;
