@@ -82,12 +82,12 @@ reuse them.
   - the `mode`, `host_busy` and `steal` columns;
   - `setup.sh` now makes the `perm_sat_up` symlink.
 
-## Paid probes, 12-11 13:09–13:19Z ($0.038, the owner's "push and probe")
+## Paid probes, 12-11 13:09–13:19Z ($0.043 settled, the owner's "push and probe")
 | box | per thread (M4 lanes) | box in M4 lanes | $/h bid | $ per M4-lane-hour | cost |
 |---|---|---|---|---|---|
 | EPYC 9654, 48-thread slice of a 1x RTX 5090 host, **pinned** | **0.486** | 22.3 | 0.284 | 0.0127 | $0.031 |
 | same slice, unpinned (ignored by `--sat`) | 0.806 | 37.1 | 0.284 | 0.0077 | (same box) |
-| Xeon E5-2686 v4, whole 72-thread host (1x RTX 2060) | **0.073** | 5.0 | 0.067 | 0.0134 | $0.007 |
+| Xeon E5-2686 v4, whole 72-thread host (1x RTX 2060) | **0.073** | 5.0 | 0.067 | 0.0134 | $0.012 (settled late; $0.007 at first) |
 
 - Every solve closed (`bad` 0), and clause counts matched the M4 on all 16 cubes for both boxes.
 - **The pinned/unpinned gap (1.66x) is SMT.** It is why slice rows must be pinned.
@@ -96,4 +96,14 @@ reuse them.
 - **Ranking after the probes:** a whole-host dual Zen 4 9K84 enters at $0.0053 per M4-lane-hour (rank 3).
 - **Best unmeasured bets:** a Xeon Gold 6542Y slice at $0.022/h and a Threadripper PRO 5975WX (Zen 3) at $0.075/h.
   They would lead the ranking at only 0.19 and 0.25 per thread.
+
+## Follow-up probes, 12-11 17:01–17:04Z (the owner: "run those additional probes"): none ran, $0.00
+- **Threadripper PRO 5975WX:** the $0.075/h whole-host offer was gone. What remained was on RTX 4090 servers at
+  $0.48–5.28/h, so a probe would have cost 5–20x the 1–2 cents quoted. Skipped.
+- **Xeon Gold 6542Y (offer 65016295, L4 host, listed min_bid $0.014):**
+  - bids of $0.0175 and then $0.05 were accepted, but the instance came up `intended_status=stopped` (parked) from
+    the first poll, while the host pre-pulled the image;
+  - `vprobe.sh` now logs the raw state fields and gives up after 45 s parked;
+  - both attempts cost $0.00. The listed price was not winnable, and on-demand is $0.816/h, so this offer is no
+    value at any speed.
 

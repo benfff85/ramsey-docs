@@ -344,4 +344,6 @@ are summaries.
   - A dual Xeon E5-2686 v4 runs only 0.07.
   - Both boxes' solves were all correct.
   - The ranking now prices Zen 4 server hosts, and old Xeons drop out.
+- **2026-12-11, 17:02Z:** the Vast tooling (CPU table, total-cost ranking, `--sat`, slice filter) is merged into
+  ramsey-mw. A listed minimum bid can be unwinnable: a Xeon Gold 6542Y offer parked our bids, so it was not measured.
 
