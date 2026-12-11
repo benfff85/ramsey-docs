@@ -333,4 +333,9 @@ are summaries.
     - zstd would save about 2% of a bill, so it is not built.
   - **Correction:** the first egress figure, 0.12 GB/h per 1k Cinebench points, counted raw bytes. The billed figure
     is 0.045.
+- **2026-12-11, 12:52Z: a tree solved on rented CPUs is fully certified at home** (`y336_168-112_f2_a43`, 7,855
+  leaves).
+  - The full check took 72 min on 6 jobs.
+  - Measured value of the trial: $1 bought about 111 M4-core-hours (each box's logged CPU over its measured speed per
+    lane). That is ~7 h of the whole M4, or ~14 h at the share the trees get on the shared M4.
 
