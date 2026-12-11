@@ -308,3 +308,10 @@ are summaries.
     - the measured lessons are bidding at `min_bid` or above, counting real cores not vCPUs, building for linux/amd64
       at `x86-64-v2`, and the 255-vCPU VM cap;
     - it is not used for the search.
+- **2026-12-11, morning: the Vast trial.**
+  - About $1 of rented CPU, driven over SSH, **closed four trees the M4 had parked at its budget**. All four are 5%
+    sample-certified at home.
+  - **Per-lane speed is what matters:** a Zen 5 box runs about 1x the M4 per lane, while a dual Zen 2 EPYC ran 6.15x
+    slower, though Cinebench rated them equal.
+  - **The M4's wall-clock 30 s cap gives oversubscribed cubes only about 12 s of CPU,** so the parked trees over-split.
+    A CPU-time cap is proposed.
