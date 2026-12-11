@@ -298,8 +298,11 @@ are summaries.
   - **Track B** is close to its first passes.
   - **The M1** runs g282, with a wave-3 runner queued behind it.
 - **2026-12-11, early.**
-  - **A correction:** z282's solve needs about a day more (4,104 cubes, about 104 CPU-h at about 4.4 cores), not the
-    "12-11 02–03Z" estimated on 12-10.
+  - **z282 (282 vertices, Z282, 16,384 cubes) solved at 03:14Z:** 348 CPU-h, no zero.
+    - The 5% sample certification is running. Full certification comes later, so it is "solved", not "certified",
+      until then.
+    - A briefly published "about a day more" estimate was wrong. The remaining cubes were trivial, and queue means
+      mislead.
   - **Vast.ai** is now a tested option:
     - the skill is rewritten and a safety net is installed, for $0.0043;
     - the measured lessons are bidding at `min_bid` or above, counting real cores not vCPUs, building for linux/amd64
