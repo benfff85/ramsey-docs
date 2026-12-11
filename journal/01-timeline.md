@@ -318,3 +318,19 @@ are summaries.
 - **2026-12-11, 10:35Z: the Vast trial ended at $1.00, with seven parked trees closed.**
   - All seven are 5% sample-certified at home, most for about $0.10–0.15 each on a $0.095/h Ryzen 9900X.
   - The kit is in `results/vast-trial-20261211/`.
+- **2026-12-11, afternoon: Vast value is now measured before money is committed.**
+  - **Cinebench mispredicts this solver.** Per thread, the 9995WX is 1.04 M4 lanes, the 9900X 0.85, and the dual
+    7B12 0.16. The two Zen 5 boxes differ 2x per Cinebench point.
+  - **`sat_probe.py`** (kit `bundle-scripts/`) runs every lane for 3 min on 16 reference cubes of a closed tree:
+    - it reports M4 lanes per box lane and $ per M4-lane-hour;
+    - `bad` must be 0;
+    - mutation-tested: an older solver build gave same_clauses 0.0 and bad 2.
+  - **`vast-manager.py --sat`** ranks offers by $ per M4-equivalent lane-hour, using the measured factor of the model,
+    else of its class.
+  - **Upload:**
+    - rsync -z already compresses about 3.5x;
+    - split cubes' certificates (29% of the bytes, never read by the home check) now stay on the box;
+    - zstd would save about 2% of a bill, so it is not built.
+  - **Correction:** the first egress figure, 0.12 GB/h per 1k Cinebench points, counted raw bytes. The billed figure
+    is 0.045.
+

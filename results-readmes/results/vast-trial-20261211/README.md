@@ -38,12 +38,14 @@ Advanced and merged home as partial: y360_180-60-40_f2_a199, y210_210-70_f2_a169
 
 ## Lessons
 - **Per-lane speed decides value, and Cinebench does not predict it.** Benchmark the reference tree
-  (`ytree10-y105_105-105-35-35_f2_a16`, compared by `compare_val.py`) on a few lanes before committing.
+  (`ytree10-y105_105-105-35-35_f2_a16`, compared by `compare_val.py`) on a few lanes before committing. Since the
+  trial: `probe.sh` (below).
   - Single-socket Zen 4/5 is about 1x the M4.
   - A loaded dual-socket Zen 2 box was 6x slower, and its wall-capped cubes over-split.
 - **Correctness:** reference verdicts were identical on every box.
   - 1,022/1,024 clause counts match the M4; the two Zen 5 boxes match each other exactly.
-- **Bandwidth is billed** (box 4: $0.0156/GB up). Pulling certs was about 30% of that box's cost.
+- **Bandwidth is billed** (box 4: $0.0156/GB up). Upload was 17% of that box's bill (7.6 GB billed, after rsync -z,
+  of 26 GB of certificates) and disk 12%.
 - **Home finding: the M4's 30 s cap is wall time.**
   - Oversubscribed M4 lanes give a timed-out cube only about 12 s of CPU (median); a Vast lane gives 30 s.
   - That is why these trees ballooned into budget deferrals.
@@ -56,3 +58,20 @@ Advanced and merged home as partial: y360_180-60-40_f2_a199, y210_210-70_f2_a169
 
 `vssh`/`vscp`/`pull.sh` read the host and port from the session scratchpad's `hostport` file; update the paths to
 reuse them.
+
+## Built after the trial (12-11 afternoon)
+- **`bundle-scripts/sat_probe.py` + `probe.sh`:** measures a box in about 3 minutes.
+  - Every lane runs the 16 reference cubes in `probe-ref/` (M4 CPU 0.5-15 s each, from the closed tree
+    `ytree10-y105_105-105-35-35_f2_a16`). Each solve's kernel CPU time is compared with the M4's.
+  - Output: M4 lanes per box lane (`per_thread`), the box in M4 lanes (`m4eq`), $ per M4-lane-hour, `same_clauses`,
+    and `bad`, which must be 0.
+  - Rows go to `sat-factors.tsv`, which `vast-manager.py --sat` reads.
+  - Tests on the M4: the self-test gives per_thread 1.01. An older solver build gave same_clauses 0.0 and bad 2. A fake
+    solver's 234 timeouts and zeros out of 342 runs were counted exactly.
+- **`bundle-scripts/hide_split_certs.py`:** `pull.sh` runs it on the box before each rsync.
+  - It moves finished split cubes' certificates to `certs-split/`, which is not pulled; nothing is deleted. The home
+    check reads only leaf certificates.
+  - A split cube's cert stays while any child is pending or running (`--preload`).
+  - Tested on a copy of y224_224-56_f2_a209: 140 of 143 moved, the 3 held back kept, no leaf moved.
+- **`sat-factors.tsv`:** the three trial boxes (from their validation trees) and the M4 self-test.
+
