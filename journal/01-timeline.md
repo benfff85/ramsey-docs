@@ -315,3 +315,6 @@ are summaries.
     slower, though Cinebench rated them equal.
   - **The M4's wall-clock 30 s cap gives oversubscribed cubes only about 12 s of CPU,** so the parked trees over-split.
     A CPU-time cap is proposed.
+- **2026-12-11, 10:35Z: the Vast trial ended at $1.00, with seven parked trees closed.**
+  - All seven are 5% sample-certified at home, most for about $0.10–0.15 each on a $0.095/h Ryzen 9900X.
+  - The kit is in `results/vast-trial-20261211/`.
