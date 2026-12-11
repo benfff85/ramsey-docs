@@ -85,3 +85,16 @@ Copy anything that matters into `results/`.
     - `results/cube-tree/a3/docsync.py` (f5e6449d80e1692e39c45e5187ad244a) and `results/cube-tree/a3/bookkeep.sh` (9fd645d0a08c4e2a7cf280ca51dbd970);
     - `results/cube-tree/a3/ytrees.tsv`, which holds the deferred (`B`) records; backup `ytrees.tsv.bak-20261209-0637`.
     - On the M1: `~/ramsey-sat/lexkit/cubes/chain-g282c.sh`.
+
+## Rented-compute data (2026-12-11)
+- **`results/vast-trial-20261211/sat-factors.tsv`** (md5 5698fbcc56196efb34842ce977466498): one row per speed
+  measurement (box, CPU, lanes, per_thread, bad, mode, steal, warm-up); read by `vast-manager.py --sat`.
+  - `sat-factors-excluded.tsv` (cd277553fbab36698d311bc0ac1164b8) keeps the startup-biased 0.04 gate row on record.
+- **`probe-ref/ref.json`** (00749d1865a2322469429a5246b0629c): the probe's 16 reference cubes and their M4 CPU times,
+  with `source_md5` 9838e6279b7bca9f7eede2282aa42158, the main.rs of perm_sat_up-20261207D.
+- **Market snapshots:** `/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/vast-market-snapshots/offers-<UTC>.json.gz`,
+  one per `vast-manager.py` run from 12-11 23:37Z, ~1.6 MB each.
+- **Staging** (everything pulled from the boxes): `/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/vast-trial-20261211/`
+  and `.../vast-run2-20261211/` (`rt-box1-65321779/` = run 2's lost box 1).
+- **Merged trees:** home tree dirs and logs; `ytrees.tsv` records them as `V` (solved on Vast, home certification
+  pending), `2` (OPEN, for the reopener) or `B` (advanced and parked).

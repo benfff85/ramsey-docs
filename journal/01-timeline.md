@@ -347,3 +347,15 @@ are summaries.
 - **2026-12-11, 17:02Z:** the Vast tooling (CPU table, total-cost ranking, `--sat`, slice filter) is merged into
   ramsey-mw. A listed minimum bid can be unwinnable: a Xeon Gold 6542Y offer parked our bids, so it was not measured.
 
+- **2026-12-11, evening: run 2 on Vast, and what it taught.**
+  - **Box 1:** a 9900X in Virginia closed 4 parked trees for ~$0.25 (~$0.06 each) and sent one OPEN tree to the
+    reopener. Its host vanished at 21:41Z, and its 3 in-flight trees were recovered from the last pull.
+  - **Box 2:** a whole dual 9654 failed its gate.
+  - **Box 3:** a 9900X in Washington resumed the remaining 9 trees until 01:11Z at the latest.
+  - **Bugs fixed:** a status line that always said exit 0, pull matching that broke across midnight, a guard that
+    killed boxes while they loaded, and remote starts that blocked.
+  - **Lane sweep ($0.167):** dual-socket hosts peak near 96 lanes.
+  - **AWS spot Graviton** looks 2–4x dearer per unit of work.
+  - **Market:** availability fell 45% from Friday morning to evening while prices held. Every `vast-manager.py` run now
+    saves a market snapshot to the external NVMe.
+  - **Certification:** six of the trial's seven trees are fully certified.

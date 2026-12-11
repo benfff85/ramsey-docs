@@ -219,3 +219,22 @@ min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §
 - **Mono-K7 count as a ladder capacity predictor** (2026-12-05): a random-row estimate says one-vertex extensions need
   fewer than ~89n mono K7. n246 carries 7,111,264, more than Paley(281)'s 5,979,680, yet the ladder reached it.
   Copy rows avoid core K7s by construction, so the count predicts nothing; dropped.
+
+## G. Rented burst compute on Vast.ai (2026-12-11; kit `../../results/vast-trial-20261211/`)
+
+- **What:** trees the M4 parks at its 12 CPU-h budget are resumed on rented CPUs over SSH. Results come home every
+  5 min, and **only home certification counts**.
+- **The trial ($1.00):** 7 parked trees closed, mostly on a $0.095/h Ryzen 9900X at ~$0.10–0.15 per closure.
+  - The $1 bought ~111 M4-core-hours: ~7 h of the whole M4, or ~14 h at the share the trees get on it.
+  - Six of the seven are fully certified at home (a139 is running).
+- **Probes ($0.043):** a per-thread speed probe and a `--sat` ranking replaced Cinebench (insights §22).
+- **Run 2 (evening, "$1 more, a little more is ok if work is in-flight"):**
+  - **Box 1:** a 9900X in Virginia closed 4 trees in ~1.5 h for ~$0.25 (~$0.06 each). One tree (y168_a83) ended
+    OPEN at the depth limit and went to the home reopener.
+  - The host then vanished (21:41Z). Its three in-flight trees were recovered from the last pull.
+  - **Box 2:** a whole dual 9654 failed its gate.
+  - **Box 3:** a 9900X in Washington resumed the remaining 9 trees until 01:11Z at the latest.
+- **Lane sweep ($0.167):** whole dual-socket hosts peak near 96 lanes (insights §22).
+- **Verdict so far:** Zen 5 desktop boxes close parked trees for ~$0.06–0.15 each.
+  - AWS spot Graviton would cost 2–4x more per unit of work: estimated, mostly its $0.09/GB egress.
+  - Home certification costs ~6 min of 6-job checking per CPU-hour of solve, as it would for any closure.

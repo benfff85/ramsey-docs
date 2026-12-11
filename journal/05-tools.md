@@ -250,3 +250,33 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - **`a3/ytrees5.py ... --budget CPU_H`** (12-09, production): member runner with a per-family CPU budget (pause past it
   with state saved, exit field `B`) and `--max-depth 40`. **`tally.py`** prints `DEFERRED at budget` separately.
   Reminder: shell loops over multi-word items must use Python or `sh`; zsh does not word-split (12-09 incident).
+
+## 10. Rented compute: the Vast.ai kit (2026-12-11; `../../results/vast-trial-20261211/`, README there)
+- **Choosing a box:**
+  - **`ramsey-mw/docker/vast-ai/vast-manager.py --sat`**: ranks offers by $ per M4-equivalent lane-hour from
+    `sat-factors.tsv`. Branch `feature/vast-manager-snapshots` @0728405, md5 b1e5d96e…, not yet pushed.
+  - It also saves a market snapshot on every run.
+- **Measuring a box:**
+  - **`bundle-scripts/sat_probe.py`** (74f9de90…): every lane on 16 reference cubes, with staggered starts and a 20-s
+    warm-up; prints per_thread, m4eq, bad, mode, steal. `probe.sh` and `probe_box.sh` (a `scaling` mode sweeps 46,
+    96, 192 and all lanes) wrap it.
+  - **`vprobe.sh OFFER BID NAME whole|slice|scaling`** (fdbe5939…): rent, rebuild the bundle (`make_probe_bundle.sh`,
+    which checks the solver source md5), probe, bring the result home, and always destroy.
+- **Running trees:**
+  - **`make_run_bundle.sh QUEUE OUT`**: bundles the parked trees.
+  - **`bundle-scripts/drive.sh`** (138ce79f…): runs C trees × L lanes, honours a STOP file, and records the real exit
+    code since 12-11.
+  - **`run2-20261211/`**: the run tools (launch, pull loop, finisher2, stopper2, outcome classifier, watch); README
+    there.
+- **Bringing results home:**
+  - **`pull.sh`** (dadc8687…): rsync every 5 min, after `hide_split_certs.py` (dffdc9ed…) leaves split cubes'
+    certificates on the box.
+  - **`merge_tree.sh TREE [--partial|--open|--crashed]`** (29dee520…): merges a box's tree home as V, B, code 2 or
+    recovered B.
+  - **`finish_tree.sh TREE END-ISO`** (279ae1d0…): waits for a post-end pull (by epoch), merges, checks hints and
+    certificates, then runs the 5% sample check.
+  - **`a3/certq-run2-20261211.sh`** (c49044a8…): full certification of sample-passed trees, chained after the
+    previous queue.
+- **Safety:** `.claude/skills/ramsey-vast-ai/vast-guard.sh` (ba366fa1…), every 60 s. It destroys `claude-*` instances
+  that are past their TTL, stuck, or stopped after loading, and logs their state fields. An in-instance self-destruct
+  backs it up.

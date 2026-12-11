@@ -438,3 +438,31 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   (`results/zerosweep/`).
 - **A side effect:** two depth-40 cubes of y168_a83, open at 900 s three times under default, were refuted under `sat`
   in 12–13 s. Stubborn cubes deserve a `sat` attempt before a person is called.
+
+## 22. Renting compute for the solver: what predicts value, and what breaks (2026-12-11)
+
+- **Cinebench does not predict this solver; measure per thread.** M4 lanes per box lane, all lanes busy:
+  - 9995WX: 1.04;
+  - 9900X: 0.86, 0.71 or 0.68, depending on the host;
+  - dual 9654: 0.49 pinned to full cores (0.82 unpinned on an idle slice);
+  - dual 7B12: 0.16;
+  - dual Xeon E5-2686 v4: 0.07.
+
+  The two Zen 5 boxes differed 2x per Cinebench point.
+- **Big hosts hit a cliff above ~100 concurrent solver processes.** A dual 9654 and a dual 7B12, Zen 4 + DDR5 and
+  Zen 2 + DDR4, both peak near 96 lanes at ~50 M4-equivalents and halve at full load. The cause is unknown (open
+  questions). Run such hosts at ~96 lanes.
+- **Parked trees close fast on rented lanes because the M4 over-splits.** Its 30-s cap is wall time, and its
+  oversubscribed lanes give a timed-out cube only ~12 s of CPU. Closed run-2 trees needed 2.7–4.5 CPU-h on Vast after
+  12 on the M4.
+- **Read outcomes from primary evidence, never from a status line you did not verify.** Three bugs had the same root:
+  - `drive.sh` logged `exit $?` after a `$(date)` substitution, so every tree "exited 0";
+  - `finish_tree.sh` matched pulls by time of day, which breaks across midnight;
+  - Vast reports `cur_state` = `intended_status` = "stopped" while an image is still loading. Our guard took it as
+    outbid and killed healthy boxes, including one whose "unwinnable bid" was then wrongly reported.
+
+  The fixes read each tree's own log, compare epochs and check `actual_status`.
+- **Short gates on big hosts measure the startup crush.** Stagger starts and discard a warm-up. A 60-s gate on 368
+  lanes read 0.04, partly from the crush, while the sweep's steady state at full load read 0.057.
+- **The market moves by availability, not price.** Friday 12-11 morning had 2,615 rentable offers; Friday evening had
+  1,429 (−45%). No host changed its price, but the cheap boxes were taken.

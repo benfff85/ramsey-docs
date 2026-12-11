@@ -82,6 +82,18 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
 
 ## Questions of method
 
+- **(12-11) Rented compute.** Is Vast worth scaling past test budgets? That is the owner's call. Closures cost ~$0.06–0.15
+  each on Zen 5 desktop boxes, and home certification follows.
+  - **Why do big hosts collapse above ~100 solver processes?** It happens on Zen 4 + DDR5 and Zen 2 + DDR4 alike.
+    Candidates: memory bandwidth, or the kernel creating and tearing down one process per cube. Recording the
+    user/sys CPU split in the probe would tell.
+  - **Should `--sat` rank by each model's measured peak throughput,** not per-thread speed × threads? The dual 7B12 at
+    96 lanes, ~$0.0055 per M4-lane-hour, is the best value measured but ranks low.
+  - **Graviton's per-core speed** is unmeasured (AWS spot looks 2–4x dearer per unit of work, mostly egress). So is
+    whether a Xeon Gold 6542Y's $0.014 bid wins: both attempts were killed by our old rule while loading.
+  - **A CPU-time cap in perm_sat_up** (proposed) would stop the M4 over-splitting, the reason parked trees close so
+    fast on rented lanes.
+
 11. **Exact break-cost tooling as a search objective.** `rigid.py` showed counts lie. A search that minimises
     (count + λ·rigidity), or keeps a pool of states by (count, breaking cost), is untested (plan v3 B3).
 12. **Certify the remaining uncertified claims:**
