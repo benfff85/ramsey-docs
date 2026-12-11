@@ -338,4 +338,10 @@ are summaries.
   - The full check took 72 min on 6 jobs.
   - Measured value of the trial: $1 bought about 111 M4-core-hours (each box's logged CPU over its measured speed per
     lane). That is ~7 h of the whole M4, or ~14 h at the share the trees get on the shared M4.
+- **2026-12-11, 13:09–13:19Z: two paid probes ($0.038).**
+  - A dual EPYC 9654 (Zen 4) runs 0.49 M4 lanes per thread at full SMT load. A slice of it read 0.81 unpinned, because
+    on a slice the SMT siblings sit idle.
+  - A dual Xeon E5-2686 v4 runs only 0.07.
+  - Both boxes' solves were all correct.
+  - The ranking now prices Zen 4 server hosts, and old Xeons drop out.
 

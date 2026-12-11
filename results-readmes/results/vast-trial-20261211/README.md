@@ -74,4 +74,26 @@ reuse them.
   - A split cube's cert stays while any child is pending or running (`--preload`).
   - Tested on a copy of y224_224-56_f2_a209: 140 of 143 moved, the 3 held back kept, no leaf moved.
 - **`sat-factors.tsv`:** the three trial boxes (from their validation trees) and the M4 self-test.
+- **`vprobe.sh OFFER BID NAME whole|slice` + `bundle-scripts/probe_box.sh`:** rent, build, probe, bring the result
+  home, destroy on exit. It uses the 32 KB `probe-bundle.tgz` (solver source, setup, probe, `probe-ref/`).
+- **Probe fixes before the first paid use:**
+  - lanes from the cgroup v2 or v1 quota and the affinity set;
+  - `--pin-smt` onto the idlest complete SMT cores;
+  - the `mode`, `host_busy` and `steal` columns;
+  - `setup.sh` now makes the `perm_sat_up` symlink.
+
+## Paid probes, 12-11 13:09–13:19Z ($0.038, the owner's "push and probe")
+| box | per thread (M4 lanes) | box in M4 lanes | $/h bid | $ per M4-lane-hour | cost |
+|---|---|---|---|---|---|
+| EPYC 9654, 48-thread slice of a 1x RTX 5090 host, **pinned** | **0.486** | 22.3 | 0.284 | 0.0127 | $0.031 |
+| same slice, unpinned (ignored by `--sat`) | 0.806 | 37.1 | 0.284 | 0.0077 | (same box) |
+| Xeon E5-2686 v4, whole 72-thread host (1x RTX 2060) | **0.073** | 5.0 | 0.067 | 0.0134 | $0.007 |
+
+- Every solve closed (`bad` 0), and clause counts matched the M4 on all 16 cubes for both boxes.
+- **The pinned/unpinned gap (1.66x) is SMT.** It is why slice rows must be pinned.
+- **The E5 spread was wide** (8.6x–19x per cube), and the run predates the steal column, so its slowness is not
+  explained yet. Either way it is not worth renting.
+- **Ranking after the probes:** a whole-host dual Zen 4 9K84 enters at $0.0053 per M4-lane-hour (rank 3).
+- **Best unmeasured bets:** a Xeon Gold 6542Y slice at $0.022/h and a Threadripper PRO 5975WX (Zen 3) at $0.075/h.
+  They would lead the ranking at only 0.19 and 0.25 per thread.
 
