@@ -310,3 +310,15 @@ family).**
   month (about 12-20).
 - **The M1 joins wave 3 after g282** (`m1trees.py`); the 283–286 long282 classes move to the final phase.
 
+**12-11 relevance review (the owner: "a new lower bound is our goal; are we doing relevant work?").**
+- **Compute:** about 63% on 282 searches, about 18% on the ladder (it cannot reach 282; the owner keeps it to 12-20), about
+  15% on Track B at 287–300, and certification on top of the trees.
+- **the owner's decisions:**
+  - the ladder stays until 12-20;
+  - EXPENSIVE trees get a 5% sample certification now and the full one later (`cube_tree.py check --sample-frac`,
+    3a9f02ac);
+  - X4 near-miss pilot approved, but I CANCELLED it on finding the Nov calibration failure: `orbit_count_tabu` cannot
+    find Paley in families containing it, so the count landscape has no funnel to a needle.
+- **NEVER re-propose near-miss counting as a guide to zeros.** Zeros are isolated, and only complete search (cube
+  trees) finds them.
+
