@@ -132,3 +132,10 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
 - **(12-07) Twisted doubled families at 288.** They exist only for groups whose Sylow 2-subgroup carries a class that
   dies on every cyclic subgroup (C4 × C2 and Q8 do, D8 does not). Is any such family small enough to screen? This is
   Track B.
+- **(12-12) Does the memory knee generalise?** It was fitted on four hosts.
+  - Untested: DDR4 hosts built from 16 GB sticks, which have more channels than RAM / 32 GB says; Zen 5 servers;
+    Intel.
+  - Does SMT add anything on a fed Zen 5 host? The 9995WX ran 184 lanes, never 96.
+  - Are one-stick desktops slower per thread? Two 9900X boxes differ 20%, but by two methods.
+  - Cheap to learn: every probe now records the node layout, and `machine-scores.tsv` accumulates.
+

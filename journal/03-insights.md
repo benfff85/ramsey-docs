@@ -477,3 +477,15 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   lanes read 0.04, partly from the crush, while the sweep's steady state at full load read 0.057.
 - **The market moves by availability, not price.** Friday 12-11 morning had 2,615 rentable offers; Friday evening had
   1,429 (−45%). No host changed its price, but the cheap boxes were taken.
+- **Memory population, not sockets, sets a big host's speed, and RAM is the only listed proxy (12-12).**
+  - Four whole big hosts fit one rule: a host runs cleanly up to ~24 solver lanes per populated memory channel
+    and collapses past it.
+    - Starved: a dual 9654 and a dual 7B12, each with 126 GB (≈ 4 channels), peaked at 96 lanes.
+    - Fed: a dual 9654 with 503 GB and a 9995WX with 251 GB ran 23 lanes per channel without collapse.
+  - Throughput per channel is not a constant (7 to 24 M4-eq), so the rule caps lanes, not throughput.
+  - Vast lists RAM but not channels. RAM / 32 GB estimates them; a 2-s sysfs read after boot gives the truth.
+    Vast's `machine_id` is stable, so a machine measured once is known for good.
+- **A pooled per-model factor hid the memory system.** The 7B12's only whole-host rows came from one starved
+  machine. Pooled, they priced every 7B12 at 0.103 per thread. Leaving out rows measured past their own knee turns a
+  confident wrong number into an honest "starved-only".
+

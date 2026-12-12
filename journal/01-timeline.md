@@ -376,3 +376,9 @@ are summaries.
   - 93 M4-core-hours (the trial got ~111 for $1.00).
   - **Today's Vast total:** ~$2.8 of the ~$4.8 credit. That covers the trial, the probes, run 2, and three tests of
     big hosts (lane sweep, NUMA diagnosis, big-memory confirmation).
+- **2026-12-12, 02:52Z: run 2's first closure is fully certified** (`y224_224-56_f2_a15`, 4,990 leaves).
+- **2026-12-12, 03:05Z on: a memory-aware Vast ranking and a permanent machine table** ($0; ramsey-mw PR #236).
+  - the owner asked whether the channels show before renting, and to keep per-machine scores for good.
+  - Vast lists RAM, never channels, so RAM / 32 GB stands in. `node_check.sh` reads the real layout ~2 s after
+    boot. `machine-scores.tsv` keeps every measured machine by Vast's stable `machine_id`; seven are backfilled.
+

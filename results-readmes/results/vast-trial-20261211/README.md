@@ -137,9 +137,10 @@ reuse them.
 | 192 | 0.125 | 24.0 | 0.139 | 26.7 |
 | all | 0.057 | 21.1 | 0.103 | 25.3 |
 
-- Both peak near 96 lanes and halve at full load, on Zen 4 + DDR5 and on Zen 2 + DDR4 alike. The cause is unknown.
+- Both peak near 96 lanes and halve at full load, on Zen 4 + DDR5 and on Zen 2 + DDR4 alike. The cause, found
+  12-12, is memory population (below).
 - Box 2's 0.04 (no warm-up) was a little pessimistic, but the cliff is real.
-- Run big hosts at ~96 lanes. `--sat` still assumes every lane runs; ranking by peak throughput is proposed.
+- Run big hosts at ~96 lanes. (12-12: `--sat` now holds big hosts to a memory knee; see the last section.)
 
 ## Run 2 final (12-12 01:16Z)
 - **$1.093 for 93 M4-core-hours:** box 1 $0.465 (49.2), box 3 $0.547 (43.8), box 2 $0.081 (failed gate).
@@ -148,4 +149,32 @@ reuse them.
 - **3 trees advanced:** a281, a55 and a149. **5 never started.**
 - **Big-memory test ($0.462):** a dual 9654 with 503 GB scaled to ~110 M4-eq at 192–368 lanes, against 21–24 for
   the same CPU with 126 GB. The cliff is memory population (`bigmem-sweep-20261212-dual9654-503g.txt`).
+
+## Memory-aware ranking and a permanent machine table (12-12, $0.00; ramsey-mw PR #236)
+the owner: "can you see the channels before renting? And can we persist the per machine scoring". No: Vast lists `cpu_ram`,
+`mobo_name`, `machine_id` and `host_id`, never the memory layout. Same CPU, same board (T1DMGEP): 126 GB collapsed,
+503 GB scaled. So RAM is the proxy, `node_check.sh` reads the truth after boot, and measured machines are kept.
+
+- **The rule (four whole big hosts):** a host runs cleanly up to ~24 lanes per populated channel and collapses past
+  it. Channels are estimated as RAM / 32 GB, capped at the CPU's. Throughput per channel is not constant (the 9995WX
+  did 24 M4-eq per channel, the fed 9654 7), so the rule caps lanes, not throughput.
+- **`vast-manager.py --sat`:** Run, GB/thr, Ch and Mem columns. LOW-RAM = the knee is below the core count. Rows of
+  whole big hosts run past their knee are left out of the factors; a CPU seen only that way is `starved-only`.
+- **`machine-scores.tsv`** (md5 `3653972f1b2b727299c2ae1dea59dc31`): measured curves by Vast `machine_id`, used in place of any estimate.
+  Seven machines backfilled; the session record confirmed every trial mapping (trial box 2 was 68507, the starved
+  7B12 later swept; trial box 4 was 160209).
+- **`record_machine.py`** (md5 `f59991636055458cf887de1343fdf31e`): upserts a machine from a `vprobe.sh` result and `instance.json`. Whole
+  rentals only; merges curves; a RAM change of >10% starts afresh; old rows go to `machine-scores-history.tsv`.
+- **`node_check.sh HOST PORT [KNOWN_HOSTS]`** (md5 `653cf87dd777238325f7f1e2be13e4ae`): ~2 s over ssh, before setup. Exit 3 = STARVED or
+  REMOTE (a node with CPUs and no memory). Tested on fake sysfs trees for the starved 7B12, the fed 9654, a 9900X,
+  a CPU-less node and no sysfs.
+- **`sat_probe.py`** (md5 `8a8231f2dbbbc88c8a43e55e6258e3fe`): two new columns, `ram_gb` and `node_mb`, from sysfs. Both tables are backfilled
+  (`.bak-20261212` copies kept).
+- **`vprobe.sh`:** saves `instance.json`, runs `node_check.sh` once SSH answers, and records the machine at the end.
+- **Check, machine table off:** starved dual 9654 +7% (LOW-RAM), fed dual 9654 −2%, 9995WX exact, starved 7B12
+  LOW-RAM and `starved-only`, 9900X +3% / −18% (a model-level spread). With the table on, all seven are exact.
+  Mutations: no knee +106% on the starved 9654; no row filter −59% on the 7B12. Harness:
+  `oracle_memaware.py` with the seven listings in `oracle-offers.json` (`conda activate vast-manager`).
+- **Aside:** the two probed 9900X boxes differ 20% per thread. The 23 GB one likely has one stick (one channel);
+  the 249 GB one two. That suggests the same effect on desktops (n = 2, and the methods differ).
 

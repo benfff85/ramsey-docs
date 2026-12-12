@@ -90,6 +90,13 @@ Copy anything that matters into `results/`.
 - **`results/vast-trial-20261211/sat-factors.tsv`** (md5 5698fbcc56196efb34842ce977466498): one row per speed
   measurement (box, CPU, lanes, per_thread, bad, mode, steal, warm-up); read by `vast-manager.py --sat`.
   - `sat-factors-excluded.tsv` (cd277553fbab36698d311bc0ac1164b8) keeps the startup-biased 0.04 gate row on record.
+- **12-12:** `sat-factors.tsv` now has 24 columns, adding `ram_gb` and `node_mb` (backfilled; md5 90b2a71254dd8f66084808f548a96e53; excluded
+  file ba1e6f39cd61cd95c71970e90d11389a; `.bak-20261212` copies kept).
+- **`machine-scores.tsv`** (md5 3653972f1b2b727299c2ae1dea59dc31 at creation): measured curves of exact Vast
+  machines by `machine_id`, 7 rows on 12-12. `--sat` reads it before any estimate. `record_machine.py` adds rows,
+  and replaced rows go to `machine-scores-history.tsv`.
+- **`oracle_memaware.py`** (8fa79e6449d1af4553ad8e12fb510b4a) with **`oracle-offers.json`** (62ee42f9ce9d864dd5c3014ab7ab2d5c): the oracle for the memory rule, checking the
+  estimates against the 7 measured machines.
 - **`probe-ref/ref.json`** (00749d1865a2322469429a5246b0629c): the probe's 16 reference cubes and their M4 CPU times,
   with `source_md5` 9838e6279b7bca9f7eede2282aa42158, the main.rs of perm_sat_up-20261207D.
 - **Market snapshots:** `/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/vast-market-snapshots/offers-<UTC>.json.gz`,

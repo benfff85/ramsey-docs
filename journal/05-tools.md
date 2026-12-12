@@ -278,6 +278,14 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
     certificates, then runs the 5% sample check.
   - **`a3/certq-run2-20261211.sh`** (c49044a8…): full certification of sample-passed trees, chained after the
     previous queue.
+- **Memory-aware ranking (12-12, ramsey-mw PR #236):**
+  - `vast-manager.py --sat` holds whole hosts of 64+ threads to a knee of 24 lanes per estimated channel. It adds
+    Run, GB/thr, Ch and Mem (LOW-RAM) columns, and uses a measured machine's own numbers from `machine-scores.tsv`.
+  - **`node_check.sh HOST PORT [KNOWN_HOSTS]`** (653cf87d…): one ssh call, ~2 s, before setup. It reads the per-node
+    memory from sysfs; exit 3 = STARVED or REMOTE.
+  - **`record_machine.py RESULT INSTANCE_JSON`** (f5999163…): upserts a machine's measured curve. Whole rentals only;
+    it merges curves and starts afresh if the RAM changed by >10%.
+  - `vprobe.sh` (d8d1c33a…) saves `instance.json`, runs the node check and records the machine by itself.
 - **Safety:** `.claude/skills/ramsey-vast-ai/vast-guard.sh` (ba366fa1…), every 60 s. It destroys `claude-*` instances
   that are past their TTL, stuck, or stopped after loading, and logs their state fields. An in-instance self-destruct
   backs it up.
