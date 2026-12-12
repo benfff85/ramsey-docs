@@ -178,3 +178,30 @@ the owner: "can you see the channels before renting? And can we persist the per 
 - **Aside:** the two probed 9900X boxes differ 20% per thread. The 23 GB one likely has one stick (one channel);
   the 249 GB one two. That suggests the same effect on desktops (n = 2, and the methods differ).
 
+## Dual 9K84 probe, 12-12 03:46–04:01Z ($0.23; the owner: "bid $1 and run 30 min or so on the 9k84 if it looks ok")
+Offer 65383267, machine 153851: 2x EPYC 9K84, 251 GB, 1x RTX 3060, Vietnam. Bid $1.00 (min $0.933), `vprobe.sh` with
+`NODE_GATE=1`, `scaling:96,192,288,all,192`. The ranker had estimated ~110 M4-eq at a 192-lane knee (8 channels).
+
+- **Looked OK:** the node check, 33 s after boot, showed 2 nodes with 128.6 GB each. Verdict ok, suggest 192 lanes.
+- **Result** (bad 0, steal 0, host_busy 0, same_clauses 1.0; build 1 min 18 s):
+
+| lanes | per lane | M4-eq |
+|---|---|---|
+| 96 | 0.808 | 77.5 |
+| 192 | 0.673 | 129.1 |
+| 288 | 0.461 | **132.9** |
+| 368 (all) | 0.311 | 114.6 |
+| 192 (repeat) | 0.667 | 128.2 (0.7% from the first) |
+
+- **The RAM estimate was 2x pessimistic here.** No collapse past 192 lanes; 86% of the best at full load. 251 GB was
+  most likely 16 x 16 GB (16 channels, knee 384), not 8 x 32 GB. This is the harmless direction the estimate allows;
+  the measurement corrected it and `machine-scores.tsv` now holds the machine (best 132.9 at 288 lanes).
+- **Fix (ramsey-mw baca365, on develop):** the factor filter now judges a big host's collapse from its own lane sweep
+  (< 70% of the sweep's best), and uses the RAM estimate only for a lone row. The 9K84 now prices at its own factor
+  (0.311; estimate 114, measured 129–133). Oracle: 8 machines; mutations M2/M3 break it as they should.
+- **Value:** at the $1 bid, $0.0076 per M4-core-hour at 288 lanes ($0.0070 at the min bid; $0.0130 on demand).
+  That is level with a 9900X at its bid and behind the starved 7B12 at $0.212 ($0.0048), but it is 133 M4 lanes in
+  one box.
+- **First live run of the new kit paths:** `instance.json`, `node_check.sh`, and `record_machine.py` (machine 153851
+  written by itself). `NODE_GATE` did not trigger.
+- md5: sat-factors.tsv d0b18f2777fa6ccf1a0892ebf412770a, machine-scores.tsv b733468988749805ebd4a45d9e1db193, oracle_memaware.py 1ab6c14e48d51bc5b1012b695608cd40, vprobe.sh c1cbbcad0088c82758f537aa6b2c763c.

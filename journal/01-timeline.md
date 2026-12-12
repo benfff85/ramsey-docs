@@ -381,4 +381,7 @@ are summaries.
   - the owner asked whether the channels show before renting, and to keep per-machine scores for good.
   - Vast lists RAM, never channels, so RAM / 32 GB stands in. `node_check.sh` reads the real layout ~2 s after
     boot. `machine-scores.tsv` keeps every measured machine by Vast's stable `machine_id`; seven are backfilled.
-
+- **2026-12-12, 03:46–04:01Z: a dual EPYC 9K84 probed at a $1 bid** ($0.23, the owner's request).
+  - It peaked at 132.9 M4-eq at 288 lanes, against the ranker's 110 estimate, with no collapse past the knee the RAM
+    estimate put at 192.
+  - The factor filter now trusts a lane sweep's own numbers (ramsey-mw baca365).

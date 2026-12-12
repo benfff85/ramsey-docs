@@ -90,6 +90,8 @@ Copy anything that matters into `results/`.
 - **`results/vast-trial-20261211/sat-factors.tsv`** (md5 5698fbcc56196efb34842ce977466498): one row per speed
   measurement (box, CPU, lanes, per_thread, bad, mode, steal, warm-up); read by `vast-manager.py --sat`.
   - `sat-factors-excluded.tsv` (cd277553fbab36698d311bc0ac1164b8) keeps the startup-biased 0.04 gate row on record.
+- **12-12 04:0xZ:** `sat-factors.tsv` gained the 9K84 sweep (5 rows; md5 d0b18f2777fa6ccf1a0892ebf412770a); `machine-scores.tsv` has 8
+  machines (md5 b733468988749805ebd4a45d9e1db193); `oracle_memaware.py` checks 8 machines and 3 mutations (1ab6c14e48d51bc5b1012b695608cd40).
 - **12-12:** `sat-factors.tsv` now has 24 columns, adding `ram_gb` and `node_mb` (backfilled; md5 90b2a71254dd8f66084808f548a96e53; excluded
   file ba1e6f39cd61cd95c71970e90d11389a; `.bak-20261212` copies kept).
 - **`machine-scores.tsv`** (md5 3653972f1b2b727299c2ae1dea59dc31 at creation): measured curves of exact Vast

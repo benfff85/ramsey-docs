@@ -138,4 +138,5 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
   - Does SMT add anything on a fed Zen 5 host? The 9995WX ran 184 lanes, never 96.
   - Are one-stick desktops slower per thread? Two 9900X boxes differ 20%, but by two methods.
   - Cheap to learn: every probe now records the node layout, and `machine-scores.tsv` accumulates.
-
+  - Partly answered 12-12: a 251 GB dual 9K84 behaved as ~16 channels, not the 8 the RAM estimate gave, so small
+    sticks do occur on DDR5 hosts. The estimate stays cautious, and the probe settles each machine.

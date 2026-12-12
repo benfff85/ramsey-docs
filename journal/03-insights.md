@@ -488,4 +488,7 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
 - **A pooled per-model factor hid the memory system.** The 7B12's only whole-host rows came from one starved
   machine. Pooled, they priced every 7B12 at 0.103 per thread. Leaving out rows measured past their own knee turns a
   confident wrong number into an honest "starved-only".
-
+- **The RAM-based channel estimate is ambiguous by 2x, in both directions (12-12).** A dual 9K84 with 251 GB
+  (estimated 8 channels by RAM / 32 GB) ran 288 lanes cleanly and 368 at 86% of its best: most likely 16 GB sticks
+  and 16 channels. The two 126 GB hosts were the opposite case. So rank by the estimate, gate on the node check, and
+  trust a lane sweep over both.
