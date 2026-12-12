@@ -385,3 +385,5 @@ are summaries.
   - It peaked at 132.9 M4-eq at 288 lanes, against the ranker's 110 estimate, with no collapse past the knee the RAM
     estimate put at 192.
   - The factor filter now trusts a lane sweep's own numbers (ramsey-mw baca365).
+- **2026-12-12, 09:38Z: y168_168-56-56_f2_a83 closed** by the `sat` reopen after two default reopens left 52 cubes
+  open. Fully certified, 6,235 leaves; part of it was solved on Vast in run 2.

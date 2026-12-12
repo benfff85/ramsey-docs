@@ -492,3 +492,6 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   (estimated 8 channels by RAM / 32 GB) ran 288 lanes cleanly and 368 at 86% of its best: most likely 16 GB sticks
   and 16 channels. The two 126 GB hosts were the opposite case. So rank by the estimate, gate on the node check, and
   trust a lane sweep over both.
+- **Second confirmation of section 21 (12-12):** y168_168-56-56_f2_a83 kept 52 cubes open through two default reopens at
+  cap 900. reopener2's `sat` step (depth 46) closed them all in 5.5 h, and the tree is fully certified (6,235 leaves).
+  The complementarity of the two configurations now rests on two trees, not one.
