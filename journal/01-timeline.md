@@ -359,3 +359,8 @@ are summaries.
   - **Market:** availability fell 45% from Friday morning to evening while prices held. Every `vast-manager.py` run now
     saves a market snapshot to the external NVMe.
   - **Certification:** six of the trial's seven trees are fully certified.
+- **2026-12-12, 00:16–00:23Z: why big dual-socket hosts collapse ($0.037).**
+  - Not the kernel (3–7% of solve CPU) and not the filesystem (certificates in RAM made no difference).
+  - The dual 7B12 has memory on only a few of its 8 NUMA nodes, so starved memory is the likely cause.
+  - Vast containers cannot bind memory.
+  - **Also:** PR #235 (market snapshots) merged, and run 2's fifth closure (y480_160-120_f2_a31) came in at 00:20Z.

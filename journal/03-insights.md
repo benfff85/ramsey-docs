@@ -452,6 +452,13 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
 - **Big hosts hit a cliff above ~100 concurrent solver processes.** A dual 9654 and a dual 7B12, Zen 4 + DDR5 and
   Zen 2 + DDR4, both peak near 96 lanes at ~50 M4-equivalents and halve at full load. The cause is unknown (open
   questions). Run such hosts at ~96 lanes.
+  - **Likely cause: starved memory** (diagnosis 12-12, $0.037).
+    - The dual 7B12 exposes 8 NUMA nodes but holds memory on only a few: node 0 0 MB, node 1 64 GB, nodes 2–3 0 MB.
+      Most cores reach memory across the fabric through a fraction of the channels.
+    - The kernel's share of solve CPU was only 3–7%, and certificates written to RAM changed nothing.
+    - Low RAM per thread (126 GB for 256–384 threads) is the listing-level warning sign.
+    - Vast containers cannot bind memory (`set_mempolicy` is not permitted), so a per-node fix would have to rely on CPU
+      pinning and first-touch placement.
 - **Parked trees close fast on rented lanes because the M4 over-splits.** Its 30-s cap is wall time, and its
   oversubscribed lanes give a timed-out cube only ~12 s of CPU. Closed run-2 trees needed 2.7–4.5 CPU-h on Vast after
   12 on the M4.

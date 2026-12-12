@@ -84,9 +84,11 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
 
 - **(12-11) Rented compute.** Is Vast worth scaling past test budgets? That is the owner's call. Closures cost ~$0.06–0.15
   each on Zen 5 desktop boxes, and home certification follows.
-  - **Why do big hosts collapse above ~100 solver processes?** It happens on Zen 4 + DDR5 and Zen 2 + DDR4 alike.
-    Candidates: memory bandwidth, or the kernel creating and tearing down one process per cube. Recording the
-    user/sys CPU split in the probe would tell.
+  - **Why do big hosts collapse above ~100 solver processes?** Narrowed 12-12: not the kernel (3–7% sys), not the
+    filesystem.
+    - Most likely memory: the tested dual 7B12 has memory on only a few of its 8 NUMA nodes.
+    - Confirm by sweeping a big host with plenty of RAM (e.g. a dual 9654 with 503 GB, ~$1.07/h bid). If it scales to
+      all lanes, prefer such hosts. Otherwise run sparse ones at ~96 lanes.
   - **Should `--sat` rank by each model's measured peak throughput,** not per-thread speed × threads? The dual 7B12 at
     96 lanes, ~$0.0055 per M4-lane-hour, is the best value measured but ranks low.
   - **Graviton's per-core speed** is unmeasured (AWS spot looks 2–4x dearer per unit of work, mostly egress). So is

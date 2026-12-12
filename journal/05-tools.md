@@ -254,11 +254,12 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 ## 10. Rented compute: the Vast.ai kit (2026-12-11; `../../results/vast-trial-20261211/`, README there)
 - **Choosing a box:**
   - **`ramsey-mw/docker/vast-ai/vast-manager.py --sat`**: ranks offers by $ per M4-equivalent lane-hour from
-    `sat-factors.tsv`. Branch `feature/vast-manager-snapshots` @0728405, md5 b1e5d96e…, not yet pushed.
+    `sat-factors.tsv`. Merged into ramsey-mw develop: #234 (e72f571) and #235 (ac26e1f, snapshots).
   - It also saves a market snapshot on every run.
 - **Measuring a box:**
-  - **`bundle-scripts/sat_probe.py`** (74f9de90…): every lane on 16 reference cubes, with staggered starts and a 20-s
-    warm-up; prints per_thread, m4eq, bad, mode, steal. `probe.sh` and `probe_box.sh` (a `scaling` mode sweeps 46,
+  - **`bundle-scripts/sat_probe.py`**: every lane on 16 reference cubes, with staggered starts and a 20-s warm-up;
+    prints per_thread, m4eq, bad, mode, steal and sys_share (the kernel's share of solve CPU, since 12-12).
+    `probe_box.sh`'s `numa` mode runs the dual-socket diagnosis. `probe.sh` and `probe_box.sh` (a `scaling` mode sweeps 46,
     96, 192 and all lanes) wrap it.
   - **`vprobe.sh OFFER BID NAME whole|slice|scaling`** (fdbe5939…): rent, rebuild the bundle (`make_probe_bundle.sh`,
     which checks the solver source md5), probe, bring the result home, and always destroy.
