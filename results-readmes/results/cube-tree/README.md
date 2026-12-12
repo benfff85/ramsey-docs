@@ -697,3 +697,16 @@ The total is 59 CPU-h of saved work.
 
 **An incident in the switch.** A zsh loop (`set -- $pair` does not word-split in zsh) appended 5 malformed lines to
 `ytrees.tsv`. They were replaced from Python (backup `ytrees.tsv.bak-20261209-0637`) before any runner read the file.
+
+## Certification policy (12-12): a 5% sample by default
+- `scripts/cert-policy.txt` (here and on the M1, in `~/ramsey-sat/lexkit/scripts/`) holds `sample 0.05`.
+- `cube_tree.py check`, including the check at the end of every run, follows it unless given `--sample-frac` or
+  `--full`. The sample is seeded by the family name.
+- **Verdicts:**
+  - a passed sample check ends the tree log with `SAMPLE CHECK: ...`, meaning solved and 5% sample-certified, not
+    certified;
+  - only `--full` gives `FAMILY CERTIFIED BY TREE`.
+- **Ledgers:** sample-only trees are in `results/ledger/cube-tree-sampled.tsv`; certified ones in
+  `cube-tree-closures.tsv`.
+- **To certify fully later:** `python3 scripts/cube_tree.py check FAMILY TREE_DIR --k 8 --jobs J --certroot DIR --full`
+  (append the output to the tree's log).

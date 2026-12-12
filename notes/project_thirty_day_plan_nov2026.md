@@ -321,4 +321,7 @@ family).**
     find Paley in families containing it, so the count landscape has no funnel to a needle.
 - **NEVER re-propose near-miss counting as a guide to zeros.** Zeros are isolated, and only complete search (cube
   trees) finds them.
-
+- **12-12 20:21Z: the owner moved ALL certification to the 5% sample.** `scripts/cert-policy.txt` (`sample 0.05`, on the M4
+  and the M1) is followed by `cube_tree.py check` unless it is given `--full`. Sample-only trees go to
+  `results/ledger/cube-tree-sampled.tsv` and are shown as "5% sample only", never as certified closures. Full
+  certification later = `check --full`. The M1's g282 tree was restarted under the new code (20:33Z).
