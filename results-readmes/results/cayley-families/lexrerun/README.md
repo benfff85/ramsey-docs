@@ -48,3 +48,12 @@ to 300 s.
     Lane 590 keeps 120 s.
   - Timeouts at 282–286 go to `../../long282/` for 2 h lex runs, after removing duplicates of the circulant passes.
     b0000 gave 12 new families there; its other 6 were circulant families already in pass 4 or pass 5.
+
+## Done, 2026-12-12 08:49Z
+- **All 29,074 families have a result** (from the per-family `b*.jsonl`):
+  - 10,988 complete, every one CERTIFIED (10,988 lrat-check lines in the `.check` files);
+  - 18,086 timed out at 120 s.
+- **Zeros:** none at 282–300. The only zero is the positive control `c281_1_53_m70` (Paley(281)), as built.
+- **282–286:** 10 of the 28 are certified. The 18 timeouts are all in `../../long282/` (checked 12-12 against its
+  README and family files), so none are left to route.
+- **Note:** the `TIMEOUT (not screened)` log lines truncate their name lists (281 of 291 do). Use the `.jsonl`.
