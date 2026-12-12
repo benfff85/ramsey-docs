@@ -233,7 +233,8 @@ min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §
     OPEN at the depth limit and went to the home reopener.
   - The host then vanished (21:41Z). Its three in-flight trees were recovered from the last pull.
   - **Box 2:** a whole dual 9654 failed its gate.
-  - **Box 3:** a 9900X in Washington resumed the remaining 9 trees until 01:11Z at the latest.
+  - **Box 3:** a 9900X in Washington resumed the remaining 9 trees and ran until 01:16Z.
+  - **Final:** $1.093 for 93 M4-core-hours, 5 closures, 1 OPEN tree to the reopener, 3 trees advanced.
 - **Lane sweep ($0.167):** whole dual-socket hosts peak near 96 lanes (insights §22).
 - **Verdict so far:** Zen 5 desktop boxes close parked trees for ~$0.06–0.15 each.
   - AWS spot Graviton would cost 2–4x more per unit of work: estimated, mostly its $0.09/GB egress.

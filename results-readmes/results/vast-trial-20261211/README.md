@@ -141,3 +141,11 @@ reuse them.
 - Box 2's 0.04 (no warm-up) was a little pessimistic, but the cliff is real.
 - Run big hosts at ~96 lanes. `--sat` still assumes every lane runs; ranking by peak throughput is proposed.
 
+## Run 2 final (12-12 01:16Z)
+- **$1.093 for 93 M4-core-hours:** box 1 $0.465 (49.2), box 3 $0.547 (43.8), box 2 $0.081 (failed gate).
+- **5 closures**, sample-certified and in full certification: a15, a169, a21, a199 and a31.
+- **1 OPEN tree** went to the reopener: y168 a83, now down to 52 open cubes.
+- **3 trees advanced:** a281, a55 and a149. **5 never started.**
+- **Big-memory test ($0.462):** a dual 9654 with 503 GB scaled to ~110 M4-eq at 192–368 lanes, against 21–24 for
+  the same CPU with 126 GB. The cliff is memory population (`bigmem-sweep-20261212-dual9654-503g.txt`).
+

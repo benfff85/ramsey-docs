@@ -370,3 +370,9 @@ are summaries.
   - **All seven trial trees are now fully certified at home.** The last, y1680_140-80-60_f2_a139 (14,356 leaves), was
     certified at 00:48Z.
   - Run 2's first closure entered full certification (certq2).
+- **2026-12-12, 01:16Z: run 2 ended at $1.093.**
+  - 5 closures, all sample-certified (full certification running).
+  - 1 OPEN tree sent to the reopener; 3 trees advanced and parked again.
+  - 93 M4-core-hours (the trial got ~111 for $1.00).
+  - **Today's Vast total:** ~$2.8 of the ~$4.8 credit. That covers the trial, the probes, run 2, and three tests of
+    big hosts (lane sweep, NUMA diagnosis, big-memory confirmation).
