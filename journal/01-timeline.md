@@ -387,3 +387,4 @@ are summaries.
   - The factor filter now trusts a lane sweep's own numbers (ramsey-mw baca365).
 - **2026-12-12, 09:38Z: y168_168-56-56_f2_a83 closed** by the `sat` reopen after two default reopens left 52 cubes
   open. Fully certified, 6,235 leaves; part of it was solved on Vast in run 2.
+- **2026-12-12, 11:39Z: every closure solved on Vast is fully certified at home:** the trial's 7 and run 2's 5.

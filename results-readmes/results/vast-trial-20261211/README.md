@@ -205,3 +205,7 @@ Offer 65383267, machine 153851: 2x EPYC 9K84, 251 GB, 1x RTX 3060, Vietnam. Bid 
 - **First live run of the new kit paths:** `instance.json`, `node_check.sh`, and `record_machine.py` (machine 153851
   written by itself). `NODE_GATE` did not trigger.
 - md5: sat-factors.tsv d0b18f2777fa6ccf1a0892ebf412770a, machine-scores.tsv b733468988749805ebd4a45d9e1db193, oracle_memaware.py 1ab6c14e48d51bc5b1012b695608cd40, vprobe.sh c1cbbcad0088c82758f537aa6b2c763c.
+
+**12-12 11:39Z: run 2's five closures are all FULLY certified at home** (a15 4,990 leaves, a169 5,335, a21 6,457,
+a199 6,808, a31 11,986). With the trial's seven (fully certified 12-12 00:48Z), every Vast closure is certified.
+a83 (OPEN after run 2) was closed and certified at home by the `sat` reopen (12-12 09:38Z, 6,235 leaves).
