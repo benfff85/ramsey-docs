@@ -710,3 +710,7 @@ The total is 59 CPU-h of saved work.
   `cube-tree-closures.tsv`.
 - **To certify fully later:** `python3 scripts/cube_tree.py check FAMILY TREE_DIR --k 8 --jobs J --certroot DIR --full`
   (append the output to the tree's log).
+- **Compression (12-12):** after a passed sample check, `results/ledger/compress_sampled.py` (in bookkeep.sh) gzips
+  all the tree's certificates and deletes nothing. Before a later `check --full`, run
+  `find CERTROOT -name '*.cert.gz' -exec gunzip {} +`; the check refuses compressed certificates and prints that
+  command.

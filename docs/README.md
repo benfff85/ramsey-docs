@@ -1,5 +1,8 @@
 # Research docs: index (updated 2026-12-05)
 
+**New here? Start with [`PRIMER.md`](PRIMER.md)** (12-12): families, parts, trees, pieces, certification levels, the waves,
+the naming scheme and the family index, in plain language.
+
 ## Journal (start here, 2026-12-04)
 
 `journal/00-README.md` is the self-contained entry point for future readers. It covers the problem, the timeline,

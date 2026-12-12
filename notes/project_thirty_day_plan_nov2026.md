@@ -325,3 +325,8 @@ family).**
   and the M1) is followed by `cube_tree.py check` unless it is given `--full`. Sample-only trees go to
   `results/ledger/cube-tree-sampled.tsv` and are shown as "5% sample only", never as certified closures. Full
   certification later = `check --full`. The M1's g282 tree was restarted under the new code (20:33Z).
+- **12-12: sample-certified trees keep all their certificates gzipped** (compress_sampled.py in bookkeep; gunzip
+  before `check --full`; the check refuses .gz). Dropping split certificates is still the owner's call.
+- **`docs/PRIMER.md`** = the plain-language guide (terms, flow, waves, tracks, names).
+- **`results/ledger/family-index.tsv`** = one row per family with the name decoded and its certification level,
+  rebuilt by bookkeep. Point the owner to these when a name or status is unclear.
