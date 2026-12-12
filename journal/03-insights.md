@@ -459,6 +459,10 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
     - Low RAM per thread (126 GB for 256–384 threads) is the listing-level warning sign.
     - Vast containers cannot bind memory (`set_mempolicy` is not permitted), so a per-node fix would have to rely on CPU
       pinning and first-touch placement.
+  - **Confirmed 12-12** ($0.462): the same dual 9654 CPU with 503 GB (2 nodes, ~257 GB each) did not collapse.
+    - 74.5 / 111.7 / 109.7 M4-eq at 96 / 192 / 368 lanes, against 53 / 24 / 21 with 126 GB.
+    - Scaling stops at one lane per physical core. SMT adds nothing at full load, so the solver is memory-bound.
+    - **The cliff is memory population, not sockets.**
 - **Parked trees close fast on rented lanes because the M4 over-splits.** Its 30-s cap is wall time, and its
   oversubscribed lanes give a timed-out cube only ~12 s of CPU. Closed run-2 trees needed 2.7–4.5 CPU-h on Vast after
   12 on the M4.

@@ -364,3 +364,9 @@ are summaries.
   - The dual 7B12 has memory on only a few of its 8 NUMA nodes, so starved memory is the likely cause.
   - Vast containers cannot bind memory.
   - **Also:** PR #235 (market snapshots) merged, and run 2's fifth closure (y480_160-120_f2_a31) came in at 00:20Z.
+- **2026-12-12, 00:37–00:48Z.**
+  - **The dual-socket cliff is memory population** ($0.462). A dual 9654 with 503 GB scaled to ~110 M4-eq at 192–368
+    lanes, against 21–24 for the same CPU with 126 GB. A high-RAM 7K62 control was outbid mid-sweep.
+  - **All seven trial trees are now fully certified at home.** The last, y1680_140-80-60_f2_a139 (14,356 leaves), was
+    certified at 00:48Z.
+  - Run 2's first closure entered full certification (certq2).
