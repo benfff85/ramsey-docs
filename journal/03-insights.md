@@ -495,3 +495,17 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
 - **Second confirmation of section 21 (12-12):** y168_168-56-56_f2_a83 kept 52 cubes open through two default reopens at
   cap 900. reopener2's `sat` step (depth 46) closed them all in 5.5 h, and the tree is fully certified (6,235 leaves).
   The complementarity of the two configurations now rests on two trees, not one.
+- **A cube tree's remaining cost is set by its frontier split rate, not by its pending share (12-13).**
+  - With 4 children per split, a frontier that splits 25% of its pieces is critical: each pending piece then costs
+    `cost / (1 − 4p)` in expectation.
+  - Examples: the parked tree with 9% of its pieces pending was the least finishable (infinite estimate), and one
+    with 18% pending was among the cheapest (2.4 CPU-h, split rate 9%).
+  - Of 34 parked trees, 24 had infinite estimates.
+- **A floor that ignores splits is safe for parking early (12-13).**
+  - The rule: pending pieces × 0.8 × the mean CPU of closed pieces, compared with the budget left.
+  - Replayed over all 182 lex trees, it never parks a tree that closed within the 12 CPU-h budget, and saves 3.7 CPU-h
+    per parked tree.
+  - Bolder rules buy little more and defer real closures:
+    - counting one split generation: 4 deferred;
+    - using the model estimate: 18 deferred.
+  - Replay in node-id order is the approximation that makes this testable from saved state alone.

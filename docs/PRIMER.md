@@ -42,6 +42,10 @@ There are about 10^11,927 colourings, so nobody can try them all. The search tri
   family was cut into 6,235 small proven-empty pieces.
 - **Budget / parked:** a tree on the M4 gets 12 CPU-hours. Past that it is **parked** with its state saved, to finish
   later (on the M4 or on rented Vast machines).
+  - **Since 12-13 it is parked earlier** if its pending pieces alone could not finish inside the budget. A tree
+    estimated to be 3 CPU-hours or less from done gets one extension instead.
+  - Parked trees resume in order of their estimated CPU left, cheapest first. The estimate comes from how often the
+    pieces at the tree's frontier still split; see "An evidence-based budget" in `results/cube-tree/README.md`.
 - **OPEN tree:** some pieces cannot be closed even at the maximum depth. The **reopener** retries them with a 15-min
   cap, then with the solver's other configuration ("sat"), which closed two such trees that the default could not.
 

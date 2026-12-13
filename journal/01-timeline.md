@@ -388,3 +388,8 @@ are summaries.
 - **2026-12-12, 09:38Z: y168_168-56-56_f2_a83 closed** by the `sat` reopen after two default reopens left 52 cubes
   open. Fully certified, 6,235 leaves; part of it was solved on Vast in run 2.
 - **2026-12-12, 11:39Z: every closure solved on Vast is fully certified at home:** the trial's 7 and run 2's 5.
+- **2026-12-13, 20:42Z: the M4's tree runners moved to an evidence-based budget** (`a3/ytrees6.py`).
+  - Early park by rule R1: backtested on 182 trees, it loses no within-budget closure and saves 136 CPU-h.
+  - The deferred pass started, ranked by estimated CPU left: 8 parked trees with estimates of 1.2–15.1 CPU-h resume
+    first.
+  - Ten 5% sample-check closures that day, the 27th at 18:44Z.

@@ -714,3 +714,68 @@ The total is 59 CPU-h of saved work.
   all the tree's certificates and deletes nothing. Before a later `check --full`, run
   `find CERTROOT -name '*.cert.gz' -exec gunzip {} +`; the check refuses compressed certificates and prints that
   command.
+
+## An evidence-based budget: ytrees6 (12-13 20:42Z)
+
+**Why.** The four lower-bound runners (`ytrees5.py --lb`) had started 76 trees by 20:30Z: 51 closed (median 3.8 CPU-h;
+36 under 6 h, 7 at 6–9 h, 8 at 9–12 h), 21 parked at the 12 CPU-h budget, 4 running. Two things were wasted:
+- **Trees that could not finish still ran to 12 CPU-h.** At 20:30Z, three of the four running trees had more pending
+  pieces than the rest of their budget could process even if nothing split again.
+- **Nearly-done parked trees waited behind the whole queue** (297 families, triage lower bounds 17.5–59 CPU-h), and
+  the deferred pass was set to wait until that queue thinned out.
+
+**Pending share is the wrong guide; the frontier split rate is the right one.** A branching-process estimate of the
+CPU left (`a3/tree_est.py DIR...`): each pending piece at depth k costs `cost / (1 − b·p)`, with p the split rate and
+cost the mean piece CPU over the deepest processed levels at or above k (pooled to 60 pieces), and b = 4 children per
+split. It is infinite when b·p ≥ 0.95, meaning the frontier still splits about as fast as it closes.
+
+| parked tree | pending share | split rate at its frontier | estimate left |
+|---|---|---|---|
+| y186_186-93_f3_a125 | 9% | 18–27% | infinite |
+| y210_210-70_f2_a41 | 15% | 20% | 6.7 CPU-h |
+| y186_186-62-31_f3_a61 | 18% | 9% | 2.4 CPU-h |
+
+Over all 34 parked trees on the M4 at 20:35Z, 8 had a finite estimate of 1.2–15.1 CPU-h (6.7 CPU-h per closure on
+average). 24 were infinite. Fresh lower-bound trees have cost about 11 CPU-h per closure (570 CPU-h for 51).
+
+**The early-park rule, backtested** (`a3/park_backtest.py`). It replays all 182 lex trees (`ytree10x*`) in node-id
+order (about the processing order) and asks at every 0.25 CPU-h whether a rule would park.
+
+| rule (from 3 CPU-h used) | within-budget closures it would defer (of 132) | CPU-h saved on the 37 parked trees |
+|---|---|---|
+| **R1:** used + floor > budget, floor = 0.8 × mean closed-piece CPU per pending piece (no splits) | **0** | **136** (fires at a median of 7.3 CPU-h) |
+| R2: as R1, counting one generation of splits | 4 (26 CPU-h left in them) | 292 |
+| R3: model estimate > 2 budgets | 18 | 314 |
+
+All three also flag the 13 closures that needed more than 12 CPU-h, which today's budget parks anyway. **R1 is the
+one in production:** it loses nothing the 12 CPU-h budget would have closed. A deferred closure is not lost work
+either, since a parked tree keeps its state.
+
+**`a3/ytrees6.py LANES DEPTH MAXEST CAP --budget CPU_H [--lb] [--nth K] [--resume D1,D2,...] [--dry]`**
+(c22ce206…): `ytrees5.py` with three changes. Folder names, `ytrees.tsv` rows and log lines are as before, with the
+prefix `ytree6`.
+- **R1 early park:** every 60 s, from 3 CPU-h used. The `B` row says why ("N pending pieces need >= X CPU-h, Y left
+  …; parking early").
+- **One extension:** a tree that reaches the budget (or trips R1) with an estimate of at most 3 CPU-h left gets one
+  extension, to used + max(1, 2 × estimate).
+- **`--resume`:** tree directories resumed before any fresh family. An interrupted tree keeps the normal budget. A
+  parked one resumes only with a finite estimate, with budget used + min(budget, max(4, 2 × estimate)).
+- `--dry` prints the plan and runs nothing.
+
+**The switch (20:41–20:42Z).** The four `ytrees5.py` runners' trees were stopped by SIGTERM (state saved), and four
+`ytrees6.py` runners started with the same lanes and `--nth`.
+- **R1 parked three trees** (recorded `B` by hand, with the reason):
+  - y240_240-20-20_f2_a31: 3,565 pending need ≥ 7.4 CPU-h, 4.7 left;
+  - y588_196-84_f2_a97: 3,943 need ≥ 6.0, 4.1 left;
+  - y248_248-31_f3_a185: 743 need ≥ 1.5, 0.6 left.
+- **y200_200-40-20-20_f2_a99** (4.8 CPU-h, R1 not tripped) resumed under xb2 with its normal budget.
+- **The eight finite-estimate parked trees resume first:**
+
+| runner (lanes) | resumes, in order (estimate left → budget) |
+|---|---|
+| xb3 (6) | y336_168-112_f2_a113 (1.2 → 16.1), y440_220-40-20_f2_a241 (3.1 → 18.2), y440_220-40-20_f2_a89 (6.8 → 24.1), y210_210-70_f2_a29 (15.1 → 24.0) |
+| xb (4) | y186_186-62-31_f3_a61 (2.4 → 16.9), y224_224-28-28_f2_a15 (6.5 → 24.0) |
+| xb1 (4) | y210_210-70_f2_a41 (6.7 → 24.0), y360_180-60-40_f2_a289 (11.9 → 24.0) |
+
+**To check:** compare each resumed tree's actual CPU with its estimate. That is the first prospective test of the
+model; the backtest only tested R1.

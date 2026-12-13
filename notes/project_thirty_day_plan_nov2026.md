@@ -334,3 +334,13 @@ family).**
   Stopping g282 ended that chain and started m1trees early (10 lanes + ladder on 8 GB → heavy swap).
   `w3/after-g282.sh` (nohup) now relaunches m1trees after g282's `treef.sh` exits and gzips g282's certificates.
   **Check what waits on a job before stopping it.**
+- **M4 tree runners = `a3/ytrees6.py` since 12-13 20:42Z** (not ytrees5). Four lower-bound runners:
+  4/4/4/6 lanes, `--lb --nth 0..3`, `--budget 12`, logs `a3/ytrees6b{,1,2,3}.out`.
+  - **R1 early park:** park once pending × 0.8 × mean closed-piece CPU exceeds the budget left. Backtest on 182
+    trees: 0 of 132 within-budget closures lost, 136 CPU-h saved.
+  - One extension when the estimate is ≤ 3 CPU-h; `--resume D1,D2` comes first.
+  - **To restart after a reboot or a stop:** pass each interrupted tree's dir with `--resume` (a fresh runner skips
+    any family already in ytrees.tsv). `--dry` shows the plan.
+  - **Rank parked trees with `a3/tree_est.py`:** the frontier split rate decides, not the pending share (9% pending
+    was infinite, 18% was 2.4 h). The deferred pass started 12-13 with the 8 finite-estimate trees.
+  - **Next:** compare the resumed trees' actual CPU with their estimates (the first prospective test of the model).

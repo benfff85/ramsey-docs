@@ -49,7 +49,7 @@ Rerun `python3 scripts/ledger_cubes.py` after each tree ends. M1 trees are read 
 copied there. Version 2 of the per-family ledger will merge this table.
 
 <!-- ctstatus:begin -->
-**12-13 18:53Z: 148 rows** (`results/cube-tree/a3/docsync.py`).
+**12-13 20:50Z: 148 rows** (`results/cube-tree/a3/docsync.py`).
 - **Doubled families:** 7 (cay140-5, d141i, d141, semi142, semi142i, semi143, c282_1_5_m94).
 - **Wave-3 families at 282:** 141 (`ytree10*-`, `ytree10x*-` trees in `results/cube-tree/a3/`).
 - **Solved with a 5% sample check only:** 27 (`results/ledger/cube-tree-sampled.tsv`; since 12-12 the
