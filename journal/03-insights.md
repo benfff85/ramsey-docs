@@ -509,3 +509,6 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
     - counting one split generation: 4 deferred;
     - using the model estimate: 18 deferred.
   - Replay in node-id order is the approximation that makes this testable from saved state alone.
+- **A finite estimate can be one depth too early (12-13).**
+  - y210_210-70_f2_a41's frontier split rate rose from 20% at depth 16 to 37% at depth 18.
+  - So a resume or extension is a bet that has to be re-checked as the frontier moves. That is rule R4.

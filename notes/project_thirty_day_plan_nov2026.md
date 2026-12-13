@@ -339,6 +339,8 @@ family).**
   - **R1 early park:** park once pending × 0.8 × mean closed-piece CPU exceeds the budget left. Backtest on 182
     trees: 0 of 132 within-budget closures lost, 136 CPU-h saved.
   - One extension when the estimate is ≤ 3 CPU-h; `--resume D1,D2` comes first.
+  - **R4:** a resumed or extended tree is parked again if its estimate stays infinite (5 checks after 1 CPU-h).
+    Added after a41's estimate went from 6.7 to infinite one depth later.
   - **To restart after a reboot or a stop:** pass each interrupted tree's dir with `--resume` (a fresh runner skips
     any family already in ytrees.tsv). `--dry` shows the plan.
   - **Rank parked trees with `a3/tree_est.py`:** the frontier split rate decides, not the pending share (9% pending

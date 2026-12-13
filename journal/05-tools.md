@@ -290,8 +290,11 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   that are past their TTL, stuck, or stopped after loading, and logs their state fields. An in-instance self-destruct
   backs it up.
 - **Tree budgets (12-13):**
-  - **`results/cube-tree/a3/ytrees6.py`** (c22ce206…): `ytrees5.py` with R1 early park, one extension when 3 CPU-h or
-    less is estimated to be left, `--resume D1,D2,...` and `--dry`. Production on the M4's four lower-bound runners
+  - **`results/cube-tree/a3/ytrees6.py`** (9bc305d9…): `ytrees5.py` with:
+    - R1 early park;
+    - one extension when 3 CPU-h or less is estimated to be left;
+    - R4: park again when the estimate that earned extra budget goes infinite;
+    - `--resume D1,D2,...` and `--dry`. Production on the M4's four lower-bound runners
     from 20:42Z.
   - **`a3/tree_est.py DIR...`** (26eb56f4…): a tree's CPU used, pending pieces, frontier split rates and the
     branching-process estimate of the CPU left.

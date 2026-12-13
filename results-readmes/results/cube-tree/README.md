@@ -752,7 +752,7 @@ one in production:** it loses nothing the 12 CPU-h budget would have closed. A d
 either, since a parked tree keeps its state.
 
 **`a3/ytrees6.py LANES DEPTH MAXEST CAP --budget CPU_H [--lb] [--nth K] [--resume D1,D2,...] [--dry]`**
-(c22ce206…): `ytrees5.py` with three changes. Folder names, `ytrees.tsv` rows and log lines are as before, with the
+(9bc305d9…): `ytrees5.py` with four changes. Folder names, `ytrees.tsv` rows and log lines are as before, with the
 prefix `ytree6`.
 - **R1 early park:** every 60 s, from 3 CPU-h used. The `B` row says why ("N pending pieces need >= X CPU-h, Y left
   …; parking early").
@@ -760,6 +760,10 @@ prefix `ytree6`.
   extension, to used + max(1, 2 × estimate).
 - **`--resume`:** tree directories resumed before any fresh family. An interrupted tree keeps the normal budget. A
   parked one resumes only with a finite estimate, with budget used + min(budget, max(4, 2 × estimate)).
+- **R4 (added 20:55Z):** a tree resumed from parking, or extended, on a finite estimate is parked again when its
+  estimate stays infinite for 5 checks after at least 1 CPU-h of its extra budget.
+  - A parked tree whose estimate is infinite at resume is skipped, and gets a `B` row.
+  - Control flow tested with a fake tree process (resumed, extended, R1, normal closes): all 5 cases pass.
 - `--dry` prints the plan and runs nothing.
 
 **The switch (20:41–20:42Z).** The four `ytrees5.py` runners' trees were stopped by SIGTERM (state saved), and four
@@ -779,3 +783,14 @@ prefix `ytree6`.
 
 **To check:** compare each resumed tree's actual CPU with its estimate. That is the first prospective test of the
 model; the backtest only tested R1.
+
+**First prospective result, and R4 (20:52–20:56Z).**
+- **y210_210-70_f2_a41 was resumed on a 6.7 CPU-h estimate,** taken from its depth-16 split rate (20%, 732
+  pieces).
+  - Its first 128 depth-18 pieces split 37% of the time, so the estimate went infinite.
+  - R1 alone would have let it run about 8.7 CPU-h more.
+  - The runners were restarted on the R4 code at 20:56Z (trees stopped cleanly and resumed). a41 was skipped at
+    resume and recorded `B` (R4).
+- **a113 and a61 held:** 1.2 → 0.7 and 2.4 → 2.7 CPU-h left after about 0.6 CPU-h each.
+- **`tally.py`:** a family claimed again after its last result (a resume) now counts as running, not as
+  NEEDS ATTENTION or DEFERRED.
