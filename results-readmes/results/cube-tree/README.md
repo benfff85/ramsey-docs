@@ -802,9 +802,21 @@ model; the backtest only tested R1.
 | y336_168-112_f2_a113 | resumed at 12.07 CPU-h, closed 21:10Z (5% check, 4,636 leaves) | 1.2 CPU-h left | 1.43 CPU-h (+19%) |
 | y210_210-70_f2_a41 | resumed at 12.0, re-parked at 12.6 by R4 | 6.7 left | infinite after 128 depth-18 pieces |
 | y200_200-40-20-20_f2_a99 | parked by R1 at 21:22Z, about 6.5 CPU-h (first automatic R1) | — | 2,393 pending need ≥ 5.5 CPU-h, 5.5 left |
+| y360_180-60-40_f2_a289 | resumed at 12.0, closed 21:45Z (3,949 leaves) | 11.9 left | 1.96 CPU-h (6× under) |
+| y440_220-40-20_f2_a241 | resumed at 12.0, closed 21:49Z (5,929 leaves) | 3.1 left | 2.33 CPU-h (−25%) |
+| y186_186-62-31_f3_a61 | resumed at 12.0, closed 21:54Z (4,783 leaves) | 2.4 left | 2.89 CPU-h (+20%) |
 
 - **`compress_sampled.py` fix (21:2xZ):** its busy check matched any process naming the tree, including a
   runner's `--resume` list. Such a tree stayed uncompressed for the runner's lifetime.
   - It now matches the tree's PATH (`/{tree}` followed by `/`, a space or the end).
   - A running tree still counts as busy (9 processes on a61).
   - a113's 5,840 certificates were then gzipped (3.8 → 1.1 GB).
+
+**After the first 5 resumes (21:54Z):**
+- **4 closures for 9.2 CPU-h** (including a41's 0.6 before R4), about 2.3 CPU-h each against about 11 for a fresh
+  lower-bound tree.
+- **The estimate is good to about ±25% when it is small** (a113, a241, a61).
+- **It can be pessimistic by 6×** (a289). The model assumes the frontier split rate persists at deeper levels, but
+  it usually falls with depth (a61: 39 → 27 → 15 → 9%). a41's rose (20 → 37%).
+- **So some of the 24 parked trees rated infinite may be cheaper than they look.** A depth-trend estimate is worth
+  testing once more resumes are in.
