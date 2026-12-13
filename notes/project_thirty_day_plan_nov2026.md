@@ -330,3 +330,7 @@ family).**
 - **`docs/PRIMER.md`** = the plain-language guide (terms, flow, waves, tracks, names).
 - **`results/ledger/family-index.tsv`** = one row per family with the name decoded and its certification level,
   rebuilt by bookkeep. Point the owner to these when a name or status is unclear.
+- **M1 job chain (12-13):** `w3/m1trees.py` (the M1's wave-3 runner) waits only while `chain-g282c.sh` runs.
+  Stopping g282 ended that chain and started m1trees early (10 lanes + ladder on 8 GB → heavy swap).
+  `w3/after-g282.sh` (nohup) now relaunches m1trees after g282's `treef.sh` exits and gzips g282's certificates.
+  **Check what waits on a job before stopping it.**
