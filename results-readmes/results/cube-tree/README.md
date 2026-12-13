@@ -794,3 +794,17 @@ model; the backtest only tested R1.
 - **a113 and a61 held:** 1.2 → 0.7 and 2.4 → 2.7 CPU-h left after about 0.6 CPU-h each.
 - **`tally.py`:** a family claimed again after its last result (a resume) now counts as running, not as
   NEEDS ATTENTION or DEFERRED.
+
+**Resume and early-park results, as they land** (estimate when resumed or parked vs what happened):
+
+| tree | event | estimate | actual |
+|---|---|---|---|
+| y336_168-112_f2_a113 | resumed at 12.07 CPU-h, closed 21:10Z (5% check, 4,636 leaves) | 1.2 CPU-h left | 1.43 CPU-h (+19%) |
+| y210_210-70_f2_a41 | resumed at 12.0, re-parked at 12.6 by R4 | 6.7 left | infinite after 128 depth-18 pieces |
+| y200_200-40-20-20_f2_a99 | parked by R1 at 21:22Z, about 6.5 CPU-h (first automatic R1) | — | 2,393 pending need ≥ 5.5 CPU-h, 5.5 left |
+
+- **`compress_sampled.py` fix (21:2xZ):** its busy check matched any process naming the tree, including a
+  runner's `--resume` list. Such a tree stayed uncompressed for the runner's lifetime.
+  - It now matches the tree's PATH (`/{tree}` followed by `/`, a space or the end).
+  - A running tree still counts as busy (9 processes on a61).
+  - a113's 5,840 certificates were then gzipped (3.8 → 1.1 GB).
