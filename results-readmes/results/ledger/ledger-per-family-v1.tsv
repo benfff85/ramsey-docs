@@ -1,0 +1,198 @@
+source	family	n	parts	status	lazy_clauses	seconds	clauses_in_all	scope	class	log
+long282	c282_1_135_m71	282	71	complete	182450	1708.64	187028	l	c282_1_135_m71	long282/run.log
+long282	c282_3_96_m71	282	71	complete	194631	1699.72	199209	le	c282_1_135_m71	long282/run.log
+trackN-check	cay140-1	282	144	complete-within-ties	130269	238.24	310070	within ties; lex over 480 symmetries	cay140-1	repair/gspace/dcirc/lex/cay140-1.k8.check
+trackN-check	cay140-10	282	214	complete-within-ties	54889	1350.17	2034066	within ties; lex over 3360 symmetries	cay140-10	repair/gspace/dcirc/lex/cay140-10.k8.check
+trackN-check	cay140-11	282	146	complete-within-ties+lex	54660	61.84	114713	within ties, lex over 144 symmetries	cay140-11	repair/gspace/dcirc/lex/cay140-11.k8.check
+trackN-check	cay140-2	282	144	complete-within-ties	49385	80.56	300898	within ties; lex over 672 symmetries	cay140-2	repair/gspace/dcirc/lex/cay140-2.k8.check
+trackN-check	cay140-3	282	144	complete-within-ties	6282	31.49	643139	within ties; lex over 1680 symmetries	cay140-3	repair/gspace/dcirc/lex/cay140-3.k8.check
+trackN-check	cay140-6	282	148	complete-within-ties	22704	350.62	725033	within ties; lex over 1680 symmetries	cay140-6	repair/gspace/dcirc/lex/cay140-6.k8.check
+trackN-check	cay140-7	282	190	complete-within-ties+lex	480420	4520.0	1371677	within ties; lex over 1680 symmetries	cay140-7	repair/gspace/dcirc/lex/cay140-7.k8.check
+trackN-check	cay140-8	282	158	complete-within-ties	154225	531.2	433242	within ties; lex over 672 symmetries	cay140-8	repair/gspace/dcirc/lex/cay140-8.k8.check
+trackN-check	cay140-9	282	154	complete-within-ties+lex	204305	639.88	397882	within ties; lex over 480 symmetries	cay140-9	repair/gspace/dcirc/lex/cay140-9.k8.check
+trackN-check	d140i	282	144	complete-within-ties	197589	6271.91	197732	within ties	d140i	repair/gspace/dcirc/lexab/d140i-plain.check
+long282	g282_s4_31_1_m71	282	71	complete	97685	503.93	102329		g282_s4_31_1_m71	long282/run.log
+long282	g282_s4_33_1_m71	282	71	complete	107595	807.56	112173		g282_s4_31_1_m71	long282/run.log
+long282	g282_s6_17_1_m71	282	71	complete	182146	2011.05	186724		c282_1_135_m71	long282/run.log
+long282	g282_s6_17_2_m71	282	71	complete	226095	3244.08	230673		c282_1_135_m71	long282/run.log
+long282	g282_s6_19_1_m71	282	71	complete	203202	2215.56	207780		c282_1_135_m71	long282/run.log
+long282	g282_s6_21_1_m71	282	71	complete	182450	2081.46	187028		c282_1_135_m71	long282/run.log
+trackN-check	semi70x2i	282	287	complete-within-ties	38839	68.03	309284	within ties; lex over 256 symmetries	semi70x2i	repair/gspace/dcirc/semi/semi70x2i.k8.check
+pass4	z282_h46_0	282	9	complete	3	0.0	3		z282_h46_0	recall-circulants/mult/run4.log
+pass4	z282_h92_1	282	7	complete	2	0.0	2		z282_h92_1	recall-circulants/mult/run4.log
+lex4	z283_h6_0	283	47	complete	48367	118.58	61341	lex ove	z283_h6_0	recall-circulants/mult/lex4/run.log
+trackN-bicay	bi-D142	284	213	complete-within-ties	284889	4743.36	496594	within ties; lex over 256 symmetries	bi-D142	repair/gspace/dcirc/bicay/biqueue.log
+long282	c284_4_3_m71	284	71	complete	78836	138.14	86012	lex	c284_4_3_m71	long282/run.log
+long282	g284_s3_6_1_m71	284	71	complete	75779	161.68	83057	l	c284_4_3_m71	long282/run.log
+long282	g284_s6_31_1_m71	284	71	complete	75779	167.35	83057		c284_4_3_m71	long282/run.log
+trackN-semi	semi71x2	284	284	complete-within-ties	154067	7151.98	432525	within ties; lex over 256 symmetries	semi71x2	repair/gspace/dcirc/semi/queue.log
+pass4	z284_h10_0	284	30	complete	4803	0.16	4803		z284_h10_0	recall-circulants/mult/run4.log
+pass4	z284_h14_1	284	22	complete	1043	0.03	1043		z284_h14_1	recall-circulants/mult/run4.log
+pass4	z284_h20_2	284	23	complete	1168	0.03	1168		z284_h20_2	recall-circulants/mult/run4.log
+pass4	z284_h28_3	284	17	complete	150	0.01	150		z284_h28_3	recall-circulants/mult/run4.log
+pass4	z284_h70_4	284	6	complete	2	0.0	2		z284_h70_4	recall-circulants/mult/run4.log
+long282-m1	g285_s4_16_1_m59	285	59	complete	561066	6812.54	563893		g285_s4_16_1_m59	long282/m1/run.log
+long282	g285_s4_24_1_m59	285	59	complete	91153	206.13	93980		z285_h8_4	long282/run.log
+long282	g285_s4_25_1_m59	285	59	complete	94589	193.25	97443		z285_h8_4	long282/run.log
+long282	g285_s4_27_1_m59	285	59	complete	79916	205.5	82791		z285_h8_4	long282/run.log
+pass4	z285_h12_5	285	35	complete	5428	0.28	5428		z285_h12_5	recall-circulants/mult/run4.log
+pass4	z285_h12_6	285	31	complete	1171	0.04	1171		z285_h12_6	recall-circulants/mult/run4.log
+pass4	z285_h12_7	285	32	complete	2943	0.11	2943		z285_h12_7	recall-circulants/mult/run4.log
+pass4	z285_h144_20	285	7	complete	3	0.0	3		z285_h144_20	recall-circulants/mult/run4.log
+pass4	z285_h16_8	285	39	complete	3537	0.21	3537		z285_h16_8	recall-circulants/mult/run4.log
+pass4	z285_h18_9	285	22	complete	4	0.0	4		z285_h18_9	recall-circulants/mult/run4.log
+pass4	z285_h24_10	285	21	complete	139	0.01	139		z285_h24_10	recall-circulants/mult/run4.log
+pass4	z285_h24_11	285	23	complete	348	0.02	348		z285_h24_11	recall-circulants/mult/run4.log
+pass4	z285_h24_12	285	18	complete	124	0.01	124		z285_h24_12	recall-circulants/mult/run4.log
+pass4	z285_h36_13	285	14	complete	4	0.0	4		z285_h36_13	recall-circulants/mult/run4.log
+pass4	z285_h36_14	285	15	complete	3	0.0	3		z285_h36_14	recall-circulants/mult/run4.log
+pass4	z285_h36_15	285	15	complete	3	0.0	3		z285_h36_15	recall-circulants/mult/run4.log
+pass4	z285_h48_16	285	15	complete	40	0.0	40		z285_h48_16	recall-circulants/mult/run4.log
+pass4	z285_h6_1	285	52	complete	153463	490.97	153463		z285_h6_1	recall-circulants/mult/run4.log
+pass4	z285_h72_17	285	9	complete	5	0.0	5		z285_h72_17	recall-circulants/mult/run4.log
+pass4	z285_h72_18	285	11	complete	3	0.0	3		z285_h72_18	recall-circulants/mult/run4.log
+pass4	z285_h72_19	285	8	complete	3	0.0	3		z285_h72_19	recall-circulants/mult/run4.log
+pass4	z285_h8_2	285	48	complete	43066	17.96	43066		z285_h8_2	recall-circulants/mult/run4.log
+pass4	z285_h8_3	285	57	complete	65822	61.5	65822		z285_h8_3	recall-circulants/mult/run4.log
+lex4	z285_h8_4	285	59	complete	143921	625.68	148440	lex ov	z285_h8_4	recall-circulants/mult/lex4/run.log
+trackN-bicay	bi-D142i	286	216	complete-within-ties	58814	317.3	268859	within ties; lex over 256 symmetries	bi-D142i	repair/gspace/dcirc/bicay/biqueue.log
+long282	c286_3_13_m82	286	82	complete	96154	253.87	164298	le	c286_3_13_m82	long282/run.log
+long282	g286_s4_32_2_m65	286	65	complete	136216	551.92	141467		g286_s4_32_2_m65	long282/run.log
+trackN-semi	semi71x2i	286	289	complete-within-ties	68314	338.65	347791	within ties; lex over 256 symmetries	semi71x2i	repair/gspace/dcirc/semi/queue.log
+pass4	z286_h10_2	286	39	complete	5	0.0	5		z286_h10_2	recall-circulants/mult/run4.log
+pass4	z286_h120_9	286	7	complete	2	0.0	2		z286_h120_9	recall-circulants/mult/run4.log
+pass4	z286_h12_3	286	35	complete	2671	0.13	2671		z286_h12_3	recall-circulants/mult/run4.log
+pass4	z286_h20_4	286	27	complete	4	0.0	4		z286_h20_4	recall-circulants/mult/run4.log
+pass4	z286_h24_5	286	23	complete	4	0.0	4		z286_h24_5	recall-circulants/mult/run4.log
+pass4	z286_h30_6	286	15	complete	3	0.0	3		z286_h30_6	recall-circulants/mult/run4.log
+pass4	z286_h40_7	286	15	complete	3	0.0	3		z286_h40_7	recall-circulants/mult/run4.log
+pass4	z286_h60_8	286	11	complete	3	0.0	3		z286_h60_8	recall-circulants/mult/run4.log
+pass4	z286_h6_0	286	55	complete	54663	40.65	54663		z286_h6_0	recall-circulants/mult/run4.log
+pass4	z286_h8_1	286	47	complete	10873	0.62	10873		z286_h8_1	recall-circulants/mult/run4.log
+pass4	z287_h10_2	287	31	complete	13281	0.97	13281		z287_h10_2	recall-circulants/mult/run4.log
+pass4	z287_h12_3	287	41	complete	586	0.04	586		z287_h12_3	recall-circulants/mult/run4.log
+pass4	z287_h16_4	287	23	complete	299	0.01	299		z287_h16_4	recall-circulants/mult/run4.log
+pass4	z287_h20_5	287	19	complete	309	0.01	309		z287_h20_5	recall-circulants/mult/run4.log
+pass4	z287_h24_6	287	21	complete	96	0.0	96		z287_h24_6	recall-circulants/mult/run4.log
+pass4	z287_h30_7	287	13	complete	124	0.01	124		z287_h30_7	recall-circulants/mult/run4.log
+pass4	z287_h40_8	287	11	complete	14	0.0	14		z287_h40_8	recall-circulants/mult/run4.log
+pass4	z287_h48_9	287	11	complete	21	0.0	21		z287_h48_9	recall-circulants/mult/run4.log
+pass4	z287_h60_10	287	9	complete	19	0.0	19		z287_h60_10	recall-circulants/mult/run4.log
+lex4	z287_h6_0	287	61	complete	46557	33.29	57452	lex ove	z287_h6_0	recall-circulants/mult/lex4/run.log
+pass4	z287_h80_11	287	7	complete	2	0.0	2		z287_h80_11	recall-circulants/mult/run4.log
+pass4	z287_h8_1	287	43	complete	39492	26.96	39492		z287_h8_1	recall-circulants/mult/run4.log
+X1-sl2	sl2_q17_e16	288	16	complete	16	0.01	193	lex over 8 symmetries	sl2_q17_e16	sl2/run.log
+pass4	z288_h12_5	288	46	complete	818	0.04	818		z288_h12_5	recall-circulants/mult/run4.log
+pass4	z288_h12_6	288	50	complete	2085	0.23	2085		z288_h12_6	recall-circulants/mult/run4.log
+pass4	z288_h12_7	288	60	complete	2510	0.16	2510		z288_h12_7	recall-circulants/mult/run4.log
+pass4	z288_h16_10	288	45	complete	32	0.0	32		z288_h16_10	recall-circulants/mult/run4.log
+pass4	z288_h16_8	288	44	complete	525	0.02	525		z288_h16_8	recall-circulants/mult/run4.log
+pass4	z288_h16_9	288	41	complete	40	0.0	40		z288_h16_9	recall-circulants/mult/run4.log
+pass4	z288_h24_11	288	34	complete	182	0.01	182		z288_h24_11	recall-circulants/mult/run4.log
+pass4	z288_h24_12	288	38	complete	115	0.01	115		z288_h24_12	recall-circulants/mult/run4.log
+pass4	z288_h24_13	288	40	complete	354	0.02	354		z288_h24_13	recall-circulants/mult/run4.log
+pass4	z288_h32_14	288	29	complete	14	0.0	14		z288_h32_14	recall-circulants/mult/run4.log
+pass4	z288_h48_15	288	23	complete	24	0.0	24		z288_h48_15	recall-circulants/mult/run4.log
+pass4	z288_h48_16	288	26	complete	59	0.01	59		z288_h48_16	recall-circulants/mult/run4.log
+pass4	z288_h48_17	288	25	complete	45	0.0	45		z288_h48_17	recall-circulants/mult/run4.log
+pass4	z288_h6_1	288	80	complete	18527	3.85	18527		z288_h6_1	recall-circulants/mult/run4.log
+pass4	z288_h8_2	288	64	complete	21694	5.58	21694		z288_h8_2	recall-circulants/mult/run4.log
+pass4	z288_h8_3	288	60	complete	10257	1.06	10257		z288_h8_3	recall-circulants/mult/run4.log
+pass4	z288_h8_4	288	72	complete	20219	6.67	20219		z288_h8_4	recall-circulants/mult/run4.log
+pass4	z288_h96_18	288	17	complete	13	0.0	13		z288_h96_18	recall-circulants/mult/run4.log
+pass4	z289_h16_2	289	18	complete	2	0.0	2		z289_h16_2	recall-circulants/mult/run4.log
+pass4	z289_h34_3	289	16	complete	68	0.01	68		z289_h34_3	recall-circulants/mult/run4.log
+pass4	z289_h68_4	289	8	complete	17	0.0	17		z289_h68_4	recall-circulants/mult/run4.log
+pass4	z289_h8_1	289	36	complete	17103	6.44	17103		z289_h8_1	recall-circulants/mult/run4.log
+pass4	z290_h112_13	290	7	complete	3	0.0	3		z290_h112_13	recall-circulants/mult/run4.log
+pass4	z290_h14_5	290	25	complete	344	0.01	344		z290_h14_5	recall-circulants/mult/run4.log
+pass4	z290_h16_6	290	31	complete	633	0.03	633		z290_h16_6	recall-circulants/mult/run4.log
+pass4	z290_h28_7	290	13	complete	6	0.0	6		z290_h28_7	recall-circulants/mult/run4.log
+pass4	z290_h28_8	290	13	complete	4	0.0	4		z290_h28_8	recall-circulants/mult/run4.log
+pass4	z290_h28_9	290	17	complete	48	0.0	48		z290_h28_9	recall-circulants/mult/run4.log
+lex4b	z290_h4_0	290	73	complete	700314	11933.7	707795	lex ov	z290_h4_0	recall-circulants/mult/lex4b/run.log
+lex4b	z290_h4_1	290	73	complete	708063	17563.05	715472	lex ov	z290_h4_1	recall-circulants/mult/lex4b/run.log
+pass4	z290_h56_10	290	9	complete	5	0.0	5		z290_h56_10	recall-circulants/mult/run4.log
+pass4	z290_h56_11	290	11	complete	13	0.0	13		z290_h56_11	recall-circulants/mult/run4.log
+pass4	z290_h56_12	290	11	complete	3	0.0	3		z290_h56_12	recall-circulants/mult/run4.log
+pass4	z290_h8_2	290	45	complete	8557	0.68	8557		z290_h8_2	recall-circulants/mult/run4.log
+pass4	z290_h8_3	290	47	complete	16533	1.48	16533		z290_h8_3	recall-circulants/mult/run4.log
+pass4	z290_h8_4	290	59	complete	44587	24.47	44587		z290_h8_4	recall-circulants/mult/run4.log
+pass4	z291_h12_2	291	33	complete	2573	0.11	2573		z291_h12_2	recall-circulants/mult/run4.log
+pass4	z291_h16_3	291	25	complete	2473	0.08	2473		z291_h16_3	recall-circulants/mult/run4.log
+pass4	z291_h24_4	291	17	complete	131	0.01	131		z291_h24_4	recall-circulants/mult/run4.log
+pass4	z291_h32_5	291	13	complete	161	0.01	161		z291_h32_5	recall-circulants/mult/run4.log
+pass4	z291_h48_6	291	9	complete	24	0.0	24		z291_h48_6	recall-circulants/mult/run4.log
+pass4	z291_h64_7	291	7	complete	8	0.0	8		z291_h64_7	recall-circulants/mult/run4.log
+lex4	z291_h6_0	291	49	complete	36556	67.73	45331	lex ove	z291_h6_0	recall-circulants/mult/lex4/run.log
+lex4	z291_h8_1	291	49	complete	45422	94.45	51864	lex ove	z291_h8_1	recall-circulants/mult/lex4/run.log
+pass4	z292_h12_2	292	38	complete	11613	1.88	11613		z292_h12_2	recall-circulants/mult/run4.log
+pass4	z292_h16_3	292	29	complete	1355	0.05	1355		z292_h16_3	recall-circulants/mult/run4.log
+pass4	z292_h18_4	292	18	complete	271	0.01	271		z292_h18_4	recall-circulants/mult/run4.log
+pass4	z292_h24_5	292	20	complete	401	0.02	401		z292_h24_5	recall-circulants/mult/run4.log
+pass4	z292_h36_6	292	14	complete	90	0.01	90		z292_h36_6	recall-circulants/mult/run4.log
+pass4	z292_h48_7	292	11	complete	26	0.0	26		z292_h48_7	recall-circulants/mult/run4.log
+pass4	z292_h6_0	292	50	complete	125044	61.45	125044		z292_h6_0	recall-circulants/mult/run4.log
+pass4	z292_h72_8	292	8	complete	11	0.0	11		z292_h72_8	recall-circulants/mult/run4.log
+pass4	z292_h8_1	292	56	complete	47143	179.19	47143		z292_h8_1	recall-circulants/mult/run4.log
+pass4	z294_h12_1	294	35	complete	3130	0.13	3130		z294_h12_1	recall-circulants/mult/run4.log
+pass4	z294_h14_2	294	39	complete	132	0.01	132		z294_h14_2	recall-circulants/mult/run4.log
+pass4	z294_h28_3	294	27	complete	312	0.03	312		z294_h28_3	recall-circulants/mult/run4.log
+pass4	z294_h42_4	294	15	complete	8	0.0	8		z294_h42_4	recall-circulants/mult/run4.log
+pass4	z294_h6_0	294	51	complete	93757	26.05	93757		z294_h6_0	recall-circulants/mult/run4.log
+pass4	z294_h84_5	294	11	complete	6	0.0	6		z294_h84_5	recall-circulants/mult/run4.log
+pass4	z295_h58_1	295	7	complete	2	0.0	2		z295_h58_1	recall-circulants/mult/run4.log
+pass4	z295_h8_0	295	59	complete	98162	168.82	98162		z295_h8_0	recall-circulants/mult/run4.log
+pass4	z296_h12_4	296	39	complete	9042	0.75	9042		z296_h12_4	recall-circulants/mult/run4.log
+pass4	z296_h12_5	296	34	complete	3302	0.14	3302		z296_h12_5	recall-circulants/mult/run4.log
+pass4	z296_h12_6	296	33	complete	2966	0.14	2966		z296_h12_6	recall-circulants/mult/run4.log
+pass4	z296_h144_19	296	7	complete	3	0.0	3		z296_h144_19	recall-circulants/mult/run4.log
+pass4	z296_h16_7	296	39	complete	465	0.03	465		z296_h16_7	recall-circulants/mult/run4.log
+pass4	z296_h18_8	296	20	complete	162	0.01	162		z296_h18_8	recall-circulants/mult/run4.log
+pass4	z296_h24_10	296	19	complete	165	0.0	165		z296_h24_10	recall-circulants/mult/run4.log
+pass4	z296_h24_11	296	18	complete	192	0.01	192		z296_h24_11	recall-circulants/mult/run4.log
+pass4	z296_h24_9	296	27	complete	271	0.01	271		z296_h24_9	recall-circulants/mult/run4.log
+pass4	z296_h36_12	296	15	complete	55	0.0	55		z296_h36_12	recall-circulants/mult/run4.log
+pass4	z296_h36_13	296	14	complete	26	0.0	26		z296_h36_13	recall-circulants/mult/run4.log
+pass4	z296_h36_14	296	13	complete	35	0.0	35		z296_h36_14	recall-circulants/mult/run4.log
+pass4	z296_h48_15	296	15	complete	55	0.0	55		z296_h48_15	recall-circulants/mult/run4.log
+pass4	z296_h6_0	296	52	complete	110375	39.45	110375		z296_h6_0	recall-circulants/mult/run4.log
+pass4	z296_h72_16	296	11	complete	22	0.0	22		z296_h72_16	recall-circulants/mult/run4.log
+pass4	z296_h72_17	296	8	complete	3	0.0	3		z296_h72_17	recall-circulants/mult/run4.log
+pass4	z296_h72_18	296	9	complete	3	0.0	3		z296_h72_18	recall-circulants/mult/run4.log
+pass4	z296_h8_1	296	49	complete	12059	1.37	12059		z296_h8_1	recall-circulants/mult/run4.log
+pass4	z296_h8_2	296	48	complete	7935	0.64	7935		z296_h8_2	recall-circulants/mult/run4.log
+pass4	z296_h8_3	296	75	complete	7774	1.1	7774		z296_h8_3	recall-circulants/mult/run4.log
+pass4	z297_h10_0	297	40	complete	3	0.0	3		z297_h10_0	recall-circulants/mult/run4.log
+pass4	z297_h12_1	297	47	complete	1583	0.1	1583		z297_h12_1	recall-circulants/mult/run4.log
+pass4	z297_h180_8	297	7	complete	3	0.0	3		z297_h180_8	recall-circulants/mult/run4.log
+pass4	z297_h18_2	297	38	complete	23	0.0	23		z297_h18_2	recall-circulants/mult/run4.log
+pass4	z297_h20_3	297	27	complete	4	0.0	4		z297_h20_3	recall-circulants/mult/run4.log
+pass4	z297_h30_4	297	22	complete	5	0.0	5		z297_h30_4	recall-circulants/mult/run4.log
+pass4	z297_h36_5	297	23	complete	16	0.0	16		z297_h36_5	recall-circulants/mult/run4.log
+pass4	z297_h60_6	297	15	complete	4	0.0	4		z297_h60_6	recall-circulants/mult/run4.log
+pass5	z297_h6_p82	297	82	complete	17141	15.03	27516	lex o	z297_h6_p82	recall-circulants/mult/pass5/run.log
+pass4	z297_h90_7	297	10	complete	3	0.0	3		z297_h90_7	recall-circulants/mult/run4.log
+pass4	z299_h12_2	299	35	complete	3567	0.19	3567		z299_h12_2	recall-circulants/mult/run4.log
+pass4	z299_h22_3	299	19	complete	3	0.0	3		z299_h22_3	recall-circulants/mult/run4.log
+pass4	z299_h24_4	299	23	complete	3	0.0	3		z299_h24_4	recall-circulants/mult/run4.log
+pass4	z299_h44_5	299	13	complete	3	0.0	3		z299_h44_5	recall-circulants/mult/run4.log
+pass4	z299_h66_6	299	7	complete	4	0.0	4		z299_h66_6	recall-circulants/mult/run4.log
+lex4	z299_h6_0	299	57	complete	39694	67.57	51575	lex ove	z299_h6_0	recall-circulants/mult/lex4/run.log
+pass4	z299_h88_7	299	7	complete	3	0.0	3		z299_h88_7	recall-circulants/mult/run4.log
+pass4	z299_h8_1	299	47	complete	33639	7.93	33639		z299_h8_1	recall-circulants/mult/run4.log
+pass4	z300_h10_3	300	54	complete	1868	0.09	1868		z300_h10_3	recall-circulants/mult/run4.log
+pass4	z300_h16_4	300	41	complete	3855	0.2	3855		z300_h16_4	recall-circulants/mult/run4.log
+pass4	z300_h20_5	300	34	complete	176	0.01	176		z300_h20_5	recall-circulants/mult/run4.log
+pass4	z300_h20_6	300	37	complete	255	0.01	255		z300_h20_6	recall-circulants/mult/run4.log
+pass4	z300_h20_7	300	41	complete	431	0.02	431		z300_h20_7	recall-circulants/mult/run4.log
+pass4	z300_h40_10	300	29	complete	154	0.01	154		z300_h40_10	recall-circulants/mult/run4.log
+pass4	z300_h40_8	300	19	complete	20	0.0	20		z300_h40_8	recall-circulants/mult/run4.log
+pass4	z300_h40_9	300	20	complete	7	0.0	7		z300_h40_9	recall-circulants/mult/run4.log
+pass4	z300_h80_11	300	17	complete	13	0.0	13		z300_h80_11	recall-circulants/mult/run4.log
+pass4	z300_h8_0	300	47	complete	11722	1.14	11722		z300_h8_0	recall-circulants/mult/run4.log
+lex4	z300_h8_1	300	77	complete	288405	2634.9	290624	lex ov	z300_h8_1	recall-circulants/mult/lex4/run.log
+pass4	z300_h8_2	300	48	complete	12365	1.29	12365		z300_h8_2	recall-circulants/mult/run4.log
+X1-sl2	sl2_q31_e10	320	10	complete	7	0.0	73	lex over 5 symmetries	sl2_q31_e10	sl2/run.log
+X1-sl2	sl2_q41_e8	336	8	complete	6	0.0	47	lex over 4 symmetries	sl2_q41_e8	sl2/run.log
+X1-sl2	sl2_q19_e18	360	18	complete	24	0.0	250	lex over 9 symmetries	sl2_q19_e18	sl2/run.log

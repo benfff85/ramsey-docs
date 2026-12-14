@@ -110,7 +110,7 @@ runs finish. It covers:
 |---|---|
 | `journal/` | the curated journal: timeline, approaches, insights, artifacts, tools, open questions |
 | `docs/` | the dated design, plan and report documents behind the journal (Jun–Dec 2026) |
-| `results-readmes/` | the per-experiment READMEs (exact commands, numbers and verdicts), in their original directory layout |
+| `results-readmes/` | the per-experiment READMEs (exact commands, numbers and verdicts), in their original directory layout; `results-readmes/results/ledger/` also holds the ledgers themselves (TSV: every tree closure, sample-checked tree, closure by restriction and per-family certificate, plus `family-index.tsv`, one row per family) |
 | `notes/` | the AI agent's condensed working notes on the research (dense, dated) |
 | `data/` | the record colourings with md5s and verified K8 counts (`data/MANIFEST.md`) |
 | `fleet-era/` | the fleet-era investigations (Apr–Nov 2026), moved here from the app repo on 2026-12-04: search history, the retired SA/VDS/tabu methods, the Paley and frozen-core investigations, new-base screens, engine performance, the fleet specification and the worker internals |
