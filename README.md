@@ -90,6 +90,9 @@ runs finish. It covers:
   - [`results-readmes/results/ledger/README.md`](results-readmes/results/ledger/README.md) (closure ledgers);
   - [`results-readmes/results/ledger/README-family-index.md`](results-readmes/results/ledger/README-family-index.md)
     (every family: its status and certification level, with the name decoded).
+  - **The full inventory is private.** About 4.6 million families across every screen, with every run and checker
+    verdict, are in a SQLite database (4 GB). It is rebuilt from the raw results by `scripts/build_inventory.py`
+    and is not in this repository. Its public subset is `family-index.tsv` above.
 
 ## Where to start
 

@@ -301,3 +301,12 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - **`a3/park_backtest.py`** (df1ba8fd…): replays every `ytree10x*` tree and scores the early-park rules.
   - **`a3/est_backtest.py [--rank]`** (2e4d57b0…): replays closed trees to a cut, compares the frontier and
     depth-trend estimates with the true remainder, and ranks the parked trees by both.
+- **`scripts/build_inventory.py [--out PATH]`** (cb8bbdf8…, 12-14): one SQLite database of every family in
+  every screen.
+  - **Sources:** the raw per-family JSONL records, every `.check` verdict line, the ledgers, the cube-tree states
+    and the runner queue.
+  - **Output:** `ramsey-scratch.noindex/inventory/ramsey-families.sqlite` on the NVMe.
+    - The first build took 4 min and holds 4,580,674 families, 4.8M runs and 9.0M check lines (4.0 GB).
+    - It flagged 999 families as complete but uncertified, and 4 as rejected-only, for audit.
+  - **Use:** tables `families`, `runs`, `checks`, `trees`, `ledger_*` and `meta`; views `status_by_class` and
+    `open_at`.

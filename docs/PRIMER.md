@@ -126,6 +126,12 @@ All of these are "prescribed symmetry" families. Sizes and results are from the 
   (published in the ramsey-docs repository with the journal and the READMEs).
 - **Ledgers:** `results/ledger/` (cube-tree-closures.tsv = tree-full; cube-tree-sampled.tsv = tree-sample;
   implied-fixedpoint-all.tsv = restriction; the index).
+- **The full inventory (private, 12-14):** one SQLite database of every family in every screen.
+  - **Size:** 4,580,674 families on 12-14, at 4.0 GB.
+  - **Contents:** each family's status, certification and evidence, plus every raw run, every checker verdict and
+    every cube tree.
+  - **Location:** `/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/inventory/ramsey-families.sqlite`, rebuilt daily by `scripts/build_inventory.py`.
+  - It is not in the public repository. Its public subsets are the ledgers and `family-index.tsv`.
 - **The M4's tree runners:** `results/cube-tree/a3/` (run.log is the event log; ytrees.tsv the claims and verdicts).
 - **Certificates:** the M4's on the external NVMe (`/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/`); the M1's in
   `~/ramsey-sat/lexkit/`.
