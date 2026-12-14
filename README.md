@@ -19,7 +19,7 @@ runs finish. It covers:
 - K8-free circulants on 217 and 218 vertices;
 - what remains open.
 
-## Status (2026-12-11)
+## Status (2026-12-14)
 
 - **Best 282-vertex colouring: 24,927 monochromatic K8.** It is Paley(281) plus one vertex. That route is now
   **provably closed**: the quadratic-residue colouring is the unique K8-free completion of Paley(281) minus a vertex.
@@ -28,28 +28,43 @@ runs finish. It covers:
   - A structural analysis shows this construction saturates well short of 282.
 - **Exact SAT screens** of many structured families at 282+ vertices found no zero other than Paley(281) itself:
   - Cayley colourings, prescribed automorphism groups, and primitive and coset actions;
-  - circulants with a multiplier group (160 of 187 at 282–300 closed);
+  - circulants with a multiplier group (161 of 187 at 282–300 closed);
   - Mathon-type doubled two-graph families, and SL(2,q) homogeneous spaces;
   - cyclotomic field colourings.
 
-  Every SAT closure is independently certified (LRAT).
-- **Lex-aware cube trees close families that whole SAT runs could not,** with every leaf LRAT-certified and the
-  leaves checked to partition the search. Among them:
+  Every SAT closure is independently certified (LRAT). The 120 s lex reruns of earlier timeouts have finished, with
+  no zero: they certified 9,352 more coset families on 288 points (12-10) and 10,988 more Cayley families at 281–300
+  (12-12).
+- **Lex-aware cube trees close families that whole SAT runs could not,** with the leaves checked to partition the
+  search. Among them:
   - every one-orbit cyclic doubled family at 282–286;
   - all 11 groups of order 140 plus a fixed point at 282;
   - c282_1_5_m94, a 94-part family at 282 that 8 h and 24 h whole runs could not close (12-10);
-  - by 12-11, 80 "wave 3" families at 282 (Z_N acting on copies of unequal sizes).
+  - z282_h4_p95, a 95-part circulant family with a multiplier group of order 4 (12-11, 5% sample check);
+  - by 12-14, 141 "wave 3" families at 282 (Z_N acting on copies of unequal sizes) fully certified, and 32 more
+    solved with a 5% sample check.
 
-  That is 87 cube-tree closures in all.
+  That is 148 fully certified cube-tree closures, plus 33 trees solved with a 5% sample check.
+- **Certification (12-12).** Until 12-12 every leaf of a tree had its LRAT proof checked.
+  - New trees are now checked on a random 5% of their leaves, plus a check that the leaves cover every colouring.
+  - Those families count as **solved, not closed,** until a full check. Their certificates are kept, compressed.
+  - The 12 trees solved on rented CPUs (Vast.ai, 12-11 and 12-12) were fully certified at home.
 - **Closure by restriction.** Deleting fixed points maps a family onto a smaller certified one, and a K8-free
-  colouring stays K8-free. That closes 1,004 more families at 283–300 with no solver time.
-- **Wave 3 at 282–286: 956 of 2,674 families are closed.**
-- **Method findings (12-08 and 12-09):**
+  colouring stays K8-free. That closes 1,131 more families at 283–300 with no solver time.
+- **Wave 3 at 282–286: 1,117 of 2,674 families are closed.** 32 more are solved with a 5% sample check, and 1,525 are
+  open (380 at 282).
+- **Method findings (12-08 to 12-13):**
   - a short re-split cap made heavy-tailed cube trees up to 19.5× cheaper;
   - lex symmetry breaking was missing symmetries (relative translations between copies), and adding them cut hard
     cases 3×;
-  - a per-family CPU budget now defers the rare very costly family;
-  - certifying an expensive tree costs about as much as solving it.
+  - a per-family CPU budget defers the rare very costly family, and certifying an expensive tree costs about as much
+    as solving it;
+  - **an evidence-based budget (12-13).**
+    - A tree is now parked as soon as its pending pieces alone cannot finish inside its budget. Replayed over 182
+      trees, that rule loses no closure the budget would have made.
+    - Parked trees resume in order of their estimated CPU left. The estimate comes from how often the pieces at
+      their frontier still split.
+    - The first six resumed trees closed at about 4 CPU-h each, against about 11 for a fresh tree.
 - **A blind spot in the zero search, checked (12-10).**
   - Finding a zero depends on the SAT solver's configuration. On the Paley(281) control, CaDiCaL's default missed
     the zero in one labelling within 900 s, while its `sat` configuration found it in under a second in all three.
@@ -63,20 +78,24 @@ runs finish. It covers:
 - **No nontrivial regular two-graph exists on 141–143 points,** so the regular-two-graph doubling route is empty at
   282–286.
 - **Running:**
-  - budgeted cube trees through the remaining wave-3 families at 282;
-  - z282_h4_p95, a 95-part circulant family with a multiplier group of order 4, 59% done;
-  - 120 s lex reruns of earlier timeouts, which have so far certified 8,045 more coset families on 288 points
-    and 3,223 more Cayley families at 281–300.
+  - four budgeted cube-tree runners on the M4, through the remaining wave-3 families at 282 (294 left in their
+    queue), with the pass over parked trees;
+  - g282_s2_6_1_m94, a 94-part coset family at 282, on the M1 (77% of its pieces closed);
+  - the c204 repair ladder, toward K247.
 
   **No zero (K8-free colouring) has been found at 282+.**
 - **Live counts,** refreshed with every sync:
   - [`results-readmes/results/perm-screen/wave3-lex-282-t300/README.md`](results-readmes/results/perm-screen/wave3-lex-282-t300/README.md)
     (wave-3 status table);
-  - [`results-readmes/results/ledger/README.md`](results-readmes/results/ledger/README.md) (closure ledgers).
+  - [`results-readmes/results/ledger/README.md`](results-readmes/results/ledger/README.md) (closure ledgers);
+  - [`results-readmes/results/ledger/README-family-index.md`](results-readmes/results/ledger/README-family-index.md)
+    (every family: its status and certification level, with the name decoded).
 
 ## Where to start
 
 0. **`docs/2026-12-07-note-r88-draft.md`:** the note, a summary of what is established, with pointers to the evidence.
+   **`docs/PRIMER.md`:** a plain-language guide to the vocabulary (families, parts, trees, pieces, certification,
+   waves, names).
 1. **`journal/00-README.md`:** the self-contained entry point (conventions, vocabulary, a map).
 2. **`journal/02-approaches.md`:** every approach tried, with outcomes and reasons.
 3. **`journal/03-insights.md`:** the transferable lessons, for example:

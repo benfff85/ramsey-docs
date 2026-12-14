@@ -140,6 +140,22 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
     (37 µs per member at cap 1,000) settled it in 14 s.
 - **Status on 2026-12-05:** g288 large sub-families at 3,760 of 4,081 batches (745,095 families certified, 6,905
   timeouts, 0 zeros); perm wave 3 sub-families done; coset timeouts (rerun900, 42 batches) paused.
+- **Lex-aware cube trees and wave 3 at 282–286** (12-06 to 12-14; `../../results/cube-tree/README.md`):
+  - **Method:**
+    - lex symmetry breaking made the families of 70–200 parts tractable;
+    - a family too hard for one run is cut into pieces by fixing a few parts (depth 10 = 1,024 pieces);
+    - each piece is solved under a 30 s cap and re-split into 4 on timeout.
+  - **Wave 3 at 282–286:** 1,117 of 2,674 families closed (679 certified whole, 141 by fully certified trees, 297 by
+    restriction). 32 more are solved with a 5% sample check, and 1,525 are open (380 at 282).
+  - **Certification:** every leaf was certified until 12-12; since then a random 5% plus a partition check
+    (`03-insights.md`).
+  - **Budget:** 12 CPU-h per tree from 12-09. From 12-13:
+    - a tree is parked early once its pending pieces alone cannot finish (rule R1). Backtested on 182 trees, it lost
+      no within-budget closure and saved 136 CPU-h on 37 parked trees;
+    - one extension when ≤ 3 CPU-h is estimated to remain;
+    - parked trees resume in order of a branching-process estimate of the CPU left.
+  - **First resumes:** the first 6 closed for 23.8 CPU-h in all, about 4 each, against about 11 for a fresh tree.
+  - **No zero.**
 - **Why it might still matter:** the literature's diagonal records since 1989 all came from **near-misses** (a
   structured colouring with very few bad-clique orbits) followed by deletion and repair. The screens keep only exact
   zeros, so they discard exactly those seeds (`06-open-questions.md`).

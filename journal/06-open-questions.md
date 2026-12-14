@@ -140,3 +140,13 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
   - Cheap to learn: every probe now records the node layout, and `machine-scores.tsv` accumulates.
   - Partly answered 12-12: a 251 GB dual 9K84 behaved as ~16 channels, not the 8 the RAM estimate gave, so small
     sticks do occur on DDR5 hosts. The estimate stays cautious, and the probe settles each machine.
+- **Can a better estimate rank the parked trees? (12-13)**
+  - **How the current estimate did.** The branching-process estimate assumes the frontier split rate persists at
+    deeper levels.
+    - Good to about ±25% on small estimates.
+    - 6× pessimistic on y360_180-60-40_f2_a289 (11.9 estimated, 1.96 CPU-h actual).
+    - Too optimistic on y210_210-70_f2_a41, whose split rate rose from 20% to 37% one level deeper.
+  - **A depth-trend fit might do better.** Split rates usually fall with depth (a61: 39 → 27 → 15 → 9%), so such a
+    fit may rescue some of the 24 parked trees rated infinite.
+    - Backtest it before use: replay a tree to a cut, predict, and compare with the actual remainder.
+  - **Is R1's 0.8 margin too cautious?** The bolder one-generation rule saved twice as much, but deferred 4 closures.

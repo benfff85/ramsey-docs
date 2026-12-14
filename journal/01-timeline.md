@@ -393,3 +393,7 @@ are summaries.
   - The deferred pass started, ranked by estimated CPU left: 8 parked trees with estimates of 1.2–15.1 CPU-h resume
     first.
   - Ten 5% sample-check closures that day, the 27th at 18:44Z.
+- **2026-12-13 21:10Z to 12-14 00:11Z: the first six resumed parked trees closed** (a113, a289, a241, a61, a89,
+  a15): 23.8 CPU-h in all, about 4 each.
+  - One resume (a41) was re-parked by rule R4 when its estimate went infinite.
+  - The first automatic early park (R1) came at 21:22Z: a99, saving 5.5 CPU-h.
