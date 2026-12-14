@@ -397,3 +397,4 @@ are summaries.
   a15): 23.8 CPU-h in all, about 4 each.
   - One resume (a41) was re-parked by rule R4 when its estimate went infinite.
   - The first automatic early park (R1) came at 21:22Z: a99, saving 5.5 CPU-h.
+- **2026-12-14 00:58Z: the first deferred pass ended**: 8 resumes, 6 closures, 2 re-parked by R4, 27.4 CPU-h in all.

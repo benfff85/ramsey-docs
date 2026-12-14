@@ -150,3 +150,8 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
     fit may rescue some of the 24 parked trees rated infinite.
     - Backtest it before use: replay a tree to a cut, predict, and compare with the actual remainder.
   - **Is R1's 0.8 margin too cautious?** The bolder one-generation rule saved twice as much, but deferred 4 closures.
+  - **Partly answered 12-14 (`a3/est_backtest.py`): a linear depth trend is worse, not better.**
+    - At the 12 CPU-h cut, the median error is 1.88× against the frontier estimate's 1.22×, and it blows up when the
+      fitted trend rises.
+    - The frontier estimate stays.
+    - Untested: a trend clamped to non-increasing split rates.

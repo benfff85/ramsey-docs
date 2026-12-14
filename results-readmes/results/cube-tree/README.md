@@ -807,6 +807,7 @@ model; the backtest only tested R1.
 | y186_186-62-31_f3_a61 | resumed at 12.0, closed 21:54Z (4,783 leaves) | 2.4 left | 2.89 CPU-h (+20%) |
 | y440_220-40-20_f2_a89 | resumed at 12.07, closed 12-14 00:02Z (5,836 leaves) | 6.8 left | 8.72 CPU-h (+28%; the estimate rose to 12.4 midway, then fell) |
 | y224_224-28-28_f2_a15 | resumed at 12.0, closed 12-14 00:11Z (6,865 leaves) | 6.5 left | 5.91 CPU-h (−9%) |
+| y210_210-70_f2_a29 | resumed at 12.0, re-parked by R4 at 12-14 00:58Z | 15.1 left | infinite after 3.6 CPU-h (949 pending) |
 
 - **`compress_sampled.py` fix (21:2xZ):** its busy check matched any process naming the tree, including a
   runner's `--resume` list. Such a tree stayed uncompressed for the runner's lifetime.
@@ -824,3 +825,30 @@ model; the backtest only tested R1.
   testing once more resumes are in.
 - **12-14 00:11Z:** 6 closures for 23.8 CPU-h, about 4.0 each. y210_210-70_f2_a29 (15.1 left) is the last of the
   eight still running.
+
+**The first deferred pass is done (12-14 00:58Z).**
+- 8 resumes gave 6 closures and 2 R4 re-parks: 27.4 CPU-h in all, about 4.6 per closure against about 11 for a fresh
+  tree.
+- Re-ranking the 31 parked trees leaves 2 with finite estimates, at 96 and 201 CPU-h, so none is worth resuming now.
+- R1 has parked 6 trees, saving about 22 CPU-h:
+  - 3 at the switch (a31, a97, a185: 9.4 CPU-h);
+  - 3 automatically (a99 at 21:22Z, a181 at 00:30Z, a351 at 00:55Z: 5.5 + 4.6 + 2.4).
+
+**Is a depth-trend estimate better? No** (`a3/est_backtest.py`, 12-14).
+- **Method.** Every closed lex tree is replayed in node order to a cut and its remainder estimated from the prefix.
+  Two estimates are compared:
+  - **frontier:** `tree_est.py`;
+  - **trend:** logit of the split rate fitted linearly against depth, weighted by pieces per level, then expanded down
+    to depth 40.
+
+| cut | frontier | trend |
+|---|---|---|
+| 12 CPU-h (19 trees that closed later: the resume decision) | 2 infinite; 13 of 17 finite within 2×, median error 1.22× | 0 infinite; 11 of 19 within 2×, median 1.88×, with blow-ups (8,605 and 634,694 CPU-h for trees that needed 12.1 and 8.8) |
+| 50% of the total (85 trees) | 34 infinite; 30 of 51 within 2×, median 1.64× | 27 of 85 within 2×, median 20× |
+
+- **Verdict: keep the frontier estimate.**
+  - The linear trend explodes whenever the fitted slope is positive.
+  - "Infinite" under the frontier estimate means expensive rather than impossible: the 2 such trees at the 12 CPU-h
+    cut closed after 13.0 and 26.3 CPU-h more.
+- **Still open:** a trend clamped to non-increasing split rates. It would help only trees like a289, whose rates fall
+  with depth.

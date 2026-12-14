@@ -512,3 +512,9 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
 - **A finite estimate can be one depth too early (12-13).**
   - y210_210-70_f2_a41's frontier split rate rose from 20% at depth 16 to 37% at depth 18.
   - So a resume or extension is a bet that has to be re-checked as the frontier moves. That is rule R4.
+- **The frontier estimate is well calibrated where it is used (12-14).** At the 12 CPU-h resume decision, replayed
+  over 19 trees that closed later:
+  - 13 of 17 finite estimates were within 2× (median error 1.22×);
+  - "infinite" marked trees that needed 13–26 CPU-h more.
+  - Extrapolating a fitted depth trend was far worse (median 1.88×, with 10^5× blow-ups).
+  - Lesson: persistence beats extrapolation for this kind of branching cost.

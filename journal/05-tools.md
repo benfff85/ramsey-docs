@@ -299,3 +299,5 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - **`a3/tree_est.py DIR...`** (26eb56f4…): a tree's CPU used, pending pieces, frontier split rates and the
     branching-process estimate of the CPU left.
   - **`a3/park_backtest.py`** (df1ba8fd…): replays every `ytree10x*` tree and scores the early-park rules.
+  - **`a3/est_backtest.py [--rank]`** (2e4d57b0…): replays closed trees to a cut, compares the frontier and
+    depth-trend estimates with the true remainder, and ranks the parked trees by both.
