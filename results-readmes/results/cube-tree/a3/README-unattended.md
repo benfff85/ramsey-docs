@@ -6,8 +6,16 @@ Both machines run on their own. Nothing here needs a person, and no step publish
 
 ## M4 (`results/cube-tree/a3/`)
 
-**`supervise.py`** is run by launchd (`<launchd-label>.ramsey.a3-supervisor`: RunAtLoad, KeepAlive), so it survives
-the Claude session and reboots. Every 2 minutes it does the following:
+**`supervise.py`** runs detached from the Claude session, as its own session with parent process 1. It survives
+the session ending, but **not a reboot**: after one, start it again from Terminal (below).
+
+It is deliberately **not** a launchd job. Processes launchd starts have no macOS privacy (TCC) permission to use
+the external NVMe, and the certificates live there.
+- On 12-14 a launchd version's trees all hung in `open()` for 75 minutes, with 0% CPU.
+- The agent is kept as `~/Library/LaunchAgents/<launchd-label>.ramsey.a3-supervisor.plist.disabled`.
+- To use it, grant python3 access to removable volumes (or Full Disk Access) first.
+
+Every 2 minutes it does the following:
 - **Runners.** It keeps the four lower-bound runners alive: `ytrees6.py --auto-resume --fallback-parked 12`, lanes
   4/4/4/6, `--nth 0..3`, logging to `ytrees6b{,1,2,3}.out`.
   - They work through the 282 queue (300 families at the start), cheapest first.
@@ -49,10 +57,18 @@ the Claude session and reboots. Every 2 minutes it does the following:
   zeros, failures, supervisor events, the M1's events and the tally.
 - `ssh macbook-m1 tail ~/ramsey-sat/lexkit/diskguard.log`.
 
+## After a reboot
+
+Run this in Terminal:
+
+    cd ~/IdeaProjects/ramsey/single-flip-check/results/cube-tree/a3 && nohup python3 -u supervise.py >> supervisor.out 2>&1 &
+
+The runners resume their trees by themselves. On the M1, restart `after-g282.sh` or `m1trees.py`, and `diskguard.sh`,
+with nohup.
+
 ## Stopping
 
-- `launchctl bootout gui/$(id -u)/<launchd-label>.ramsey.a3-supervisor` stops the supervision. The runners keep
-  going.
+- `pkill -f supervise.py` stops the supervision. The runners keep going.
 - To stop a tree, send `kill -TERM` to its `cube_tree.py` process. Its state is saved, and a runner resumes it.
 
 ## On return (Claude)
