@@ -345,4 +345,15 @@ family).**
     any family already in ytrees.tsv). `--dry` shows the plan.
   - **Rank parked trees with `a3/tree_est.py`:** the frontier split rate decides, not the pending share (9% pending
     was infinite, 18% was 2.4 h). The deferred pass started 12-13 with the 8 finite-estimate trees.
-  - **Next:** compare the resumed trees' actual CPU with their estimates (the first prospective test of the model).
+  - **First deferred pass, done 12-14 00:58Z:** 8 resumes gave 6 closures and 2 R4 re-parks, 27.4 CPU-h (about
+    4.6 per closure, against about 11 for a fresh tree). Afterwards only 2 parked trees had finite estimates
+    (96 and 201 h).
+  - **Keep the frontier estimate.** `a3/est_backtest.py`: at the 12 CPU-h cut its median error is 1.22×; a
+    linear depth trend gave 1.88× and blew up when the fitted trend rose.
+  - "Infinite" means expensive (13–26 h more), not impossible.
+  - Untested: a trend clamped to non-increasing split rates.
+- **12-14 decision (the owner): keep all four M4 runners on the 282 queue** even at diminishing returns.
+  - The yield data: closures cost 10 → 18 → 29 CPU-h as triage rises, and 272 of the 289 left are at ≥ 20.
+  - He chose this over splitting to 287–300 second passes (about 10–30× more closures per CPU-h).
+  - **282 is the frontier; don't re-propose before weeks 3–4 (12-21+)** unless something changes, e.g. the queue
+    runs dry.
