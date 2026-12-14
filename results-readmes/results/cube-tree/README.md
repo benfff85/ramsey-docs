@@ -805,6 +805,8 @@ model; the backtest only tested R1.
 | y360_180-60-40_f2_a289 | resumed at 12.0, closed 21:45Z (3,949 leaves) | 11.9 left | 1.96 CPU-h (6× under) |
 | y440_220-40-20_f2_a241 | resumed at 12.0, closed 21:49Z (5,929 leaves) | 3.1 left | 2.33 CPU-h (−25%) |
 | y186_186-62-31_f3_a61 | resumed at 12.0, closed 21:54Z (4,783 leaves) | 2.4 left | 2.89 CPU-h (+20%) |
+| y440_220-40-20_f2_a89 | resumed at 12.07, closed 12-14 00:02Z (5,836 leaves) | 6.8 left | 8.72 CPU-h (+28%; the estimate rose to 12.4 midway, then fell) |
+| y224_224-28-28_f2_a15 | resumed at 12.0, closed 12-14 00:11Z (6,865 leaves) | 6.5 left | 5.91 CPU-h (−9%) |
 
 - **`compress_sampled.py` fix (21:2xZ):** its busy check matched any process naming the tree, including a
   runner's `--resume` list. Such a tree stayed uncompressed for the runner's lifetime.
@@ -820,3 +822,5 @@ model; the backtest only tested R1.
   it usually falls with depth (a61: 39 → 27 → 15 → 9%). a41's rose (20 → 37%).
 - **So some of the 24 parked trees rated infinite may be cheaper than they look.** A depth-trend estimate is worth
   testing once more resumes are in.
+- **12-14 00:11Z:** 6 closures for 23.8 CPU-h, about 4.0 each. y210_210-70_f2_a29 (15.1 left) is the last of the
+  eight still running.
