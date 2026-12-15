@@ -157,8 +157,10 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - **The M1 (12-06): `~/ramsey-sat/lexkit/`.**
   - It holds the M4's `perm_sat_up-20261206N` (generic Apple silicon, so the same binary and md5 run on the M1), the
     current checker scripts, and `tools -> ../tools` for `lrat-check`.
-  - `long282/run-m1.sh LANES LIST` + `job-m1.sh` are `job.sh` with certificates deleted after checking, a 15 GB disk
-    floor, and a zero only stopping the queue (the M4 recounts).
+  - The original `long282/run-m1.sh LANES LIST` and `job-m1.sh` required 15 GB free and removed working
+    certificates after checking. A zero stopped the queue for an M4 recount.
+  - On 15 December 2026 UTC the M4 [replayed both M1 closures from the eight-hour tier](../results-readmes/results/long282/README.md).
+    Both passed fresh full LRAT checks. The archive retains both replay certificates with SHA-256 hashes.
   - Run it from zsh with `( nohup … & )`: zsh's BG_NICE adds 5 to the nice level of background jobs.
   - Controls before use: `lexkit/selftest/` (z287_h10_2 must close with 2,337 clauses and CERTIFY; the lex
     z281_h10_2 must give Paley(281)).

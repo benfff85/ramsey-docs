@@ -66,8 +66,8 @@ and m ≤ 100.
   - its own `lrat-check` (same source md5) and CaDiCaL 3.1.0, as on the M4.
 - **The scripts:** `long282/run-m1.sh 3 queue-m1.txt` runs `job-m1.sh` per family, most parts first. Each job is
   exactly `job.sh`'s run (lex, 256 elements, 7,200 s, stop at the first zero), with three differences:
-  - the certificate is deleted after CERTIFIED or a timeout, since the M1 has ~37 GB free;
-  - the job refuses below 15 GB free;
+  - the original M1 job removed its working certificate after verification or timeout to conserve disk space.
+  - the job requires 15 GB of free space.
   - a zero only stops the queue. The M4 decodes and recounts it (fam_decode.py, promote.sh --dry).
 - **Controls on the M1 (23:20Z), both passed:**
   - z287_h10_2 closed with the M4's exact 2,337 lazy clauses and was CERTIFIED (5,989 clauses, lex over 24
@@ -164,3 +164,17 @@ lex run at 28,800 s.
     delete: 16,384 files, 2,200,288,696 bytes, md5 of the sorted concatenation f3921441b9f633a66543379525dcf92b.
   - The M1 keeps the tree itself (`~/ramsey-sat/lexkit/cubes/tree14-c282_1_5_m94/`).
   - Five stale temp folders from 12-09 in `lexkit/cert-tmp` (1.1 GB) were deleted too. The M1 now has 18 GB free.
+
+## Independent checks of the two M1 closures · 15 December 2026 UTC
+
+The M1 certified two whole families in the eight-hour tier on 7 December. On 15 December the M4 replayed
+both inputs with the original `20261206N` solver and lexicographic symmetry breaking. Each replay found
+zero solutions and passed a full LRAT check. The verdicts match the original M1 checker logs.
+
+| Family | Vertices | Symmetries used | Clauses checked |
+|---|---:|---:|---:|
+| `g282_s6_18_1_m94` | 282 | 256 | 697,751 |
+| `g285_s4_16_1_m59` | 285 | 18 | 563,893 |
+
+Both compressed replay certificates are retained privately. We checked the SHA-256 hashes of the inputs
+and the decompressed certificates. These checks confirm the two existing exclusions. The family count is unchanged.
