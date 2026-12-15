@@ -2,7 +2,7 @@
 
 ## CLOSED — September 27, 15:28 EDT audit
 
-Stopped **06:41:40 EDT on battery**, not at 10 a.m.; no automatic restart. Audit over both preserved roots: 10,570 completed, 42 timeouts, 28 interruptions (14 controlled-extension restart +14 battery), no record/candidate/error. Best intermediate 25,904; verified baseline 25,439 unchanged. Sixty-five parent improvements produce nine distinct output hashes, all one-core-edge departures and several rediscoveries. One newly retained 25,972 intermediate independently verified at 11,972 red +14,000 blue. [Full audit](../results/targeted-wide-sep27-closeout.json), [primitive verification](../results/targeted-wide-sep27-25972-primitive-verification.json). Launcher now disabled/unloaded; all artifacts preserved, no ongoing solver or replacement. A minimum-two-core-edge comparison is proposed in the durable handoff, awaiting design approval.
+Stopped **06:41:40 EDT on battery**, not at 10 a.m.; no automatic restart. Audit over both preserved roots: 10,570 completed, 42 timeouts, 28 interruptions (14 controlled-extension restart +14 battery), no record/candidate/error. Best intermediate 25,904; verified baseline 25,439 unchanged. Sixty-five parent improvements produce nine distinct output hashes, all one-core-edge departures and several rediscoveries. One newly retained 25,972 intermediate independently verified at 11,972 red +14,000 blue. Full audit (local file `results/targeted-wide-sep27-closeout.json`), primitive verification (local file `results/targeted-wide-sep27-25972-primitive-verification.json`). Launcher now disabled/unloaded; all artifacts preserved, no ongoing solver or replacement. A minimum-two-core-edge comparison is proposed in the durable handoff, awaiting design approval.
 
 ## User-authorized extension — September 26, 23:35 EDT
 
@@ -16,11 +16,11 @@ User authorized continuing the search after the four-hour targeted-repair run. N
 
 ## Why this test
 
-Previous run: 11,811 completed solves, ten deadline interruptions, no timeouts and no record. Targeted arms produced 27 parent-improvement events (ten distinct output hashes), versus zero for control. All improved graphs still differ from the reference by just one core edge; the best retained graph stays 25,904. These are worse intermediates, not advances on the independently verified 25,439 incumbent. See [closeout](../results/targeted-repair-sep26-closeout.json).
+Previous run: 11,811 completed solves, ten deadline interruptions, no timeouts and no record. Targeted arms produced 27 parent-improvement events (ten distinct output hashes), versus zero for control. All improved graphs still differ from the reference by just one core edge; the best retained graph stays 25,904. These are worse intermediates, not advances on the independently verified 25,439 incumbent. See closeout (local file `results/targeted-repair-sep26-closeout.json`).
 
 The hypothesis is that larger windows allow coordinated repairs missed by smaller windows. It is not established that this will escape the construction. We keep matched controls and a finite budget rather than interpreting more solves as progress.
 
-The 16-job smoke at 64/80/96/128 free edges completed 15 jobs with no improvement; one 128-edge control exceeded the sampled 1 GiB/group limit. All twelve 64–96 jobs completed. Accordingly this run uses four matched quartets at **64, 80, 96, 80 edges**. Other parents/seeds may still hit a guard. No limit was relaxed. [Smoke audit](../results/targeted-wide-sep26-smoke-audit.json).
+The 16-job smoke at 64/80/96/128 free edges completed 15 jobs with no improvement; one 128-edge control exceeded the sampled 1 GiB/group limit. All twelve 64–96 jobs completed. Accordingly this run uses four matched quartets at **64, 80, 96, 80 edges**. Other parents/seeds may still hit a guard. No limit was relaxed. Smoke audit (local file `results/targeted-wide-sep26-smoke-audit.json`).
 
 ## Run identity and safeguards
 
@@ -35,7 +35,7 @@ The 16-job smoke at 64/80/96/128 free edges completed 15 jobs with no improvemen
 
 ## Verification and handoff
 
-Independent notebook recount of the new 25,958 intermediate confirmed **13,007 red + 12,951 blue**; graph SHA256 `56fc9ed8869acb8d2a6d4d65444123f7eee118f6d2fdec0df7cc3a3029c47779`. [Evidence](../results/targeted-repair-sep26-25958-primitive-verification.json). This verifies a changed graph, not the unchanged seed again. Incumbent remains graph 3334326 at 25,439.
+Independent notebook recount of the new 25,958 intermediate confirmed **13,007 red + 12,951 blue**; graph SHA256 `56fc9ed8869acb8d2a6d4d65444123f7eee118f6d2fdec0df7cc3a3029c47779`. Evidence (local file `results/targeted-repair-sep26-25958-primitive-verification.json`). This verifies a changed graph, not the unchanged seed again. Incumbent remains graph 3334326 at 25,439.
 
 Launch check: fresh RUNNING state, sixteen active owned groups, completed results increasing, pins match, no candidate/error. Host approximately 100 GiB free, 85% memory-pressure free, AC attached; middleware/MySQL/Redis UP. Old targeted-repair launcher disabled/unloaded with plist preserved.
 

@@ -101,15 +101,15 @@ Copy anything that matters into `results/`.
   estimates against the 7 measured machines.
 - **`probe-ref/ref.json`** (00749d1865a2322469429a5246b0629c): the probe's 16 reference cubes and their M4 CPU times,
   with `source_md5` 9838e6279b7bca9f7eede2282aa42158, the main.rs of perm_sat_up-20261207D.
-- **Market snapshots:** `/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/vast-market-snapshots/offers-<UTC>.json.gz`,
+- **Market snapshots:** `$RAMSEY_SCRATCH/vast-market-snapshots/offers-<UTC>.json.gz`,
   one per `vast-manager.py` run from 12-11 23:37Z, ~1.6 MB each.
-- **Staging** (everything pulled from the boxes): `/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/vast-trial-20261211/`
+- **Staging** (everything pulled from the boxes): `$RAMSEY_SCRATCH/vast-trial-20261211/`
   and `.../vast-run2-20261211/` (`rt-box1-65321779/` = run 2's lost box 1).
 - **Merged trees:** home tree dirs and logs; `ytrees.tsv` records them as `V` (solved on Vast, home certification
   pending), `2` (OPEN, for the reopener) or `B` (advanced and parked).
 - **12-12: c282_1_5_m94's leaf certificates moved off the M1** (the owner's OK; the M1 was at 14 GB free).
   - The certified tree's 16,384 gzipped certificates (2.2 GB) are archived on the M4's NVMe at
-    `/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/m1-archive/tree14-c282_1_5_m94-certs/`. Verified before the
+    `$RAMSEY_SCRATCH/m1-archive/tree14-c282_1_5_m94-certs/`. Verified before the
     delete: 16,384 files, 2,200,288,696 bytes, md5 of the sorted concatenation f3921441b9f633a66543379525dcf92b.
   - The M1 keeps the tree itself (`~/ramsey-sat/lexkit/cubes/tree14-c282_1_5_m94/`).
   - Five stale temp folders from 12-09 in `lexkit/cert-tmp` (1.1 GB) were deleted too. The M1 now has 18 GB free.

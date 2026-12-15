@@ -34,22 +34,22 @@ watcher reports any zero, failure or REJECTED certificate.
 - The cheapest priced families follow in `../../cube-tree/a3/ytrees.tsv`.
 
 <!-- w3status:begin -->
-**Status 12-14 05:00Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
+**Status 12-15 01:11Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
 
-| n | families | certified (first or 300 s pass) | cube tree | 5% sample only | restriction | open |
+| n | families | direct proof | full tree | 5% sample only | restriction | open |
 |---|---|---|---|---|---|---|
-| 282 | 808 | 255 | 141 | 33 | 0 | 379 |
+| 282 | 808 | 255 | 141 | 36 | 0 | 376 |
 | 283 | 711 | 161 | 0 | 0 | 168 | 382 |
 | 284 | 585 | 130 | 0 | 0 | 129 | 326 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
 | 286 | 542 | 128 | 0 | 0 | 0 | 414 |
-| **all** | **2,674** | **679** | **141** | **33** | **297** | **1,524** |
+| **all** | **2,674** | **679** | **141** | **36** | **297** | **1,521** |
 
-- The cube trees run from `results/cube-tree/a3/`: `ytrees5.py` (extended lex symmetries, cap 30, depth 40
+- The cube trees run from `results/cube-tree/a3/`: `ytrees6.py` (extended lex symmetries, cap 30, depth 40
   and a 12 CPU-h budget per family; a family over budget is deferred with its state saved), plus the
   reopener for OPEN trees.
 - Restriction closes the 283 and 284 siblings of each 282 closure (`results/ledger/implied-fixedpoint-all.tsv`).
-- Every count but "5% sample only" is a certified closure. Since 12-12 (the owner) new trees are checked on a
+- Closures include direct proofs, full trees and restrictions. Since 12-12 new trees are checked on a
   5% sample of their leaves (`scripts/cert-policy.txt`); they count as closed only after a full check.
 - There are no zeros.
 <!-- w3status:end -->

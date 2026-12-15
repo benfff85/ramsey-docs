@@ -56,7 +56,9 @@ are summaries.
 - **Oct 13:** Cayley lazy-SAT screen (all groups of order 282–300).
 - **Oct 19:** literature scan: near-miss-then-repair is how records happen.
 - **Oct 26 onward:** the prescribed-automorphism screen (bicirculants and more).
-- **Oct 27:** the field screen of GF(q), q = 283–1024. Six families time out at 600 s.
+- **Oct 27:** the 283–512 field screen completed 48 of 54 inputs without a zero and timed out on six at 600 s.
+  The wider 513–1024 batch started separately. The [14 December audit](../results-readmes/results/inventory-audit-20261214/README.md)
+  verified six completed proofs among its 218 inputs.
 
 ## November: the hunt and the c204 ladder
 

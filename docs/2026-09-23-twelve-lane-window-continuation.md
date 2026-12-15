@@ -1,6 +1,6 @@
 # September 23 twelve-lane window-search continuation
 
-**Final status: ENDED at the original September 26 deadline.** The numeric launcher is disabled/unloaded and its plist preserved; the heartbeat is deleted. No candidate or new bound was found. See the [final handoff](2026-09-09-durable-boundary-progress.md) and [audit](../results/window-week-closeout-sep26.json). The launch/run instructions below are historical, not authorization to restart.
+**Final status: ENDED at the original September 26 deadline.** The numeric launcher is disabled/unloaded and its plist preserved; the heartbeat is deleted. No candidate or new bound was found. See the [final handoff](2026-09-09-durable-boundary-progress.md) and audit (local file `results/window-week-closeout-sep26.json`). The launch/run instructions below are historical, not authorization to restart.
 
 The user approved increasing the existing four-lane offline R(8,8) search to twelve lanes without losing much progress. The same macOS LaunchAgent, `<launchd-label>.ramsey.window-week`, now runs the pinned controller at `results/window-week-12lane-sep23-artifacts/window_campaign.py` with `results/window-week-12lane-sep23-config.json`. The live state and new jobs are in `results/window-week-12lane-sep23/`. Read the durable progress handoff for the latest check.
 
@@ -12,7 +12,7 @@ The four-lane September 20 controller was unloaded cleanly, without a terminal S
 
 The new state retains creation time, deadline, counters, per-slot attempt ordinals for slots 0–3 and next index 4017. New slots 4–11 start at ordinal zero and all twelve lanes use unique global job indices. The new configuration identity is `e9745407ef27d09e844a1a702f1c73ff39f19b5768657ab67d66365fb035f44c`. It pins the unchanged native solver, Z3, seed, old configurations and prior states, plus the new controller and guardian. The old controller source and stopped root were not modified; the prior LaunchAgent plist is preserved in the new artifacts directory.
 
-The previous continuation root used **794,955,674 bytes** at cutover. Added to the original September 19 root's **55,105,872 bytes**, the cumulative retained charge is **850,061,546 bytes**. The new root's cap is **2,371,163,926 bytes**, keeping the original total output allowance exactly 3 GiB. No output/artifact deletion or budget reset was used. The cutover measurements and hashes are retained in the [launch audit](../results/window-week-12lane-sep23-artifacts/launch-audit.json).
+The previous continuation root used **794,955,674 bytes** at cutover. Added to the original September 19 root's **55,105,872 bytes**, the cumulative retained charge is **850,061,546 bytes**. The new root's cap is **2,371,163,926 bytes**, keeping the original total output allowance exactly 3 GiB. No output/artifact deletion or budget reset was used. The cutover measurements and hashes are retained in the launch audit (local file `results/window-week-12lane-sep23-artifacts/launch-audit.json`).
 
 ## Envelope and supervision
 

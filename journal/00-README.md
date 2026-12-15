@@ -3,11 +3,15 @@
 Written 2026-12-04 for a future reader (human or model) who has none of the conversations behind this work. It is
 the map. The other files carry the detail, and every claim points to where its evidence lives.
 
+[Current status](../STATUS.md) · [Evidence by claim](../RESULTS.md) · [Archive](../docs/README.md)
+
+The December 4 snapshot below predates the [14-conflict K247 colouring](../data/frontier-k247-14conflicts.txt).
+
 ## The problem
 
 - **The goal:** prove **R(8,8) ≥ 283** by exhibiting a 2-colouring of the edges of K282 with **no monochromatic K8**
   (a "zero", a K8-free colouring).
-- **Known bounds (unchanged since 1972, re-checked against DS1.18 in Apr 2026):** 282 ≤ R(8,8) ≤ 1518. The 1518 is
+- **Bounds recorded in DS1.18** 282 ≤ R(8,8) ≤ 1518. The 1518 is
   Angeltveit–McKay's unpublished bound (DS1 rev. 18 Table Ib); Table Ia still prints Mackey's 1870
   (`../docs/2026-12-07-literature-update.md`).
   - The lower bound is the Paley graph P(281): the quadratic residues mod 281, which is K8-free in both colours
@@ -21,14 +25,14 @@ the map. The other files carry the detail, and every claim points to where its e
 
 - **No zero at 282.**
 - **The best 282-vertex colouring has 24,927 mono K8** (graph 5578937 in the app DB). It is Paley(281) plus one
-  vertex, and that route is provably closed: Paley(281) − v has a unique K8-free completion, Paley(281) itself, so no
-  colouring of K282 containing Paley(281) − v is K8-free.
+  vertex. The completion search found no alternative in 1,182 symmetry-reduced cases. Coverage was checked.
+  The symmetric cases have DRAT certificates. Independent certification for h = 1 remains outstanding.
 - **The most productive line since mid-November** builds K8-free colourings up from Mathon's (7,7) colouring c204:
   - a ladder of single-vertex extensions with exact conflict repair reached **K244**;
   - the Mathon ∞-pair lift then reached **K246** (`ladder-seeds/n246.txt`, md5 84dfa9f3…);
   - a structural analysis shows this construction saturates near 246–250 and **cannot reach 282**
     (`03-insights.md` §4).
-- **Current frontier:**
+- **Frontier on December 4**
   - rung 245: a viable 9-conflict state;
   - K247: a lifted state at 22 conflicts and falling;
   - six never-resolved cyclotomic field families at n = 289–361 are being re-solved exactly.
@@ -38,23 +42,18 @@ the map. The other files carry the detail, and every claim points to where its e
 | file | contents |
 |---|---|
 | `00-README.md` | this map: conventions, machines, where things live |
-| `01-timeline.md` | the dated history, Mar–Dec 2026 |
-| `02-approaches.md` | **every approach tried**: method, scale, numeric outcome, why it failed or what it taught |
-| `03-insights.md` | the mathematical and structural lessons (the most transferable part) |
-| `04-artifacts.md` | records and important states, with paths, md5s and verification commands |
-| `05-tools.md` | the tool inventory: what each does, how to build, test and trust it |
-| `06-open-questions.md` | what is untried or unresolved, ranked |
-| `raw-memory-2026-12-04/` | a verbatim snapshot of the assistant's working notes (44 files, dense, dated) |
+| [01-timeline.md](01-timeline.md) | the dated history, Mar–Dec 2026 |
+| [02-approaches.md](02-approaches.md) | **every approach tried**: method, scale, numeric outcome, why it failed or what it taught |
+| [03-insights.md](03-insights.md) | the mathematical and structural lessons (the most transferable part) |
+| [04-artifacts.md](04-artifacts.md) | records and important states, with paths, md5s and verification commands |
+| [05-tools.md](05-tools.md) | the tool inventory: what each does, how to build, test and trust it |
+| [06-open-questions.md](06-open-questions.md) | what is untried or unresolved, ranked |
 
-**Deeper sources, oldest first:**
-- `../README.md` (the docs index);
-- the 49 dated docs in `../`;
-- `fleet-era/investigations/` in ramsey-docs (the early fleet-era investigations: search history, SA/VDS/tabu,
-  Paley, the frozen core, new bases, engine performance; moved from ramsey-mw on 2026-12-04);
-- `../../results/**/README.md` (36 per-experiment READMEs with exact commands and numbers);
-- `../../results/repair/HISTORY-2026-11.md` and `../2026-11-29-plan-v3.md` (the November ladder era, with a
-  progress log);
-- **`../2026-12-05-plan-v4.md`, the current plan** (12-06 → 01-04).
+## Related records
+
+- [Dated reports and plans](../docs/README.md) and [fleet investigations](../fleet-era/investigations/)
+- [Experiment reports](../results-readmes/results/) and [November ladder history](../results-readmes/results/repair/HISTORY-2026-11.md)
+- [Plan v3](../docs/2026-11-29-plan-v3.md), [plan v4](../docs/2026-12-05-plan-v4.md) and [plan v5](../docs/2026-12-07-plan-v5.md)
 
 ## Conventions (needed to read any file here)
 

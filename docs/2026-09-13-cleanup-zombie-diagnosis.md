@@ -13,7 +13,7 @@ This is a **reproduced bug in the unmodified cleanup path**, not merely a guesse
 
 Both checks used only newly created diagnostic children. No historical or guessed PID was signalled. All diagnostic children were reaped; no numerical research process remains. The source SHA256 stayed `f717200e5316ebcee7df966f1e407c6fc4f0aeff43057208c1efc1da77da3fc7`.
 
-Raw snapshots, errors and the second check's traceback are preserved in [evidence.json](../results/cleanup-zombie-diagnosis-sep13/evidence.json).
+Raw snapshots, errors and the second check's traceback are preserved in evidence.json (local file `results/cleanup-zombie-diagnosis-sep13/evidence.json`).
 
 ## Source corroboration
 
@@ -33,7 +33,7 @@ The supervisor now uses a dedicated `live_group_member_count` helper only in its
 
 Test-driven verification reproduced the old failure with a real unreaped owned child before changing the source. The expanded suite passes all 28 tests, including live permission failures, vanished/mixed/unknown-state groups, malformed/failed snapshots, normal-exit descendant cleanup, wall/memory limits, controller SIGTERM and SIGKILL, restart exclusion and checkpoint retention. The real zombie regression also passed 50 consecutive runs. A separate read-only code review found no issues.
 
-Source SHA256 after the fix: `94b79d28110faf8ac9c3621d78bfcee32af9824265f25904cc1da25c859952da`. The original source and tests, failing and passing logs, review and provenance are retained under [cleanup-zombie-fix-sep13](../results/cleanup-zombie-fix-sep13/verification.json). This local pilot directory is not a Git repository; nothing was committed or deployed to the production services.
+Source SHA256 after the fix: `94b79d28110faf8ac9c3621d78bfcee32af9824265f25904cc1da25c859952da`. The original source and tests, failing and passing logs, review and provenance are retained under cleanup-zombie-fix-sep13 (local file `results/cleanup-zombie-fix-sep13/verification.json`). This local pilot directory is not a Git repository; nothing was committed or deployed to the production services.
 
 Historical campaign and window-07 records remain unchanged, including their CLEANUP_ERROR labels. This fix does not turn the timed-out window into a completed result, prove that every historical warning had this cause, or alter any clique count. No numerical job was restarted and the mixed core-and-row pilot remains only a proposed next experiment.
 

@@ -10,7 +10,7 @@ the owner's request: "run a trial for $1 or so … most bang for the $1, target 
   `time -l`, and `CUBE_TREE_NO_CHECK=1`, which skips the end-of-run certification.
 - **Queue:** `drive.sh` resumed trees with the home runner's arguments (cap 30, k0 10, split 2, max-depth 40).
 - **Coming home:**
-  - `pull.sh` (rsync every 5 min) brought everything to `/Volumes/crucial-p3-nvme/ramsey-scratch.noindex/vast-trial-20261211/`.
+  - `pull.sh` (rsync every 5 min) brought everything to `$RAMSEY_SCRATCH/vast-trial-20261211/`.
   - `merge_tree.sh` merged a finished tree (`--partial` for a stopped one): `nodes.json`, `out/`, `hint/`, certs and
     the log, plus a `V` or `B` line in `ytrees.tsv`.
   - `finish_tree.sh` = wait for a post-end pull, merge, check every leaf's hint and cert, then run the 5% sample check.

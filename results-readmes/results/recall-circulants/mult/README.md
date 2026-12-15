@@ -10,10 +10,15 @@ colouring must also be invariant under a subgroup H of the units of Z_n, which c
 | pass | orders | families | limit | result |
 |---|---|---|---|---|
 | 1 (`fam/`, `out/`) | 180, 186, 190, 198–206, 6–70 parts | 102 | 120 s | 82 complete with no zero, 15 time-outs, **5 with zeros**: `z180_h4_0` (54 parts), `z180_h4_2` (68), `z180_h8_5` (44), `z180_h8_6` (37), `z202_h10_1` (21 parts, 0.03 s). All recounted: `check-zeros.out` |
-| 2 (`fam2/`, `out2/`, `run2.sh`) | 171–230 except pass 1's | 435 | 120 s | 343 complete with no zero, 42 time-outs, **50 with zeros**, at 171–178, 181–183, 185, 193, 194, **217 (5 families, fewest parts 16) and 218 (2, fewest 13)**. Fewest parts with a zero: 6 (orders 181 and 193). Nothing at 195–216 or 219–230 |
+| 2 (`fam2/`, `out2/`, `run2.sh`) | 171–230 except pass 1's | 435 | 120 s | 341 complete with no zero, 42 time-outs, **52 with zeros**, at 171–178, 181–183, 185, 193, 194, **217 (5 families, fewest parts 16) and 218 (2, fewest 13)**. Fewest parts with a zero: 6 (orders 181 and 193). Nothing at 195–216 or 219–230 |
 | long (`out-long/`) | pass 1's 15 time-outs | 15 | 1,800 s | 1 complete, 12 time-outs, **2 with zeros: order 180 and order 190** |
 | 3 (`fam3/`, `out3/`, `run3.sh`) | 231–281 | 571 | 120 s | 514 complete with no zero, 42 time-outs, 15 with zeros, **only at the primes 241, 257 and 281, one colouring each, and each is the Paley colouring** (`zeros-pass3.jsonl`, recounted) |
 | long 2 (`out3-long/`, `run3long.sh`) | the 84 time-outs of passes 2 and 3 | 84 | 1,800 s | 25 complete with no zero, 55 time-outs, **4 with zeros: 182, 184 (two families, one after 1,629 s) and 194**, all |H| = 4 with 49–69 parts (`zeros-long2.jsonl`, recounted). Nothing above 218 |
+
+**Pass 2 correction, 2026-12-14.** Two inputs, `z181_h30_6` and `z181_h18_4`, recorded both a complete
+status and a zero. Counting nonempty zero lists first gives 341 + 42 + 52 = 435. All 52 positive families passed
+a fresh check of both colour neighbourhoods at vertex 0 after verifying translation symmetry. Several families
+can produce the same colouring. The five families at 217 and two at 218 are unchanged.
 
 **Pass 4 (2026-12-06, plan v4 C2): orders 282–300**, the direct targets (a zero is R(8,8) ≥ n + 1).
 - **Why now:** the full Z281 family did not give up Paley(281) to lex SAT in 6 h (`../../circ-exact/`), so full

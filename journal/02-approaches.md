@@ -122,12 +122,13 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
   **The only zeros found were Paley(281) itself** (order 281). [`../2026-10-26-prescribed-automorphism-screen.md`]
 - **Automorphism theorem:** no K8-free colouring of K282 has an automorphism of prime order 97 or 149–241 (Ramsey
   upper bounds alone). [`../../results/automorphism-theorem/README.md`]
-- **Field screen:** cyclotomic colourings of GF(q) for prime powers q = 283…1024, unions of cyclotomic classes, with
+- **Field screen:** cyclotomic colourings of GF(q) for prime powers q = 283…512, unions of cyclotomic classes, with
   and without Frobenius. In 283–512, **48 of 54 complete with no zero; 6 timed out at 600 s** (n = 289, 343, 361),
   run on the old solver. Re-run for 4 h each on `perm_sat_up` (2026-12-04/05,
   `../../results/field-screen/open6/`): the 6 are 3 distinct partitions. GF(7³) is **CERTIFIED** empty. GF(17²)
   and GF(19²) time out again; all 5 of their symmetric sub-families are certified empty, and a 72 h run and a cube
   split were both stopped as too slow, so they stay **OPEN**.
+  The [separate 513–1024 batch](../results-readmes/results/inventory-audit-20261214/README.md) has six verified completions in 218 inputs.
 - **Doubled (Mathon-type) families at 282** (`../../results/repair/gspace/dcirc/`, 2026-11-30):
   - every doubled circulant with a multiplier symmetry on N = 110–141 points, with and without ∞: **empty**;
   - the full Z140 + ∞ family (d140i) and 6 more of the 11 groups of order 140 (+ ∞): **empty**, complete within

@@ -654,7 +654,7 @@ leaves would then mismatch and be rejected at the check. The command, from singl
 python3 -u scripts/cube_tree.py run results/cube-tree/a3/famx/y336_168-112_f2_a85.txt \
   results/cube-tree/a3/ytree10xb-y336_168-112_f2_a85 --bin perm-sat-up/bin/perm_sat_up-20261207D --k 8 --cap 30 \
   --lanes 4 --k0 10 --split 2 --max-nodes 65536 --max-depth 40 --prior results/cube-tree/a3/empty.cert \
-  --certroot /Volumes/crucial-p3-nvme/ramsey-scratch.noindex/cube-tree/a3/ytree10xb-y336_168-112_f2_a85 \
+  --certroot $RAMSEY_SCRATCH/cube-tree/a3/ytree10xb-y336_168-112_f2_a85 \
   >> results/cube-tree/a3/ytree10xb-y336_168-112_f2_a85.log 2>&1
 ```
 

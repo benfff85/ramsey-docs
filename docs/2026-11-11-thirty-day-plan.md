@@ -383,7 +383,7 @@ saying anything); a solver pass; the ladder going past 220; any state below 24,9
 
 ### Day 2, continued (20:50Z to 21:45Z)
 
-- **Multiplier families, pass 2 and long reruns: done.** Orders 171–230 (435 families, 120 s): 50 with zeros, at
+- **Multiplier families, pass 2 and long reruns: done.** Orders 171–230 (435 families, 120 s): 52 with zeros (corrected 2026-12-14 after checking the zero lists), at
   171–178, 181–183, 185, 193, 194, **217 and 218**; the 15 time-outs of pass 1 at 1,800 s: zeros at 180 and 190.
   All 53 distinct colourings recounted by `cyclic-ladder/check.py`. Some families with a zero have only 6 parts.
   Still nothing at 195–201 or 203–216. Pass 3 (orders 231–281, 571 families) started 21:40Z.

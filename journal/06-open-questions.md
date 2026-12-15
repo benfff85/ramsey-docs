@@ -1,7 +1,10 @@
 # Open questions and untried leads (ranked 2026-12-05, updated 12-06)
 
+**Historical priorities.** See the [current priorities](../STATUS.md#research-priorities) and [results](../RESULTS.md).
+The cyclic doubled cases and the remaining order-140 group were subsequently closed.
+
 The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-12-05. Re-rank when facts change.
-The plan that schedules them is `../2026-12-05-plan-v4.md`.
+[Plan v4](../docs/2026-12-05-plan-v4.md) scheduled these leads. [Plan v5](../docs/2026-12-07-plan-v5.md) superseded it.
 
 ## For R(8,8) ≥ 283 itself
 
@@ -52,7 +55,8 @@ The plan that schedules them is `../2026-12-05-plan-v4.md`.
      them would take thousands of core-hours.
    - Their best members (927K and 11.2M mono K8) are only 4–9× better than random, so a zero is implausible. The runs
      would be for formal closure, not hope.
-   - The field families at 513–1024 never ran.
+   - **Correction, 2026-12-14.** The 513–1024 batch started. Six of 218 inputs have checked proofs,
+     four at 529 and two at 625. Two other proof files are incomplete. See the [audit](../results-readmes/results/inventory-audit-20261214/README.md).
 5. **The rest of the structured backlog:**
    - g288big (finishing about 12-06) and its ~9,800 timeouts, batched for a lex rerun
      (`results/coset-families/g288/big/lexrerun/`);

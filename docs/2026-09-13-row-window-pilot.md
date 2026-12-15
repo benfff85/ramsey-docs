@@ -23,7 +23,7 @@ The post-stop audit found **zero members of all nine owned process groups, zero 
 
 Middleware/MySQL/Redis remain UP, both m1 and m4-max remain PAUSED on campaign 10, the host is on AC, disk free is about 50 GiB and memory-pressure free percentage 53%. No solver remains running and no replacement campaign was launched. The old launcher stays disabled; the research follow-up remains active.
 
-Detailed records and hashes: [audit.json](../results/row-window-pilot-sep13/audit.json). The actual terminal state and warning remain in [state.json](../results/row-window-pilot-sep13/state.json). The earlier launch-state descriptions below are historical.
+Detailed records and hashes: audit.json (local file `results/row-window-pilot-sep13/audit.json`). The actual terminal state and warning remain in state.json (local file `results/row-window-pilot-sep13/state.json`). The earlier launch-state descriptions below are historical.
 
 ### Assessment and next decision
 
@@ -35,7 +35,7 @@ A future short comparison could include selected core edges as well as row edges
 
 The user approved this bounded fix and short pilot after the 72-hour boundary campaign closed. The old campaign stays retired; its cleanup warning and all artifacts are preserved. Both production fleets remain paused on campaign 10.
 
-The fix is verified and the new one-shot pilot has ended with seven completed no-improvement windows and one inconclusive timeout. All jobs are stopped. Its retained cleanup warning is in [state.json](../results/row-window-pilot-sep13/state.json). Do not start a duplicate or restart the old portfolio. No new improvement has been established.
+The fix is verified and the new one-shot pilot has ended with seven completed no-improvement windows and one inconclusive timeout. All jobs are stopped. Its retained cleanup warning is in state.json (local file `results/row-window-pilot-sep13/state.json`). Do not start a duplicate or restart the old portfolio. No new improvement has been established.
 
 ## Correctness fix
 
@@ -53,7 +53,7 @@ Verification:
 - The standalone Paley(17), k=3 anchor passed. An independent JavaScript triangle enumerator evaluated all 16 assignments of the same four-edge window and found optimum **136**, matching the executable's result. This tiny anchor is not a production-size counting proof.
 - Builds still emit pre-existing worker dependency warnings and the pre-existing unused helper warning; no unrelated cleanup was made.
 
-The original source is preserved in [wmaxsat_pilot.before.rs](../results/window-status-fix-sep13/wmaxsat_pilot.before.rs). Regression harness: `scripts/test_wmaxsat_solver_status.py`. Build with `cargo build --release --locked --bin wmaxsat_pilot`, then run the harness directly with Python. This offline directory is not a Git repository.
+The original source is preserved in wmaxsat_pilot.before.rs (local file `results/window-status-fix-sep13/wmaxsat_pilot.before.rs`). Regression harness: `scripts/test_wmaxsat_solver_status.py`. Build with `cargo build --release --locked --bin wmaxsat_pilot`, then run the harness directly with Python. This offline directory is not a Git repository.
 
 Z3's soft constraints encode weighted penalties; repeated clauses retain multiplicity ([official Z3 guide](https://microsoft.github.io/z3guide/docs/optimization/softconstraints/)). The encoding itself is unchanged. Timeout or an available partial model is not treated as completed optimization.
 
@@ -61,7 +61,7 @@ Z3's soft constraints encode weighted penalties; repeated clauses retain multipl
 
 Can concentrated, simultaneous recoloring of small sets of vertex 281's connections improve the current graph, where older mostly-core random windows did not?
 
-All eight windows start from the same independently verified graph 3334326 at **25,439** monochromatic K8s. Four windows have 24 edges, four have 32. Within each size, two are balanced random selections and two additionally include the previously investigated hotspot vertices 65, 131, 157 and 227. Each input selection has equal red/blue edges; output row degree is **not** constrained. Seeds and exact windows are fixed in [config.json](../results/row-window-pilot-sep13/config.json).
+All eight windows start from the same independently verified graph 3334326 at **25,439** monochromatic K8s. Four windows have 24 edges, four have 32. Within each size, two are balanced random selections and two additionally include the previously investigated hotspot vertices 65, 131, 157 and 227. Each input selection has equal red/blue edges; output row degree is **not** constrained. Seeds and exact windows are fixed in config.json (local file `results/row-window-pilot-sep13/config.json`).
 
 Limits: one low-priority solver group at a time; 120 seconds per entire window, 60 seconds for the anchor and 1,200 seconds for the batch. The existing guardian owns all descendants and closes them when the controller lifeline ends. Sampled group RSS cap 6 GiB, free-disk floor 20 GiB, output cap 128 MiB, AC required. Each job has its own TMPDIR inside the bounded output tree. Resource guards are sampled watchdogs, not instantaneous kernel caps. There is no new LaunchAgent, heartbeat, cloud instance or fleet mutation.
 

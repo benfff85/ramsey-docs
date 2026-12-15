@@ -4,7 +4,7 @@
 
 The original 72-hour trial ended at **12:02:04 EDT on September 13**. All twelve final guardian records were written around 12:02:05. State is `CAMPAIGN_WINDOW_ENDED`; no research solver, guardian, joint-pilot or scoped caffeinate process remains. The trial was not extended and no successor trial has launched.
 
-The retained graph is still **25,439 monochromatic K8s**: graph 3334326, 282 vertices. Its independently verified count is 12,223 red + 13,216 blue. No improved graph or new Ramsey lower bound was found. The [machine-readable closeout audit](../results/boundary-campaign-sep10-closeout-sep13.json) records all twelve final checkpoint hashes, terminal statuses and the verified worse proposal.
+The retained graph is still **25,439 monochromatic K8s**: graph 3334326, 282 vertices. Its independently verified count is 12,223 red + 13,216 blue. No improved graph or new Ramsey lower bound was found. The machine-readable closeout audit (local file `results/boundary-campaign-sep10-closeout-sep13.json`) records all twelve final checkpoint hashes, terminal statuses and the verified worse proposal.
 
 ## Final scientific results
 
@@ -17,7 +17,7 @@ The long-budget phase completed eleven six-hour epochs (000011–000021), follow
 
 The final audit checked all **132 complete lane-epoch summaries and guardian results**. All were UNKNOWN / best 25,439, with exit 0 and no cleanup errors. All 132 retained best files were byte-for-byte equal to the primitive-notebook-verified seed. The eleven complete epochs represent **792 solver-hours of nominal wall budget**, not measured CPU-hours; that number excludes the early short phase and final partial epoch.
 
-The one new long-phase control proposal was already independently verified at **76,492** (38,530 red + 37,962 blue), 51,053 worse than the incumbent. Its full graph and recount are preserved in [the recovery evidence](../results/boundary-campaign-sep10-recovery-sep12/row2-control-epoch18-round51.json). It was not promoted, and no recount is pending.
+The one new long-phase control proposal was already independently verified at **76,492** (38,530 red + 37,962 blue), 51,053 worse than the incumbent. Its full graph and recount are preserved in the recovery evidence (local file `results/boundary-campaign-sep10-recovery-sep12/row2-control-epoch18-round51.json`). It was not promoted, and no recount is pending.
 
 Epoch-000021 took 21,600.052–21,600.083 solver-reported seconds per lane. Its added constraints were 2,500 for controls and 7,190 for sharing, entirely from re-harvesting the saved best. No model counter increased.
 

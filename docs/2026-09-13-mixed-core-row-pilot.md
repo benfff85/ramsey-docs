@@ -6,7 +6,7 @@ All eight mixed windows completed with **delta 0**: 25,439 before and after. No 
 
 This is a negative result for eight explicit subproblems, not an impossibility result for the graph or R(8,8). No new lower bound or improved graph was found. The narrow conclusions are stronger than a timeout because every listed solve completed; they do not generalize to larger or differently selected windows.
 
-Full evidence: [audit.json](../results/mixed-core-row-pilot-sep13/audit.json), [terminal state](../results/mixed-core-row-pilot-sep13/state.json), [runner log](../results/mixed-core-row-pilot-sep13/runner.log), [launch review](../results/mixed-core-row-pilot-sep13/launch-review.md). No job remains running and this one-shot pilot must not be restarted.
+Full evidence: audit.json (local file `results/mixed-core-row-pilot-sep13/audit.json`), terminal state (local file `results/mixed-core-row-pilot-sep13/state.json`), runner log (local file `results/mixed-core-row-pilot-sep13/runner.log`), launch review (local file `results/mixed-core-row-pilot-sep13/launch-review.md`). No job remains running and this one-shot pilot must not be restarted.
 
 ## Question and authorization
 
@@ -16,7 +16,7 @@ This is a bounded research spike, not a new durable campaign. All windows start 
 
 ## Fixed window selection
 
-Each window is seeded by an actual monochromatic K8 containing vertex 281 and the previously measured hotspot pair: red (65,227) or blue (131,157). Randomized clique extension uses recorded seeds. The exact clique, edges and seeds are preserved in [config.json](../results/mixed-core-row-pilot-sep13/config.json).
+Each window is seeded by an actual monochromatic K8 containing vertex 281 and the previously measured hotspot pair: red (65,227) or blue (131,157). Randomized clique extension uses recorded seeds. The exact clique, edges and seeds are preserved in config.json (local file `results/mixed-core-row-pilot-sep13/config.json`).
 
 | Window | Seed color | Selection | Core + row edges | Guardian seconds | Delta |
 |---|---|---|---|---:|---:|

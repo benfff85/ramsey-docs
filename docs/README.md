@@ -1,25 +1,26 @@
-# Research docs: index (updated 2026-12-05)
+# Research archive
 
-**New here? Start with [`PRIMER.md`](PRIMER.md)** (12-12): families, parts, trees, pieces, certification levels, the waves,
-the naming scheme and the family index, in plain language.
+[Overview](../README.md) · [Current status](../STATUS.md) · [Results and evidence](../RESULTS.md) · [Primer](PRIMER.md)
 
-## Journal (start here, 2026-12-04)
+Use the dates on reports and plans as historical snapshots. The [current priorities](../STATUS.md#research-priorities)
+and [research note](2026-12-07-note-r88-draft.md) incorporate later work.
 
-`journal/00-README.md` is the self-contained entry point for future readers. It covers the problem, the timeline,
-every approach and its outcome, the structural insights, artifacts with md5s, the tools, and the open questions.
-`journal/raw-memory-2026-12-04/` is a verbatim snapshot of the assistant's working notes.
+| To explore | Start with |
+|---|---|
+| What happened and when | [Journal](../journal/00-README.md) and [timeline](../journal/01-timeline.md) |
+| Which ideas worked | [Approaches](../journal/02-approaches.md), [lessons](../journal/03-insights.md) and [December leads](../journal/06-open-questions.md) |
+| Search methods and evidence | [Experiment reports](../results-readmes/results/), [ledgers](../results-readmes/results/ledger/README.md) and [data](../data/MANIFEST.md) |
+| How the search runs | [Unattended runbook](../results-readmes/results/cube-tree/a3/README-unattended.md), [tools](../journal/05-tools.md) and [app runbooks](../app/) |
+| Earlier work | [Fleet investigations](../fleet-era/) and [dated working notes](../notes/) |
 
-Offline R(8,8) research in `single-flip-check/`, which is not a git repo; nothing here touches the app.
+Local paths in the reports preserve the names of private experiment files. The public copies of the experiment
+READMEs are under [results-readmes/results](../results-readmes/results/).
 
-- **Goal:** a K8-free 2-colouring of K282, which proves R(8,8) ≥ 283.
-- **Standing bound:** Paley(281), R(8,8) ≥ 282.
-- **The app's record count** at 282 is 24,927 mono K8 (graph 5578937).
-
-## Read first
+## Plans and background
 
 | doc | what it is |
 |---|---|
-| `2026-12-07-note-r88-draft.md` | **The note (living draft, public by the owner's decision 12-07):** certified negative results for structured colourings at 282+, the rigidity of Paley(281), the K246, the 217/218 circulants, observations on method, and what remains open |
+| `2026-12-07-note-r88-draft.md` | **Living research note** certified negative results for structured colourings at 282+, the rigidity of Paley(281), the K246, the 217/218 circulants, observations on method, and what remains open |
 | `2026-12-07-plan-v5.md` | **The plan, 2026-12-07 → 2027-01-05.** It replaces v4 after one day: every structured family at 282–286 taken to a certified closure or the end of a depth ladder (2 h → 8 h → 24 h → cubes), a week-1 solver A/B, the backlog at 287–300, two unscreened family types (SL(2,q) homogeneous spaces, twisted doubled families), and a certified ledger and draft note. |
 | `2026-12-05-plan-v4.md` | The plan for 12-06 only (superseded by v5): lex symmetry breaking replaced the descendant propagator, and its log records 12-05 → 12-06. |
 | `../results/repair/README.md` | **Ladder results**: K246 (the largest non-Paley (8,8)-good colouring found), the core-plus-extras structure, the ∞ lift, the dead basin, tools, and how to verify a zero |

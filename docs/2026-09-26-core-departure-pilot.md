@@ -1,6 +1,6 @@
 # September 26 forced-core departure pilot
 
-**CLOSED September 26, 09:29 EDT.** The original deadline was honored; all jobs stopped, the numeric launcher is disabled/unloaded (plist retained), and its heartbeat is deleted. No replacement is running. See [closeout audit](../results/core-pilot-sep26-closeout.json) and the top of the durable progress handoff. The active-configuration and supervision sections below describe the completed run, not authorization to restart it.
+**CLOSED September 26, 09:29 EDT.** The original deadline was honored; all jobs stopped, the numeric launcher is disabled/unloaded (plist retained), and its heartbeat is deleted. No replacement is running. See closeout audit (local file `results/core-pilot-sep26-closeout.json`) and the top of the durable progress handoff. The active-configuration and supervision sections below describe the completed run, not authorization to restart it.
 
 Final result: 9,537 completed solves, no improved incumbent; best retained experimental intermediate 25,904 versus verified baseline 25,439. Four protected repairs improved their parent, but all 2,928 released repairs undid the core departure. There were 1,789 complete control/departure pairs and 2,842 complete protected/released pairs; 289 unmatched/incomplete pair keys were excluded. Thirty interruptions comprise sixteen startup and fourteen deadline stops; zero timeouts or cleanup errors. Pins and result identities/hashes checked consistently. Finite local-window outcomes do not establish global impossibility.
 

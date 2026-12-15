@@ -1,4 +1,12 @@
-# The certified ledger (plan v5 D2)
+# Guide to the public ledgers
+
+[Status by order](../../../STATUS.md) · [Family index](README-family-index.md) · [Proof levels](../../../RESULTS.md)
+
+The ledgers overlap. Use the [index](family-index.tsv) for counts by name and the following files for evidence.
+Dates below identify the scope of each snapshot. The [inventory audit](../inventory-audit-20261214/README.md)
+explains how repeated inputs and historical runs without proofs are handled.
+
+## Individual SAT runs
 
 **`ledger-per-family-v1.tsv` (`scripts/ledger.py`, 2026-12-07):** one row per CERTIFIED closure at n ≥ 282 from the
 per-family runs.
@@ -49,10 +57,10 @@ Rerun `python3 scripts/ledger_cubes.py` after each tree ends. M1 trees are read 
 copied there. Version 2 of the per-family ledger will merge this table.
 
 <!-- ctstatus:begin -->
-**12-14 05:00Z: 148 rows** (`results/cube-tree/a3/docsync.py`).
-- **Doubled families:** 7 (cay140-5, d141i, d141, semi142, semi142i, semi143, c282_1_5_m94).
-- **Wave-3 families at 282:** 141 (`ytree10*-`, `ytree10x*-` trees in `results/cube-tree/a3/`).
-- **Solved with a 5% sample check only:** 34 (`results/ledger/cube-tree-sampled.tsv`; since 12-12 the
+**12-15 01:11Z: 148 rows** (`results/cube-tree/a3/docsync.py`).
+- **Outside wave 3** · 7 (cay140-5, d141i, d141, semi142, semi142i, semi143, c282_1_5_m94).
+- **Wave 3** · 141 (`ytree10*-`, `ytree10x*-` trees in `results/cube-tree/a3/`).
+- **Solved with a 5% sample check only:** 37 (`results/ledger/cube-tree-sampled.tsv`; since 12-12 the
   default for new trees, `scripts/cert-policy.txt`). They join this ledger after a full check (`--full`).
 - **Count check:** every tree log ending in a verdict has a row, and no family appears twice (docsync.py
   asserts the second).
