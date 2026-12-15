@@ -4,7 +4,7 @@
 
 The ledgers overlap. Use the [index](family-index.tsv) for counts by name and the following files for evidence.
 Dates below identify the scope of each snapshot. The [inventory audit](../inventory-audit-20261214/README.md)
-explains how repeated inputs and historical runs without proofs are handled.
+distinguishes 966 directly checked names from 33 matches to certified inputs.
 
 ## Individual SAT runs
 

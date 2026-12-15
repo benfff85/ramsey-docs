@@ -79,7 +79,7 @@ with nohup.
    more than a day old.
 3. Write up the period: plan log, journal, note and the cube-tree README table.
 4. Review the four rejected-only names separately. The [audit of the 999 completed names](../../inventory-audit-20261214/README.md)
-   is complete. These are different cohorts.
+   found 966 direct LRAT checks and 33 matches to certified inputs. The daily inventory counts by name.
 
 ## The NVMe hang (12-14 11:35Z) and the watchdog
 

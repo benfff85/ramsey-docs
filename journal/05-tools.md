@@ -307,6 +307,8 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
     and the runner queue.
   - **Output:** `ramsey-scratch.noindex/inventory/ramsey-families.sqlite` on the NVMe.
     - The first build took 4 min and holds 4,580,674 families, 4.8M runs and 9.0M check lines (4.0 GB).
-    - It flagged 999 families as complete but uncertified, and 4 as rejected-only, for audit.
+    - The [14–15 December audit](../results-readmes/results/inventory-audit-20261214/README.md) matched all 999
+      completed names to evidence. Six field proofs and 960 multiplier replays passed individual LRAT checks.
+      The other 33 names match certified inputs. Four rejected-only names remain a separate review.
   - **Use:** tables `families`, `runs`, `checks`, `trees`, `ledger_*` and `meta`; views `status_by_class` and
     `open_at`.

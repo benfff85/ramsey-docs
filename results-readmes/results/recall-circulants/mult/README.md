@@ -20,6 +20,12 @@ status and a zero. Counting nonempty zero lists first gives 341 + 42 + 52 = 435.
 a fresh check of both colour neighbourhoods at vertex 0 after verifying translation symmetry. Several families
 can produce the same colouring. The five families at 217 and two at 218 are unchanged.
 
+**Proof coverage for passes 1–3 and their longer runs.** On 15 December 2026 UTC, we replayed 960
+completed negative inputs at orders 171–280 with the original `20261111b` solver. We retained a solver
+certificate for each input and independently verified all 960 with LRAT. The [inventory audit](../../inventory-audit-20261214/README.md)
+also links one 231-vertex self-test and two 281-vertex controls to certified inputs under other names.
+The pass totals above describe the original runs.
+
 **Pass 4 (2026-12-06, plan v4 C2): orders 282–300**, the direct targets (a zero is R(8,8) ≥ n + 1).
 - **Why now:** the full Z281 family did not give up Paley(281) to lex SAT in 6 h (`../../circ-exact/`), so full
   circulants at 282+ are out of reach. Passes 1–3 stopped at 281.
@@ -29,7 +35,7 @@ can produce the same colouring. The five families at 217 and two at 218 are unch
   - the N binary, plain (the setting pass 3 calibrated: it found Paley at 241, 257 and 281 within 120 s);
   - k = 8, stop at the first zero, 600 s;
   - a certificate on the NVMe (`mult4/`), and every closure certified at once by `check_perm_cert.py`, so closures
-    count as screened (passes 1–3 had no certificates);
+    count as screened on completion.
   - a zero is decoded by `scripts/fam_decode.py` and recounted by `promote.sh --dry` (four counters), and the job
     exits 255, which stops the pass.
 - **Self-tests (`run4-selftest.log`, `out4/selftest/`):**

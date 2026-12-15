@@ -1,8 +1,11 @@
-# Inventory audit · 14 December 2026
+# Evidence for 999 inventory names · 14–15 December 2026
 
 [Results](../../../RESULTS.md) · [Ledger guide](../ledger/README.md) · [Benchmark design](../solver-ab/README.md)
 
-The private SQLite inventory built at **08:59 UTC** flagged 999 names as complete without a matching certificate.
+**All 999 names have proof support.** Direct LRAT checks cover 966 names. The other 33 match certified
+inputs under different names. Those matches add no new exclusions. The Ramsey bound is unchanged.
+
+The audit covers the names selected from the private SQLite inventory on 14 December at 08:59 UTC.
 The underlying 1,075 records contained 1,038 completions and 37 timeouts. Every name had at least one completion.
 No run in this cohort reported a zero. The audit applies only to these names.
 
@@ -12,12 +15,18 @@ No run in this cohort reported a zero. The audit applies only to these names.
 | Benchmarks equivalent to 14 certified originals | 30 | 282–300 |
 | Earlier controls equivalent to certified inputs | 2 | 281 |
 | Identical input certified under a self-test name | 1 | 231 |
-| Historical runs without proof evidence | 960 | 171–280 |
+| Multiplier inputs replayed and individually checked | 960 | 171–280 |
 | **Total** | **999** | |
 
-**All 36 flagged names at 282 or above have supporting evidence.** Of the 999, six have fresh direct checks
-and 33 rely on earlier verdicts under other names. The other 960 remain uncertified. This review did not
-convert those observations into closures or establish a new Ramsey bound.
+The 36 names at 282 vertices or above comprise six field inputs and 30 relabelled benchmarks.
+Four rejected-only names fall outside this audit.
+
+## Multiplier screens
+
+On 15 December UTC, we replayed 960 inputs from the [early multiplier screens](../recall-circulants/mult/README.md)
+with the original solver build, `20261111b`. All 960 completed with zero solutions under their prescribed
+symmetries. Each passed an independent LRAT check. We retained all 960 compressed solver certificates
+and verified the SHA-256 hash of each uncompressed certificate.
 
 ## Partial field batch
 
@@ -55,4 +64,4 @@ controls. The 231-vertex self-test input matches exactly after dropping the name
 
 These links explain reuse of evidence. The inventory builder matches by name, so a linked name may still
 appear as uncertified in later snapshots. The run files, checker logs and explicit permutations remain local.
-The [multiplier report](../recall-circulants/mult/README.md) also records a separate correction to the positive cases.
+The multiplier report also records a separate correction to the positive cases.
