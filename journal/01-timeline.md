@@ -400,3 +400,32 @@ are summaries.
   - One resume (a41) was re-parked by rule R4 when its estimate went infinite.
   - The first automatic early park (R1) came at 21:22Z: a99, saving 5.5 CPU-h.
 - **2026-12-14 00:58Z: the first deferred pass ended**: 8 resumes, 6 closures, 2 re-parked by R4, 27.4 CPU-h in all.
+- **2026-12-15, evidence audit.** Individual LRAT checks passed for all 960 multiplier replays and
+  both [M1 whole-family replays](../results-readmes/results/long282/README.md). The
+  [999-name audit](../results-readmes/results/inventory-audit-20261214/README.md) accounts for 966 direct
+  checks and 33 linked names. Restoring evidence for earlier results adds no new exclusions.
+- **2026-12-15, 15:49 UTC.** The M1 completed the search for `g282_s2_6_1_m94`. Verification restarted
+  separately on a 5% sample of 830 of its 16,585 leaves. This coset tree is distinct from the two
+  whole-family replays.
+- **2026-12-16, 02:16 UTC.** The Ryzen 9 9900X returned three partial trees with 1,805 newly closed
+  leaves. Their certificates and hints matched the local copies. The trees remain open.
+- **2026-12-16, 03:22 UTC.** After the Threadripper PRO 9975WX finished `y434_217-62_f3_a125`, the M4
+  confirmed that all 8,236 leaves partition the family and verified 412 sampled proofs. The result enters
+  the [sample ledger](../results-readmes/results/ledger/cube-tree-sampled.tsv). Full certification requires
+  checking every leaf. See the [benchmark and return checks](02-approaches.md#december-16-compute-comparison).
+- **2026-12-16, 04:14 UTC.** The M4 checked the partition of the second returned tree,
+  `y440_220-40-20_f2_a199`, and all 737 sampled proofs out of 14,734 leaves passed.
+- **2026-12-16, 05:30 UTC.** The M1 [coset tree](../results-readmes/results/long282/README.md)
+  passed its partition check and all 830 sampled proof checks. The 67 internal split files are
+  outside the 16,585-leaf denominator.
+- **2026-12-16, through 07:47 UTC.** Six trees resumed on the Threadripper passed local partition and
+  sample checks. The table gives the verification time in UTC. Each row remains pending full certification.
+
+| Family | Leaves | Proofs checked | Check finished |
+|---|---:|---:|---:|
+| `y434_217-62_f3_a125` | 8,236 | 412 | 03:22 |
+| `y440_220-40-20_f2_a199` | 14,734 | 737 | 04:14 |
+| `y840_140-84-56_f2_a769` | 12,283 | 615 | 05:27 |
+| `y200_200-40-20-20_f2_a99` | 8,509 | 426 | 05:41 |
+| `y240_240-20-20_f2_a151` | 8,029 | 402 | 06:44 |
+| `y220_220-20-20-20_f2_a89` | 10,684 | 535 | 07:47 |

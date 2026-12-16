@@ -141,13 +141,13 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
     (37 µs per member at cap 1,000) settled it in 14 s.
 - **Status on 2026-12-05:** g288 large sub-families at 3,760 of 4,081 batches (745,095 families certified, 6,905
   timeouts, 0 zeros); perm wave 3 sub-families done; coset timeouts (rerun900, 42 batches) paused.
-- **Lex-aware cube trees and wave 3 at 282–286** (12-06 to 12-14; `../../results/cube-tree/README.md`):
+- **Lex-aware cube trees and wave 3 at 282–286** ([method and experiments](../results-readmes/results/cube-tree/README.md)):
   - **Method:**
     - lex symmetry breaking made the families of 70–200 parts tractable;
     - a family too hard for one run is cut into pieces by fixing a few parts (depth 10 = 1,024 pieces);
     - each piece is solved under a 30 s cap and re-split into 4 on timeout.
-  - **Wave 3 at 282–286:** 1,117 of 2,674 families closed (679 certified whole, 141 by fully certified trees, 297 by
-    restriction). 32 more are solved with a 5% sample check, and 1,525 are open (380 at 282).
+  - **Wave 3 at 282–286.** The [status table](../STATUS.md) counts the 2,674 families by order and
+    distinguishes direct proofs, fully checked trees, restrictions, sampled trees and open searches.
   - **Certification:** every leaf was certified until 12-12; since then a random 5% plus a partition check
     (`03-insights.md`).
   - **Budget:** 12 CPU-h per tree from 12-09. From 12-13:
@@ -243,7 +243,7 @@ min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §
   5 min, and **only home certification counts**.
 - **The trial ($1.00):** 7 parked trees closed, mostly on a $0.095/h Ryzen 9900X at ~$0.10–0.15 per closure.
   - The $1 bought ~111 M4-core-hours: ~7 h of the whole M4, or ~14 h at the share the trees get on it.
-  - Six of the seven are fully certified at home (a139 is running).
+  - By December 12 the M4 had fully certified all seven trial results and all five from run 2.
 - **Probes ($0.043):** a per-thread speed probe and a `--sat` ranking replaced Cinebench (insights §22).
 - **Run 2 (evening, "$1 more, a little more is ok if work is in-flight"):**
   - **Box 1:** a 9900X in Virginia closed 4 trees in ~1.5 h for ~$0.25 (~$0.06 each). One tree (y168_a83) ended
@@ -253,6 +253,30 @@ min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §
   - **Box 3:** a 9900X in Washington resumed the remaining 9 trees and ran until 01:16Z.
   - **Final:** $1.093 for 93 M4-core-hours, 5 closures, 1 OPEN tree to the reopener, 3 trees advanced.
 - **Lane sweep ($0.167):** whole dual-socket hosts peak near 96 lanes (insights §22).
-- **Verdict so far:** Zen 5 desktop boxes close parked trees for ~$0.06–0.15 each.
+- **December 11 costs.** The Zen 5 desktop hosts finished selected parked trees for about $0.06–0.15 each.
   - AWS spot Graviton would cost 2–4x more per unit of work: estimated, mostly its $0.09/GB egress.
   - Home certification costs ~6 min of 6-job checking per CPU-hour of solve, as it would for any closure.
+
+### December 16 compute comparison
+
+We timed the same 16 reference cases on four machines. One unit of throughput is the work of one
+reference M4 Max core in the December 8 SAT run. For each solve we divided its CPU time by the reference
+time for that case. We divided the number of available cores on each Mac or tested lanes on each rental by the median ratio.
+
+| CPU | Concurrent probe lanes | Timed solves | Relative speed per lane | Estimated capacity in reference cores |
+|---|---:|---:|---:|---:|
+| Apple M1 | 1 | 16 | 0.546 | 4.4 |
+| Apple M4 Max | 1 | 16 | 1.063 | 17.0 |
+| Ryzen 9 9900X | 23 | 193 | 0.684 | 15.7 |
+| Threadripper PRO 9975WX | 61 | 463 | 0.611 | 37.3 |
+
+The Mac estimates extrapolate a low-priority single process to 8 and 16 cores. Both Macs were already
+busy, and performance and efficiency cores differ. The rented machines repeated the cases under load
+after a 20-second warm-up. All timed solves matched the reference clause counts. These measurements
+describe this solver and input set. They cannot predict how many families will finish in an hour.
+
+The 9975WX delivered about 2.4 times the probe throughput of the 9900X. In the actual search we used
+60 and 21 solver processes respectively. We sent different parked trees to each host and returned
+checkpoints about every five minutes. The M4 checked the returned assignments against the original
+tree, checked coverage, and independently verified a seeded sample of leaf proofs on completed trees.
+The [status table](../STATUS.md) keeps those results separate from fully certified exclusions.

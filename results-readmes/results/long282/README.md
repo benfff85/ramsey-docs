@@ -178,3 +178,15 @@ zero solutions and passed a full LRAT check. The verdicts match the original M1 
 
 Both compressed replay certificates are retained privately. We checked the SHA-256 hashes of the inputs
 and the decompressed certificates. These checks confirm the two existing exclusions. The family count is unchanged.
+
+## M1 coset tree · 16 December 2026 UTC
+
+The M1 solver finished `g282_s2_6_1_m94` on December 15 at 15:49 UTC. On December 16 at 05:30 UTC
+the checker confirmed that the 16,585 leaves partition the search space. All 830 proofs in the seeded
+5% sample passed independent checks (seed 3451831405). This is a [sampled result](../ledger/cube-tree-sampled.tsv).
+Full verification of the remaining leaves is outstanding.
+
+The archive contains 16,652 compressed files. A post-check count initially compared that total with
+the leaf count. Matching the files to the tree identified 16,585 leaf files and 67 internal split files.
+We checked gzip integrity, recorded SHA-256 hashes of the decompressed files and matched the 830
+checked IDs to the seeded selection. Only leaf proofs contribute to the sample.

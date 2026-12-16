@@ -86,7 +86,15 @@ Copy anything that matters into `results/`.
     - `results/cube-tree/a3/ytrees.tsv`, which holds the deferred (`B`) records; backup `ytrees.tsv.bak-20261209-0637`.
     - On the M1: `~/ramsey-sat/lexkit/cubes/chain-g282c.sh`.
 
-## Rented-compute data (2026-12-11)
+## Rented-compute data
+
+- **December 16, 2026.** The Ryzen 9 9900X and Threadripper PRO 9975WX probes added two rows to
+  `sat-factors.tsv` (snapshot MD5 `bff01c5fcd8ba00151ba36c6a0440c7b`). The
+  [comparison](02-approaches.md#december-16-compute-comparison) also uses one pass through the same
+  16 inputs on each Mac. The public [sample ledger](../results-readmes/results/ledger/cube-tree-sampled.tsv)
+  identifies the local checker and its seed. The raw checkpoints and proof files remain private.
+
+### December 11–12 snapshots
 - **`results/vast-trial-20261211/sat-factors.tsv`** (md5 5698fbcc56196efb34842ce977466498): one row per speed
   measurement (box, CPU, lanes, per_thread, bad, mode, steal, warm-up); read by `vast-manager.py --sat`.
   - `sat-factors-excluded.tsv` (cd277553fbab36698d311bc0ac1164b8) keeps the startup-biased 0.04 gate row on record.

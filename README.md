@@ -24,7 +24,7 @@ Can we colour every edge of a complete graph on **282 vertices** red or blue so 
 
 ## About this log
 
-This is an independent, AI-assisted project directed by one researcher. It began in 2026 and runs primarily on two Apple-silicon machines. The [literature review](docs/2026-12-07-literature-update.md) gives the historical bounds and their sources.
+This is an independent, AI-assisted project directed by one researcher. It began in 2026 and runs primarily on two Apple silicon Macs. [Rented CPUs](journal/02-approaches.md#december-16-compute-comparison) resume selected searches, and the Macs check the results. The [literature review](docs/2026-12-07-literature-update.md) gives the historical bounds and their sources.
 
 The public repository contains [colourings and checksums](data/MANIFEST.md), [selected ledgers](results-readmes/results/ledger/README.md), and [experiment reports](results-readmes/results/). The full run inventory, solver source and raw proof files remain private. Paths marked local, including `results/…`, `~/…` and `$RAMSEY_SCRATCH/…`, identify files on the research machines.
 

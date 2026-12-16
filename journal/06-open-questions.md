@@ -86,8 +86,9 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
 
 ## Questions of method
 
-- **(12-11) Rented compute.** Is Vast worth scaling past test budgets? That is the owner's call. Closures cost ~$0.06–0.15
-  each on Zen 5 desktop boxes, and home certification follows.
+- **Rented compute.** Which hosts minimize the cost per fully checked family once the harder parked
+  trees and local verification time are included? The [December 16 comparison](02-approaches.md#december-16-compute-comparison)
+  measures solver throughput. The early trials favoured trees with little work left.
   - **Why do big hosts collapse above ~100 solver processes? ANSWERED 12-12: memory population.**
     - A dual 9654 with 503 GB scaled to ~110 M4-eq; the same CPU with 126 GB collapsed to 21.
     - Remaining: a Zen 2 control (the high-RAM 7K62 was outbid mid-sweep), and whether `--sat` should model physical

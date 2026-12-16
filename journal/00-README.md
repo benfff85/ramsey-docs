@@ -71,7 +71,9 @@ The December 4 snapshot below predates the [14-conflict K247 colouring](../data/
   - **M4:** Mac M4 Max, 16 cores (12 performance + 4 efficiency), with the whole app stack.
   - **M1:** a MacBook, 8 cores, reached with `ssh macbook-m1` over Tailscale; its login shell is zsh; its tree is
     `~/ramsey-sat/`.
-  - No cloud spend (Vast.ai is barred by the owner).
+  - **Rented CPUs.** Since December 11, budgeted Vast.ai runs have resumed selected parked trees.
+    The M4 checks returned results. See the [compute comparison](02-approaches.md#december-16-compute-comparison)
+    and the [sample ledger](../results-readmes/results/ledger/cube-tree-sampled.tsv).
 - **Not under version control:** `single-flip-check/` is **not a git repository** (as of 2026-12-04). The app repos
   (ramsey-mw, ramsey-queue-manager, ramsey-worker-rust, ramsey-ui) are on GitHub.
 

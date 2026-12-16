@@ -56,11 +56,16 @@ Columns: machine, family, parts, leaves, depth, solve CPU-s, last case (UTC), sc
 Rerun `python3 scripts/ledger_cubes.py` after each tree ends. M1 trees are read from `../long282/m1/cubes/` once
 copied there. Version 2 of the per-family ledger will merge this table.
 
+For a resumed tree the machine column identifies the local record used for verification. A tree can include
+work from another host. For example, the M4 checked 412 of the 8,236 leaves of `y434_217-62_f3_a125`
+after a rented CPU finished the search. The leaves cover the family. The [sample ledger](cube-tree-sampled.tsv)
+records the seed and the number checked. See the [compute comparison](../../../journal/02-approaches.md#december-16-compute-comparison).
+
 <!-- ctstatus:begin -->
-**12-15 01:11Z: 148 rows** (`results/cube-tree/a3/docsync.py`).
+**12-16 07:54Z: 148 rows** (`results/cube-tree/a3/docsync.py`).
 - **Outside wave 3** · 7 (cay140-5, d141i, d141, semi142, semi142i, semi143, c282_1_5_m94).
 - **Wave 3** · 141 (`ytree10*-`, `ytree10x*-` trees in `results/cube-tree/a3/`).
-- **Solved with a 5% sample check only:** 37 (`results/ledger/cube-tree-sampled.tsv`; since 12-12 the
+- **Solved with a 5% sample check only:** 63 (`results/ledger/cube-tree-sampled.tsv`; since 12-12 the
   default for new trees, `scripts/cert-policy.txt`). They join this ledger after a full check (`--full`).
 - **Count check:** every tree log ending in a verdict has a row, and no family appears twice (docsync.py
   asserts the second).

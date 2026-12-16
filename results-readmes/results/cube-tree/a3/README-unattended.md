@@ -43,10 +43,16 @@ Every 2 minutes it does the following:
 
 ## M1 (`~/ramsey-sat/lexkit/`)
 
-- **The g282_s2_6_1_m94 tree.** It was 77% done on 12-13 at 23Z, with about 2.5 days left.
-- **Then `after-g282.sh` (nohup).** It gzips g282's certificates and starts `w3/m1trees.py` on a239 plus 39 assigned
-  wave-3 families at 282 (24 CPU-h budget, 5 lanes). m1trees starts no family below 15 GB free.
-  An interrupted run (exit 5) remains eligible for resumption.
+- **Coset search.** The solver finished `g282_s2_6_1_m94` on December 15 at 15:49 UTC with 16,585 closed
+  leaves and 67 internal splits. The checker initially failed to load the Python module `heapq`. A separate
+  check started at 16:35 UTC using the saved proofs, three workers and the original sample of 830 leaves
+  (seed 3451831405). On December 16 at 05:30 UTC the partition and all 830 sampled proofs passed.
+  The [archive check](../../long282/README.md) distinguishes the 16,585 leaf files from 67 split files.
+  The verdict is in `cubes/tree14-g282_s2_6_1_m94.recheck/verdict.log`.
+- **Wave 3.** The five-lane `w3/m1trees.py` queue continued during verification. It saved
+  `y336_168-112_f2_a239` and `y400_200-80_f2_a199` at their 24 CPU-hour budgets, then started
+  `y480_160-120_f2_a401` on December 16 at 01:37 UTC. It starts no family below 15 GB free.
+  Interrupted trees retain their checkpoints.
 - **The repair ladder** (3 `repair-m1` processes, Track L).
 - **`diskguard.sh` (nohup).** Under 4 GB free it stops every cube tree cleanly. It logs a heartbeat every 6 h to
   `diskguard.log`.
@@ -64,8 +70,9 @@ Run this in Terminal:
 
     cd ~/IdeaProjects/ramsey/single-flip-check/results/cube-tree/a3 && nohup python3 -u supervise.py >> supervisor.out 2>&1 &
 
-The runners resume their trees by themselves. On the M1, restart `after-g282.sh` or `m1trees.py`, and `diskguard.sh`,
-with nohup.
+The M4 runners resume their trees automatically. On the M1 check the saved state and running processes first.
+Resume the wave 3 runner and disk guard separately if needed. For the coset tree, inspect the recheck log and
+certificate archive before restarting verification. A finished solve needs only its outstanding checks.
 
 ## Stopping
 

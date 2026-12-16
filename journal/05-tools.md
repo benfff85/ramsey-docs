@@ -280,6 +280,12 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
     certificates, then runs the 5% sample check.
   - **`a3/certq-run2-20261211.sh`** (c49044a8…): full certification of sample-passed trees, chained after the
     previous queue.
+- **December 16 checkpoint handling.** The collector compares the original tree hash and saved assignments,
+  requires proofs and hints for new closed leaves, checks the partition, and merges a stable copy.
+  A partial tree returns to the parked queue. For a finished tree the M4 checks a seeded 5% sample,
+  rounded up per family. The whole family enters the full tree ledger only after every leaf passes.
+  The transfer step compares SHA-256 hashes before freeing space occupied by duplicate remote files.
+  A checksum verifies transfer integrity. The proof checker establishes the result within the leaf's assignments.
 - **Memory-aware ranking (12-12, ramsey-mw PR #236):**
   - `vast-manager.py --sat` holds whole hosts of 64+ threads to a knee of 24 lanes per estimated channel. It adds
     Run, GB/thr, Ch and Mem (LOW-RAM) columns, and uses a measured machine's own numbers from `machine-scores.tsv`.
