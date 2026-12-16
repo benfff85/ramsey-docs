@@ -97,8 +97,10 @@ The [public index](results-readmes/results/ledger/family-index.tsv) includes wav
 
 ## Research priorities
 
-1. Search the open 282-vertex families, resuming parked trees when the remaining work is affordable.
-2. Check promising colourings independently and keep the [extension ladder](results-readmes/results/repair/README.md) separate from the symmetry screens.
+Follow the [30-day plan](docs/2026-12-07-plan-v5.md) through January 5, 2027.
+
+1. Search the open 282-vertex families. Compare the cost of fresh starts with resuming saved trees on December 27.
+2. Check promising colourings independently. Review the [extension ladder](results-readmes/results/repair/README.md) on December 20 before reallocating any slots.
 3. Track outstanding proof checks, especially unrestricted Paley completion and sampled trees. See [evidence by claim](RESULTS.md).
 
 ## Where the numbers come from

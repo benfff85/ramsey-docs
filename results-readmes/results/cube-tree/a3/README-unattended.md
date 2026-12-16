@@ -51,10 +51,13 @@ Every 2 minutes it does the following:
   The verdict is in `cubes/tree14-g282_s2_6_1_m94.recheck/verdict.log`.
 - **Wave 3.** The five-lane `w3/m1trees.py` queue continued during verification. It saved
   `y336_168-112_f2_a239` and `y400_200-80_f2_a199` at their 24 CPU-hour budgets, then started
-  `y480_160-120_f2_a401` on December 16 at 01:37 UTC. It starts no family below 15 GB free.
-  Interrupted trees retain their checkpoints.
+  `y480_160-120_f2_a401` on December 16 at 01:37 UTC. That tree and `y588_196-84_f2_a391`
+  also reached their budgets and saved checkpoints. At 13:11 UTC the M1 started `y336_168-112_f2_a209`.
+  At 17:03 UTC about 16 GiB remained free. Below 15 GiB the runner waits before starting a family.
+  Preserve the active tree and saved checkpoints. Verify the archive copy of any completed work
+  before reclaiming space.
 - **The repair ladder** (3 `repair-m1` processes, Track L).
-- **`diskguard.sh` (nohup).** Under 4 GB free it stops every cube tree cleanly. It logs a heartbeat every 6 h to
+- **`diskguard.sh` (nohup).** Under 4 GiB free it stops every cube tree cleanly. It logs a heartbeat every 6 h to
   `diskguard.log`.
 
 ## Checking in

@@ -7,10 +7,9 @@ bound, R(8,8) ≥ 282.
   research report 07, K243 already beat the largest in print.
 - **The full dated notebook** for 11-21 → 11-29 is `HISTORY-2026-11.md`, unchanged: every run, number and null,
   with the section names other notes cite.
-- **The plan:** `../../docs/2026-12-05-plan-v4.md` (v3, `2026-11-29-plan-v3.md`, ran 11-29 → 12-05).
-- **All research docs:** `../../docs/README.md`.
+- [Active 30-day plan](../../../docs/2026-12-07-plan-v5.md) · [Research archive](../../../docs/README.md)
 
-## Status (2026-12-05)
+## Status on December 16, 2026
 
 - **Best: K246**, `ladder-seeds/n246.txt` (md5 84dfa9f3…), found 2026-11-29 22:39Z with 0 mono K8 by four counters.
   - It is the c204 core (exact) plus 42 extras: Mathon's R(7,7)-record colouring with 42 vertices added.
@@ -24,12 +23,13 @@ bound, R(8,8) ≥ 282.
     into traps. `--guard-file` and `--avoid` fixed it (`dead/README.md`).
   - **Capacity (11-30):** every K8 holds ≥ 2 extras, and each kind of extra is capped, at about 35–40 in all against
     the 78 needed for 282 (`../../docs/journal/03-insights.md` §4).
-- **Running:**
-  - M4: 4 guarded slots, `repair-guard3`: A2, B1 and K1 at rung 245 on the n244 lineage, and J1 at rung 247 on
-    n246;
-  - M1: 8 guarded slots (`bin/repair-m1-20261204fast`).
-- **The plan** is now `../../docs/2026-12-05-plan-v4.md`. Its main track is exact SAT on doubled (two-graph)
-  families; the ladders run in the background with a stop rule on 12-20.
+- **December 16 review.** Four M4 slots run guarded searches. A2, B1 and K1 work at 245 on the
+  n244 lineage, and J1 works at 247 on n246. The M1 runs three ladder slots alongside five
+  exact-search lanes. Neither machine has recorded a new result meeting the December 20 test
+  in the ladder logs reviewed since December 7.
+- **December 20 decision.** Check for a new viable state with at most eight conflicts at 245
+  or twelve at 247. If neither threshold is met, the plan moves two M4 slots to the exact
+  search at 282. The ladder remains a separate search for a larger non-Paley colouring.
 
 ## What the ladder colourings are: a core plus extras
 

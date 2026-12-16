@@ -280,3 +280,15 @@ The 9975WX delivered about 2.4 times the probe throughput of the 9900X. In the a
 checkpoints about every five minutes. The M4 checked the returned assignments against the original
 tree, checked coverage, and independently verified a seeded sample of leaf proofs on completed trees.
 The [status table](../STATUS.md) keeps those results separate from fully certified exclusions.
+
+### December 16 search results
+
+The Threadripper contributed 397.88 additional solver CPU-hours to eight resumed trees.
+The Ryzen contributed 15.57 CPU-hours and 1,805 new leaf results across three unfinished
+trees. These figures exclude work already in the checkpoints. The [timeline](01-timeline.md)
+gives the local sample checks for the eight finished trees.
+
+The batch cost $2.49 including startup, or about $0.006 per additional solver CPU-hour
+across both hosts. This excludes local verification. To compare future batches, record the
+work remaining at handoff, new CPU-hours and local proof checks separately. A short resume
+can finish a tree that has already used days of local compute.

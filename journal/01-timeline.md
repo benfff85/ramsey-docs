@@ -418,7 +418,7 @@ are summaries.
 - **2026-12-16, 05:30 UTC.** The M1 [coset tree](../results-readmes/results/long282/README.md)
   passed its partition check and all 830 sampled proof checks. The 67 internal split files are
   outside the 16,585-leaf denominator.
-- **2026-12-16, through 07:47 UTC.** Six trees resumed on the Threadripper passed local partition and
+- **2026-12-16, through 09:17 UTC.** Eight trees resumed on the Threadripper passed local partition and
   sample checks. The table gives the verification time in UTC. Each row remains pending full certification.
 
 | Family | Leaves | Proofs checked | Check finished |
@@ -429,3 +429,15 @@ are summaries.
 | `y200_200-40-20-20_f2_a99` | 8,509 | 426 | 05:41 |
 | `y240_240-20-20_f2_a151` | 8,029 | 402 | 06:44 |
 | `y220_220-20-20-20_f2_a89` | 10,684 | 535 | 07:47 |
+| `y420_140-105-35_f2_a41` | 6,826 | 342 | 08:33 |
+| `y240_240-40_f2_a49` | 14,302 | 716 | 09:17 |
+
+The eight trees cover 83,603 leaves. The M4 checked every partition and 4,185 proof files,
+rounding the 5% sample up separately for each tree. The last rental ended at 08:53 UTC.
+The final check ran locally after shutdown.
+
+**December 16, 17:00 UTC.** Two local searches also passed partition and sample checks.
+The M4 checked 88 of 1,759 leaves for `y480_160-60-60_f2_a449` and 205 of 4,090 for
+`y1680_140-80-60_f2_a601`. Together with the last two returned trees, these moved four
+Wave 3 families from open to sample checked since the 07:53 UTC snapshot. The number
+open at 282 fell from 351 to 347. Fully checked exclusions stayed at 396 for that order.

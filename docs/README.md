@@ -2,7 +2,7 @@
 
 [Overview](../README.md) · [Current status](../STATUS.md) · [Results and evidence](../RESULTS.md) · [Primer](PRIMER.md)
 
-Use the dates on reports and plans as historical snapshots. The [current priorities](../STATUS.md#research-priorities)
+See the [active 30-day plan](2026-12-07-plan-v5.md) for the remaining schedule. The [current priorities](../STATUS.md#research-priorities)
 and [research note](2026-12-07-note-r88-draft.md) incorporate later work.
 
 | To explore | Start with |
@@ -21,7 +21,7 @@ READMEs are under [results-readmes/results](../results-readmes/results/).
 | doc | what it is |
 |---|---|
 | `2026-12-07-note-r88-draft.md` | **Living research note** certified negative results for structured colourings at 282+, the rigidity of Paley(281), the K246, the 217/218 circulants, observations on method, and what remains open |
-| `2026-12-07-plan-v5.md` | **The plan, 2026-12-07 → 2027-01-05.** It replaces v4 after one day: every structured family at 282–286 taken to a certified closure or the end of a depth ladder (2 h → 8 h → 24 h → cubes), a week-1 solver A/B, the backlog at 287–300, two unscreened family types (SL(2,q) homogeneous spaces, twisted doubled families), and a certified ledger and draft note. |
+| [Plan v5](2026-12-07-plan-v5.md) | **Active December 7–January 5.** The December 16 review updates the 282 queue, proof checks, December 20 ladder decision and January review. Earlier plans and estimates are historical. |
 | `2026-12-05-plan-v4.md` | The plan for 12-06 only (superseded by v5): lex symmetry breaking replaced the descendant propagator, and its log records 12-05 → 12-06. |
 | `../results/repair/README.md` | **Ladder results**: K246 (the largest non-Paley (8,8)-good colouring found), the core-plus-extras structure, the ∞ lift, the dead basin, tools, and how to verify a zero |
 | `2026-12-07-literature-update.md` | **The latest literature check (12-07):** a December deep-research report checked against these docs. The 1518 attribution, new 2026 items, a proof that no nontrivial regular two-graph exists on 141–143 points, distance colourings as a new lead, and SAT methods (dynamic symmetry handling, cube re-splitting) |
