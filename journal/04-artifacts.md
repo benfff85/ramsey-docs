@@ -94,6 +94,10 @@ Copy anything that matters into `results/`.
   16 inputs on each Mac. The public [sample ledger](../results-readmes/results/ledger/cube-tree-sampled.tsv)
   identifies the local checker and its seed. The raw checkpoints and proof files remain private.
 
+- **2026-12-16, 23:54 UTC.** Added the [GB10 CPU measurement](02-approaches.md#gb10-cpu-benchmark)
+  to `sat-factors.tsv` (snapshot MD5 `8d16ec2f9a26dab39ba8238d32fbb765`). The marketplace calls the CPU Cortex-A725.
+  The reference set and solver source match the x86 tests. The local trial kit retains the raw probe output.
+
 ### December 11–12 snapshots
 - **`results/vast-trial-20261211/sat-factors.tsv`** (md5 5698fbcc56196efb34842ce977466498): one row per speed
   measurement (box, CPU, lanes, per_thread, bad, mode, steal, warm-up); read by `vast-manager.py --sat`.

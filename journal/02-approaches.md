@@ -259,7 +259,7 @@ min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §
 
 ### December 16 compute comparison
 
-We timed the same 16 reference cases on four machines. One unit of throughput is the work of one
+We timed the same 16 reference cases on five machines. One unit of throughput is the work of one
 reference M4 Max core in the December 8 SAT run. For each solve we divided its CPU time by the reference
 time for that case. We divided the number of available cores on each Mac or tested lanes on each rental by the median ratio.
 
@@ -269,6 +269,7 @@ time for that case. We divided the number of available cores on each Mac or test
 | Apple M4 Max | 1 | 16 | 1.063 | 17.0 |
 | Ryzen 9 9900X | 23 | 193 | 0.684 | 15.7 |
 | Threadripper PRO 9975WX | 61 | 463 | 0.611 | 37.3 |
+| NVIDIA GB10 (ARM64 CPU) | 19 | 193 | 0.851 | 16.2 |
 
 The Mac estimates extrapolate a low-priority single process to 8 and 16 cores. Both Macs were already
 busy, and performance and efficiency cores differ. The rented machines repeated the cases under load
@@ -280,6 +281,26 @@ The 9975WX delivered about 2.4 times the probe throughput of the 9900X. In the a
 checkpoints about every five minutes. The M4 checked the returned assignments against the original
 tree, checked coverage, and independently verified a seeded sample of leaf proofs on completed trees.
 The [status table](../STATUS.md) keeps those results separate from fully certified exclusions.
+
+### GB10 CPU benchmark
+
+On 2026-12-16 at 23:54 UTC we ran the same SAT solver on a GB10 host. We compiled the Rust
+code and its C++ dependency for Linux ARM64 and used the CPU only. The container exposed
+20 cores, ten each of CPU parts `0xd85` and `0xd87`, with a 19.2-core quota. The probe cycled through
+16 previously solved inputs, staggered the workers over 10 seconds and excluded starts before
+20 seconds. The 60-second window took 65 seconds including time for active solves to finish.
+All 193 timed runs matched the reference clause counts, with zero failed attempts.
+
+**The GB10 roughly matched the Ryzen 9 9900X** and delivered about 43% of the 9975WX's
+estimated throughput. Its median CPU time per case was 1.175 times the M4 reference.
+The 10th and 90th percentiles were 0.841 and 2.032. With this much variation,
+a single short run cannot establish a speed advantage over the Ryzen. As a cross-check,
+weighting by total CPU time gives 15.8 reference cores (19 × 628.76 / 754.785).
+These estimates apply to CPU solving only. We did not measure GPU performance or proof transfers.
+
+At the interruptible rate of $0.07686/hour, 10 GB of disk brought the estimate to $0.0796/hour,
+or $0.00492 per reference core-hour before transfers. The trial cost less than $0.01
+including startup attempts. Only the benchmark ran. Search counts and proof coverage are unchanged.
 
 ### December 16 search results
 

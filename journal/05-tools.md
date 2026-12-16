@@ -265,6 +265,10 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
     96, 192 and all lanes) wrap it.
   - **`vprobe.sh OFFER BID NAME whole|slice|scaling`** (fdbe5939…): rent, rebuild the bundle (`make_probe_bundle.sh`,
     which checks the solver source md5), probe, bring the result home, and always destroy.
+- **ARM64 benchmark.** Check the architecture separately when comparing offers. A CPU absent from
+  the ranking table can still be available. For the [GB10 test](02-approaches.md#gb10-cpu-benchmark)
+  we built the locked solver in a Linux ARM64 Rust container and ran only the reference probe.
+  Record the actual CPU quota and the host architecture alongside the advertised processor name.
 - **Running trees:**
   - **`make_run_bundle.sh QUEUE OUT`**: bundles the parked trees.
   - **`bundle-scripts/drive.sh`** (138ce79f…): runs C trees × L lanes, honours a STOP file, and records the real exit
