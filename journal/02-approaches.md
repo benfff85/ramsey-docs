@@ -456,7 +456,7 @@ In a final run with 19 SAT workers and 16 batches per blocking wait, the GPU sus
 172.6 million checked corrections per second over 239 seconds. During the 205-second SAT
 measurement inside that run, the workers delivered 14.85 reference cores. All 1,025 attempts
 passed. This single follow-up used a different queue depth and is separate from the table.
-The three rentals on two machines cost about $0.086 in total, including startup and transfers.
+The three rentals on two machines cost about $0.087 in total, including startup and transfers.
 
 #### Implications for the M4 Max
 
