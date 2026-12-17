@@ -269,6 +269,10 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   the ranking table can still be available. For the [GB10 test](02-approaches.md#gb10-cpu-benchmark)
   we built the locked solver in a Linux ARM64 Rust container and ran only the reference probe.
   Record the actual CPU quota and the host architecture alongside the advertised processor name.
+- **Sustained comparison.** For the [GB10 hour](02-approaches.md#gb10-one-hour-cpu-test), the probe
+  recorded the worker, case, start and end times, CPU time, solver status, clause count and exit code
+  for each solve. We checked the trace digest, verified that all 19 workers covered the full window,
+  and recomputed performance from the per-case M4 reference times.
 - **Running trees:**
   - **`make_run_bundle.sh QUEUE OUT`**: bundles the parked trees.
   - **`bundle-scripts/drive.sh`** (138ce79f…): runs C trees × L lanes, honours a STOP file, and records the real exit

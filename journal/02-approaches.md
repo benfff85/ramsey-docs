@@ -302,6 +302,38 @@ At the interruptible rate of $0.07686/hour, 10 GB of disk brought the estimate t
 or $0.00492 per reference core-hour before transfers. The trial cost less than $0.01
 including startup attempts. Only the benchmark ran. Search counts and proof coverage are unchanged.
 
+### GB10 one-hour CPU test
+
+From 00:05:12 to 01:05:12 UTC on December 17 we tested another GB10 with the same CPU configuration.
+The workers cycled through the same 16 solved cases. We kept 19 workers busy for an hour after a
+20-second warm-up. We allowed in-flight solves to finish, then released the host. The test used
+no GPU time and made no changes to the search ledger.
+
+The median CPU-time method gives **15.9 reference M4 cores**, compared with 16.2 in the short test.
+For a sustained workload we also measured how much work finished per second of wall time.
+For each completed solve we credited the M4 reference time for that input and divided the sum by
+the interval length. This measure includes scheduling and process startup overhead.
+
+| Minutes after warm-up | Solves finished | Reference cores delivered |
+|---|---:|---:|
+| 0–10 | 2,877 | 15.64 |
+| 10–20 | 2,877 | 15.63 |
+| 20–30 | 2,852 | 15.50 |
+| 30–40 | 2,876 | 15.63 |
+| 40–50 | 2,868 | 15.58 |
+| 50–60 | 2,876 | 15.64 |
+| **Full hour** | **17,226** | **15.60** |
+
+The median calculation uses solves that started during the measured hour. The table counts solves
+that finished during it. Both totals were 17,226 because 19 solves crossed each boundary.
+All 17,322 attempts, including warm-up and drain, matched the reference clause counts. None failed.
+The first and last intervals delivered the same throughput to two decimal places.
+
+The interruptible bid was $0.07686/hour. Including 10 GB of disk brought the rate to
+$0.07964/hour, or $0.00510 per delivered reference core-hour before transfer costs.
+The full rental cost about $0.082 with startup and teardown. These prices describe one rental.
+A search that returns large proof archives would need a separate transfer and storage estimate.
+
 ### December 16 search results
 
 The Threadripper contributed 397.88 additional solver CPU-hours to eight resumed trees.

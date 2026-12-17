@@ -98,6 +98,10 @@ Copy anything that matters into `results/`.
   to `sat-factors.tsv` (snapshot MD5 `8d16ec2f9a26dab39ba8238d32fbb765`). The marketplace calls the CPU Cortex-A725.
   The reference set and solver source match the x86 tests. The local trial kit retains the raw probe output.
 
+- **2026-12-17.** The [hour-long GB10 probe](02-approaches.md#gb10-one-hour-cpu-test) adds a second
+  host to the comparison. The private trial kit retains the per-solve trace, its SHA-256 digest and a
+  replayable analysis. The updated `sat-factors.tsv` has snapshot MD5 `871ee5dff8e557fe639010deba065564`.
+
 ### December 11–12 snapshots
 - **`results/vast-trial-20261211/sat-factors.tsv`** (md5 5698fbcc56196efb34842ce977466498): one row per speed
   measurement (box, CPU, lanes, per_thread, bad, mode, steal, warm-up); read by `vast-manager.py --sat`.

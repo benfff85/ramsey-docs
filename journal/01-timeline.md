@@ -445,3 +445,7 @@ open at 282 fell from 351 to 347. Fully checked exclusions stayed at 396 for tha
 **2026-12-16, 23:54 UTC.** The [GB10 CPU benchmark](02-approaches.md#gb10-cpu-benchmark)
 measured 16.2 reference M4 cores across 19 workers. We reran 16 solved cases and matched
 the reference clause counts on all 193 timed solves. No new families were searched.
+
+**2026-12-17, 01:05 UTC.** A [one-hour CPU test](02-approaches.md#gb10-one-hour-cpu-test) on a
+second GB10 delivered 15.60 reference M4 cores by elapsed time. All 17,322 attempts matched
+the reference clause counts. This was a benchmark using solved cases.
