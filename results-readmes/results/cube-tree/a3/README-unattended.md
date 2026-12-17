@@ -16,7 +16,11 @@ Both macOS permissions and drive responsiveness need checking after a restart.
 
 Every 2 minutes it does the following:
 - **Runners.** It keeps the four lower-bound runners alive: `ytrees6.py --auto-resume --fallback-parked 12`, lanes
-  4/4/4/6, `--nth 0..3`, logging to `ytrees6b{,1,2,3}.out`.
+  normally 4/4/4/6, `--nth 0..3`, logging to `ytrees6b{,1,2,3}.out`.
+  - The [December 17 worker trial](../../cpu-solver-20261217/load/README.md) uses 3/3/4/4.
+    With `M4-20-TRIAL` present, the runner caps its width when it launches each tree.
+    The supervisor still identifies runners by their original arguments. Check the
+    `cube_tree.py run` processes or the start lines in `run.log` for effective widths.
   - They work through the 282 queue by estimated cost. The 12 priced families above the old 15-hour cutoff are included.
   - A runner rechecks ownership before claiming a family. When fresh work runs out it tries eligible parked trees.
   - Each tree has a 12 CPU-h budget, with R1 early parking, one extension when nearly done, and R4.
@@ -49,6 +53,8 @@ Every 2 minutes it does the following:
   (seed 3451831405). On December 16 at 05:30 UTC the partition and all 830 sampled proofs passed.
   The [archive check](../../long282/README.md) distinguishes the 16,585 leaf files from 67 split files.
   The verdict is in `cubes/tree14-g282_s2_6_1_m94.recheck/verdict.log`.
+  The compressed certificates moved to the M4 NVMe on December 17. The tree's
+  `nvme-certificates.tsv` lists their locations relative to the private `m1-archive/` directory.
 - **Wave 3.** The five-lane `w3/m1trees.py` queue continued during verification. It saved
   `y336_168-112_f2_a239` and `y400_200-80_f2_a199` at their 24 CPU-hour budgets, then started
   `y480_160-120_f2_a401` on December 16 at 01:37 UTC. That tree and `y588_196-84_f2_a391`
@@ -56,6 +62,17 @@ Every 2 minutes it does the following:
   At 17:03 UTC about 16 GiB remained free. Below 15 GiB the runner waits before starting a family.
   Preserve the active tree and saved checkpoints. Verify the archive copy of any completed work
   before reclaiming space.
+- **Early parking, December 17.** On the M1, the depth-10 queue applies the M4 early parking
+  rule after three CPU-hours. It preserves the 24 CPU-hour limit and exempts trees estimated
+  within three CPU-hours of finishing from early parking. A B row marks a saved tree for
+  later work. Use `--no-early-park` on restart for the original budget-only policy.
+  The private rollout notes are in `results/cpu-solver-20261217/m1/early/REPORT.md`.
+- **Parked trees, December 17.** Each offloaded tree keeps `nvme-splits.tsv` beside
+  `nodes.json`. The M4's private `ramsey-scratch.noindex/m1-archive/` directory holds
+  the compressed internal split records under `w3-splits-20261217/certs/`. Ordinary
+  resume uses the child assignments in the checkpoint. Closed leaves stay readable on
+  the M1. Restore and decompress the relevant parent files before experimenting with
+  `--preload`. The M1 compressor recognizes receipts when a tree parks again.
 - **The repair ladder** (3 `repair-m1` processes, Track L).
 - **`diskguard.sh` (nohup).** Under 4 GiB free it stops every cube tree cleanly. It logs a heartbeat every 6 h to
   `diskguard.log`.

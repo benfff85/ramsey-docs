@@ -100,7 +100,7 @@ The [public index](results-readmes/results/ledger/family-index.tsv) includes wav
 Follow the [30-day plan](docs/2026-12-07-plan-v5.md) through January 5, 2027.
 
 1. Search the open 282-vertex families. Compare the cost of fresh starts with resuming saved trees on December 27.
-2. Check promising colourings independently. Review the [extension ladder](results-readmes/results/repair/README.md) on December 20 before reallocating any slots.
+2. Check promising colourings independently. Review the [extension ladder](results-readmes/results/repair/README.md) on December 20 before changing the long-term allocation. See the [M4 worker trial](results-readmes/results/cpu-solver-20261217/load/README.md) for the temporary reduction.
 3. Track outstanding proof checks, especially unrestricted Paley completion and sampled trees. See [evidence by claim](RESULTS.md).
 
 ## Where the numbers come from

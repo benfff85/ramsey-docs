@@ -27,6 +27,9 @@ bound, R(8,8) ≥ 282.
   n244 lineage, and J1 works at 247 on n246. The M1 runs three ladder slots alongside five
   exact-search lanes. Neither machine has recorded a new result meeting the December 20 test
   in the ladder logs reviewed since December 7.
+- **December 17 worker trial.** The [24-hour M4 comparison](../cpu-solver-20261217/load/README.md)
+  lets A2 and K1 finish their current ladders, then holds those slots empty. B1 continues
+  on n244 and J1 on n246. The trial keeps the M1 allocation unchanged.
 - **December 20 decision.** Check for a new viable state with at most eight conflicts at 245
   or twelve at 247. If neither threshold is met, the plan moves two M4 slots to the exact
   search at 282. The ladder remains a separate search for a larger non-Paley colouring.
