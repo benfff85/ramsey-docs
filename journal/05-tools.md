@@ -273,6 +273,14 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   recorded the worker, case, start and end times, CPU time, solver status, clause count and exit code
   for each solve. We checked the trace digest, verified that all 19 workers covered the full window,
   and recomputed performance from the per-case M4 reference times.
+- **[ARM market comparison](02-approaches.md#vast-arm-options).** Search ARM64 separately, count
+  distinct machines and record verification status. Price disk, downloads and proof uploads separately.
+  Use actual charges for a completed test. A host's minimum bid can change before startup.
+- **[GB10 CUDA test](02-approaches.md#gb10-cuda-benchmark).** The ARM64 Rust container exposed the
+  NVIDIA driver. We used the CUDA driver API and NVRTC 12.9 to compile the counting kernels on the host.
+  Record device event times, elapsed time including copies and waits, and checked throughput under
+  sustained load. Compare CPU-only windows with windows running the same solver alongside CUDA.
+  Keep the input graph, order of requests, count of forced vertices and result checks fixed.
 - **Running trees:**
   - **`make_run_bundle.sh QUEUE OUT`**: bundles the parked trees.
   - **`bundle-scripts/drive.sh`** (138ce79f…): runs C trees × L lanes, honours a STOP file, and records the real exit

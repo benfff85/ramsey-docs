@@ -449,3 +449,8 @@ the reference clause counts on all 193 timed solves. No new families were search
 **2026-12-17, 01:05 UTC.** A [one-hour CPU test](02-approaches.md#gb10-one-hour-cpu-test) on a
 second GB10 delivered 15.60 reference M4 cores by elapsed time. All 17,322 attempts matched
 the reference clause counts. This was a benchmark using solved cases.
+
+**2026-12-17, 02:28 UTC.** The [Vast ARM survey and GB10 CUDA tests](02-approaches.md#vast-arm-options)
+found 24 rentable GB10s. CUDA sustained 172.6 million checked corrections per second in the final test alongside
+19 SAT workers. The repeated four-batch comparisons showed a 3% SAT cost. The callback profile
+favors CPU solving. These comparisons used previously solved cases and a fixed graph.

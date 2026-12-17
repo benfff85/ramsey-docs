@@ -102,6 +102,12 @@ Copy anything that matters into `results/`.
   host to the comparison. The private trial kit retains the per-solve trace, its SHA-256 digest and a
   replayable analysis. The updated `sat-factors.tsv` has snapshot MD5 `871ee5dff8e557fe639010deba065564`.
 
+- **2026-12-17.** The [CUDA comparison](02-approaches.md#gb10-cuda-benchmark) uses the public
+  [graph with 24,927 monochromatic cliques](../data/k282-best-24927.txt). The private trial kit
+  retains the CUDA kernels, Rust replay, checksums, timing records, per-solve traces, sensor samples
+  and a dated [ARM inventory](02-approaches.md#vast-arm-options). The benchmark used solved cases.
+  It changed no search results or proof classifications.
+
 ### December 11–12 snapshots
 - **`results/vast-trial-20261211/sat-factors.tsv`** (md5 5698fbcc56196efb34842ce977466498): one row per speed
   measurement (box, CPU, lanes, per_thread, bad, mode, steal, warm-up); read by `vast-manager.py --sat`.
