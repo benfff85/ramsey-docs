@@ -59,3 +59,75 @@ Compare subtrees per elapsed hour first, then cost per subtree, completed famili
 parking, recovery and repair activity. Different trees vary in difficulty. A larger
 CPU allowance per timeout alone cannot establish a speedup. This trial changes
 two worker counts together and cannot isolate their individual effects.
+
+## Change on December 18: no second baseline
+
+The trial now ends at its planned end, 22:21 UTC on December 18, with no 24-hour return to 26 workers. the owner made
+this call after the first 5.6 hours, which looked decisive.
+
+**Decision rule at the end.** `monitor_end.py` measures the full trial day with `compare.window()`:
+- **At least 1,520 completed subtrees per elapsed hour:** the trial settings stay. 1,520 is above every 4-hour
+  window in the two baseline days.
+- **Below that:** the original settings are restored, exactly as `monitor.py` would have done.
+
+The verdict and both measurements go to `decision.json`.
+
+**Evidence when the change was made (04:00 UTC):**
+
+| Measure | Trial, first 5.65 h | 4-hour windows, Dec 15 19:56 → Dec 17 19:56 |
+|---|---:|---:|
+| Subtrees per elapsed hour | 1,597.9 | 849 to 1,522.5 (mean 1,190) |
+| Solver CPU going to the search | the same, about 10.4 cores | |
+| Median CPU-seconds per timeout | 23.7 | 18.3 |
+| Cases that split | 27% | about 35% |
+
+**How the observers changed hands:**
+- The original observer, `monitor.py record` (pid 70345), was stopped at 04:00:51 UTC.
+- `monitor_end.py` took over the same lock, pid file, samples and log.
+- While it runs it holds `monitor.lock`. If `launch.py` restarts `monitor.py`, the restart fails at the lock instead
+  of restoring the settings after the window.
+- Stop `monitor_end.py` only after the permanent worker count is configured.
+
+**What this changes in the analysis:**
+- Without a second baseline, the comparison rests on the earlier baseline alone.
+- Later trees tend to be harder, and that bias works against the trial.
+
+## Decided early on December 18: 20 workers kept
+
+At 10:18 UTC (5:18 AM ET) the owner ended the trial 11.9 hours in and kept the 20-worker setting permanently. Claude
+concurred. The 1,520-per-hour rule above was dropped before it fired, because it compared the trial against easier
+work.
+
+**Why the rule had to go.** The queue hands out the easiest families first:
+- families started in the 48 h baseline needed a median 26.2 CPU-h by triage estimate (range 22.2–29.4);
+- families started during the trial needed a median 30.8 (range 29.7–32.1), and the newest were the hardest.
+
+Two hard hours (893 and 381 subtrees) pulled the running rate to 1,506 per hour at 09:26 UTC. The solver kept
+10.6–10.7 cores busy throughout, so the slowdown was the work, not a fault. At 22:21 UTC the rule would probably
+have restored 26 workers on that biased comparison.
+
+**Measured over 22:21:34 → 10:17:47 UTC (`decision.json` has every hour):**
+
+| Measure | Trial, 11.9 h | Baseline (48 h before 12-17 19:56) |
+|---|---:|---:|
+| Subtrees per elapsed hour | 1,469 (+23%) | 1,190 (4-h windows 849–1,522) |
+| Solver CPU | 10.5 cores | 10.4 cores |
+| Median CPU-seconds per timeout | 23.7 (every hour 23.5–24.0) | 18.5 |
+| Cases that split | 25% (single hours 17–36%) | 34% |
+| Families finished / parked per day | about 24 / 15 | 14 / 22 |
+
+CPU per timeout is the mechanism the trial set out to change: the 30 s limit is wall-clock time, so fewer workers
+give each piece more CPU before it splits. It held every hour regardless of the work mix. The size of the
+throughput gain is not pinned down; about +25–40% fits the data once the harder work is allowed for.
+
+**What was done:**
+- `monitor_end.py` (pid 42832) stopped at 10:18 UTC, so nothing acts at 22:21 UTC.
+- The settings stay as they are: the flag `a3/M4-20-TRIAL` (widths 3/3/4/4), `slots.trial` (A2 and K1 off) and
+  `launcher.trial`.
+- The flag now ends with a `PERMANENT` line. `setup.restore()` checks the flag's last line and refuses it, so a
+  restarted `monitor.py` (through `launch.py`) cannot restore 26 workers either.
+- To revert, do it by hand: remove the flag and put back `slots.before` and `launcher.before`.
+- `decision.json` holds the record.
+
+**Lesson for later A/B tests on this queue:** a fixed rate bar against earlier days is biased whenever the queue is
+ordered by difficulty. Compare within triage bands, or alternate settings on the same trees.

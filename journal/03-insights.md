@@ -518,3 +518,10 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   - "infinite" marked trees that needed 13–26 CPU-h more.
   - Extrapolating a fitted depth trend was far worse (median 1.88×, with 10^5× blow-ups).
   - Lesson: persistence beats extrapolation for this kind of branching cost.
+- **A fixed throughput bar is biased when the queue is ordered by difficulty (12-18).**
+  - The 282 queue serves the easiest families first, so work keeps getting harder: the M4 worker trial's families
+    needed a median 30.8 CPU-h by triage estimate, the baseline's 26.2.
+  - Completed subtrees per hour swung from 381 to 2,367 between single hours at the same CPU.
+  - CPU per timeout (23.7 vs 18.5 s) measured the change itself and held every hour.
+  - Lesson: compare within triage bands, or alternate settings on the same trees, and prefer the mechanism measure
+    for the decision.

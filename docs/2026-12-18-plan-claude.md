@@ -83,12 +83,13 @@ dated. Estimates are labelled as estimates.
 - **Live changes from 12-17:**
   - solver `perm_sat_up-20261217A` (−24.5% CPU) on both Macs;
   - M1 adaptive first attempts and early parking;
-  - an M4 trial at 20 workers (14 exact, 2 ladder, 4 replay) until **12-18 22:21Z**.
+  - an M4 trial at 20 workers (14 exact, 2 ladder, 4 replay). **Decided 12-18 10:18Z: 20 workers kept** (the owner
+    ended it early; E1).
 - **Capacity, as observed under load.**
   - **On the M4's exact queue:** 249 solver CPU-h in the 24 h baseline at 18 lanes, about **14 CPU-h per lane-day**.
     That is about 55 CPU-h per day for a four-lane track, or about 28 for a two-lane track.
-  - **If the 20-worker trial wins:** each lane gets a larger share, so expect up to about 18 CPU-h per lane-day (an
-    estimate to confirm in E1).
+  - **At 20 workers (kept 12-18):** each lane gets a larger share. Measured over the trial's 11.9 h: 125.05
+    solver CPU-h on 14 lanes, about **18 CPU-h per lane-day**.
   - **Reference cores** (M4 17.0, M1 4.4) are used only to compare hosts.
   - **Vast credit** is about $9 (12-16). Spending it needs the owner's approval for each batch.
 
@@ -150,14 +151,14 @@ tail with the improved engine, the 283–286 member trees, and a rented burst.
 
 ## 4. Allocation
 
-Worker counts on the M4 depend on E1's 12-20 decision. **If 20 wins:** 14 exact + 4 replay/certification + 2 freed.
-**If 26 wins:** 18 + 4 + 4 freed. The freed slots are the retired ladder slots.
+**E1 decided 12-18 10:18Z: 20 workers** = 14 exact + 4 replay/certification + 2 freed. The freed slots are the
+retired ladder slots. The 26-worker branch (18 + 4 + 4) is no longer used.
 
 | Phase | M4 | M1 (8 cores) | Rented |
 |---|---|---|---|
-| **I. 12-18 → E1 end (about 12-20)** | E1 windows only. Restored config 18 exact + 4 ladder + 4 replay. **No backtests**; prepare P/Z inputs and Z1 tooling, which needs little CPU | exact 5; ladder 3 | none |
-| **Ia. 12-20 → 12-23** | exact 14 or 18; replay 4; **freed 2 or 4 run P1–P3** (100–150 CPU-h, about 2–4 days) | same | none |
-| **II. 12-23 → 01-05** | parked tail 14 or 18; certification 4; **Z1 on the freed 2 or 4** | exact 5; ladder 3 (review 01-05) | GB10 pilot only if the owner approves (≤ $1) |
+| **I. 12-18 → E1 end (ended early, 12-18 10:18Z)** | The trial window only: 14 exact + 2 ladder + 4 replay. **No backtests**; prepare P/Z inputs and Z1 tooling, which needs little CPU | exact 5; ladder 3 | none |
+| **Ia. from P1–P3 inputs ready (12-18 or 12-19) → 12-23** | exact 14; replay 4; **freed 2 run P1–P3** (100–150 CPU-h, about 2–4 days) | same | none |
+| **II. 12-23 → 01-05** | parked tail 14; certification 4; **Z1 on the freed 2** | exact 5; ladder 3 (review 01-05) | GB10 pilot only if the owner approves (≤ $1) |
 | **III. 01-06 → 01-16** | set at the 01-05 review from measured yields | same | a parked-tail batch only with an explicit limit |
 
 macOS nice levels barely change shares, so control the mix with lane counts. Backtests never borrow production lanes:
@@ -424,7 +425,9 @@ Arm 2 has a fixed reservation of 200 CPU-h. Arm 1 gets the rest.
 
 ### L. The ladder
 
-- **12-20:** apply v5's rule. E1 restores all four M4 repair slots for the second baseline window.
+- **12-18 10:18Z (moved up from 12-20; E1 ended early with 20 workers kept):** apply v5's rule. There is no second
+  baseline, so A2 and K1 stay retired. B1 and J1 run until the P1–P3 backtests are ready to take their slots, so no core sits
+  idle.
   - If, as expected, there is no new viable result (≤ 8 at 245, ≤ 12 at 247), the end state on the M4 is **zero
     ladder slots**: A2, K1, B1 and J1 all retire. Their slots fund Phase Ia's backtests, then Z1 (§4).
   - **The reason is the stalled frontier and the opportunity cost.** The K247 best has been 14 since 12-05, and runs
@@ -478,14 +481,40 @@ Arm 2 has a fixed reservation of 200 CPU-h. Arm 1 gets the rest.
 
 ### E. Operations
 
-- **E1. Trial comparison (A/B/A).**
-  - **When the second baseline starts.** At 12-18 22:21Z the observer restores the settings for future launches only.
-    The 24 h window starts when the child processes are actually back at 4/4/4/6 lanes and all four repair slots are
-    active. Record the transition separately.
-  - **How to compare:** decide when that window completes (about 12-20) from both baselines: subtrees per elapsed hour
-    and CPU per subtree, compared within similar depth and triage bands. Later trees are harder, which biases a single
-    before/after comparison against the trial.
-  - **Keep both windows clean:** no backtests or other experiments in either (§4 Phase I).
+- **E1. Trial comparison: DECIDED 12-18 10:18Z, 20 workers kept permanently (the owner ended the trial early; Claude
+  concurred).**
+  - **Outcome over 11.9 h:**
+    - 1,469 subtrees per hour vs the baseline's 1,190 (+23%), at the same solver CPU (10.5 cores);
+    - median CPU per timeout 23.7 s vs 18.5 s (every hour 23.5–24.0 s);
+    - splits 25% vs 34% (single hours 17–36%);
+    - families finished per day about 24 vs 14 and parks about 15 vs 22 (small counts).
+    - Record: `load/decision.json`, with the hourly breakdown.
+  - **Why the 1,520 per hour rule was dropped:**
+    - The queue hands out the easiest families first. Families started during the trial needed a median 30.8 CPU-h
+      by triage estimate, against 26.2 in the 48 h baseline, and the newest were at 32.
+    - Two hard hours (893 and 381 subtrees) took the running rate below 1,520, so at 22:21Z the rule would have
+      restored 26 workers on a comparison biased against the trial.
+    - The effect of the worker count itself held every hour: CPU per timeout is the mechanism.
+  - **Settings:**
+    - The flag `a3/M4-20-TRIAL` stays (widths 3/3/4/4), as do `slots.trial` (A2 and K1 off) and `launcher.trial`.
+    - The flag now carries a PERMANENT line, so `setup.restore()`, and with it any restart of `monitor.py`, refuses.
+    - `monitor_end.py` was stopped. Reverting is a deliberate manual step.
+  - **The size of the gain is not pinned down** (no second baseline, a moving work mix): somewhere around +25–40% is
+    consistent with the data. It is enough for the decision; don't quote one figure as exact.
+  - *History: the rule below applied until the early decision.*
+  - **Why one baseline is enough:**
+    - After 5.65 h the trial ran 1,598 subtrees per hour against a baseline mean of 1,190. It beat all 12 of the
+      baseline's 4-hour windows (849–1,522.5).
+    - Solver CPU was the same (about 10.4 cores), so the gain came from the predicted mechanism: the median CPU per
+      timeout went from 18.3 to 23.7 s, and splits fell from about 35% to 27%.
+    - Later trees are harder, which biases the comparison against the trial, so a win holds without a second
+      baseline.
+  - **The rule** (`load/monitor_end.py`, which replaced `monitor.py` at 04:00Z):
+    - at least 1,520 subtrees per hour over the full trial day → keep the trial settings;
+    - otherwise → restore 26 workers, as the original observer would have.
+    - No further measurement either way. The result goes in `load/decision.json`.
+  - **Keep the trial window clean** until 22:21Z: no backtests or other experiments (§4 Phase I). *The window closed
+    at 10:18Z; backtests may start when their inputs are ready.*
   - **The limit:** this measures the combined allocation change (exact 18 → 14 together with repair 4 → 2). It can't
     isolate the effect of reducing repair alone.
 
@@ -513,8 +542,8 @@ Arm 2 has a fixed reservation of 200 CPU-h. Arm 1 gets the rest.
 
 | Dates | Work | Gates |
 |---|---|---|
-| **12-18 (Fri)** | Trial ends 22:21Z. The second baseline starts once the processes are back at 4/4/4/6 with four repair slots (E1). Prepare P/Z inputs and build Z1 tooling (little CPU). D1 starts. C2 scoping starts. | |
-| **12-19 (Sat) – 12-20 (Sun)** | E1 window runs with **no experiments**. Z1 tooling and its controls. | **When the E1 window completes (about 12-20):** worker count; ladder → zero M4 slots; the freed slots start P1–P3 |
+| **12-18 (Fri)** | **Trial ended early at 10:18Z (5:18 AM ET): 20 workers kept** (E1). Prepare P/Z inputs and build Z1 tooling (little CPU); P1–P3 may start once inputs are ready. D1 starts. C2 scoping starts. | **10:18Z: done, 20 workers.** Ladder → zero M4 slots as backtests become ready |
+| **12-19 (Sat) – 12-20 (Sun)** | P1–P3 start on the freed slots as soon as their inputs are ready. Z1 tooling and its controls. | |
 | **12-21 (Mon) – 12-22 (Tue)** | Fresh queue drains; runners move to parked trees. Replay finishes once `verify all` passes. Then on the certification lanes: the C2 pilot, plus the C3 10-base pilot if the owner approves. | Replay verified |
 | **12-23 (Wed) – 12-26 (Sat)** | P1–P3 report; rollout if adopted, then re-estimate pending descendants. Z1 starts on the freed slots. C2 and C3 pilots measured. | **12-23:** P gates. **12-26:** pilot review, which sets the main certification order from measured costs (§8 #4) |
 | **12-27 (Sun) – 01-03 (Sun)** | Parked tail. The main certification batch. Z1 both arms. R1 pilot if approved. | **12-30:** Z1 calibration review (continue or stop) |
@@ -556,6 +585,7 @@ Arm 2 has a fixed reservation of 200 CPU-h. Arm 1 gets the rest.
 | 4 | The main certification order after the replay | Adopted with the plan: set on 12-26, C2 first only if its pilot passes, otherwise the high-yield C3 checks before the second-solver pass |
 | 5 | GB10 real-tree pilot, ≤ $1 | **Answered: approved** (the owner, 12-18), up to $1. It runs in Phase II after P1/P2 report, under R1's rules, with the cost guard and in-instance TTL |
 | 6 | Publish this plan to ramsey-docs | **Answered: approved** (the owner, 12-18). This file is the working copy. Each publish copies it to `single-flip-check/docs/2026-12-18-plan-claude.md`, and the publisher scrubs it |
+| 7 | M4 worker count after the trial (E1) | **Answered: 20 workers, permanently** (the owner, 12-18 10:18Z). He ended the trial early; Claude concurred (§5 E1) |
 
 > **[CODEX · QUESTION]** For decisions 2 and 4, would you approve the first ten C3 bases alongside C2 scoping,
 > then choose the next batch using measured costs? I’d give C2 priority if a representative hard cube and its
@@ -662,6 +692,23 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
   - Published to ramsey-docs as `docs/2026-12-18-plan-claude.md`.
   - The public pointers moved from plan v5 to this plan: README, STATUS priorities, the archive index and the PRIMER.
   - Plan v5 carries a superseded note.
+
+- **12-18 04:00Z: E1 shortened (the owner).**
+  - The trial ends at its planned end, 22:21Z (5:21 PM ET) on 12-18, with no 24 h second baseline.
+  - It looked decisive after 5.65 h: 1,598 vs 1,190 subtrees per hour, at the same solver CPU.
+  - `load/monitor_end.py` replaced the original observer:
+    - it applies the rule at 22:21Z (≥ 1,520 per hour → keep 20 workers, otherwise restore 26);
+    - it holds the lock, so a restart of `monitor.py` by Codex's trial automation can't restore the settings.
+  - Phase Ia and the ladder step move up from 12-20 to 12-19. The published copy is updated with the decision.
+
+- **12-18 10:18Z: E1 decided early: 20 workers kept permanently (the owner; Claude concurred).**
+  - At 09:26Z the running rate dropped below the 1,520 bar (1,506) after two hard hours. Not a fault: the solver held
+    10.6–10.7 cores. The queue serves the easiest families first, so trial families were about 18% harder by triage
+    estimate (median 30.8 vs 26.2 CPU-h) and still getting harder.
+  - Over 11.9 h: 1,469 vs 1,190 subtrees per hour; CPU per timeout 23.7 vs 18.5 s every hour; splits 25% vs 34%.
+  - `monitor_end.py` stopped; the trial flag is marked PERMANENT so no automatic restore can run; `decision.json` holds
+    the record and the hourly breakdown. Hourly check-ins cancelled.
+  - Phase Ia can start as soon as the P1–P3 inputs are ready.
 
 ## Codex review of revision 2 · December 18, 2026 UTC
 

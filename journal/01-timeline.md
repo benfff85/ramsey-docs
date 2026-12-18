@@ -468,3 +468,13 @@ January 16, after two rounds of review. Plan v5's remaining calendar is replaced
     to 280 vertices pass the simple non-circulant distance test, so the test alone cannot mark a colouring as new.
 - **Restriction links:** `restricts_to()` on the generators confirmed all 151 links from 79 sampled 282 trees to open
   families at 283 (79) and 284 (72).
+
+**2026-12-18, 10:18 UTC.** The owner ended the [M4 worker trial](../results-readmes/results/cpu-solver-20261217/load/README.md)
+11.9 hours in and kept **20 workers** (14 exact search, 2 ladder, 4 proof replay) permanently, in place of 26.
+- **Measured:** 1,469 vs 1,190 completed subtrees per hour at the same solver CPU (10.5 cores). The median CPU
+  before a timeout rose from 18.5 to 23.7 s, steady every hour, and splits fell from 34% to 25%.
+- **Why it ended early:** the queue serves the easiest families first. Families started in the trial needed a median
+  30.8 CPU-h by triage estimate, against 26.2 in the baseline. Two hard hours took the running rate below the
+  planned 1,520-per-hour bar, which would have restored 26 workers on a biased comparison.
+- The trial settings are protected against an automatic restore. Plan backtests (P1–P3) may start once their inputs
+  are ready.
