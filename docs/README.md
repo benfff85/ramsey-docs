@@ -2,8 +2,9 @@
 
 [Overview](../README.md) · [Current status](../STATUS.md) · [Results and evidence](../RESULTS.md) · [Primer](PRIMER.md)
 
-See the [active 30-day plan](2026-12-07-plan-v5.md) for the remaining schedule. The [current priorities](../STATUS.md#research-priorities)
-and [research note](2026-12-07-note-r88-draft.md) incorporate later work.
+See the [active 30-day plan](2026-12-18-plan-claude.md), December 18 to January 16, for the schedule and decision
+gates. The [current priorities](../STATUS.md#research-priorities) and [research note](2026-12-07-note-r88-draft.md)
+incorporate later work.
 
 | To explore | Start with |
 |---|---|
@@ -21,7 +22,8 @@ READMEs are under [results-readmes/results](../results-readmes/results/).
 | doc | what it is |
 |---|---|
 | `2026-12-07-note-r88-draft.md` | **Living research note** certified negative results for structured colourings at 282+, the rigidity of Paley(281), the K246, the 217/218 circulants, observations on method, and what remains open |
-| [Plan v5](2026-12-07-plan-v5.md) | **Active December 7–January 5.** The December 16 review updates the 282 queue, proof checks, December 20 ladder decision and January review. Earlier plans and estimates are historical. |
+| [30-day plan, December 18](2026-12-18-plan-claude.md) | **Active December 18–January 16.** It covers the parked 282 trees after the fresh queue drains, offline tests of the split choice and a CPU-time cap, certification priced by pilots (Paley h = 1 and full checks that close families by restriction), a time-boxed Toeplitz search, and a single stop rule. The review comments that shaped it are kept inline. January 4–5 is the midpoint review. |
+| [Plan v5](2026-12-07-plan-v5.md) | December 7–17 (superseded by the December 18 plan). The December 16 review updated the 282 queue, proof checks, December 20 ladder decision and January review. |
 | `2026-12-05-plan-v4.md` | The plan for 12-06 only (superseded by v5): lex symmetry breaking replaced the descendant propagator, and its log records 12-05 → 12-06. |
 | `../results/repair/README.md` | **Ladder results**: K246 (the largest non-Paley (8,8)-good colouring found), the core-plus-extras structure, the ∞ lift, the dead basin, tools, and how to verify a zero |
 | `2026-12-07-literature-update.md` | **The latest literature check (12-07):** a December deep-research report checked against these docs. The 1518 attribution, new 2026 items, a proof that no nontrivial regular two-graph exists on 141–143 points, distance colourings as a new lead, and SAT methods (dynamic symmetry handling, cube re-splitting) |

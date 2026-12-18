@@ -121,19 +121,19 @@ y160_160-80-40_f2_a111	282	188	wave 3	closed	tree-full: all 1024 leaf proofs che
 y160_160-80-40_f2_a129	282	193	wave 3	closed	tree-full: all 1057 leaf proofs checked		results/cube-tree/a3/ytree10-y160_160-80-40_f2_a129.log	cyclic group Z_160 acting on 3 copies of sizes 160 + 80 + 40, plus 2 fixed points, multiplier 129
 y160_160-80-40_f2_a31	282	192	wave 3	closed	tree-full: all 1036 leaf proofs checked		results/cube-tree/a3/ytree10-y160_160-80-40_f2_a31.log	cyclic group Z_160 acting on 3 copies of sizes 160 + 80 + 40, plus 2 fixed points, multiplier 31
 y160_160-80-40_f2_a49	282	189	wave 3	closed	tree-full: all 1027 leaf proofs checked		results/cube-tree/a3/ytree10-y160_160-80-40_f2_a49.log	cyclic group Z_160 acting on 3 copies of sizes 160 + 80 + 40, plus 2 fixed points, multiplier 49
-y1680_140-80-60_f2_a1009	282	133	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1009
+y1680_140-80-60_f2_a1009	282	133	wave 3	solved	tree-sample: 75 of 1489 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y1680_140-80-60_f2_a1009.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1009
 y1680_140-80-60_f2_a1049	282	143	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1049
 y1680_140-80-60_f2_a1079	282	143	wave 3	closed	tree-full: all 1123 leaf proofs checked		results/cube-tree/a3/ytree10xb-y1680_140-80-60_f2_a1079.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1079
 y1680_140-80-60_f2_a1121	282	198	wave 3	open	none	tree running or interrupted		cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1121
-y1680_140-80-60_f2_a1231	282	145	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1231
-y1680_140-80-60_f2_a1289	282	134	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1289
+y1680_140-80-60_f2_a1231	282	145	wave 3	solved	tree-sample: 65 of 1300 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y1680_140-80-60_f2_a1231.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1231
+y1680_140-80-60_f2_a1289	282	134	wave 3	solved	tree-sample: 66 of 1309 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y1680_140-80-60_f2_a1289.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1289
 y1680_140-80-60_f2_a139	282	151	wave 3	closed	tree-full: all 14356 leaf proofs checked		results/cube-tree/a3/ytree10xb-y1680_140-80-60_f2_a139.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 139
 y1680_140-80-60_f2_a1399	282	161	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1399
 y1680_140-80-60_f2_a1441	282	180	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1441
 y1680_140-80-60_f2_a1471	282	154	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1471
 y1680_140-80-60_f2_a1511	282	140	wave 3	solved	tree-sample: 71 of 1402 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y1680_140-80-60_f2_a1511.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1511
 y1680_140-80-60_f2_a1609	282	140	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1609
-y1680_140-80-60_f2_a1639	282	134	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1639
+y1680_140-80-60_f2_a1639	282	134	wave 3	solved	tree-sample: 55 of 1087 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y1680_140-80-60_f2_a1639.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1639
 y1680_140-80-60_f2_a1679	282	180	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 1679
 y1680_140-80-60_f2_a169	282	131	wave 3	closed	tree-full: all 1753 leaf proofs checked		results/cube-tree/a3/ytree10xr-y1680_140-80-60_f2_a169.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 169
 y1680_140-80-60_f2_a181	282	160	wave 3	closed	tree-full: all 1927 leaf proofs checked		results/cube-tree/a3/ytree10xr-y1680_140-80-60_f2_a181.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 181
@@ -147,7 +147,7 @@ y1680_140-80-60_f2_a349	282	134	wave 3	closed	certified: whole-family proof chec
 y1680_140-80-60_f2_a379	282	124	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0000.jsonl.check	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 379
 y1680_140-80-60_f2_a391	282	143	wave 3	closed	tree-full: all 1447 leaf proofs checked		results/cube-tree/a3/ytree10xb-y1680_140-80-60_f2_a391.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 391
 y1680_140-80-60_f2_a41	282	161	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 41
-y1680_140-80-60_f2_a419	282	160	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 419
+y1680_140-80-60_f2_a419	282	160	wave 3	solved	tree-sample: 232 of 4627 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y1680_140-80-60_f2_a419.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 419
 y1680_140-80-60_f2_a421	282	187	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 421
 y1680_140-80-60_f2_a449	282	136	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 449
 y1680_140-80-60_f2_a461	282	151	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0002.jsonl.check	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 461
@@ -160,7 +160,7 @@ y1680_140-80-60_f2_a631	282	152	wave 3	open	none			cyclic group Z_1680 acting on
 y1680_140-80-60_f2_a659	282	133	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0000.jsonl.check	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 659
 y1680_140-80-60_f2_a671	282	142	wave 3	solved	tree-sample: 76 of 1519 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y1680_140-80-60_f2_a671.log	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 671
 y1680_140-80-60_f2_a701	282	178	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 701
-y1680_140-80-60_f2_a71	282	149	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 71
+y1680_140-80-60_f2_a71	282	149	wave 3	open	none	tree running or interrupted		cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 71
 y1680_140-80-60_f2_a769	282	142	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 769
 y1680_140-80-60_f2_a799	282	144	wave 3	open	none			cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 799
 y1680_140-80-60_f2_a811	282	137	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0001.jsonl.check	cyclic group Z_1680 acting on 3 copies of sizes 140 + 80 + 60, plus 2 fixed points, multiplier 811
@@ -205,7 +205,7 @@ y186_93-62-62-62_f3_a5	282	158	wave 3	closed	certified: whole-family proof check
 y186_93-62-62-62_f3_a97	282	109	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0000.jsonl.check	cyclic group Z_186 acting on 4 copies of sizes 93 + 62 + 62 + 62, plus 3 fixed points, multiplier 97
 y186_93-93-62-31_f3_a25	282	151	wave 3	closed	tree-full: all 1024 leaf proofs checked		results/cube-tree/a3/ytree10-y186_93-93-62-31_f3_a25.log	cyclic group Z_186 acting on 4 copies of sizes 93 + 93 + 62 + 31, plus 3 fixed points, multiplier 25
 y188_188-47-47_a93	282	189	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_188 acting on 3 copies of sizes 188 + 47 + 47, multiplier 93
-y188_188-94_a187	282	189	wave 3	open	none	tree running or interrupted		cyclic group Z_188 acting on 2 copies of sizes 188 + 94, multiplier 187
+y188_188-94_a187	282	189	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_188 acting on 2 copies of sizes 188 + 94, multiplier 187
 y188_188-94_a93	282	166	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_188 acting on 2 copies of sizes 188 + 94, multiplier 93
 y200_200-40-20-20_f2_a149	282	183	wave 3	closed	tree-full: all 1678 leaf proofs checked		results/cube-tree/a3/ytree10x-y200_200-40-20-20_f2_a149.log	cyclic group Z_200 acting on 4 copies of sizes 200 + 40 + 20 + 20, plus 2 fixed points, multiplier 149
 y200_200-40-20-20_f2_a49	282	187	wave 3	closed	tree-full: all 2104 leaf proofs checked		results/cube-tree/a3/ytree10x-y200_200-40-20-20_f2_a49.log	cyclic group Z_200 acting on 4 copies of sizes 200 + 40 + 20 + 20, plus 2 fixed points, multiplier 49
@@ -214,7 +214,7 @@ y200_200-40-40_f2_a149	282	162	wave 3	closed	tree-full: all 1885 leaf proofs che
 y200_200-40-40_f2_a151	282	174	wave 3	closed	tree-full: all 2542 leaf proofs checked		results/cube-tree/a3/ytree10x-y200_200-40-40_f2_a151.log	cyclic group Z_200 acting on 3 copies of sizes 200 + 40 + 40, plus 2 fixed points, multiplier 151
 y200_200-40-40_f2_a49	282	171	wave 3	closed	tree-full: all 2071 leaf proofs checked		results/cube-tree/a3/ytree10x-y200_200-40-40_f2_a49.log	cyclic group Z_200 acting on 3 copies of sizes 200 + 40 + 40, plus 2 fixed points, multiplier 49
 y200_200-40-40_f2_a51	282	171	wave 3	closed	tree-full: all 1663 leaf proofs checked		results/cube-tree/a3/ytree10x-y200_200-40-40_f2_a51.log	cyclic group Z_200 acting on 3 copies of sizes 200 + 40 + 40, plus 2 fixed points, multiplier 51
-y200_200-40-40_f2_a99	282	175	wave 3	open	none			cyclic group Z_200 acting on 3 copies of sizes 200 + 40 + 40, plus 2 fixed points, multiplier 99
+y200_200-40-40_f2_a99	282	175	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_200 acting on 3 copies of sizes 200 + 40 + 40, plus 2 fixed points, multiplier 99
 y210_105-105-70_f2_a43	282	134	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0000.jsonl.check	cyclic group Z_210 acting on 3 copies of sizes 105 + 105 + 70, plus 2 fixed points, multiplier 43
 y210_105-105-70_f2_a83	282	118	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0000.jsonl.check	cyclic group Z_210 acting on 3 copies of sizes 105 + 105 + 70, plus 2 fixed points, multiplier 83
 y210_105-70-35-35-35_f2_a13	282	175	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0004.jsonl.check	cyclic group Z_210 acting on 5 copies of sizes 105 + 70 + 35 + 35 + 35, plus 2 fixed points, multiplier 13
@@ -226,7 +226,7 @@ y210_105-70-70-35_f2_a83	282	144	wave 3	closed	certified: whole-family proof che
 y210_210-35-35_f2_a139	282	166	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_210 acting on 3 copies of sizes 210 + 35 + 35, plus 2 fixed points, multiplier 139
 y210_210-35-35_f2_a169	282	157	wave 3	closed	tree-full: all 5335 leaf proofs checked		results/cube-tree/a3/ytree10xr-y210_210-35-35_f2_a169.log	cyclic group Z_210 acting on 3 copies of sizes 210 + 35 + 35, plus 2 fixed points, multiplier 169
 y210_210-35-35_f2_a181	282	152	wave 3	closed	tree-full: all 2635 leaf proofs checked		results/cube-tree/a3/ytree10x-y210_210-35-35_f2_a181.log	cyclic group Z_210 acting on 3 copies of sizes 210 + 35 + 35, plus 2 fixed points, multiplier 181
-y210_210-35-35_f2_a209	282	200	wave 3	open	none	tree running or interrupted		cyclic group Z_210 acting on 3 copies of sizes 210 + 35 + 35, plus 2 fixed points, multiplier 209
+y210_210-35-35_f2_a209	282	200	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_210 acting on 3 copies of sizes 210 + 35 + 35, plus 2 fixed points, multiplier 209
 y210_210-35-35_f2_a29	282	155	wave 3	closed	tree-full: all 3310 leaf proofs checked		results/cube-tree/a3/ytree10xr-y210_210-35-35_f2_a29.log	cyclic group Z_210 acting on 3 copies of sizes 210 + 35 + 35, plus 2 fixed points, multiplier 29
 y210_210-35-35_f2_a41	282	154	wave 3	closed	tree-full: all 6496 leaf proofs checked		results/cube-tree/a3/ytree10xr-y210_210-35-35_f2_a41.log	cyclic group Z_210 acting on 3 copies of sizes 210 + 35 + 35, plus 2 fixed points, multiplier 41
 y210_210-70_f2_a139	282	147	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_210 acting on 2 copies of sizes 210 + 70, plus 2 fixed points, multiplier 139
@@ -237,21 +237,21 @@ y210_210-70_f2_a29	282	133	wave 3	open	none	tree parked with checkpoint saved		c
 y210_210-70_f2_a41	282	133	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_210 acting on 2 copies of sizes 210 + 70, plus 2 fixed points, multiplier 41
 y210_210-70_f2_a71	282	181	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_210 acting on 2 copies of sizes 210 + 70, plus 2 fixed points, multiplier 71
 y217_217-31-31_f3_a125	282	198	wave 3	closed	tree-full: all 2896 leaf proofs checked		results/cube-tree/a3/ytree10xb-y217_217-31-31_f3_a125.log	cyclic group Z_217 acting on 3 copies of sizes 217 + 31 + 31, plus 3 fixed points, multiplier 125
-y217_217-31-31_f3_a216	282	198	wave 3	open	none	tree running or interrupted		cyclic group Z_217 acting on 3 copies of sizes 217 + 31 + 31, plus 3 fixed points, multiplier 216
+y217_217-31-31_f3_a216	282	198	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_217 acting on 3 copies of sizes 217 + 31 + 31, plus 3 fixed points, multiplier 216
 y217_217-31-31_f3_a92	282	153	wave 3	closed	tree-full: all 4816 leaf proofs checked		results/cube-tree/a3/ytree10xb-y217_217-31-31_f3_a92.log	cyclic group Z_217 acting on 3 copies of sizes 217 + 31 + 31, plus 3 fixed points, multiplier 92
 y220_220-20-20-20_f2_a109	282	188	wave 3	open	none			cyclic group Z_220 acting on 4 copies of sizes 220 + 20 + 20 + 20, plus 2 fixed points, multiplier 109
 y220_220-20-20-20_f2_a131	282	191	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_220 acting on 4 copies of sizes 220 + 20 + 20 + 20, plus 2 fixed points, multiplier 131
 y220_220-20-20-20_f2_a199	282	170	wave 3	closed	tree-full: all 6808 leaf proofs checked		results/cube-tree/a3/ytree10xb-y220_220-20-20-20_f2_a199.log	cyclic group Z_220 acting on 4 copies of sizes 220 + 20 + 20 + 20, plus 2 fixed points, multiplier 199
 y220_220-20-20-20_f2_a89	282	173	wave 3	solved	tree-sample: 535 of 10684 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y220_220-20-20-20_f2_a89.sample05.log	cyclic group Z_220 acting on 4 copies of sizes 220 + 20 + 20 + 20, plus 2 fixed points, multiplier 89
-y224_224-28-28_f2_a111	282	164	wave 3	open	none			cyclic group Z_224 acting on 3 copies of sizes 224 + 28 + 28, plus 2 fixed points, multiplier 111
+y224_224-28-28_f2_a111	282	164	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_224 acting on 3 copies of sizes 224 + 28 + 28, plus 2 fixed points, multiplier 111
 y224_224-28-28_f2_a127	282	159	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_224 acting on 3 copies of sizes 224 + 28 + 28, plus 2 fixed points, multiplier 127
 y224_224-28-28_f2_a15	282	155	wave 3	solved	tree-sample: 344 of 6865 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y224_224-28-28_f2_a15.log	cyclic group Z_224 acting on 3 copies of sizes 224 + 28 + 28, plus 2 fixed points, multiplier 15
 y224_224-28-28_f2_a209	282	140	wave 3	closed	tree-full: all 7792 leaf proofs checked		results/cube-tree/a3/ytree10xb-y224_224-28-28_f2_a209.log	cyclic group Z_224 acting on 3 copies of sizes 224 + 28 + 28, plus 2 fixed points, multiplier 209
 y224_224-28-28_f2_a223	282	192	wave 3	open	none	tree running or interrupted		cyclic group Z_224 acting on 3 copies of sizes 224 + 28 + 28, plus 2 fixed points, multiplier 223
 y224_224-28-28_f2_a97	282	144	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_224 acting on 3 copies of sizes 224 + 28 + 28, plus 2 fixed points, multiplier 97
 y224_224-56_f2_a111	282	146	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_224 acting on 2 copies of sizes 224 + 56, plus 2 fixed points, multiplier 111
-y224_224-56_f2_a113	282	173	wave 3	open	none			cyclic group Z_224 acting on 2 copies of sizes 224 + 56, plus 2 fixed points, multiplier 113
-y224_224-56_f2_a127	282	126	wave 3	open	none			cyclic group Z_224 acting on 2 copies of sizes 224 + 56, plus 2 fixed points, multiplier 127
+y224_224-56_f2_a113	282	173	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_224 acting on 2 copies of sizes 224 + 56, plus 2 fixed points, multiplier 113
+y224_224-56_f2_a127	282	126	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_224 acting on 2 copies of sizes 224 + 56, plus 2 fixed points, multiplier 127
 y224_224-56_f2_a15	282	122	wave 3	closed	tree-full: all 4990 leaf proofs checked		results/cube-tree/a3/ytree10xb-y224_224-56_f2_a15.log	cyclic group Z_224 acting on 2 copies of sizes 224 + 56, plus 2 fixed points, multiplier 15
 y224_224-56_f2_a209	282	119	wave 3	closed	tree-full: all 8326 leaf proofs checked		results/cube-tree/a3/ytree10xb1-y224_224-56_f2_a209.log	cyclic group Z_224 acting on 2 copies of sizes 224 + 56, plus 2 fixed points, multiplier 209
 y224_224-56_f2_a223	282	174	wave 3	open	none	tree running or interrupted		cyclic group Z_224 acting on 2 copies of sizes 224 + 56, plus 2 fixed points, multiplier 223
@@ -284,26 +284,26 @@ y240_120-80-80_f2_a101	282	183	wave 3	closed	certified: whole-family proof check
 y240_120-80-80_f2_a109	282	154	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0004.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 109
 y240_120-80-80_f2_a11	282	163	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0004.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 11
 y240_120-80-80_f2_a127	282	114	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0000.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 127
-y240_120-80-80_f2_a151	282	189	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 151
-y240_120-80-80_f2_a169	282	185	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 169
+y240_120-80-80_f2_a151	282	189	wave 3	open	none	tree running or interrupted		cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 151
+y240_120-80-80_f2_a169	282	185	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 169
 y240_120-80-80_f2_a19	282	156	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0002.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 19
 y240_120-80-80_f2_a191	282	192	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 191
-y240_120-80-80_f2_a199	282	191	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 199
+y240_120-80-80_f2_a199	282	191	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 199
 y240_120-80-80_f2_a209	282	194	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 209
 y240_120-80-80_f2_a29	282	157	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0004.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 29
 y240_120-80-80_f2_a31	282	193	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 31
 y240_120-80-80_f2_a47	282	117	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0000.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 47
-y240_120-80-80_f2_a49	282	193	wave 3	open	none	tree running or interrupted		cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 49
+y240_120-80-80_f2_a49	282	193	wave 3	solved	tree-sample: 183 of 3643 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y240_120-80-80_f2_a49.log	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 49
 y240_120-80-80_f2_a59	282	165	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0003.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 59
 y240_120-80-80_f2_a61	282	192	wave 3	solved	tree-sample: 210 of 4198 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y240_120-80-80_f2_a61.log	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 61
-y240_120-80-80_f2_a71	282	188	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 71
+y240_120-80-80_f2_a71	282	188	wave 3	solved	tree-sample: 158 of 3157 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y240_120-80-80_f2_a71.log	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 71
 y240_120-80-80_f2_a73	282	122	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0000.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 73
-y240_120-80-80_f2_a89	282	186	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 89
+y240_120-80-80_f2_a89	282	186	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 89
 y240_120-80-80_f2_a91	282	166	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0003.jsonl.check	cyclic group Z_240 acting on 3 copies of sizes 120 + 80 + 80, plus 2 fixed points, multiplier 91
 y240_240-20-20_f2_a119	282	150	wave 3	open	none	tree running or interrupted		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 119
 y240_240-20-20_f2_a121	282	177	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 121
 y240_240-20-20_f2_a151	282	137	wave 3	solved	tree-sample: 402 of 8029 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y240_240-20-20_f2_a151.sample05.log	cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 151
-y240_240-20-20_f2_a161	282	168	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 161
+y240_240-20-20_f2_a161	282	168	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 161
 y240_240-20-20_f2_a169	282	127	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 169
 y240_240-20-20_f2_a191	282	142	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 191
 y240_240-20-20_f2_a199	282	131	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 199
@@ -313,12 +313,12 @@ y240_240-20-20_f2_a31	282	139	wave 3	open	none	tree parked with checkpoint saved
 y240_240-20-20_f2_a41	282	158	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 41
 y240_240-20-20_f2_a49	282	133	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 49
 y240_240-20-20_f2_a71	282	136	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 71
-y240_240-20-20_f2_a79	282	141	wave 3	open	none			cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 79
+y240_240-20-20_f2_a79	282	141	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 79
 y240_240-20-20_f2_a89	282	128	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 3 copies of sizes 240 + 20 + 20, plus 2 fixed points, multiplier 89
 y240_240-40_f2_a119	282	136	wave 3	open	none			cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 119
 y240_240-40_f2_a121	282	155	wave 3	open	none	tree running or interrupted		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 121
 y240_240-40_f2_a151	282	113	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 151
-y240_240-40_f2_a161	282	146	wave 3	open	none			cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 161
+y240_240-40_f2_a161	282	146	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 161
 y240_240-40_f2_a169	282	111	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 169
 y240_240-40_f2_a191	282	118	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 191
 y240_240-40_f2_a199	282	117	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 199
@@ -327,8 +327,8 @@ y240_240-40_f2_a239	282	166	wave 3	open	none			cyclic group Z_240 acting on 2 co
 y240_240-40_f2_a31	282	115	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 31
 y240_240-40_f2_a41	282	136	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 41
 y240_240-40_f2_a49	282	117	wave 3	solved	tree-sample: 716 of 14302 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y240_240-40_f2_a49.sample05.log	cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 49
-y240_240-40_f2_a71	282	112	wave 3	open	none			cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 71
-y240_240-40_f2_a79	282	127	wave 3	open	none			cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 79
+y240_240-40_f2_a71	282	112	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 71
+y240_240-40_f2_a79	282	127	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 79
 y240_240-40_f2_a89	282	112	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_240 acting on 2 copies of sizes 240 + 40, plus 2 fixed points, multiplier 89
 y240_80-60-60-40-20-20_f2_a127	282	198	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0004.jsonl.check	cyclic group Z_240 acting on 6 copies of sizes 80 + 60 + 60 + 40 + 20 + 20, plus 2 fixed points, multiplier 127
 y240_80-60-60-40-20-20_f2_a163	282	193	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0004.jsonl.check	cyclic group Z_240 acting on 6 copies of sizes 80 + 60 + 60 + 40 + 20 + 20, plus 2 fixed points, multiplier 163
@@ -396,13 +396,13 @@ y252_252-28_f2_a181	282	107	wave 3	open	none	tree parked with checkpoint saved		
 y252_252-28_f2_a197	282	121	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_252 acting on 2 copies of sizes 252 + 28, plus 2 fixed points, multiplier 197
 y252_252-28_f2_a251	282	160	wave 3	open	none			cyclic group Z_252 acting on 2 copies of sizes 252 + 28, plus 2 fixed points, multiplier 251
 y252_252-28_f2_a55	282	108	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_252 acting on 2 copies of sizes 252 + 28, plus 2 fixed points, multiplier 55
-y252_252-28_f2_a71	282	112	wave 3	open	none			cyclic group Z_252 acting on 2 copies of sizes 252 + 28, plus 2 fixed points, multiplier 71
+y252_252-28_f2_a71	282	112	wave 3	open	none	tree running or interrupted		cyclic group Z_252 acting on 2 copies of sizes 252 + 28, plus 2 fixed points, multiplier 71
 y260_260-20_f2_a129	282	123	wave 3	open	none			cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 129
-y260_260-20_f2_a131	282	126	wave 3	open	none	tree running or interrupted		cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 131
+y260_260-20_f2_a131	282	126	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 131
 y260_260-20_f2_a181	282	111	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 181
-y260_260-20_f2_a209	282	105	wave 3	open	none			cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 209
+y260_260-20_f2_a209	282	105	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 209
 y260_260-20_f2_a259	282	156	wave 3	open	none			cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 259
-y260_260-20_f2_a51	282	108	wave 3	open	none			cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 51
+y260_260-20_f2_a51	282	108	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 51
 y260_260-20_f2_a79	282	102	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_260 acting on 2 copies of sizes 260 + 20, plus 2 fixed points, multiplier 79
 y280_140-40-40-20-20-20_f2_a167	282	186	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_280 acting on 6 copies of sizes 140 + 40 + 40 + 20 + 20 + 20, plus 2 fixed points, multiplier 167
 y280_140-40-40-20-20-20_f2_a197	282	199	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_280 acting on 6 copies of sizes 140 + 40 + 40 + 20 + 20 + 20, plus 2 fixed points, multiplier 197
@@ -411,7 +411,7 @@ y280_140-56-56-28_f2_a27	282	198	wave 3	closed	certified: whole-family proof che
 y280_140-56-56-28_f2_a97	282	196	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_280 acting on 4 copies of sizes 140 + 56 + 56 + 28, plus 2 fixed points, multiplier 97
 y282_141-94-47_a187	282	189	wave 3	open	none	tree running or interrupted		cyclic group Z_282 acting on 3 copies of sizes 141 + 94 + 47, multiplier 187
 y310_155-62-62_f3_a123	282	169	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_310 acting on 3 copies of sizes 155 + 62 + 62, plus 3 fixed points, multiplier 123
-y310_155-62-62_f3_a61	282	185	wave 3	open	none	tree running or interrupted		cyclic group Z_310 acting on 3 copies of sizes 155 + 62 + 62, plus 3 fixed points, multiplier 61
+y310_155-62-62_f3_a61	282	185	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_310 acting on 3 copies of sizes 155 + 62 + 62, plus 3 fixed points, multiplier 61
 y336_112-84-56-28_f2_a13	282	200	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_336 acting on 4 copies of sizes 112 + 84 + 56 + 28, plus 2 fixed points, multiplier 13
 y336_112-84-84_f2_a125	282	172	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_336 acting on 3 copies of sizes 112 + 84 + 84, plus 2 fixed points, multiplier 125
 y336_112-84-84_f2_a13	282	166	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_336 acting on 3 copies of sizes 112 + 84 + 84, plus 2 fixed points, multiplier 13
@@ -432,7 +432,7 @@ y336_168-112_f2_a139	282	112	wave 3	closed	certified: whole-family proof checked
 y336_168-112_f2_a155	282	113	wave 3	solved	tree-sample: 182 of 3640 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y336_168-112_f2_a155.log	cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 155
 y336_168-112_f2_a167	282	160	wave 3	open	none	tree running or interrupted		cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 167
 y336_168-112_f2_a169	282	187	wave 3	open	none	tree running or interrupted		cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 169
-y336_168-112_f2_a209	282	126	wave 3	open	none	tree running or interrupted		cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 209
+y336_168-112_f2_a209	282	126	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 209
 y336_168-112_f2_a223	282	147	wave 3	open	none			cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 223
 y336_168-112_f2_a239	282	126	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 239
 y336_168-112_f2_a265	282	121	wave 3	open	none			cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 265
@@ -448,14 +448,14 @@ y336_168-112_f2_a83	282	125	wave 3	closed	certified: whole-family proof checked	
 y336_168-112_f2_a85	282	138	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 85
 y336_168-112_f2_a97	282	123	wave 3	open	none			cyclic group Z_336 acting on 2 copies of sizes 168 + 112, plus 2 fixed points, multiplier 97
 y350_175-70-35_f2_a251	282	152	wave 3	open	none			cyclic group Z_350 acting on 3 copies of sizes 175 + 70 + 35, plus 2 fixed points, multiplier 251
-y350_175-70-35_f2_a349	282	200	wave 3	open	none	tree running or interrupted		cyclic group Z_350 acting on 3 copies of sizes 175 + 70 + 35, plus 2 fixed points, multiplier 349
+y350_175-70-35_f2_a349	282	200	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_350 acting on 3 copies of sizes 175 + 70 + 35, plus 2 fixed points, multiplier 349
 y350_175-70-35_f2_a99	282	155	wave 3	open	none			cyclic group Z_350 acting on 3 copies of sizes 175 + 70 + 35, plus 2 fixed points, multiplier 99
 y360_180-40-40-20_f2_a109	282	181	wave 3	open	none			cyclic group Z_360 acting on 4 copies of sizes 180 + 40 + 40 + 20, plus 2 fixed points, multiplier 109
 y360_180-40-40-20_f2_a19	282	179	wave 3	solved	tree-sample: 82 of 1633 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y360_180-40-40-20_f2_a19.log	cyclic group Z_360 acting on 4 copies of sizes 180 + 40 + 40 + 20, plus 2 fixed points, multiplier 19
 y360_180-40-40-20_f2_a199	282	189	wave 3	open	none			cyclic group Z_360 acting on 4 copies of sizes 180 + 40 + 40 + 20, plus 2 fixed points, multiplier 199
 y360_180-40-40-20_f2_a251	282	199	wave 3	closed	tree-full: all 5314 leaf proofs checked		results/cube-tree/a3/ytree10x-y360_180-40-40-20_f2_a251.log	cyclic group Z_360 acting on 4 copies of sizes 180 + 40 + 40 + 20, plus 2 fixed points, multiplier 251
 y360_180-40-40-20_f2_a269	282	193	wave 3	open	none			cyclic group Z_360 acting on 4 copies of sizes 180 + 40 + 40 + 20, plus 2 fixed points, multiplier 269
-y360_180-40-40-20_f2_a289	282	185	wave 3	open	none			cyclic group Z_360 acting on 4 copies of sizes 180 + 40 + 40 + 20, plus 2 fixed points, multiplier 289
+y360_180-40-40-20_f2_a289	282	185	wave 3	solved	tree-sample: 153 of 3052 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y360_180-40-40-20_f2_a289.log	cyclic group Z_360 acting on 4 copies of sizes 180 + 40 + 40 + 20, plus 2 fixed points, multiplier 289
 y360_180-40-40-20_f2_a89	282	197	wave 3	open	none			cyclic group Z_360 acting on 4 copies of sizes 180 + 40 + 40 + 20, plus 2 fixed points, multiplier 89
 y360_180-60-40_f2_a109	282	156	wave 3	closed	tree-full: all 1861 leaf proofs checked		results/cube-tree/a3/ytree10x-y360_180-60-40_f2_a109.log	cyclic group Z_360 acting on 3 copies of sizes 180 + 60 + 40, plus 2 fixed points, multiplier 109
 y360_180-60-40_f2_a161	282	182	wave 3	closed	tree-full: all 2062 leaf proofs checked		results/cube-tree/a3/ytree10x-y360_180-60-40_f2_a161.log	cyclic group Z_360 acting on 3 copies of sizes 180 + 60 + 40, plus 2 fixed points, multiplier 161
@@ -478,15 +478,15 @@ y392_196-56-28_f2_a195	282	185	wave 3	open	none			cyclic group Z_392 acting on 3
 y392_196-56-28_f2_a293	282	158	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_392 acting on 3 copies of sizes 196 + 56 + 28, plus 2 fixed points, multiplier 293
 y392_196-56-28_f2_a295	282	174	wave 3	open	none			cyclic group Z_392 acting on 3 copies of sizes 196 + 56 + 28, plus 2 fixed points, multiplier 295
 y392_196-56-28_f2_a391	282	192	wave 3	open	none	tree running or interrupted		cyclic group Z_392 acting on 3 copies of sizes 196 + 56 + 28, plus 2 fixed points, multiplier 391
-y392_196-56-28_f2_a97	282	159	wave 3	open	none			cyclic group Z_392 acting on 3 copies of sizes 196 + 56 + 28, plus 2 fixed points, multiplier 97
+y392_196-56-28_f2_a97	282	159	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_392 acting on 3 copies of sizes 196 + 56 + 28, plus 2 fixed points, multiplier 97
 y392_196-56-28_f2_a99	282	173	wave 3	open	none			cyclic group Z_392 acting on 3 copies of sizes 196 + 56 + 28, plus 2 fixed points, multiplier 99
 y400_100-100-80_f2_a149	282	177	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_400 acting on 3 copies of sizes 100 + 100 + 80, plus 2 fixed points, multiplier 149
-y400_100-100-80_f2_a249	282	183	wave 3	open	none			cyclic group Z_400 acting on 3 copies of sizes 100 + 100 + 80, plus 2 fixed points, multiplier 249
+y400_100-100-80_f2_a249	282	183	wave 3	solved	tree-sample: 68 of 1342 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y400_100-100-80_f2_a249.log	cyclic group Z_400 acting on 3 copies of sizes 100 + 100 + 80, plus 2 fixed points, multiplier 249
 y400_100-100-80_f2_a49	282	185	wave 3	open	none			cyclic group Z_400 acting on 3 copies of sizes 100 + 100 + 80, plus 2 fixed points, multiplier 49
 y400_100-100-80_f2_a99	282	200	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_400 acting on 3 copies of sizes 100 + 100 + 80, plus 2 fixed points, multiplier 99
 y400_100-80-80-20_f2_a149	282	183	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_400 acting on 4 copies of sizes 100 + 80 + 80 + 20, plus 2 fixed points, multiplier 149
 y400_100-80-80-20_f2_a99	282	195	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0005.jsonl.check	cyclic group Z_400 acting on 4 copies of sizes 100 + 80 + 80 + 20, plus 2 fixed points, multiplier 99
-y400_200-80_f2_a101	282	130	wave 3	open	none			cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 101
+y400_200-80_f2_a101	282	130	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 101
 y400_200-80_f2_a149	282	108	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 149
 y400_200-80_f2_a151	282	118	wave 3	open	none			cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 151
 y400_200-80_f2_a199	282	156	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 199
@@ -495,26 +495,26 @@ y400_200-80_f2_a249	282	117	wave 3	open	none			cyclic group Z_400 acting on 2 co
 y400_200-80_f2_a351	282	120	wave 3	open	none			cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 351
 y400_200-80_f2_a399	282	166	wave 3	open	none			cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 399
 y400_200-80_f2_a49	282	119	wave 3	open	none			cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 49
-y400_200-80_f2_a51	282	111	wave 3	open	none			cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 51
+y400_200-80_f2_a51	282	111	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 51
 y400_200-80_f2_a99	282	121	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_400 acting on 2 copies of sizes 200 + 80, plus 2 fixed points, multiplier 99
 y420_140-105-35_f2_a139	282	183	wave 3	open	none			cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 139
-y420_140-105-35_f2_a169	282	157	wave 3	open	none			cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 169
+y420_140-105-35_f2_a169	282	157	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 169
 y420_140-105-35_f2_a181	282	152	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 181
 y420_140-105-35_f2_a209	282	183	wave 3	open	none			cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 209
 y420_140-105-35_f2_a239	282	155	wave 3	open	none			cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 239
-y420_140-105-35_f2_a251	282	154	wave 3	open	none	tree running or interrupted		cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 251
+y420_140-105-35_f2_a251	282	154	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 251
 y420_140-105-35_f2_a29	282	156	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 29
 y420_140-105-35_f2_a349	282	166	wave 3	open	none			cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 349
-y420_140-105-35_f2_a379	282	156	wave 3	open	none			cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 379
+y420_140-105-35_f2_a379	282	156	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 379
 y420_140-105-35_f2_a391	282	153	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 391
 y420_140-105-35_f2_a41	282	153	wave 3	solved	tree-sample: 342 of 6826 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y420_140-105-35_f2_a41.sample05.log	cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 41
 y420_140-105-35_f2_a419	282	200	wave 3	open	none	tree running or interrupted		cyclic group Z_420 acting on 3 copies of sizes 140 + 105 + 35, plus 2 fixed points, multiplier 419
 y420_140-60-20-20-20-20_f2_a113	282	194	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0006.jsonl.check	cyclic group Z_420 acting on 6 copies of sizes 140 + 60 + 20 + 20 + 20 + 20, plus 2 fixed points, multiplier 113
 y420_140-60-20-20-20-20_f2_a13	282	192	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0006.jsonl.check	cyclic group Z_420 acting on 6 copies of sizes 140 + 60 + 20 + 20 + 20 + 20, plus 2 fixed points, multiplier 13
 y420_140-60-20-20-20-20_f2_a253	282	195	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0006.jsonl.check	cyclic group Z_420 acting on 6 copies of sizes 140 + 60 + 20 + 20 + 20 + 20, plus 2 fixed points, multiplier 253
-y420_140-60-60-20_f2_a169	282	197	wave 3	open	none			cyclic group Z_420 acting on 4 copies of sizes 140 + 60 + 60 + 20, plus 2 fixed points, multiplier 169
-y420_140-60-60-20_f2_a29	282	199	wave 3	open	none			cyclic group Z_420 acting on 4 copies of sizes 140 + 60 + 60 + 20, plus 2 fixed points, multiplier 29
-y420_140-60-60-20_f2_a379	282	192	wave 3	open	none			cyclic group Z_420 acting on 4 copies of sizes 140 + 60 + 60 + 20, plus 2 fixed points, multiplier 379
+y420_140-60-60-20_f2_a169	282	197	wave 3	solved	tree-sample: 72 of 1426 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y420_140-60-60-20_f2_a169.log	cyclic group Z_420 acting on 4 copies of sizes 140 + 60 + 60 + 20, plus 2 fixed points, multiplier 169
+y420_140-60-60-20_f2_a29	282	199	wave 3	solved	tree-sample: 71 of 1411 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y420_140-60-60-20_f2_a29.log	cyclic group Z_420 acting on 4 copies of sizes 140 + 60 + 60 + 20, plus 2 fixed points, multiplier 29
+y420_140-60-60-20_f2_a379	282	192	wave 3	solved	tree-sample: 56 of 1111 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y420_140-60-60-20_f2_a379.log	cyclic group Z_420 acting on 4 copies of sizes 140 + 60 + 60 + 20, plus 2 fixed points, multiplier 379
 y420_140-84-28-28_f2_a13	282	180	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0006.jsonl.check	cyclic group Z_420 acting on 4 copies of sizes 140 + 84 + 28 + 28, plus 2 fixed points, multiplier 13
 y420_140-84-28-28_f2_a181	282	197	wave 3	solved	tree-sample: 76 of 1519 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y420_140-84-28-28_f2_a181.log	cyclic group Z_420 acting on 4 copies of sizes 140 + 84 + 28 + 28, plus 2 fixed points, multiplier 181
 y420_140-84-28-28_f2_a223	282	185	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0006.jsonl.check	cyclic group Z_420 acting on 4 copies of sizes 140 + 84 + 28 + 28, plus 2 fixed points, multiplier 223
@@ -547,7 +547,7 @@ y465_155-93-31_f3_a464	282	198	wave 3	open	none	tree running or interrupted		cyc
 y465_155-93-31_f3_a61	282	153	wave 3	open	none			cyclic group Z_465 acting on 3 copies of sizes 155 + 93 + 31, plus 3 fixed points, multiplier 61
 y465_155-93-31_f3_a92	282	152	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0006.jsonl.check	cyclic group Z_465 acting on 3 copies of sizes 155 + 93 + 31, plus 3 fixed points, multiplier 92
 y480_160-120_f2_a161	282	166	wave 3	open	none			cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 161
-y480_160-120_f2_a191	282	118	wave 3	open	none			cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 191
+y480_160-120_f2_a191	282	118	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 191
 y480_160-120_f2_a209	282	114	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 209
 y480_160-120_f2_a239	282	146	wave 3	open	none			cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 239
 y480_160-120_f2_a241	282	165	wave 3	open	none			cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 241
@@ -556,7 +556,7 @@ y480_160-120_f2_a289	282	117	wave 3	open	none	tree parked with checkpoint saved	
 y480_160-120_f2_a31	282	119	wave 3	closed	tree-full: all 11986 leaf proofs checked		results/cube-tree/a3/ytree10xr-y480_160-120_f2_a31.log	cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 31
 y480_160-120_f2_a319	282	147	wave 3	open	none			cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 319
 y480_160-120_f2_a401	282	146	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 401
-y480_160-120_f2_a431	282	114	wave 3	open	none			cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 431
+y480_160-120_f2_a431	282	114	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 431
 y480_160-120_f2_a449	282	118	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 449
 y480_160-120_f2_a479	282	166	wave 3	open	none			cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 479
 y480_160-120_f2_a49	282	113	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_480 acting on 2 copies of sizes 160 + 120, plus 2 fixed points, multiplier 49
@@ -572,15 +572,15 @@ y480_160-60-60_f2_a191	282	162	wave 3	solved	tree-sample: 61 of 1207 leaf proofs
 y480_160-60-60_f2_a209	282	155	wave 3	solved	tree-sample: 80 of 1594 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y480_160-60-60_f2_a209.log	cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 209
 y480_160-60-60_f2_a239	282	180	wave 3	open	none			cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 239
 y480_160-60-60_f2_a271	282	174	wave 3	closed	tree-full: all 2104 leaf proofs checked		results/cube-tree/a3/ytree10xb-y480_160-60-60_f2_a271.log	cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 271
-y480_160-60-60_f2_a289	282	157	wave 3	open	none			cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 289
+y480_160-60-60_f2_a289	282	157	wave 3	solved	tree-sample: 75 of 1483 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y480_160-60-60_f2_a289.log	cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 289
 y480_160-60-60_f2_a31	282	178	wave 3	closed	tree-full: all 2164 leaf proofs checked		results/cube-tree/a3/ytree10xr-y480_160-60-60_f2_a31.log	cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 31
 y480_160-60-60_f2_a319	282	184	wave 3	open	none			cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 319
 y480_160-60-60_f2_a401	282	189	wave 3	open	none			cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 401
 y480_160-60-60_f2_a431	282	158	wave 3	closed	tree-full: all 1813 leaf proofs checked		results/cube-tree/a3/ytree10xr-y480_160-60-60_f2_a431.log	cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 431
 y480_160-60-60_f2_a449	282	159	wave 3	solved	tree-sample: 88 of 1759 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y480_160-60-60_f2_a449.log	cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 449
 y480_160-60-60_f2_a479	282	200	wave 3	open	none			cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 479
-y480_160-60-60_f2_a49	282	153	wave 3	open	none			cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 49
-y480_160-60-60_f2_a79	282	164	wave 3	open	none			cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 79
+y480_160-60-60_f2_a49	282	153	wave 3	solved	tree-sample: 82 of 1624 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y480_160-60-60_f2_a49.log	cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 49
+y480_160-60-60_f2_a79	282	164	wave 3	solved	tree-sample: 127 of 2527 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y480_160-60-60_f2_a79.log	cyclic group Z_480 acting on 3 copies of sizes 160 + 60 + 60, plus 2 fixed points, multiplier 79
 y525_175-105_f2_a176	282	162	wave 3	open	none			cyclic group Z_525 acting on 2 copies of sizes 175 + 105, plus 2 fixed points, multiplier 176
 y525_175-105_f2_a251	282	108	wave 3	open	none			cyclic group Z_525 acting on 2 copies of sizes 175 + 105, plus 2 fixed points, multiplier 251
 y525_175-105_f2_a274	282	109	wave 3	open	none			cyclic group Z_525 acting on 2 copies of sizes 175 + 105, plus 2 fixed points, multiplier 274
@@ -596,7 +596,7 @@ y560_140-112-28_f2_a181	282	134	wave 3	closed	tree-full: all 1042 leaf proofs ch
 y560_140-112-28_f2_a209	282	154	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_560 acting on 3 copies of sizes 140 + 112 + 28, plus 2 fixed points, multiplier 209
 y560_140-112-28_f2_a211	282	159	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0006.jsonl.check	cyclic group Z_560 acting on 3 copies of sizes 140 + 112 + 28, plus 2 fixed points, multiplier 211
 y560_140-112-28_f2_a223	282	151	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0006.jsonl.check	cyclic group Z_560 acting on 3 copies of sizes 140 + 112 + 28, plus 2 fixed points, multiplier 223
-y560_140-112-28_f2_a239	282	159	wave 3	open	none			cyclic group Z_560 acting on 3 copies of sizes 140 + 112 + 28, plus 2 fixed points, multiplier 239
+y560_140-112-28_f2_a239	282	159	wave 3	solved	tree-sample: 79 of 1561 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y560_140-112-28_f2_a239.log	cyclic group Z_560 acting on 3 copies of sizes 140 + 112 + 28, plus 2 fixed points, multiplier 239
 y560_140-112-28_f2_a251	282	138	wave 3	closed	tree-full: all 1024 leaf proofs checked		results/cube-tree/a3/ytree10-y560_140-112-28_f2_a251.log	cyclic group Z_560 acting on 3 copies of sizes 140 + 112 + 28, plus 2 fixed points, multiplier 251
 y560_140-112-28_f2_a279	282	178	wave 3	open	none			cyclic group Z_560 acting on 3 copies of sizes 140 + 112 + 28, plus 2 fixed points, multiplier 279
 y560_140-112-28_f2_a29	282	177	wave 3	closed	tree-full: all 4786 leaf proofs checked		results/cube-tree/a3/ytree10xb1-y560_140-112-28_f2_a29.log	cyclic group Z_560 acting on 3 copies of sizes 140 + 112 + 28, plus 2 fixed points, multiplier 29
@@ -614,7 +614,7 @@ y560_140-112-28_f2_a99	282	149	wave 3	closed	certified: whole-family proof check
 y560_140-80-40-20_f2_a139	282	200	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0005.jsonl.check	cyclic group Z_560 acting on 4 copies of sizes 140 + 80 + 40 + 20, plus 2 fixed points, multiplier 139
 y560_140-80-40-20_f2_a169	282	183	wave 3	solved	tree-sample: 57 of 1132 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y560_140-80-40-20_f2_a169.log	cyclic group Z_560 acting on 4 copies of sizes 140 + 80 + 40 + 20, plus 2 fixed points, multiplier 169
 y560_140-80-40-20_f2_a209	282	194	wave 3	open	none			cyclic group Z_560 acting on 4 copies of sizes 140 + 80 + 40 + 20, plus 2 fixed points, multiplier 209
-y560_140-80-40-20_f2_a239	282	198	wave 3	open	none			cyclic group Z_560 acting on 4 copies of sizes 140 + 80 + 40 + 20, plus 2 fixed points, multiplier 239
+y560_140-80-40-20_f2_a239	282	198	wave 3	solved	tree-sample: 66 of 1303 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y560_140-80-40-20_f2_a239.log	cyclic group Z_560 acting on 4 copies of sizes 140 + 80 + 40 + 20, plus 2 fixed points, multiplier 239
 y560_140-80-40-20_f2_a251	282	192	wave 3	closed	tree-full: all 1036 leaf proofs checked		results/cube-tree/a3/ytree10-y560_140-80-40-20_f2_a251.log	cyclic group Z_560 acting on 4 copies of sizes 140 + 80 + 40 + 20, plus 2 fixed points, multiplier 251
 y560_140-80-40-20_f2_a29	282	174	wave 3	closed	tree-full: all 1180 leaf proofs checked		results/cube-tree/a3/ytree10xb-y560_140-80-40-20_f2_a29.log	cyclic group Z_560 acting on 4 copies of sizes 140 + 80 + 40 + 20, plus 2 fixed points, multiplier 29
 y560_140-80-40-20_f2_a391	282	199	wave 3	solved	tree-sample: 60 of 1183 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y560_140-80-40-20_f2_a391.log	cyclic group Z_560 acting on 4 copies of sizes 140 + 80 + 40 + 20, plus 2 fixed points, multiplier 391
@@ -640,7 +640,7 @@ y600_120-100-60_f2_a149	282	162	wave 3	closed	certified: whole-family proof chec
 y600_120-100-60_f2_a151	282	182	wave 3	closed	tree-full: all 1072 leaf proofs checked		results/cube-tree/a3/ytree10x-y600_120-100-60_f2_a151.log	cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 151
 y600_120-100-60_f2_a199	282	174	wave 3	solved	tree-sample: 53 of 1054 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xr-y600_120-100-60_f2_a199.log	cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 199
 y600_120-100-60_f2_a251	282	165	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0003.jsonl.check	cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 251
-y600_120-100-60_f2_a299	282	185	wave 3	open	none			cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 299
+y600_120-100-60_f2_a299	282	185	wave 3	solved	tree-sample: 58 of 1159 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y600_120-100-60_f2_a299.log	cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 299
 y600_120-100-60_f2_a349	282	160	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0002.jsonl.check	cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 349
 y600_120-100-60_f2_a401	282	199	wave 3	closed	tree-full: all 1771 leaf proofs checked		results/cube-tree/a3/ytree10xr-y600_120-100-60_f2_a401.log	cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 401
 y600_120-100-60_f2_a449	282	163	wave 3	closed	tree-full: all 1039 leaf proofs checked		results/cube-tree/a3/ytree10xr-y600_120-100-60_f2_a449.log	cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 449
@@ -651,7 +651,7 @@ y600_120-100-60_f2_a551	282	168	wave 3	closed	certified: whole-family proof chec
 y600_120-100-60_f2_a599	282	200	wave 3	open	none			cyclic group Z_600 acting on 3 copies of sizes 120 + 100 + 60, plus 2 fixed points, multiplier 599
 y600_200-60-20_f2_a101	282	173	wave 3	open	none			cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 101
 y600_200-60-20_f2_a149	282	137	wave 3	solved	tree-sample: 178 of 3550 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y600_200-60-20_f2_a149.log	cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 149
-y600_200-60-20_f2_a151	282	147	wave 3	open	none	tree running or interrupted		cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 151
+y600_200-60-20_f2_a151	282	147	wave 3	solved	tree-sample: 220 of 4399 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y600_200-60-20_f2_a151.log	cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 151
 y600_200-60-20_f2_a199	282	171	wave 3	open	none			cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 199
 y600_200-60-20_f2_a251	282	143	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 251
 y600_200-60-20_f2_a299	282	155	wave 3	open	none			cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 299
@@ -661,7 +661,7 @@ y600_200-60-20_f2_a401	282	198	wave 3	open	none	tree running or interrupted		cyc
 y600_200-60-20_f2_a449	282	138	wave 3	solved	tree-sample: 137 of 2725 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y600_200-60-20_f2_a449.log	cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 449
 y600_200-60-20_f2_a451	282	146	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 451
 y600_200-60-20_f2_a49	282	135	wave 3	solved	tree-sample: 101 of 2002 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y600_200-60-20_f2_a49.log	cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 49
-y600_200-60-20_f2_a499	282	146	wave 3	open	none	tree running or interrupted		cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 499
+y600_200-60-20_f2_a499	282	146	wave 3	solved	tree-sample: 226 of 4513 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y600_200-60-20_f2_a499.log	cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 499
 y600_200-60-20_f2_a551	282	144	wave 3	solved	tree-sample: 166 of 3316 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y600_200-60-20_f2_a551.log	cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 551
 y600_200-60-20_f2_a599	282	180	wave 3	open	none			cyclic group Z_600 acting on 3 copies of sizes 200 + 60 + 20, plus 2 fixed points, multiplier 599
 y620_155-124_f3_a123	282	118	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0001.jsonl.check	cyclic group Z_620 acting on 2 copies of sizes 155 + 124, plus 3 fixed points, multiplier 123
@@ -680,7 +680,7 @@ y62_62-62-62-31-31-31_f3_a33	282	177	wave 3	closed	tree-full: all 1168 leaf proo
 y62_62-62-62-31-31-31_f3_a37	282	177	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0003.jsonl.check	cyclic group Z_62 acting on 6 copies of sizes 62 + 62 + 62 + 31 + 31 + 31, plus 3 fixed points, multiplier 37
 y62_62-62-62-62-31_f3_a33	282	161	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0003.jsonl.check	cyclic group Z_62 acting on 5 copies of sizes 62 + 62 + 62 + 62 + 31, plus 3 fixed points, multiplier 33
 y62_62-62-62-62-31_f3_a37	282	163	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0003.jsonl.check	cyclic group Z_62 acting on 5 copies of sizes 62 + 62 + 62 + 62 + 31, plus 3 fixed points, multiplier 37
-y660_220-60_f2_a109	282	120	wave 3	open	none			cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 109
+y660_220-60_f2_a109	282	120	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 109
 y660_220-60_f2_a131	282	108	wave 3	closed	tree-full: all 9475 leaf proofs checked		results/cube-tree/a3/ytree10x-y660_220-60_f2_a131.log	cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 131
 y660_220-60_f2_a199	282	102	wave 3	solved	tree-sample: 110 of 2197 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10x-y660_220-60_f2_a199.log	cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 199
 y660_220-60_f2_a221	282	156	wave 3	open	none			cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 221
@@ -689,7 +689,7 @@ y660_220-60_f2_a329	282	123	wave 3	open	none			cyclic group Z_660 acting on 2 co
 y660_220-60_f2_a331	282	126	wave 3	open	none			cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 331
 y660_220-60_f2_a419	282	111	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 419
 y660_220-60_f2_a439	282	147	wave 3	open	none			cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 439
-y660_220-60_f2_a461	282	111	wave 3	open	none			cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 461
+y660_220-60_f2_a461	282	111	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 461
 y660_220-60_f2_a529	282	105	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 529
 y660_220-60_f2_a551	282	123	wave 3	open	none			cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 551
 y660_220-60_f2_a571	282	111	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_660 acting on 2 copies of sizes 220 + 60, plus 2 fixed points, multiplier 571
@@ -702,7 +702,7 @@ y700_140-100-20-20_f2_a99	282	188	wave 3	closed	tree-full: all 1666 leaf proofs 
 y70_70-70-35-35-35-35_f2_a19	282	199	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0007.jsonl.check	cyclic group Z_70 acting on 6 copies of sizes 70 + 70 + 35 + 35 + 35 + 35, plus 2 fixed points, multiplier 19
 y70_70-70-70-35-35_f2_a19	282	174	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0007.jsonl.check	cyclic group Z_70 acting on 5 copies of sizes 70 + 70 + 70 + 35 + 35, plus 2 fixed points, multiplier 19
 y720_180-80-20_f2_a109	282	125	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0002.jsonl.check	cyclic group Z_720 acting on 3 copies of sizes 180 + 80 + 20, plus 2 fixed points, multiplier 109
-y720_180-80-20_f2_a161	282	171	wave 3	open	none			cyclic group Z_720 acting on 3 copies of sizes 180 + 80 + 20, plus 2 fixed points, multiplier 161
+y720_180-80-20_f2_a161	282	171	wave 3	open	none	tree running or interrupted		cyclic group Z_720 acting on 3 copies of sizes 180 + 80 + 20, plus 2 fixed points, multiplier 161
 y720_180-80-20_f2_a179	282	160	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0007.jsonl.check	cyclic group Z_720 acting on 3 copies of sizes 180 + 80 + 20, plus 2 fixed points, multiplier 179
 y720_180-80-20_f2_a181	282	187	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282-t300/b0004.jsonl.check	cyclic group Z_720 acting on 3 copies of sizes 180 + 80 + 20, plus 2 fixed points, multiplier 181
 y720_180-80-20_f2_a19	282	124	wave 3	closed	tree-full: all 1024 leaf proofs checked		results/cube-tree/a3/ytree10-y720_180-80-20_f2_a19.log	cyclic group Z_720 acting on 3 copies of sizes 180 + 80 + 20, plus 2 fixed points, multiplier 19
@@ -762,14 +762,14 @@ y840_140-120-20_f2_a421	282	192	wave 3	open	none			cyclic group Z_840 acting on 
 y840_140-120-20_f2_a449	282	134	wave 3	closed	tree-full: all 1150 leaf proofs checked		results/cube-tree/a3/ytree10xr-y840_140-120-20_f2_a449.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 449
 y840_140-120-20_f2_a461	282	156	wave 3	solved	tree-sample: 96 of 1918 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y840_140-120-20_f2_a461.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 461
 y840_140-120-20_f2_a491	282	148	wave 3	solved	tree-sample: 107 of 2137 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y840_140-120-20_f2_a491.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 491
-y840_140-120-20_f2_a559	282	161	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 559
+y840_140-120-20_f2_a559	282	161	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 559
 y840_140-120-20_f2_a589	282	130	wave 3	closed	tree-full: all 1237 leaf proofs checked		results/cube-tree/a3/ytree10x-y840_140-120-20_f2_a589.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 589
 y840_140-120-20_f2_a601	282	180	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 601
 y840_140-120-20_f2_a629	282	142	wave 3	solved	tree-sample: 77 of 1522 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y840_140-120-20_f2_a629.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 629
 y840_140-120-20_f2_a631	282	152	wave 3	closed	tree-full: all 2755 leaf proofs checked		results/cube-tree/a3/ytree10xb1-y840_140-120-20_f2_a631.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 631
 y840_140-120-20_f2_a659	282	138	wave 3	closed	tree-full: all 1435 leaf proofs checked		results/cube-tree/a3/ytree10x-y840_140-120-20_f2_a659.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 659
 y840_140-120-20_f2_a671	282	142	wave 3	closed	tree-full: all 1276 leaf proofs checked		results/cube-tree/a3/ytree10x-y840_140-120-20_f2_a671.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 671
-y840_140-120-20_f2_a701	282	183	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 701
+y840_140-120-20_f2_a701	282	183	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 701
 y840_140-120-20_f2_a71	282	151	wave 3	closed	tree-full: all 2284 leaf proofs checked		results/cube-tree/a3/ytree10xb1-y840_140-120-20_f2_a71.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 71
 y840_140-120-20_f2_a769	282	142	wave 3	closed	tree-full: all 1936 leaf proofs checked		results/cube-tree/a3/ytree10xb-y840_140-120-20_f2_a769.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 769
 y840_140-120-20_f2_a799	282	134	wave 3	closed	tree-full: all 1258 leaf proofs checked		results/cube-tree/a3/ytree10x-y840_140-120-20_f2_a799.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 120 + 20, plus 2 fixed points, multiplier 799
@@ -793,14 +793,14 @@ y840_140-84-56_f2_a139	282	172	wave 3	open	none			cyclic group Z_840 acting on 3
 y840_140-84-56_f2_a167	282	151	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0007.jsonl.check	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 167
 y840_140-84-56_f2_a181	282	143	wave 3	solved	tree-sample: 72 of 1423 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y840_140-84-56_f2_a181.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 181
 y840_140-84-56_f2_a197	282	170	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0007.jsonl.check	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 197
-y840_140-84-56_f2_a209	282	159	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 209
+y840_140-84-56_f2_a209	282	159	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 209
 y840_140-84-56_f2_a211	282	173	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 211
 y840_140-84-56_f2_a239	282	159	wave 3	solved	tree-sample: 94 of 1864 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y840_140-84-56_f2_a239.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 239
-y840_140-84-56_f2_a251	282	159	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 251
+y840_140-84-56_f2_a251	282	159	wave 3	solved	tree-sample: 150 of 2986 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb2-y840_140-84-56_f2_a251.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 251
 y840_140-84-56_f2_a253	282	183	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0007.jsonl.check	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 253
 y840_140-84-56_f2_a29	282	185	wave 3	open	none	tree running or interrupted		cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 29
 y840_140-84-56_f2_a337	282	190	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0007.jsonl.check	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 337
-y840_140-84-56_f2_a349	282	153	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 349
+y840_140-84-56_f2_a349	282	153	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 349
 y840_140-84-56_f2_a379	282	163	wave 3	closed	tree-full: all 3637 leaf proofs checked		results/cube-tree/a3/ytree10xb1-y840_140-84-56_f2_a379.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 379
 y840_140-84-56_f2_a391	282	153	wave 3	solved	tree-sample: 85 of 1699 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10x-y840_140-84-56_f2_a391.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 391
 y840_140-84-56_f2_a41	282	149	wave 3	solved	tree-sample: 90 of 1783 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y840_140-84-56_f2_a41.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 41
@@ -811,20 +811,20 @@ y840_140-84-56_f2_a491	282	168	wave 3	open	none			cyclic group Z_840 acting on 3
 y840_140-84-56_f2_a559	282	179	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 559
 y840_140-84-56_f2_a589	282	198	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 589
 y840_140-84-56_f2_a601	282	144	wave 3	solved	tree-sample: 75 of 1495 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y840_140-84-56_f2_a601.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 601
-y840_140-84-56_f2_a629	282	158	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 629
-y840_140-84-56_f2_a631	282	174	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 631
+y840_140-84-56_f2_a629	282	158	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 629
+y840_140-84-56_f2_a631	282	174	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 631
 y840_140-84-56_f2_a659	282	158	wave 3	closed	tree-full: all 3601 leaf proofs checked		results/cube-tree/a3/ytree10xr-y840_140-84-56_f2_a659.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 659
 y840_140-84-56_f2_a671	282	166	wave 3	solved	tree-sample: 165 of 3298 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb3-y840_140-84-56_f2_a671.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 671
-y840_140-84-56_f2_a71	282	169	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 71
+y840_140-84-56_f2_a71	282	169	wave 3	open	none	tree parked with checkpoint saved		cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 71
 y840_140-84-56_f2_a769	282	154	wave 3	solved	tree-sample: 615 of 12283 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y840_140-84-56_f2_a769.sample05.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 769
-y840_140-84-56_f2_a799	282	164	wave 3	open	none			cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 799
+y840_140-84-56_f2_a799	282	164	wave 3	solved	tree-sample: 108 of 2146 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb1-y840_140-84-56_f2_a799.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 799
 y840_140-84-56_f2_a811	282	146	wave 3	closed	tree-full: all 2131 leaf proofs checked		results/cube-tree/a3/ytree10xb1-y840_140-84-56_f2_a811.log	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 811
 y840_140-84-56_f2_a83	282	144	wave 3	closed	certified: whole-family proof checked		results/perm-screen/wave3-lex-282/b0002.jsonl.check	cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 83
 y840_140-84-56_f2_a839	282	192	wave 3	open	none	tree running or interrupted		cyclic group Z_840 acting on 3 copies of sizes 140 + 84 + 56, plus 2 fixed points, multiplier 839
 y900_180-100_f2_a199	282	120	wave 3	closed	tree-full: all 3316 leaf proofs checked		results/cube-tree/a3/ytree10x-y900_180-100_f2_a199.log	cyclic group Z_900 acting on 2 copies of sizes 180 + 100, plus 2 fixed points, multiplier 199
 y900_180-100_f2_a251	282	114	wave 3	closed	tree-full: all 2077 leaf proofs checked		results/cube-tree/a3/ytree10xr-y900_180-100_f2_a251.log	cyclic group Z_900 acting on 2 copies of sizes 180 + 100, plus 2 fixed points, multiplier 251
 y900_180-100_f2_a449	282	123	wave 3	open	none			cyclic group Z_900 acting on 2 copies of sizes 180 + 100, plus 2 fixed points, multiplier 449
-y900_180-100_f2_a451	282	126	wave 3	open	none			cyclic group Z_900 acting on 2 copies of sizes 180 + 100, plus 2 fixed points, multiplier 451
+y900_180-100_f2_a451	282	126	wave 3	solved	tree-sample: 195 of 3889 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y900_180-100_f2_a451.log	cyclic group Z_900 acting on 2 copies of sizes 180 + 100, plus 2 fixed points, multiplier 451
 y900_180-100_f2_a649	282	111	wave 3	solved	tree-sample: 82 of 1630 leaf proofs checked (5%); full check pending		results/cube-tree/a3/ytree10xb-y900_180-100_f2_a649.log	cyclic group Z_900 acting on 2 copies of sizes 180 + 100, plus 2 fixed points, multiplier 649
 y900_180-100_f2_a701	282	129	wave 3	open	none			cyclic group Z_900 acting on 2 copies of sizes 180 + 100, plus 2 fixed points, multiplier 701
 y900_180-100_f2_a899	282	156	wave 3	open	none			cyclic group Z_900 acting on 2 copies of sizes 180 + 100, plus 2 fixed points, multiplier 899

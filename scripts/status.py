@@ -97,11 +97,11 @@ The [public index](results-readmes/results/ledger/family-index.tsv) includes wav
 
 ## Research priorities
 
-Follow the [30-day plan](docs/2026-12-07-plan-v5.md) through January 5, 2027.
+Follow the [30-day plan](docs/2026-12-18-plan-claude.md) through January 16, 2027. Its midpoint review is January 4–5.
 
-1. Search the open 282-vertex families. Compare the cost of fresh starts with resuming saved trees on December 27.
-2. Check promising colourings independently. Review the [extension ladder](results-readmes/results/repair/README.md) on December 20 before changing the long-term allocation. See the [M4 worker trial](results-readmes/results/cpu-solver-20261217/load/README.md) for the temporary reduction.
-3. Track outstanding proof checks, especially unrestricted Paley completion and sampled trees. See [evidence by claim](RESULTS.md).
+1. Finish the fresh 282-vertex families, about December 22. Test a better split choice and a CPU-time cap offline before resuming the parked trees at scale. Rent compute only after those tests.
+2. Settle the [M4 worker trial](results-readmes/results/cpu-solver-20261217/load/README.md) on two baselines with no experiments running, then retire the M4 [extension ladder](results-readmes/results/repair/README.md). Search distance (Toeplitz) colourings within a fixed time limit.
+3. Price certification by pilots: unrestricted Paley completion, and full checks of sampled trees that close 283–284 families by restriction. See [evidence by claim](RESULTS.md).
 
 ## Where the numbers come from
 

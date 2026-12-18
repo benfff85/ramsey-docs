@@ -454,3 +454,17 @@ the reference clause counts. This was a benchmark using solved cases.
 found 24 rentable GB10s. CUDA sustained 172.6 million checked corrections per second in the final test alongside
 19 SAT workers. The repeated four-batch comparisons showed a 3% SAT cost. The callback profile
 favors CPU solving. These comparisons used previously solved cases and a fixed graph.
+
+**2026-12-18, 01:42 UTC.** The owner adopted a new [30-day plan](../docs/2026-12-18-plan-claude.md), running to
+January 16, after two rounds of review. Plan v5's remaining calendar is replaced.
+- **What changed:**
+  - All 168 fresh 282 families are estimated at 25+ CPU-h, so the fresh queue is expected to give about 40–50 more
+    finished searches and leave about 270–290 parked trees.
+  - Offline tests of the split choice and a CPU-time cap come before any rented burst.
+  - Certification is priced by pilots. The owner approved full checks of 10 restriction-linked bases as an exception
+    to the 5% sampling policy; they cover 29 names.
+  - The M4 ladder retires after the worker comparison.
+  - Distance (Toeplitz) colourings get a time-boxed search with a candidate gate. All 30 Paley(281) prefixes from 251
+    to 280 vertices pass the simple non-circulant distance test, so the test alone cannot mark a colouring as new.
+- **Restriction links:** `restricts_to()` on the generators confirmed all 151 links from 79 sampled 282 trees to open
+  families at 283 (79) and 284 (72).

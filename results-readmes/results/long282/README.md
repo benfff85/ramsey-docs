@@ -190,3 +190,9 @@ The archive contains 16,652 compressed files. A post-check count initially compa
 the leaf count. Matching the files to the tree identified 16,585 leaf files and 67 internal split files.
 We checked gzip integrity, recorded SHA-256 hashes of the decompressed files and matched the 830
 checked IDs to the seeded selection. Only leaf proofs contribute to the sample.
+
+On December 17 the compressed files moved to the M4 NVMe under
+`ramsey-scratch.noindex/m1-archive/tree14-g282_s2_6_1_m94-certs/`. The archive audit
+checks every decompressed file against the December 16 SHA-256 list. The tree, hints
+and logs remain on the M1 alongside `nvme-certificates.tsv`, which records the relative
+archive paths and hashes. The move preserved the existing sample verdict.

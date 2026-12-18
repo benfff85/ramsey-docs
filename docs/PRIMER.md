@@ -101,7 +101,12 @@ All of these are "prescribed symmetry" families. Sizes and results are from the 
 - **Track N:** doubled two-graph families (`d141`, `semi142`, `cay140-…`): a 141–143-dot construction doubled.
 - **X1:** SL(2,q) spaces, families nobody had screened (`results/sl2/`).
 
-## 5. The tracks (plan v5, to 2027-01-05)
+## 5. The tracks (plan v5, through 2026-12-17)
+
+From December 18 the [30-day plan](2026-12-18-plan-claude.md) replaces these tracks: A (the 282 search and its parked
+trees), P (the parked-tree engine), C (certification), Z (Toeplitz colourings), L (the ladder, retired on the M4),
+R (rented burst), D (docs) and E (operations). The v5 tracks below remain the record.
+
 - **A, the 282–286 core** (most of the cores): first passes, then the long-run ladder, then cube trees.
 - **B, the backlog at 287–300:** first passes are all done (12-12); second passes wait for spare cores (weeks 3–4).
 - **N:** the doubled families. **X:** families nobody has screened. **L, the ladder:** a different method (repairing
@@ -126,7 +131,7 @@ All of these are "prescribed symmetry" families. Sizes and results are from the 
 
 ## 7. Where to look next
 
-- [Research note](2026-12-07-note-r88-draft.md) and [dated plan](2026-12-07-plan-v5.md)
+- [Research note](2026-12-07-note-r88-draft.md) and [active plan](2026-12-18-plan-claude.md) (earlier: [plan v5](2026-12-07-plan-v5.md))
 - [Ledger guide](../results-readmes/results/ledger/README.md) and [colouring files](../data/MANIFEST.md)
 - [Unattended runbook](../results-readmes/results/cube-tree/a3/README-unattended.md) and [cube-tree methods](../results-readmes/results/cube-tree/README.md)
 

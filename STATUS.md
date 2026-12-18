@@ -2,22 +2,22 @@
 
 [Overview](README.md) · [Results and evidence](RESULTS.md) · [Primer](docs/PRIMER.md) · [Archive](docs/README.md)
 
-**Ledger snapshot · 2026-12-16 17:00Z** (UTC)
+**Ledger snapshot · 2026-12-18 00:03Z** (UTC)
 
 ## Wave 3 · 282–286 vertices
 
-**1,117 of 2,674 families closed** under their recorded symmetry assumptions. Another **65** have sampled proof checks. **1,492** remain open, including **347** at the target order of 282.
+**1,117 of 2,674 families closed** under their recorded symmetry assumptions. Another **88** have sampled proof checks. **1,469** remain open, including **324** at the target order of 282.
 
 These families use one cyclic symmetry acting on groups of vertices of unequal sizes. Each row counts named families, including equivalent presentations. The percentages of families finished do not measure the fraction of all colourings explored.
 
 | Vertices | Families | Direct proof | Full tree | Restriction | 5% sample | Open |
 |---:|---:|---:|---:|---:|---:|---:|
-| 282 | 808 | 255 | 141 | 0 | 65 | 347 |
+| 282 | 808 | 255 | 141 | 0 | 88 | 324 |
 | 283 | 711 | 161 | 0 | 168 | 0 | 382 |
 | 284 | 585 | 130 | 0 | 129 | 0 | 326 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
 | 286 | 542 | 128 | 0 | 0 | 0 | 414 |
-| **Wave 3** | 2,674 | 679 | 141 | 297 | 65 | 1,492 |
+| **Wave 3** | 2,674 | 679 | 141 | 297 | 88 | 1,469 |
 
 **Closed** adds the first three evidence columns. A full tree has a proof for every leaf and a coverage check. Restriction transfers a certified result by deleting fixed vertices. Sampled trees have coverage checked and only a subset of proofs verified. They remain separate until full verification.
 
@@ -27,15 +27,15 @@ The [public index](results-readmes/results/ledger/family-index.tsv) includes wav
 
 | Scope | Families | Direct proof | Full tree | Restriction | 5% sample | Open |
 |---|---:|---:|---:|---:|---:|---:|
-| All indexed names | 2,880 | 876 | 148 | 297 | 67 | 1,492 |
+| All indexed names | 2,880 | 876 | 148 | 297 | 90 | 1,469 |
 
 ## Research priorities
 
-Follow the [30-day plan](docs/2026-12-07-plan-v5.md) through January 5, 2027.
+Follow the [30-day plan](docs/2026-12-18-plan-claude.md) through January 16, 2027. Its midpoint review is January 4–5.
 
-1. Search the open 282-vertex families. Compare the cost of fresh starts with resuming saved trees on December 27.
-2. Check promising colourings independently. Review the [extension ladder](results-readmes/results/repair/README.md) on December 20 before changing the long-term allocation. See the [M4 worker trial](results-readmes/results/cpu-solver-20261217/load/README.md) for the temporary reduction.
-3. Track outstanding proof checks, especially unrestricted Paley completion and sampled trees. See [evidence by claim](RESULTS.md).
+1. Finish the fresh 282-vertex families, about December 22. Test a better split choice and a CPU-time cap offline before resuming the parked trees at scale. Rent compute only after those tests.
+2. Settle the [M4 worker trial](results-readmes/results/cpu-solver-20261217/load/README.md) on two baselines with no experiments running, then retire the M4 [extension ladder](results-readmes/results/repair/README.md). Search distance (Toeplitz) colourings within a fixed time limit.
+3. Price certification by pilots: unrestricted Paley completion, and full checks of sampled trees that close 283–284 families by restriction. See [evidence by claim](RESULTS.md).
 
 ## Where the numbers come from
 
@@ -43,4 +43,4 @@ Local bookkeeping refreshes the [family index and guide](results-readmes/results
 
 This page uses the published index so the totals are reproducible without private data. Run `python3 scripts/status.py --check` from the repository root to verify the page and local Markdown links. Run `python3 scripts/status.py` to regenerate it. Priorities are editorial.
 
-Index SHA-256 · `8a9733cc93e22338490642a585ab7c83049e3fb3f3e555ac366078511bca06b2`
+Index SHA-256 · `d70c050b20dc6da2affd6b0d1b70855538bb3215d1eab79a295def9bb34a7213`

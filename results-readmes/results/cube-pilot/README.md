@@ -7,6 +7,9 @@ unsplit, splitting saved work on one and cost more on the other.**
 
 ## How
 
+As of December 17 the M4's `cert/` directory links to `ramsey-scratch.noindex/cube-pilot-cert/`
+on the NVMe. Mount the drive before running checks on this pilot.
+
 - `make_cubes.py FAMILY.txt K OUTDIR`: the K largest parts (part 0 skipped), one hint file per colouring of them.
 - `run-cubes.sh FAMILY K MAXSEC JOBS`: takes the family line from the fifth-pass batches, adds its symmetries
   (`scripts/perm_families.py --syms`), and runs every case with `perm-sat-up/bin/perm_sat_up-20261112h`
