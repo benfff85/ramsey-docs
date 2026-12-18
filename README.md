@@ -9,7 +9,7 @@ Can we colour every edge of a complete graph on **282 vertices** red or blue so 
 | I want to… | Read |
 |---|---|
 | See progress by graph size and what comes next | [Search status](STATUS.md) |
-| See the next decisions and deadlines | [30-day research plan](docs/2026-12-07-plan-v5.md) |
+| See the next decisions and deadlines | [30-day research plan](docs/2026-12-18-plan-claude.md) (December 18 to January 16) |
 | Check a claim or download a colouring | [Results and evidence](RESULTS.md) |
 | Understand families, pieces and proof checks | [Plain-language primer](docs/PRIMER.md) |
 | Follow the methods and arguments in detail | [Research note](docs/2026-12-07-note-r88-draft.md) |
