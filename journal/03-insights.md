@@ -562,3 +562,18 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   a reviewer read the logs. `ledger_cubes.py` was always right because it matches the full phrase.
 - **A retried node's CPU is `cpu` + `retry_cpu` (12-19).** `retry_cpu` is the timed-out earlier attempts; any tool
   that sums `cpu` alone undercounts retry-rule trees by about a third.
+- **A certificate's existence is not its completeness (12-19).** A solver killed mid-case leaves a truncated
+  certificate at the final path. Any merge or skip logic that asks "is there a file?" must ask "does it end with
+  `end complete`?" instead. gb10q asked the first question and lost 59 box certificates behind stale M4 ones; a 5%
+  sample caught it only on 2 of the 13 trees it touched. Audit every leaf's end line after any merge from elsewhere;
+  it costs seconds for 90k leaves.
+- **A guard that stops a runner needs something watching for the stop (12-19).** The M1's free-disk guard did its
+  job at 04:58Z and the M1 then idled 7 h. Size the check's disk need (decompressed copy + jobs × the largest leaf's
+  temporary proof) before starting a base on a small disk, and alert on any runner exit.
+
+### A background compressor protects only what is running at that moment (12-19)
+
+`compress_sampled.py` skips a tree while some process names it. A job that walks several trees in turn (the repair)
+leaves each one unnamed between its steps, so the 6-hourly pass gzipped a181 between its gunzip and its check, and
+gzipped a127 before the final one-by-one pass. Nothing was lost; the checks just could not read the files. A step
+that reads certificates later should check decompressed copies (as `repair_recheck.py` does) or hold the tree.

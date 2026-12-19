@@ -349,3 +349,13 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - **C3 helpers (`results/c3-main-20261218/`):** `feed_m1.py` (keeps the M1 one base ahead on the M4's queue, with an
   exclusive claim), `chain_m1b.sh` (starts the M1's second queue only after a clean first), `m4_lanes.py` (raises the
   M4's check jobs as the P-tests free lanes).
+- **gb10q repair tools (12-19, `results/gb10q-20261218/`):** `repair_stale_certs.py [--dry-run]` (finds closed leaves
+  of every gb10q-merged tree whose home certificate does not end `end complete`, moves it aside and sets the leaf
+  pending; run only with gb10q stopped) and `repair_run.py` (re-solves the closed trees' pending leaves at home with the
+  production solver and rule, ends each with the normal 5% check, then checks each re-solved leaf alone).
+  `gb10q.py`'s `home_cert_ok()` is the same completeness test, used by its pull and merge.
+- **`scripts/vast_market_recorder.py` (12-19, the owner):** read-only Vast market recorder. Every 30 min it saves the WHOLE
+  offer inventory twice (type ask = on-demand, type bid = interruptible), unfiltered and raw (all ~100 fields per offer,
+  rented ones included), to `$RAMSEY_SCRATCH/vast-market-snapshots/recorder/YYYY-MM-DD/
+  HHMMSSZ-{ask,bid}.json.gz`; ~3 MB a round, ~150 MB a day. Detached (not launchd: TCC blocks the NVMe), so restart it
+  by hand after a reboot; `results/health_check.py` flags it down or stale.

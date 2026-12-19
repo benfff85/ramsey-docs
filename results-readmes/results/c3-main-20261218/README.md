@@ -84,3 +84,32 @@ stop with `kill $(cat …/suggestd_reaper.pid)`. Detached `nohup`, so it does no
   over the 24 bases before 23:10Z and 5.61 over the 14 after. Solve-s per wall-s rose more (8.88 → 11.58), but that is
   base mix: the later bases cost less to check per solve-s (check/solve 0.62 → 0.48). With 6 jobs on 8 cores, suggestd
   mostly ate idle capacity. (An earlier status called it ~14% faster; that was the mix, not the reaper.)
+
+## Progress and the M1's disk stop (12-19 ~12:00Z)
+
+- **57 of 81 FAMILY CERTIFIED** (M4 17, M1 40), 0 failures. 24 left, ~545 solve CPU-h; the 9 largest are 25–76
+  CPU-h each (all at the M1's end of the queue).
+- **The M1 sat idle 04:58–11:56Z (about 7 h).** chain_m1b started queue-m1b at 03:56Z on its first base,
+  y440_220-40-20_f2_a199 (14,734 leaves, 76 solve CPU-h, the largest of the 81). At 04:58Z the runner's guard found
+  under 15 GB free (the 9.7 GB decompressed copy plus six checkers' temporary files) and terminated the check, as
+  designed; nothing alerted on the stop. **Restarted 11:56Z** by hand on the M1, same queue and options except
+  `--jobs 4 --min-free-gb 8` (27 GB free at start; four checkers' temporaries should peak near 9 GB). The dead
+  runner's claim was taken over cleanly. Raise `jobs-macbook-m1` on the M1 (read per base) if the disk holds.
+- The M4 runs C3 at 4 jobs while `../gb10q-20261218/repair_run.py` uses 2 lanes (from 11:53Z, several hours); it sets
+  `jobs-Bens-MBP` back to 6 when done.
+- **12-19 12:59Z: the M1 stopped again on the same base**, now at the 8 GB floor with 4 jobs. Not a leak (swap 0.5 GB,
+  no snapshots, temp dir empty afterwards): the base's checkers briefly needed ~45 GB of temporary proofs. The cause is
+  leaf weight: the 7 largest remaining bases (34–76 solve CPU-h: y420_a41, y240_240-20-20_a151, y434_a125,
+  y220_a89, y840_a769, y240_240-40_a49, y440_a199) each have 335–745 leaves that took 25–32 s to solve, whose LRAT
+  proofs run to many GB; the other 15 have at most 4 such leaves (max leaf 19–28 s), like the 40 the M1 already did.
+- **13:50Z, new split.** The M1 takes only the 15 light bases, largest first: `queue-m1c.tsv` (made from queue-m4 minus
+  everything done, cpu_h ≤ 21, descending), runner `--jobs 6 --min-free-gb 8`; `feed_m1.py` now takes the queue as an
+  argument (`feed_m1.py queue-m1c.tsv`; backup `feed_m1.py.bak-20261219-m1c`). The M4 keeps going up queue-m4 from the
+  cheap end, meets the M1 in the middle, then does the 7 heavy bases with its temporaries on the NVMe. The M1's claim
+  on y440_a199 was released (`m1/released.txt`; the old `m1/fed.txt` kept as `.bak-20261219-m1c`) and its copies of
+  that base deleted on the M1 (the originals are on the NVMe). Expected: the light set in ~9 h on both machines, then
+  ~400 solve-h of heavy bases on the M4 alone (~30–35 h). Later option: the M1 on heavy bases at 2 jobs.
+- **12-19 15:40Z, feeder look-ahead fixed.** `feed_m1.py` fed the next base only once the previous one was reported
+  done (`>= 1` counted the running base), so the M1 idled ~11 min between bases (collect latency + 5-min feeder sleep
+  + ~2 min copy; seen 15:24–15:35Z after y440_a89). Now `>= 2`: the running base plus one queued, so the runner finds
+  the next `.done` waiting. Backup `feed_m1.py.bak-20261219-ahead`. y440_a89 FAMILY CERTIFIED on the M1 15:24Z.

@@ -62,10 +62,10 @@ after a rented CPU finished the search. The leaves cover the family. The [sample
 records the seed and the number checked. See the [compute comparison](../../../journal/02-approaches.md#december-16-compute-comparison).
 
 <!-- ctstatus:begin -->
-**12-19 03:53Z: 206 rows** (`results/cube-tree/a3/docsync.py`).
+**12-19 17:11Z: 219 rows** (`results/cube-tree/a3/docsync.py`).
 - **Outside wave 3** · 7 (cay140-5, d141i, d141, semi142, semi142i, semi143, c282_1_5_m94).
-- **Wave 3** · 199 (`ytree10*-`, `ytree10x*-` trees in `results/cube-tree/a3/`).
-- **Solved with a 5% sample check only:** 64 (`results/ledger/cube-tree-sampled.tsv`; since 12-12 the
+- **Wave 3** · 212 (`ytree10*-`, `ytree10x*-` trees in `results/cube-tree/a3/`).
+- **Solved with a 5% sample check only:** 71 (`results/ledger/cube-tree-sampled.tsv`; since 12-12 the
   default for new trees, `scripts/cert-policy.txt`). They join this ledger after a full check (`--full`).
 - **Count check:** every tree log ending in a verdict has a row, and no family appears twice (docsync.py
   asserts the second).

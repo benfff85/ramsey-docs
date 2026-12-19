@@ -538,3 +538,34 @@ done). This freed its four lanes for the two most time-sensitive items:
   matched "CERTIFIED" inside "CERTIFIED WITHIN UNITS"); several tools summed `cpu` without `retry_cpu`; two trees is a
   small sample; the decision table and the public priorities had drifted. All verified and fixed (plan §12 entry).
   `p3tree/fullcheck.py` will fully check both retry trees once P2 exits.
+
+## 2026-12-19 05:43 – 12:00 UTC: full certification of the retry trees; two faults found
+
+- P2 finished 05:43Z: CPU cap alone vs wall cap −14.9% on the two trees (9.22 vs 10.84 CPU-h), just under its 15% gate;
+  the deployed retry rule includes the cap. `p3tree/fullcheck.py` then fully checked both retry-arm trees on P2's two
+  lanes: **y840_140-60-40-40_f2_a169 FAMILY CERTIFIED BY TREE 06:38Z, y720_180-80-20_f2_a161 07:55Z.**
+- gb10q closed 8 more trees (13 in all, $0.231), but two 5% sample checks FAILED (y224_224-56_a127 06:17Z,
+  y480_160-120_a49 08:50Z). Found at the 11:40Z check-in: stale half-written M4 certificates that the controller took
+  for complete ones; 59 stale leaves in 18 trees. Fixed and repaired 11:51–11:53Z (gb10q README "Stale certificates").
+- The M1's C3 runner stopped at 04:58Z on its disk guard (largest base, 6 jobs) and sat idle until 11:56Z, when it was
+  restarted with 4 jobs and an 8 GB floor. C3 at 57/81 FAMILY CERTIFIED, 0 failures.
+- Production under the retry rule, first 8.7 h: 6 of 11 new trees closed in their first pass (vs 6 of 18 just before,
+  on slightly easier trees). Early.
+
+## 2026-12-19 12:00 – 15:40 UTC: the certificate repair finishes clean; the M1 re-split; Korea GB10s back
+
+- **Outcome (15:37Z): repaired, nothing wrong.** All 13 closed trees re-solved their stale leaves at home (3.4 h of
+  tree runs, 2 lanes) and each re-passed its 5% sample check; then all 41 re-solved leaves (with the closed
+  descendants of those that split) were checked one by one: **41 of 41 CERTIFIED WITHIN UNITS**. Two hiccups, both the
+  6-hourly bookkeep's `compress_sampled.py` gzipping a tree's certificates once no process named it: y420_a181's check
+  ran on half-compressed files (rc 1; rerun by `repair_followup.py`, passed 15:36Z), and 6 of a127's leaves read as
+  'no output' in the one-by-one check (rechecked from decompressed copies by `repair_recheck.py`: 6 of 6). Of the 5
+  parked trees, y168_a55 and y248_a185 have since closed on the GB10s with every certificate complete; y660_a89,
+  y372_a61 and y840_a419 re-solve theirs when resumed.
+- **M1 C3 stopped again 12:59Z** (8 GB floor, 4 jobs, same base y440_a199): heavy-leaf bases need ~45 GB of temporary
+  proofs. Re-split 13:50Z: the M1 takes the 15 light bases (`queue-m1c.tsv`), the M4 the 7 heavy ones on the NVMe.
+  y440_a89 FAMILY CERTIFIED on the M1 at 15:24Z. C3 at 61/81.
+- **GB10s:** both Korea machines back 13:35/13:41Z at $0.0299/h; 16 closures so far for $0.32. Value read: the gate's
+  23 M4-eq is against 12-08 reference times; like for like a box is ~16, one M4 Max (the owner: as expected).
+- **Vast market recorder** started 13:53Z (`scripts/vast_market_recorder.py`): the whole raw market every 30 min to the
+  NVMe, ~150 MB/day.

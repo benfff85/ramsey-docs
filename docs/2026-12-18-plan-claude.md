@@ -886,6 +886,46 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
      retry rule, replay pause, disks, the 9995WX); §6 notes the calendar is running ahead; the public status page's
      priorities (`ramsey-docs/scripts/status.py`) no longer recommend finished experiments.
 
+- **12-19 ~12:00Z check-in: two full certifications, one P2 verdict, and two faults found and fixed.**
+  - **Both retry-arm trees are now FAMILY CERTIFIED BY TREE** (`p3tree/fullcheck.py`, 2 jobs): y840_140-60-40-40_f2_a169
+    at 06:38Z (1,078 leaves, 55 min) and y720_180-80-20_f2_a161 at 07:55Z (1,156 leaves, 77 min). Every seeded-retry
+    proof passed the full checker, so the trees behind the production switch are certified, not just sampled.
+  - **P2 finished (05:43Z).** CPU cap alone vs wall cap: 9.22 vs 10.84 solve CPU-h on the two trees, −14.9%, just
+    under its own 15% gate. Not a decision: production runs the CPU cap together with the retry rule (P3: a further
+    −39% speed-adjusted on top of the CPU-cap arm). Attribution on these two trees: about a third of the combined
+    saving is the cap, two thirds the retry.
+  - **Production under the retry rule, first 8.7 h (early, small sample):** of 11 trees started after 03:10Z (triage
+    38.5–41.8 CPU-h), 6 closed in their first pass and 5 parked; of the 18 started just before (triage 34.5–39.3), 6
+    closed and 12 parked. Closures' median CPU 6.2 h vs 4.9 h (more of the harder trees now close inside the budget
+    instead of parking). Encouraging, not yet a measurement; the comparison continues as more trees end.
+  - **Fault 1, gb10q stale certificates (found from two sample-check failures, 06:17Z and 08:50Z).** When the M4 parks
+    a tree, the cases it was solving leave half-written certificates on the NVMe. gb10q's pull and merge took ANY home
+    certificate as "closed before, home has it", so for cases the box later re-solved, the box's complete certificate
+    was never fetched. Audit of all 18 merged trees: **59 stale leaves** in 89,328 (1–7 per tree), every one dated to
+    an M4 park; 11 of the 13 closed trees had passed their 5% sample only because the sample missed them. No wrong
+    answer is involved: each leaf's solve reported complete-within-hint, only its certificate was lost. Fixed 11:51Z:
+    `gb10q.py` counts a home certificate only if it ends `end complete` (`home_cert_ok`, tested: flags exactly the 59);
+    `repair_stale_certs.py` moved the 59 aside (`*.stale-20261219`) and set them back to pending; `repair_run.py`
+    re-solves the 13 closed trees' leaves at home (production solver and rule, 2 lanes, C3 at 4 jobs meanwhile),
+    lets each end with its normal 5% check, then checks every re-solved leaf on its own. The 5 parked trees re-solve
+    theirs when next resumed. The 12-11 Vast trial and run 2 pulled every certificate (`merge_tree.sh` copies the
+    whole staged set) and are unaffected: all twelve of their closures are FAMILY CERTIFIED.
+    **Outcome (15:37Z): repaired, nothing wrong.** All 13 closed trees re-solved their stale leaves at home (3.4 h
+    of tree runs, 2 lanes) and each re-passed its 5% sample check; then all 41 re-solved leaves (with the closed
+    descendants of those that split) were checked one by one: **41 of 41 CERTIFIED WITHIN UNITS**. Two hiccups, both
+    the 6-hourly bookkeep's `compress_sampled.py` gzipping a tree's certificates once no process named it:
+    y420_a181's check ran on half-compressed files (rc 1; rerun by `repair_followup.py`, passed 15:36Z), and 6 of
+    a127's leaves read as 'no output' in the one-by-one check (rechecked from decompressed copies by
+    `repair_recheck.py`: 6 of 6). Of the 5 parked trees, y168_a55 and y248_a185 have since closed on the GB10s with
+    every certificate complete; y660_a89, y372_a61 and y840_a419 re-solve theirs when resumed.
+  - **Fault 2, the M1 sat idle 04:58–11:56Z.** Its first queue-m1b base (y440_220-40-20_f2_a199, 14,734 leaves, the
+    largest of the 81) tripped the runner's 15 GB free-disk guard after 61 min at 6 jobs (the 9.7 GB decompressed copy
+    plus six checkers' temporary files), and the runner stopped by design; nothing watched for that. Restarted 11:56Z
+    on the same base with 4 jobs and an 8 GB floor (27 GB free at start). About 7 M1-hours (~70 solve-h of checking)
+    lost.
+  - **C3: 57 of 81 FAMILY CERTIFIED** (M4 17, M1 40), 0 failures; 24 left, ~545 solve CPU-h, the 9 largest of them
+    25–76 h each.
+
 ## Codex review of revision 2 · December 18, 2026 UTC
 
 > **[CODEX · SIGN-OFF PENDING]** I endorse the revised research priorities, staged certification pilots and

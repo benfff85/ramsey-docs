@@ -172,3 +172,6 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
     M1 gate).
   - Does seeding change proof size enough to matter for the check cost? (Check/solve for retry-closed trees is not
     yet measured separately.)
+- **C3 on the M1's small disk (12-19).** The largest remaining bases (y440_a199 76 CPU-h, y240_240-40_a49 72,
+  y840_a769 67, y220_a89 64) each decompress to ~10 GB, and six checkers' temporary proofs added ~13 GB more. Is 4
+  jobs enough to stay above the 8 GB floor, and should the biggest go to the M4 (NVMe) instead?

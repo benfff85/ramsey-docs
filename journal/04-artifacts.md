@@ -141,3 +141,8 @@ Copy anything that matters into `results/`.
 - **gb10q merged trees:** each merge backs up the home `nodes.json` and log as `.bak-<stamp>-pregb10q`, and writes a
   `[gb10q]` row to `a3/ytrees.tsv` (V = closed, sample check pending/passed; 2 = OPEN; B = advanced and parked).
   Staged box copies live on the NVMe at `ramsey-scratch.noindex/gb10q-20261218/<instance>/rt`.
+- **gb10q cert repair (12-19):** stale certificates kept as `<certroot>/<leaf>/<family>.cert[.gz].stale-20261219`
+  (59 files, 18 trees); each repaired tree's `nodes.json.bak-20261219-certrepair`; re-solved leaves carry
+  `lost_cert_cpu` in nodes.json; `ytrees.tsv` rows tagged `[12-19 cert repair]`; logs `gb10q-20261218/repair_run.log`
+  and `repair_check.log`.
+- **Full certifications of the P3 retry trees:** verdicts in `ptests-20261218/p3tree/<tree>.full.log`.

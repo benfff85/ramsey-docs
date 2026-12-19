@@ -88,3 +88,50 @@ Staging: `$RAMSEY_SCRATCH/gb10q-20261218/<instance>/rt`.
   - Rollback on the box: point the symlink back at `perm-sat-up`, restore `vdrive.py.A`, repeat the same steps.
 - **Closure 5: y660_220-60_f2_a529**, ended 03:31Z (4 min after the in-place switch; it was nearly done at 16.7
   CPU-h, so this says nothing about the retry rule), merged 03:36Z, **5% sample check passed 03:46Z** (269 of 5,365).
+- 03:36–10:12Z: boxes 66708762 (stopped 07:16Z), 66751219 (07:54–08:24Z) and 66764930 (09:56–10:12Z) on the two
+  Korea GB10s; closures 6–13 merged (y800_a399, y600_a251, y600_a451, y224_224-56_a127, y420_a181, y240_a191,
+  y1680_a41, y480_a49). Since 10:12Z both machines answer 410 "no longer available"; the controller retries.
+- **12-19 06:17Z and 08:50Z: two 5% sample checks FAILED** (y224_224-56_f2_a127 leaf 3386 "a clause must name 8
+  distinct vertices", y480_160-120_f2_a49 leaf 3680 "no end line"). See "Stale certificates" below.
+- Spend at 11:40Z: $0.231 (credit drop $0.226) for 13 closures and 2 parked advances.
+
+## Stale certificates (found and fixed 12-19 11:40–11:56Z)
+
+- **Cause.** When the M4 parks a tree (SIGTERM), each case it was solving leaves a half-written certificate on the
+  NVMe. `pull()` and `merge()` treated any home certificate as "closed before, home has it", so when the box re-solved
+  such a case, its complete certificate was never fetched (and the box's copy died with the box). The home tree then
+  had a closed leaf with a truncated certificate.
+- **Size.** Audit of every closed leaf of the 18 merged trees: 59 of 89,328, 1–7 per tree, every one dated to that
+  tree's M4 park. 11 of the 13 closed trees had passed their 5% sample only because the sample missed them. No wrong
+  answer: each such leaf was solved (complete-within-hint) on the box; only its certificate was lost.
+- **Fix (controller restarted 11:51Z, pid 86592; backup `gb10q.py.bak-20261219-certfix`).** `home_cert_ok()` counts a
+  home certificate only if its last line is `end complete` (plain or .gz, cached by path/mtime/size); both the pull's
+  "want" list and the merge's "missing" list use it. Tested against all 89,328 closed leaves: it flags exactly the 59.
+- **Repair.** `repair_stale_certs.py` (run once 11:52Z, gb10q stopped, no tree running) moved the 59 aside as
+  `*.stale-20261219`, set them back to pending (`lost_cert_cpu` keeps the box's CPU, not counted), backed up each
+  `nodes.json` as `.bak-20261219-certrepair`, and noted it in each tree log. `repair_run.py` (from 11:53Z, 2 lanes, C3
+  at 4 jobs meanwhile, back to 6 at the end) re-solves the 13 closed trees' leaves with the production solver and rule,
+  lets each tree end with its normal 5% check (gunzipping that sample first where certificates are compressed), writes
+  a `[12-19 cert repair]` row, and finally checks every re-solved leaf on its own (`repair_check.log`). Progress:
+  `repair_run.log`. The 5 parked trees (y660_a89, y372_a61, y168_a55, y248_a185, y840_a419) re-solve theirs when next
+  resumed, at home or on a box.
+- **Outcome (15:37Z): repaired, nothing wrong.** All 13 closed trees re-solved their stale leaves at home (3.4 h of
+  tree runs, 2 lanes) and each re-passed its 5% sample check; then all 41 re-solved leaves (with the closed
+  descendants of those that split) were checked one by one: **41 of 41 CERTIFIED WITHIN UNITS**. Two hiccups, both the
+  6-hourly bookkeep's `compress_sampled.py` gzipping a tree's certificates once no process named it: y420_a181's check
+  ran on half-compressed files (rc 1; rerun by `repair_followup.py`, passed 15:36Z), and 6 of a127's leaves read as
+  'no output' in the one-by-one check (rechecked from decompressed copies by `repair_recheck.py`: 6 of 6). Of the 5
+  parked trees, y168_a55 and y248_a185 have since closed on the GB10s with every certificate complete; y660_a89,
+  y372_a61 and y840_a419 re-solve theirs when resumed.
+- **Why the 12-11 trial was not affected:** its `merge_tree.sh` copied the whole staged certificate set, and its twelve
+  closures all went on to FAMILY CERTIFIED.
+- **12-19 ~14:00Z, the owner: keep gb10q as it is** ($0.03/h all-in per box, GB10 only, $3 total) and wait for the
+  very cheap GB10s to come back. Considered and declined for now: the Cyprus (m151553) and Texas (m51319) GB10s at
+  ~$0.07/h all-in (their upload is $0.039/GB), x86 boxes (best measured: a 9900X at $0.0072 per M4-eq-hour, ~5x the
+  Korea GB10s), and probes of an EPYC 7B13 and a Ryzen 5 5600X.
+- **12-19 ~15:20Z, cost and value read (the owner: "roughly one full M4 Max is what I expected").** Invoices: $0.024/h
+  compute + $0.006/h disk + $0 upload = $0.030/h all-in, as planned; $0.32 over 11.1 box-hours and 7 rentals, ~2¢ per
+  closure. Use: ~175 of ~213 possible lane-hours (~80%); the loss is short early rentals paying ~5 min of setup each.
+  **Read the gate's "23 M4-eq" with care:** it is against the 12-08 reference times (solver 20261207D), so it credits
+  the box with the newer solver's own speed-up. Like for like, the 12-16/17 benchmarks measured 15.6–16.2, so a box is
+  worth about **one M4 Max** (~$0.002 per M4-eq-hour, 3–4x cheaper than the best x86 offer).
