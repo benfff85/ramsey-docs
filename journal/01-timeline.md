@@ -478,3 +478,56 @@ January 16, after two rounds of review. Plan v5's remaining calendar is replaced
   planned 1,520-per-hour bar, which would have restored 26 workers on a biased comparison.
 - The trial settings are protected against an automatic restore. Plan backtests (P1–P3) may start once their inputs
   are ready.
+
+**2026-12-18, 11:48–12:26 UTC.** Both ladders were retired (the M4's last two runs and all three M1 slots), since
+no run was near its bar. Then the [P3 restart screen](../results-readmes/results/ptests-20261218/README.md) ran.
+- **Setup:** 20 hard pieces from four parked trees, each solved by the default search plus 8 seeded searches at
+  30 CPU-s.
+- **Result:** the default closed 1 piece. On the other 19, seeds closed 14 (74%), and 85 of 152 seeded runs (56%),
+  median 13.2 CPU-s.
+- **Checks:** 10 seeded proofs passed `check_perm_cert_cube.py`.
+- **Why:** a timeout is often bad luck, and a fresh seed closes about half of them. One seeded 30 s retry before
+  splitting is now the leading engine change, pending a tree test.
+
+**2026-12-18, 14:06–14:17 UTC.** The owner paused the proof replay at cube 919 of 14,225 (historical and long282
+done). This freed its four lanes for the two most time-sensitive items:
+- **The retry tree test:** both P2 trees replayed with one seeded retry before each split, via the new
+  `cube_tree.py --retry-seeds`. The owner pre-approved a production switch if it saves at least 15% of solve CPU.
+- **The C3 pilot:** full checks of 10 sample-checked 282 trees whose 19 open siblings at 283–284 restrict to them,
+  29 names for 9.80 solve CPU-h.
+
+**2026-12-18, 17:10–18:25 UTC.** Five things happened in this window.
+- **The C3 pilot passed 10 of 10.** Checking cost 0.42× the solve CPU (range 0.23–0.63).
+- **The owner approved full checks of all 81 remaining sample-checked bases, on home machines only.** Vast was
+  considered and rejected. A full check is itself the trust step, and its LRAT proofs run to gigabytes per case, so a
+  rented box's verdict could not be re-verified at home.
+- **The M1 was moved from tree search to checking.** Its costly 282 block (triage 60–68 CPU-h per family) had parked
+  16 of 16 trees since 12-10 without a closure. The machine now checks the 40 cheapest bases, then takes the M4's list
+  from its most expensive end, coordinated by claim files (`results/c3-main-20261218/`).
+- **The retry tree test.** Identical searches cost 1.19× more CPU in the later arm, so CPU-seconds on the loaded M4
+  are not a fixed unit. The gate now adjusts for this per tree. The early read is near break-even, not P3's size of
+  win: most top-level timeouts have cheap subtrees.
+- **A stale ledger was fixed.** `implied_closures.py --all` had been crashing since 12-16 on list-valued JSON lines,
+  and `bookkeep.sh` hid this (stderr discarded, pipe exit status). The fixed run gives 1,152 implied closures
+  (+21, including the pilot's 19).
+
+## 2026-12-18 22:47 – 12-19 00:25 UTC: retry rule clears the gate on y720; suggestd reaper; gb10q live
+
+- **Retry tree test:** y720 complete in both arms: retry 3.48 solve CPU-h vs cpu arm 5.83 (−40% raw, −48%
+  speed-adjusted at 1.157); 89/133 retries closed. The early "break-even" read came from the easy cubes finished first;
+  the gain is in the deep tail (44 vs 278 splits). y840's cpu arm (P2) finishes overnight; no switch until it does.
+- **C3:** 27/81 FAMILY CERTIFIED by 22:53Z, no failures; estimate all 81 ≈ Sun 12-20 evening ET (±8 h).
+- **M1 suggestd:** respawns ~4 min after a kill and spins again; `suggestd_reaper.sh` kills it every 15 s (the owner's idea).
+- **gb10q (the owner: ≤$0.03/h, 20 GB, $3 total, several hosts ok):** controller + kit in `results/gb10q-20261218/`
+  (README). Home side tested on a scratch y105 tree (merged tree FAMILY CERTIFIED, 1,036 leaves; crashed-merge resets
+  cert-less cases). First box: machine 156024, bid $0.0241/h, gate per_thread 1.223 = 23.2 M4-eq, same_clauses 1.0,
+  4 parked trees out under locks; cert pulls remove finished certs from the box.
+
+## 2026-12-19 03:10 UTC: production on the retry rule; GB10 closures
+
+- M4 runners switched to solver 20261218S + `--split-at-cpu 30 --retry-seeds 1` (the tested combination; −48% on
+  y720, −24% on y840 vs P2's CPU-cap arm, −39% both; complete, certified data). Rollback `a3/ytrees6.py.bak-20261219-preretry`. Budget/estimate count
+  retry CPU. GB10 kit rebuilt on S; the running GB10 switched in place 03:27Z (S built on the box, smoke-tested
+  equal to A unseeded on 4 reference cubes, trees re-queued with state saved).
+- gb10q: three closures by 02:15Z (y1680_a209, y660_a109, y336_a125), all 5%-sample checked at home; outbids after
+  58 min and 10 min, recovered with ≤ 5 min lost; rsync exit-24 fix (02:02Z). Spend $0.077 at 02:54Z.

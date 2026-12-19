@@ -487,3 +487,15 @@ The batch cost $2.49 including startup, or about $0.006 per additional solver CP
 across both hosts. This excludes local verification. To compare future batches, record the
 work remaining at handoff, new CPU-hours and local proof checks separately. A short resume
 can finish a tree that has already used days of local compute.
+
+### December 18–19: retry rule, home-only certification, cheap GB10s
+
+- **Retry rule (P3 → production, 12-19 03:10Z).** A cube that times out at 30 CPU-s is rerun once with
+  `PERM_UP_SEED=1` (CaDiCaL seed + randec + shuffle) before it splits. Solver `perm_sat_up-20261218S` (= 20261217B with
+  the seed switch; identical unseeded), `--split-at-cpu 30 --retry-seeds 1`. Tree test: −48% and −24% solve CPU vs a
+  CPU-capped control, both trees certified. Now in the M4 runners and the GB10 kit.
+- **C3: full certification of all 81 sampled 282 bases, at home only** (`results/c3-main-20261218/`). The M1 checks the
+  40 cheapest, then the M4's queue from its dear end; exclusive claims keep a base from being checked twice. At 03:16Z
+  47 of 81 certified, 0 failures; check costs 0.39× (M4) to 0.55× (M1) of the solve CPU.
+- **gb10q (`results/gb10q-20261218/`).** Parked 282 trees solved on Vast GB10s bid at ≤ $0.03/h all-in, $3 cap,
+  certificates and checks at home. 4 closures for $0.089 in its first ~2 h.

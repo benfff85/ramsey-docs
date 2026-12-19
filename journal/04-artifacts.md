@@ -135,3 +135,9 @@ Copy anything that matters into `results/`.
     delete: 16,384 files, 2,200,288,696 bytes, md5 of the sorted concatenation f3921441b9f633a66543379525dcf92b.
   - The M1 keeps the tree itself (`~/ramsey-sat/lexkit/cubes/tree14-c282_1_5_m94/`).
   - Five stale temp folders from 12-09 in `lexkit/cert-tmp` (1.1 GB) were deleted too. The M1 now has 18 GB free.
+- **12-19: solver `perm-sat-up/bin/perm_sat_up-20261218S`** (md5 baf30d588767988c467e3e256d1210bb), production since
+  03:10Z. Source `results/ptests-20261218/p3/solver/` (src/main.rs md5 f7fad1c2769db93f3c297480fe7aee43, Cargo.lock
+  ed7a326901abba65cd26a10cf7d31ad4). The GB10 build of the previous solver A was md5 1d6c54b924781a10dad688c3b060e5ce.
+- **gb10q merged trees:** each merge backs up the home `nodes.json` and log as `.bak-<stamp>-pregb10q`, and writes a
+  `[gb10q]` row to `a3/ytrees.tsv` (V = closed, sample check pending/passed; 2 = OPEN; B = advanced and parked).
+  Staged box copies live on the NVMe at `ramsey-scratch.noindex/gb10q-20261218/<instance>/rt`.

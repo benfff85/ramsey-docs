@@ -336,3 +336,16 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
       The other 33 names match certified inputs. Four rejected-only names remain a separate review.
   - **Use:** tables `families`, `runs`, `checks`, `trees`, `ledger_*` and `meta`; views `status_by_class` and
     `open_at`.
+- **`results/gb10q-20261218/gb10q.py` (12-18/19): unattended cheap-box controller.** Watches the Vast market every
+  5 min for GB10s under $0.03/h all-in; rents (label + in-instance TTL + `--cancel-unavail`, vast-guard as backstop),
+  uploads `kit.tgz`, builds the solver natively, runs a 60-s speed gate, then feeds parked trees (`kit/vdrive.py`, CPU
+  budget per tree). Pulls every 5 min; merges ended trees home (backups first; cert-less closed cases reset to
+  pending), runs the 5% sample check, unlocks. On a lost box it crash-merges from the last pull. Commitment rule:
+  spent + live boxes to TTL + a new box's 24 h ≤ $3. Stop cleanly with `touch STOP`. `make_kit.py` asserts the solver
+  source md5s (since 12-19: solver S); `test_merge.sh` tests the merge paths on a scratch tree.
+- **`--retry-seeds N` in `scripts/cube_tree.py` (12-18):** a case that times out is rerun up to N times with
+  `PERM_UP_SEED=1..N` at the same cap before it splits; `retry_cpu` and `tries` are recorded per node and count toward
+  budgets. Needs a solver with the seed switch (20261218S).
+- **C3 helpers (`results/c3-main-20261218/`):** `feed_m1.py` (keeps the M1 one base ahead on the M4's queue, with an
+  exclusive claim), `chain_m1b.sh` (starts the M1's second queue only after a clean first), `m4_lanes.py` (raises the
+  M4's check jobs as the P-tests free lanes).

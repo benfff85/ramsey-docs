@@ -710,6 +710,156 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
     the record and the hourly breakdown. Hourly check-ins cancelled.
   - Phase Ia can start as soon as the P1–P3 inputs are ready.
 
+- **12-18 10:37–10:50Z: Phase Ia started (the owner: "Yea").**
+  - B1 and J1 switched off (`slots-m4.json`); their ladder runs in progress finish on their own. All four M4 ladder
+    slots are now off (§5 L).
+  - P2 is armed (`results/ptests-20261218/p2/run_p2.py`, detached). It starts both arms together once the two ladder
+    runs end and P3 is done, on two trees that closed 12-18 under 20261217A (6.59 and 3.53 CPU-h). Expected result
+    12-19 between about 02:00Z and 07:00Z.
+  - **P3 redesigned (the owner chose "hard pieces"):**
+    - 20 stalled pieces from four parked trees with infinite estimates, each run as the default search plus 8
+      seeded searches at 30 CPU-s (`results/ptests-20261218/p3/`).
+    - Relabelling was dropped: under lex a relabelled piece keeps different orbit representatives, so it asks a
+      different question (a copy closed in 0.2 s where the original timed out).
+    - The seed switch is an experiment-only build, `perm_sat_up-20261218S`. Unseeded it matches 20261217B exactly,
+      and seeded proofs pass the independent check, so a retry rule would be sound.
+    - P3 runs first (about an hour, from when the ladder runs end), then P2 starts automatically.
+- **12-18 11:48Z: the last two M4 ladder runs stopped (the owner).** J1-140 (n247, tries at 232–428) and B1-113 (n245,
+  269–318) could not reach the viable bar (≤ 12 at 247, ≤ 8 at 245), so they were stopped rather than finished. The
+  M4 ladder is fully retired (§5 L). P3 started at 11:49Z, and P2 follows it.
+- **12-18 11:55Z: the M1 ladder retired too (ahead of the 01-05 review).** Its 3 slots used about 3 of 8 cores on a
+  swapping box, and the runs were at 50–70 at n245 (≤ 8 needed). This is the E1 lesson: crowding costs the exact
+  lanes splits. Safari tabs hold 2.7 GB of the M1's 8 GB, which is the main memory pressure.
+- **12-18 ~13:00Z: the owner closed the Safari tabs on the M1.** Load average fell from about 100 to 7. Swap use fell from
+  1.5 GB to 0.9 GB, and 66% of memory is free. No lanes were added: with a wall-clock cap, extra lanes would crowd the
+  others (the E1 lesson). Revisit after P2.
+- **12-18 12:26Z: P3 POSITIVE (results/ptests-20261218/README.md).** On 19 hard pieces the default search could
+  not close at 30 CPU-s:
+  - at least one of 8 seeds closed 14 (74%);
+  - 85 of 152 seeded runs closed (56%), median 13.2 CPU-s;
+  - 10 seeded proofs passed the independent check.
+  - Simulated from these data, one seeded 30 s retry before splitting closes 53% of timed-out pieces for 21 CPU-s
+    on average, while a split makes 4 children.
+  - Next: a tree test (one retry, then split) against P2's CPU-cap arm on the same trees. If it saves CPU, the retry
+    rule goes into production before the parked tail starts (about 12-21/22), ahead of P1.
+  - P2 started at 12:26Z.
+- **12-18 14:06Z: the proof replay was PAUSED (the owner), freeing its four lanes for P-tests and C3.**
+  - the owner also pre-approved switching production to the retry rule if the tree test shows gains. The bar: ≥ 15% less
+    solve CPU than P2's CPU-cap arm on both trees, and the end-of-run check passes.
+  - The replay drained cleanly and exited, with historical 960/960, long282 2/2 and cube 919/14,225 done. Its PAUSE
+    file says how to resume: remove PAUSE, then run start.py. Expected about 12-20, when these lanes free up.
+  - P2 was stopped and resumed at 14:05Z with REC/PAUSE dropped from its guard; a cube_tree.py tree resumes from
+    nodes.json.
+  - **Retry tree test** (`results/ptests-20261218/p3tree/`) started at 14:06Z on 2 lanes. It replays both P2 trees
+    with `--split-at-cpu 30 --retry-seeds 1` and solver 20261218S.
+    - The `--retry-seeds N` option was added to `scripts/cube_tree.py`. It is off by default, so production is
+      unchanged.
+    - A smoke run retried 15 cases, and a case closed on its retry passed the checker.
+  - **C3 pilot** (`results/c3-pilot-20261218/`) started at 14:17Z on 2 checker lanes.
+    - `select_bases.py` reran Codex's ranking. 91 sampled 282 bases now link 173 open names (91 at 283, 82 at 284),
+      against 79 bases and 151 links at 00:03Z; all links were confirmed by `restricts_to` on the generators.
+    - The first 10 bases cover 29 names for 9.80 solve CPU-h, 11,290 leaves, all on the M4.
+    - Gzipped certificates are decompressed to an NVMe copy, so the originals are untouched. The run is
+      `cube_tree.py check --full`.
+    - A passing verdict is appended to the tree's log, which moves it to cube-tree-closures.tsv at the next ledger
+      pass. Its 283–284 names then follow by restriction.
+  - M4 total unchanged at 20: 14 exact, 2 P2, 2 retry test, 2 C3.
+- **12-18 17:15Z: C3 pilot 8 of 10 bases fully certified; the retry test is closer than P3 suggested.**
+  - **C3.** All 8 bases checked so far passed `--full` (FAMILY CERTIFIED BY TREE). Checking cost 3.08 CPU-h against
+    7.31 solve CPU-h, a ratio of 0.42 (range 0.34–0.63). The pilot is expected to end at about 18:00Z, followed by the
+    ledger pass.
+  - **Pricing the remaining 81 bases** at that ratio:
+
+    | Batch | Check CPU-h | 283/284 names closed |
+    |---|---:|---:|
+    | All 81 | 352 | 154 |
+    | Cheapest 40 per name | 43 | 77 |
+    | Cheapest 20 per name | 15 | 37 |
+
+    The tail is expensive: the last 41 bases cost about 310 CPU-h for 77 names. This goes to the owner.
+  - **Retry test: CPU-seconds drift.** Bit-identical searches (390 y720 cubes) cost 1.19× the CPU in the retry arm,
+    which runs at a different time from P2's cpu arm. The summarizer now adjusts by a per-tree factor from identical
+    searches (details in the ptests README).
+  - **Retry test: early read.** Adjusted, a success saves about 17 s and a failure wastes about 25 s. y720's 62%
+    success is near break-even; y840 is at 77%, with no control yet. The verdict rests on the deep subtrees, so it comes
+    when both trees finish (y720 retry arm about 22:00–23:00Z; the cpu arm's y840 overnight).
+- **12-18 17:37–18:05Z: C3 pilot passed 10/10; the owner approved all 81 (main batch); the M1 is moved to checking.**
+  - **Pilot:** all 10 bases FAMILY CERTIFIED. The ledger moved them to cube-tree-closures.tsv (149 → 159 rows). The
+    19 linked 283/284 names close at the implied-closures step of the same bookkeeping pass.
+  - **M1 audit:**
+    - **CPU:** 5 of 8 cores were on solver lanes; a macOS `suggestd` held one core and about 2 efficiency cores were
+      idle.
+    - **Yield:** its costly 282 block (`m1trees.py`, 40 families at triage 60–68 CPU-h) had parked 16 of 16 trees
+      since 12-10, about 267 CPU-h, with no closure. The tree in progress had split 1,556 times against 45 closures.
+  - **the owner (~17:40Z):** "do all 81", offload to GB10s on Vast only if very cheap, and give the M1 the easy ones.
+  - **Main batch** (`single-flip-check/results/c3-main-20261218/`):
+    - the M4 runs 41 bases on its 2 C3 lanes, from 17:43Z;
+    - the M1 runs the cheapest 40 on 6 jobs, from 17:46Z (`m1trees.py` stopped with its state saved);
+    - `collect_m1.py` records the M1's verdicts in the M4's tree logs.
+  - **M1 speed:** about 3.7 M4 check-CPU-s per second, roughly 3× the M4's two lanes.
+  - **M1 SSD writes:** about 72 GB/h of LRAT temp files, so about 0.85 TB for its 40 bases.
+  - **Vast held for the owner:**
+    - the full check is itself the trust step, and LRAT proofs of gigabytes per case cannot be re-verified at home;
+    - home only finishes about 12-20, when the replay was due to resume anyway;
+    - one GB10 (machine 156025, bid floor $0.0013/h) would finish about a day sooner for about $1–1.50.
+- **12-18 18:10–22:47Z: Vast dropped (the owner: home only); stale implied ledger fixed; y720 retry read flips to a clear
+  gain.**
+  - **the owner:** "Skip vast", "home use only for the checking"; protect the M4's internal SSD (the M1's is expendable).
+    The M4's check temp files and copies are on the NVMe. The M1 takes queue-m4's costly end after its own 40
+    (`feed_m1.py`, `chain_m1b.sh`, exclusive `claims/`).
+  - **Implied closures:** `implied_closures.py --all` had crashed silently since 12-16 on list-valued JSON lines and
+    `bookkeep.sh` hid it (the pipe's status was `cut`'s). Both fixed; 1,152 implied (+21, −0, all 19 pilot links).
+  - **C3 at 22:47Z:** 26 of 81 FAMILY CERTIFIED (M1 22, M4 4), no failures. P3tree ended 19:58Z, so the M4's C3
+    lanes went 2 → 4.
+  - **Retry tree test, y720 complete in both arms:** retry 3.48 solve CPU-h (1.12 of it retries; 44 splits) against
+    the cpu arm's 5.83 (278 splits): −40% raw, **−48% speed-adjusted** (factor 1.157 from 952 identical searches),
+    −47% against production's 6.59. Retries closed 89 of 133 (67%).
+    - **The early read was wrong in direction.** At 17:05Z the first 413 common cubes had retry 15% dearer raw. Those
+      were the easy cubes, where a failed retry is pure waste; the gain is in the tail, where each avoided split
+      saves a whole subtree (cpu max depth 22 vs 20). The per-cube break-even (~60%) understated successes.
+    - **y840:** retry done (2.64 CPU-h). P2's cpu arm has 778 cases pending; on the 348 finished in both, retry is
+      2.7% cheaper raw, about level adjusted (factor 1.027).
+    - **No production switch yet:** the gate needs both trees; y840's cpu arm finishes overnight.
+- **12-18 23:00Z – 12-19 00:25Z: M1 `suggestd` reaper; gb10q (cheap GB10s on parked 282 trees) live.**
+  - **M1:** macOS `suggestd` respawns ~4 min after a kill and spins a core again; the owner: loop-kill it. A 15-s reaper
+    runs on the M1 (`~/ramsey-sat/c3-20261218/suggestd_reaper.sh`); C3's estimate moves ~2–3 h earlier.
+  - **gb10q (the owner: ≤ $0.03/h all-in, 20 GB disk, $3 total, several hosts ok; checks stay home):**
+    `single-flip-check/results/gb10q-20261218/` (README). Only GB10s that cheap: at 12-19 00:11Z one (machine
+    156024, min bid $0.0013/h; every other GB10 ≥ $0.20/h). Parked 282 trees go out under the M4 runners' own
+    `.deeplock`, one +16 CPU-h pass each; closures are 5%-sample checked here. First box: gate 23.2 M4-eq,
+    same_clauses 1.0; 4 trees out. The cap holds even if the M4 dies (rent only if spend to every TTL ≤ $3).
+
+- **12-19 03:10–03:13Z: PRODUCTION SWITCHED TO THE RETRY RULE (the owner's 12-18 pre-approval; asked "are you doing that
+  next step now?").**
+  - **Gate PASSED on complete data** (both arms of both trees done and certified; the y840 cap arm ended at 02:59Z,
+    before the switch, which an earlier status had missed): solve CPU-h retry vs CPU-cap arm, speed-adjusted,
+    y720 3.01 vs 5.83 (−48%), y840 2.59 vs 3.39 (−24%), both trees 5.59 vs 9.22 (−39%). Against production
+    (20261217A, wall cap, run at another time, so raw only) the retry arm is −47% and −25%.
+  - **What changed** (the tested combination, not retry alone): solver `perm-sat-up/bin/perm_sat_up-20261218S` (md5
+    baf30d58…; 20261217B + PERM_UP_SEED, identical to B unseeded), `--split-at-cpu 30 --retry-seeds 1`, in
+    `a3/ytrees6.py` (backup `ytrees6.py.bak-20261219-preretry` = rollback). The runner's budget and estimate now count
+    retry CPU. The four runners were restarted by SIGTERM to their cube_tree (state saved; supervise.py restarted each
+    on the new code, auto-resume): all four were on fresh trees under 12 CPU-h, so no budget was lost.
+  - **Resume check first:** a y105 tree started under A + wall cap resumed under S + the new options without error.
+  - **GB10 kit:** rebuilt on S's pinned source with the same options (`make_kit.py`, backups `*.bak-20261219-A`); new
+    boxes get it. The running box was switched in place at 03:27Z after a smoke test (S unseeded = A exactly on 4
+    reference cubes): trees stopped with state saved, jobs re-queued, new drive started; budgets unchanged.
+  - **Next:** per-tree CPU on the next closures against the triage-matched history (verify the gain in production).
+
+- **12-19 03:20Z: status and learnings (the owner: "update the docs with progress and learnings").**
+  - **C3:** 47 of 81 sampled bases FAMILY CERTIFIED BY TREE (M1 38, M4 9), 0 failures. The M1 has 2 of its 40 left,
+    then `chain_m1b.sh` starts it on the M4's queue from the dear end (`feed_m1.py` claims each base, so none is
+    checked twice). The M4 has 32 bases, 683 solve-h: the dear end. Estimate all 81 ≈ 12-20 19:00Z ± 6 h.
+  - **Check cost by machine:** check/solve 0.39 on the M4, 0.55 on the M1 (slower cores; the solve CPU is the M4's).
+  - **M1 suggestd reaper: about +2%, not the ~14% reported at 02:54Z.** Cores busy checking went 5.51 → 5.61; the
+    rest was base mix (later bases cost 0.48× to check per solve-s, against 0.62×).
+  - **gb10q:** 4 closures (y1680_a209, y660_a109, y336_a125, y224_224-28-28_a97), all 5%-sample checked at home,
+    for $0.089. Two outbids in the first hours each lost ≤ 5 min. The running box (66708762) switched to S + the retry
+    rule in place at 03:27Z.
+  - **P2:** y720 complete (CPU cap −14% vs wall cap); y840 wall arm still running (2.57 CPU-h, 378 pending), the last
+    P-test. When it exits, `m4_lanes.py` raises C3 to 6 jobs. Left to finish: about 1–2 h, and it completes P2's own
+    attribution (how much of the gain is the cap alone).
+
 ## Codex review of revision 2 · December 18, 2026 UTC
 
 > **[CODEX · SIGN-OFF PENDING]** I endorse the revised research priorities, staged certification pilots and

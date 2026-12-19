@@ -525,3 +525,33 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   - CPU per timeout (23.7 vs 18.5 s) measured the change itself and held every hour.
   - Lesson: compare within triage bands, or alternate settings on the same trees, and prefer the mechanism measure
     for the decision.
+- **Under lex, relabelling a cube changes the question (12-18).**
+  - Lex keeps one representative per symmetry orbit, and which one depends on the labelling. A relabelled family is
+    still the same family. A relabelled cube (fixed parts) is not the same cube: it intersects a different set of
+    representatives.
+  - In the P3 smoke test a relabelled copy of a stalled piece closed in 0.2 s while the original timed out.
+  - To restart a cube, keep the labelling and change the solver's random seed. CaDiCaL's randec and shuffle with a
+    seed did this, and the seeded proofs passed `check_perm_cert_cube.py` (`results/ptests-20261218/`).
+- **A timed-out cube is usually unlucky, not hard: retry it once with a new seed before splitting (12-18/19).**
+  - P3: of 19 stalled pieces the default search could not close at 30 CPU-s, 14 closed under at least one of 8
+    seeds (85 of 152 seeded runs, median 13.2 CPU-s). The same deterministic search fails the same way again; a seed is
+    a fresh draw from a heavy-tailed run-time distribution.
+  - Tree test (one seeded retry at the same cap, then split), against a CPU-capped arm on the same two trees, both
+    complete and certified: 3.01 vs 5.83 solve CPU-h (−48%, speed-adjusted) and 2.59 vs 3.39 (−24%). The retries
+    themselves cost about a third of the retry arm's CPU, but splits fell from 414 to 62 (−85%), and whole subtrees went
+    with them. Against the old production setting (wall-clock cap, run at another time, so raw only) the saving is −47% and −25%.
+  - Production switched 12-19 03:10Z. Lesson: before splitting work that timed out, ask whether a restart is cheaper
+    than the split; with heavy tails it usually is, and the saving compounds down the tree.
+- **A CPU-time cap alone is a modest gain; most of the win was the retry (12-19).**
+  - P2's CPU-capped arm against its wall-capped arm on y720: 5.83 vs 6.79 solve CPU-h (−14%); against production
+    6.59 (−12%). On y840, cap 3.39 vs production 3.53 (−4%); the wall arm was still running at 03:20Z.
+  - So at ~20 busy lanes the wall cap was costing ~4–14%, and the retry rule saves a further 24–48% (speed-adjusted)
+    on top of the CPU cap.
+- **Separate base mix from a machine change before crediting the change (12-19).** The M1's check rate rose 30%
+  (8.88 → 11.58 solve-s per wall-s) after a reaper stopped a core-spinning macOS daemon, but cores busy checking rose
+  only 2% (5.51 → 5.61). Later bases simply cost less to check per solve-s (0.62 → 0.48). Measure the resource
+  (CPU delivered), not the output, when the queue's difficulty changes underneath.
+- **Very cheap interruptible ARM boxes are worth running unattended when everything is resumable (12-19).** GB10s at
+  $0.03/h all-in (Korea, bid ~$0.024) delivered ~23 M4-lane-equivalents. Two outbids in the first 2 h each cost
+  ≤ 5 min of work because trees checkpoint at every case and the home copy is the truth. Four parked 282 trees closed
+  in the first ~2 h for $0.089 (~2 cents per closure), all 5%-sample checked at home.

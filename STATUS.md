@@ -2,22 +2,22 @@
 
 [Overview](README.md) · [Results and evidence](RESULTS.md) · [Primer](docs/PRIMER.md) · [Archive](docs/README.md)
 
-**Ledger snapshot · 2026-12-18 06:09Z** (UTC)
+**Ledger snapshot · 2026-12-19 03:53Z** (UTC)
 
 ## Wave 3 · 282–286 vertices
 
-**1,117 of 2,674 families closed** under their recorded symmetry assumptions. Another **95** have sampled proof checks. **1,462** remain open, including **317** at the target order of 282.
+**1,285 of 2,674 families closed** under their recorded symmetry assumptions. Another **62** have sampled proof checks. **1,327** remain open, including **292** at the target order of 282.
 
 These families use one cyclic symmetry acting on groups of vertices of unequal sizes. Each row counts named families, including equivalent presentations. The percentages of families finished do not measure the fraction of all colourings explored.
 
 | Vertices | Families | Direct proof | Full tree | Restriction | 5% sample | Open |
 |---:|---:|---:|---:|---:|---:|---:|
-| 282 | 808 | 255 | 141 | 0 | 95 | 317 |
-| 283 | 711 | 161 | 0 | 168 | 0 | 382 |
-| 284 | 585 | 130 | 0 | 129 | 0 | 326 |
+| 282 | 808 | 255 | 199 | 0 | 62 | 292 |
+| 283 | 711 | 161 | 0 | 225 | 0 | 325 |
+| 284 | 585 | 130 | 0 | 182 | 0 | 273 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
 | 286 | 542 | 128 | 0 | 0 | 0 | 414 |
-| **Wave 3** | 2,674 | 679 | 141 | 297 | 95 | 1,462 |
+| **Wave 3** | 2,674 | 679 | 199 | 407 | 62 | 1,327 |
 
 **Closed** adds the first three evidence columns. A full tree has a proof for every leaf and a coverage check. Restriction transfers a certified result by deleting fixed vertices. Sampled trees have coverage checked and only a subset of proofs verified. They remain separate until full verification.
 
@@ -27,7 +27,7 @@ The [public index](results-readmes/results/ledger/family-index.tsv) includes wav
 
 | Scope | Families | Direct proof | Full tree | Restriction | 5% sample | Open |
 |---|---:|---:|---:|---:|---:|---:|
-| All indexed names | 2,880 | 876 | 148 | 297 | 97 | 1,462 |
+| All indexed names | 2,880 | 876 | 206 | 407 | 64 | 1,327 |
 
 ## Research priorities
 
@@ -43,4 +43,4 @@ Local bookkeeping refreshes the [family index and guide](results-readmes/results
 
 This page uses the published index so the totals are reproducible without private data. Run `python3 scripts/status.py --check` from the repository root to verify the page and local Markdown links. Run `python3 scripts/status.py` to regenerate it. Priorities are editorial.
 
-Index SHA-256 · `e44e875570ee12e346efe4de257fc5fa1703b67cb05892f99531999293cf0db7`
+Index SHA-256 · `e592990fcc979e50d186357ef06fe3ff39ea5d5b11c18f5a77dc70079610b845`

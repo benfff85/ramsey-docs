@@ -116,6 +116,9 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
     families varied 1.6–3.2×. Every hard class run more than once at 2 h was open every time (z282_h4_p95 ×3,
     z286_h4_p83 ×3, z285_h4_p86 ×4). If the tail is heavy, restarting under random relabellings (`fam_relabel.py`)
     beats one long run. If not, depth is the only lever. A test: 8 relabellings of one 2 h-open class at 2 h each.
+    **12-18:** being tested at the cube level instead (`results/ptests-20261218/p3/`): stalled pieces with 8 solver
+    seeds each. Relabelling a cube under lex changes the question (03-insights), and the 2 h-open class z282_h4_p95
+    needed about 350 CPU-h as a tree, too much for a 2 h screen to say anything.
 16. **How to split a hard family into balanced cubes (12-07).** Splitting c284_4_3_m71 on its two largest parts put
     the whole difficulty into one case (208 s; the other three took under 1 s). Options: adaptive re-splitting of the
     cases that time out; parts chosen by lookahead (`tools/CnC`); or splitting on lex-relevant parts. This needs a
@@ -160,3 +163,12 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
       fitted trend rises.
     - The frontier estimate stays.
     - Untested: a trend clamped to non-increasing split rates.
+- **Does the retry rule's gain hold in production, and on the M1? (12-19)**
+  - The tree test was two trees. Verify on the next production closures: CPU per closed tree against triage-matched
+    trees from before 03:10Z. The parked-tree deep passes (`--fallback-parked`) run under the rule too, so the parked
+    tail should shrink; watch B → 0 transitions.
+  - Untested: a second retry (2 seeds × 30 s simulated 58% vs 53% for one), a shorter first attempt with a retry
+    (1 seed × 15 s closed only 32%), and the M1, whose adaptive 10 s first attempts change the economics (P2's own
+    M1 gate).
+  - Does seeding change proof size enough to matter for the check cost? (Check/solve for retry-closed trees is not
+    yet measured separately.)
