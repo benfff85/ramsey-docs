@@ -537,8 +537,9 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
     seeds (85 of 152 seeded runs, median 13.2 CPU-s). The same deterministic search fails the same way again; a seed is
     a fresh draw from a heavy-tailed run-time distribution.
   - Tree test (one seeded retry at the same cap, then split), against a CPU-capped arm on the same two trees, both
-    complete and certified: 3.01 vs 5.83 solve CPU-h (−48%, speed-adjusted) and 2.59 vs 3.39 (−24%). The retries
-    themselves cost about a third of the retry arm's CPU, but splits fell from 414 to 62 (−85%), and whole subtrees went
+    complete and 5%-sample checked: 3.01 vs 5.83 solve CPU-h (−48%, speed-adjusted) and 2.59 vs 3.39 (−24%). The timed-out
+    first attempts of retried cases were about a third of the retry arm's CPU (`retry_cpu`, 1.94 of 6.12 h; the
+    reruns' own CPU is in `cpu`, so any CPU total must add both). Splits fell from 414 to 62 (−85%), and whole subtrees went
     with them. Against the old production setting (wall-clock cap, run at another time, so raw only) the saving is −47% and −25%.
   - Production switched 12-19 03:10Z. Lesson: before splitting work that timed out, ask whether a restart is cheaper
     than the split; with heavy tails it usually is, and the saving compounds down the tree.
@@ -555,3 +556,9 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   $0.03/h all-in (Korea, bid ~$0.024) delivered ~23 M4-lane-equivalents. Two outbids in the first 2 h each cost
   ≤ 5 min of work because trees checkpoint at every case and the home copy is the truth. Four parked 282 trees closed
   in the first ~2 h for $0.089 (~2 cents per closure), all 5%-sample checked at home.
+- **Match the full verdict string, never "CERTIFIED" (12-19, outside review).** A passing 5% sample check prints
+  "SAMPLE CHECK: … CERTIFIED WITHIN UNITS"; only a full check prints "FAMILY CERTIFIED BY TREE". Two summarizers matched
+  the bare word and reported sample-checked trees as certified, and the claim spread into the plan and the note before
+  a reviewer read the logs. `ledger_cubes.py` was always right because it matches the full phrase.
+- **A retried node's CPU is `cpu` + `retry_cpu` (12-19).** `retry_cpu` is the timed-out earlier attempts; any tool
+  that sums `cpu` alone undercounts retry-rule trees by about a third.

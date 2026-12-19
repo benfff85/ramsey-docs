@@ -99,9 +99,9 @@ The [public index](results-readmes/results/ledger/family-index.tsv) includes wav
 
 Follow the [30-day plan](docs/2026-12-18-plan-claude.md) through January 16, 2027. Its midpoint review is January 4–5.
 
-1. Finish the fresh 282-vertex families, about December 22. Test a better split choice and a CPU-time cap offline before resuming the parked trees at scale. Rent compute only after those tests.
-2. Settle the [M4 worker trial](results-readmes/results/cpu-solver-20261217/load/README.md) on two baselines with no experiments running, then retire the M4 [extension ladder](results-readmes/results/repair/README.md). Search distance (Toeplitz) colourings within a fixed time limit.
-3. Price certification by pilots: unrestricted Paley completion, and full checks of sampled trees that close 283–284 families by restriction. See [evidence by claim](RESULTS.md).
+1. Finish the fresh 282-vertex families, then the parked trees. Since December 19 every tree on the main machine and the rented ones runs with CPU-time limits and one rerun with a new random seed before a stalled case is split. On two test trees this used 24% and 48% less solver CPU than splitting at once (both passed the 5% sample check; full checks are queued). Its effect in production is being measured. Cheap rented ARM machines also solve parked trees; their results count only after local checks.
+2. Fully certify the 81 sampled 282-vertex trees on local machines (47 done on December 19). Each passing tree also certifies the 283–284 families that restrict to it. See [evidence by claim](RESULTS.md).
+3. Next in the plan: a better split choice for the parked trees, the unrestricted Paley completion pilot, and distance (Toeplitz) colourings within a fixed time limit.
 
 ## Where the numbers come from
 

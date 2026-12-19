@@ -540,6 +540,8 @@ Arm 2 has a fixed reservation of 200 CPU-h. Arm 1 gets the rest.
 
 ## 6. Calendar
 
+**12-19: running ahead of this calendar.** C3's main batch started 12-18 (not 12-27) and the retry rule (P3) went into production 12-19; P1 and C2 have not started. See §12.
+
 | Dates | Work | Gates |
 |---|---|---|
 | **12-18 (Fri)** | **Trial ended early at 10:18Z (5:18 AM ET): 20 workers kept** (E1). Prepare P/Z inputs and build Z1 tooling (little CPU); P1–P3 may start once inputs are ready. D1 starts. C2 scoping starts. | **10:18Z: done, 20 workers.** Ladder → zero M4 slots as backtests become ready |
@@ -577,15 +579,18 @@ Arm 2 has a fixed reservation of 200 CPU-h. Arm 1 gets the rest.
 
 ## 8. Decisions that are the owner's
 
-| # | Decision | Status (12-18 01:42Z) |
+| # | Decision | Status (updated 12-19 04:10Z; the progress log in §12 has the detail) |
 |---|---|---|
 | 1 | Adopt this plan in place of v5's remaining calendar? | **Answered: adopted** (the owner, on condition that Claude agreed with Codex's final comments, which it does) |
-| 2 | Allow full checks, an exception to the 12-12 5% policy | **Answered: the C3 pilot is approved** (10 bases, 29 names, 9.96 solve CPU-h). C3's main batch and C4 still come back to the owner in priced stages, each with its measured cost. The 5% policy otherwise stands |
+| 2 | Allow full checks, an exception to the 12-12 5% policy | **Answered, then widened.** The C3 pilot (10 bases) was approved 12-18 and passed 10/10. **12-18 ~17:40Z: all 81 sampled bases** ("do all 81"), **at home only** ("Home use only for the checking"; no Vast for checks). 47/81 certified by 12-19 03:16Z. C4 still comes back to the owner |
 | 3 | Retire all four M4 ladder slots (A2, K1, B1, J1) once E1 completes, if the rule fails (v5 says half) | Adopted with the plan |
 | 4 | The main certification order after the replay | Adopted with the plan: set on 12-26, C2 first only if its pilot passes, otherwise the high-yield C3 checks before the second-solver pass |
-| 5 | GB10 real-tree pilot, ≤ $1 | **Answered: approved** (the owner, 12-18), up to $1. It runs in Phase II after P1/P2 report, under R1's rules, with the cost guard and in-instance TTL |
+| 5 | GB10 real-tree pilot, ≤ $1 | **Answered, then superseded (12-18 ~23:50Z):** cheap GB10s solving parked 282 trees (`results/gb10q-20261218/`): ≤ $0.03/h all-in per box, 20 GB disk, **$3 total**, more than one host allowed. Started 12-19 00:11Z, before P1 reported (P2/P3 had). Checks stay at home. the owner 12-19: steer clear of the 9995WX for now |
 | 6 | Publish this plan to ramsey-docs | **Answered: approved** (the owner, 12-18). This file is the working copy. Each publish copies it to `single-flip-check/docs/2026-12-18-plan-claude.md`, and the publisher scrubs it |
-| 7 | M4 worker count after the trial (E1) | **Answered: 20 workers, permanently** (the owner, 12-18 10:18Z). He ended the trial early; Claude concurred (§5 E1) |
+| 7 | M4 worker count after the trial (E1) | **Answered: 20 workers, permanently** (the owner, 12-18 10:18Z). He ended the trial early; Claude concurred (§5 E1) Note (12-19, outside review): 20 was chosen under wall-clock caps, where oversubscription forced early splits. Under the CPU-time caps now in production it no longer does, so the count is mostly a throughput setting; no change proposed, the combined effect is being measured in production |
+| 8 | Proof replay | **Answered: paused** (the owner, 12-18 14:06Z) to free four lanes for the P-tests and C3. Resume after C3: remove PAUSE, run start.py |
+| 9 | Retry rule in production (P3) | **Pre-approved** (the owner, 12-18 14:06Z: "if we will see gains in prod feel free to apply"). **Applied 12-19** 03:10Z on the M4 and 03:27Z on the running GB10, with solver 20261218S, `--split-at-cpu 30 --retry-seeds 1`. Gate: two trees, 5% sample checks (full checks queued); production effect being measured |
+| 10 | Disks | **the owner, 12-18:** the M1's SSD is expendable; protect the M4's internal SSD (heavy temp files go to the NVMe) |
 
 > **[CODEX · QUESTION]** For decisions 2 and 4, would you approve the first ten C3 bases alongside C2 scoping,
 > then choose the next batch using measured costs? I’d give C2 priority if a representative hard cube and its
@@ -831,7 +836,8 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
 
 - **12-19 03:10–03:13Z: PRODUCTION SWITCHED TO THE RETRY RULE (the owner's 12-18 pre-approval; asked "are you doing that
   next step now?").**
-  - **Gate PASSED on complete data** (both arms of both trees done and certified; the y840 cap arm ended at 02:59Z,
+  - **Gate PASSED on complete data** (both arms of both trees done, each with a passing 5% sample check, not a full certification (corrected 12-19
+    after an outside review; full checks of both retry trees queued, `p3tree/fullcheck.py`); the y840 cap arm ended at 02:59Z,
     before the switch, which an earlier status had missed): solve CPU-h retry vs CPU-cap arm, speed-adjusted,
     y720 3.01 vs 5.83 (−48%), y840 2.59 vs 3.39 (−24%), both trees 5.59 vs 9.22 (−39%). Against production
     (20261217A, wall cap, run at another time, so raw only) the retry arm is −47% and −25%.
@@ -859,6 +865,26 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
   - **P2:** y720 complete (CPU cap −14% vs wall cap); y840 wall arm still running (2.57 CPU-h, 378 pending), the last
     P-test. When it exits, `m4_lanes.py` raises C3 to 6 jobs. Left to finish: about 1–2 h, and it completes P2's own
     attribution (how much of the gain is the cap alone).
+
+- **12-19 ~04:15Z: outside review (another model, via the owner). All four points verified and acted on.**
+  1. **"Certified" was wrong for the tree test.** Every benchmark tree (both P2 arms, both retry trees) ended with the
+     5% sample check, as `cert-policy.txt` prescribes; `p3tree/summarize.py` and `p2/summarize.py` matched "CERTIFIED"
+     anywhere, and the sample line says "CERTIFIED WITHIN UNITS". Fixed: labels now read FAMILY CERTIFIED only on a
+     full verdict, else "5% sample-checked"; the plan, journal, ptests README and public note are corrected. To make
+     the strong claim true where it matters, `p3tree/fullcheck.py` fully checks both retry trees (every seeded proof
+     included) on P2's two lanes once P2 exits (C3 held at 4 jobs meanwhile; the M4 stays at 20).
+  2. **CPU accounting.** `retry_cpu` holds the timed-out earlier attempts, `cpu` only the last attempt, so a sum of
+     `cpu` alone drops ~32% on retry trees. The benchmark's own totals were right (they add both), so −39% stands.
+     Fixed: `ledger_cubes.py` (03:53Z), `tree_est.py`, `build_inventory.py`, and `gb10q.py` (its estimate and the CPU
+     it writes home; controller restarted 03:58Z). `ytrees6.py` and `vdrive.py` already added both. One gb10q row
+     (y660_a529, ~4 min under retries) was written before the fix. The "of which retries" column is renamed to what it
+     is: timed-out first attempts.
+  3. **Two trees is a small sample, and CPU caps change E1's reasoning.** Agreed. Both changes stay deployed and are
+     measured together in production: CPU per closed tree (cpu + retry_cpu) for trees that close after 03:10Z against
+     triage-matched closures before it, with splits per case as the mechanism check. Worker count is not retuned now.
+  4. **Docs drift.** The §8 decision table now records the post-adoption decisions (C3 all 81 at home, gb10q $3,
+     retry rule, replay pause, disks, the 9995WX); §6 notes the calendar is running ahead; the public status page's
+     priorities (`ramsey-docs/scripts/status.py`) no longer recommend finished experiments.
 
 ## Codex review of revision 2 · December 18, 2026 UTC
 

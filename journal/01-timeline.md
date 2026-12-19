@@ -526,8 +526,15 @@ done). This freed its four lanes for the two most time-sensitive items:
 ## 2026-12-19 03:10 UTC: production on the retry rule; GB10 closures
 
 - M4 runners switched to solver 20261218S + `--split-at-cpu 30 --retry-seeds 1` (the tested combination; −48% on
-  y720, −24% on y840 vs P2's CPU-cap arm, −39% both; complete, certified data). Rollback `a3/ytrees6.py.bak-20261219-preretry`. Budget/estimate count
+  y720, −24% on y840 vs P2's CPU-cap arm, −39% both; complete data, each tree 5% sample-checked). Rollback `a3/ytrees6.py.bak-20261219-preretry`. Budget/estimate count
   retry CPU. GB10 kit rebuilt on S; the running GB10 switched in place 03:27Z (S built on the box, smoke-tested
   equal to A unseeded on 4 reference cubes, trees re-queued with state saved).
 - gb10q: three closures by 02:15Z (y1680_a209, y660_a109, y336_a125), all 5%-sample checked at home; outbids after
   58 min and 10 min, recovered with ≤ 5 min lost; rsync exit-24 fix (02:02Z). Spend $0.077 at 02:54Z.
+
+## 2026-12-19 ~04:15 UTC: outside review
+
+- Another model's review (via the owner) found: the tree test's trees were 5% sample-checked, not certified (two summarizers
+  matched "CERTIFIED" inside "CERTIFIED WITHIN UNITS"); several tools summed `cpu` without `retry_cpu`; two trees is a
+  small sample; the decision table and the public priorities had drifted. All verified and fixed (plan §12 entry).
+  `p3tree/fullcheck.py` will fully check both retry trees once P2 exits.

@@ -133,7 +133,7 @@ table; `matched.py` compares the arms on starting cubes that every arm has finis
 Three splitting rules at an equal total CPU budget over 192 frontier pieces from three parked trees with infinite
 estimates. The rules are: production's own-certificate rule, lookahead (`tools/CnC/march_cu`) and lex-relevant parts.
 - **12-19 03:10Z: rolled out to production** (the owner's pre-approval). The y840 cap arm had already used 3.39 CPU-h
-  against 2.59 (adjusted) for the whole retry tree. Correction: that arm had in fact finished at 02:59Z (3.39, certified),
+  against 2.59 (adjusted) for the whole retry tree. Correction: that arm had in fact finished at 02:59Z (3.39, 5% sample-checked),
   so the gate was read on complete data: −48% (y720) and −24% (y840) speed-adjusted, −39% for both. PASS.
   The M4 runners (`a3/ytrees6.py`) now run solver 20261218S with `--split-at-cpu 30 --retry-seeds 1`; the GB10 kit
   (`results/gb10q-20261218/`) builds the same. Rollback: `a3/ytrees6.py.bak-20261219-preretry`.

@@ -86,3 +86,5 @@ Staging: `$RAMSEY_SCRATCH/gb10q-20261218/<instance>/rt`.
     from `queue/started/` back to `queue/`, start the new drive. Same budgets; the trees resumed at 19.7, 16.7 and
     11.1 CPU-h with `--split-at-cpu 30 --retry-seeds 1`, 9 retries in the first 90 s.
   - Rollback on the box: point the symlink back at `perm-sat-up`, restore `vdrive.py.A`, repeat the same steps.
+- **Closure 5: y660_220-60_f2_a529**, ended 03:31Z (4 min after the in-place switch; it was nearly done at 16.7
+  CPU-h, so this says nothing about the retry rule), merged 03:36Z, **5% sample check passed 03:46Z** (269 of 5,365).
