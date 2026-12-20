@@ -577,3 +577,24 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
 leaves each one unnamed between its steps, so the 6-hourly pass gzipped a181 between its gunzip and its check, and
 gzipped a127 before the final one-by-one pass. Nothing was lost; the checks just could not read the files. A step
 that reads certificates later should check decompressed copies (as `repair_recheck.py` does) or hold the tree.
+
+## 23. A whole-family `sat` solve refutes families that the cube trees park; seeds break `sat` zero finding (2026-12-20)
+
+- **The hunt:** all 259 open wave-3 families at 282; solver 20261218S, `sat`, lex 256, 300 CPU-s cap, unseeded.
+  - Result: 0 zeros and **13 refuted**, all CERTIFIED (`results/zerohunt-20261220/`).
+  - Seven were parked cube trees with 7.0–24.5 CPU-h each (73.1 in all). `sat` refuted each in 190–300 CPU-s.
+  - Per closure: 1.6 CPU-h of hunt (21.4 / 13), against ≥ 7 CPU-h already spent and lost by each parked tree.
+  - This extends §21's side effect from cubes to whole families: the default configuration that runs every cube tree
+    has families it cannot close in tens of CPU-hours, and `sat` closes some of them whole in minutes.
+- **The cap set the count.** No completion came below 190 CPU-s; the 13 are spread over 190–300. More would very
+  likely fall at a longer cap.
+- **Practice.** Before a family takes more tree budget (a tier pass), give it a whole-family `sat` attempt. Mark a
+  refutation in `ytrees.tsv` as soon as it lands (code `C`, pending), not only after certification.
+- **Seeds hurt `sat` zero finding.** `PERM_UP_SEED` turns on CaDiCaL's random decisions and shuffles.
+  - On the Paley(281) control: unseeded 0.1–0.4 s in all three labellings; seed 1 found r0 in 6.9 s and missed r1
+    and r2 within 300 CPU-s.
+  - For a different search path, relabel the family instead: relabellings stay fast unseeded.
+  - Production's seeded retry (`--retry-seeds 1`) is fine for closing empty cubes. But a cube that only timed out
+    under its seeded retry was searched weakly for zeros.
+- **M4 lanes (lane sweep, same day):** throughput is flat across 14, 18 and 22 lanes (21.8, 22.2 and 21.8 delivered
+  M4 lanes). The box saturates by 14, so lanes beyond that buy nothing; 18 stays.

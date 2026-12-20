@@ -583,3 +583,26 @@ done). This freed its four lanes for the two most time-sensitive items:
   the multiplier's role and the dot numbering were unstated, and no generator files were public). Fixed in the PRIMER
   and the index guide, and `data/families/` now holds the generator, both family files and a verifier that rebuilds all
   3,209 lines from their names (all exact; parts match the index).
+
+## 2026-12-20 05:15 – 10:10 UTC: Sonnet swarm; lane sweep; zero hunt refutes 13 families (all certified)
+
+- **Brainstorm.** 10 Sonnet subagents read MAP.md and the plan. Seven ideas were agreed and written to
+  `ramsey/sonnet-swarm-brainstorm.md`; Codex commented at its bottom. the owner: "Yes do 1 and 2", meaning the zero hunt on
+  the 259 open 282 families and the M4 lane-count measurement. Production was paused for both
+  (`a3/PAUSE-PRODUCTION` 05:12Z → 07:26Z).
+- **Lane sweep (05:2xZ, `results/lanesweep-20261220/`).** ABCCBA arms of 14/18/22 lanes on identical reference cubes,
+  300 s measured each. Delivered M4 lanes: 14 → 21.80, 18 → 22.21, 22 → 21.77. Flat within ~4%; 14,547 solves, 0 bad.
+  **The M4 stays at 18.**
+- **Seed smoke test (05:51Z).** `PERM_UP_SEED=1` made `sat` miss the Paley(281) zero in 2 of 3 labellings within
+  300 CPU-s (unseeded: 0.1–0.4 s). The hunt ran unseeded. A false desktop alarm fired from the control and is
+  annotated; alarms now need n ≥ 282.
+- **Zero hunt (06:02–07:25Z, `results/zerohunt-20261220/`).** 259 families, `sat`, lex 256, 300 CPU-s cap, 18 jobs,
+  21.4 CPU-h. **0 zeros**, 246 timeouts, **13 UNSAT**. Seven of the 13 were parked trees that had used 73.1 CPU-h
+  between them.
+- **Certification (07:27–09:57Z).** `check_perm_cert.py`: **13 of 13 CERTIFIED** (LRAT). Open at 282: 259 → 246.
+  Code `C` rows went into `a3/ytrees.tsv` so that no runner restarts them, and `tally.py` now exempts certified
+  families.
+  - Cost of the 2.5 h gap: a fresh M4 tree closed y840_140-60-40-40_f2_a449 08:05–08:59Z (2.8 CPU-h duplicate).
+- **Found while marking them.** 24 families claimed for the M1 on 12-10 (`m1/assign-20261210.txt`) never ran and
+  still carry `started m1` claims, which keep the M4 fresh queue off them. Three of the 13 refuted families were among
+  them.

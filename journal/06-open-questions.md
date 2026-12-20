@@ -175,3 +175,11 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
 - **C3 on the M1's small disk (12-19).** The largest remaining bases (y440_a199 76 CPU-h, y240_240-40_a49 72,
   y840_a769 67, y220_a89 64) each decompress to ~10 GB, and six checkers' temporary proofs added ~13 GB more. Is 4
   jobs enough to stay above the 8 GB floor, and should the biggest go to the M4 (NVMe) instead?
+- **The `sat` cap curve (12-20).** 13 of 259 open 282 families fell to whole-family `sat` within 300 CPU-s, all at
+  190–300 s.
+  - How many of the 246 timeouts fall by 1,200 s? A random 36 at 1,200 CPU-s (12 CPU-h) would answer it and price
+    a full pass.
+  - Does the same pass pay at 283–286 (972 open, ~81 CPU-h at 300 s)?
+  - Should every parked tree get a whole-family `sat` attempt before its 24/48/96 CPU-h tier pass?
+- **21 orphaned M1 claims (12-20).** Families claimed `started m1` on 12-10 that never ran (24, less 3 refuted by the zero hunt). Assign them to the M1 when
+  its current list ends, or release them to the M4 fresh queue (which means removing the claim lines).

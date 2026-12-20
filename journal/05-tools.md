@@ -359,3 +359,31 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   rented ones included), to `$RAMSEY_SCRATCH/vast-market-snapshots/recorder/YYYY-MM-DD/
   HHMMSSZ-{ask,bid}.json.gz`; ~3 MB a round, ~150 MB a day. Detached (not launchd: TCC blocks the NVMe), so restart it
   by hand after a reboot; `results/health_check.py` flags it down or stale.
+
+### MAP.md generator (2026-12-20)
+- `scripts/docmap.py` writes the public repo's `MAP.md`: one line per Markdown document with status, kind, dates
+  covered, length and a one-sentence summary. Summaries are in `docs/docmap.jsonl`. `publish_ramsey_docs.py` runs it
+  before its residual scan; `docmap.py --check` lists documents without an entry.
+- First pass written by Haiku subagents reading whole documents (10 pilots checked by hand, then 30 batches,
+  ~3 M subagent tokens in all). To add entries for new documents, run the same prompt on just those files and append
+  the JSON lines (fields: path, title, covers, kind, status, superseded_by, summary, summarised, lines).
+- Trust: the summaries were spot-checked, not proof-read line by line. Numbers in summaries of CURRENT documents are
+  as of the summary date.
+
+## zerohunt-20261220/hunt.py and certify.py (2026-12-20)
+
+- `hunt.py LIST OUTDIR JOBS CPU_CAP SEED|none`: whole-family solves with `PERM_UP_CONFIG=sat`, lex 256 and a
+  process-CPU cap (`PERM_UP_SPLIT_CPU`).
+  - Results are keyed by (family, seed) and resumable. CPU comes from `os.wait4`. A timeout's certificate is deleted.
+  - A zero prints `ZERO name`; it writes ZEROS.txt and alerts the desktop only for n ≥ 282.
+  - Use `none` for the seed (see insights §23).
+- `certify.py OUTDIR`: `zerosweep/certify.py` with this layout's paths. It runs `check_perm_cert.py LINEFILE CERT 8`
+  per complete family into `OUTDIR/certified/`.
+- Afterwards, append a code `C` row per CERTIFIED family to `a3/ytrees.tsv` so that no runner restarts it.
+
+## lanesweep-20261220/lanesweep.py (2026-12-20)
+
+- `lanesweep.py BIN REFDIR OUTDIR LANES[,..] [--secs 300] [--warmup 60]`: throughput of N concurrent solver lanes on
+  the 16 probe-ref cubes.
+- Delivered = M4-reference CPU of the solves that end inside the window ÷ the window. Run the arms ABCCBA, with
+  production paused.

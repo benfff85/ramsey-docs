@@ -154,3 +154,11 @@ Copy anything that matters into `results/`.
   `mixed_family` / `mixed_syms`, and checks parts against the index: 2,674/2,674 and 535/535, ~9 min). Naming text fixed
   in `results/ledger/family_index.py` and the PRIMER (orbits not copies; N = lcm; the multiplier is in the group; dot
   numbering).
+- **2026-12-20 zero hunt** (`results/zerohunt-20261220/`, README):
+  - `hunt.py` md5 70588f6b45c3ed7febd742c1ef577b48;
+  - `open282.txt` (259 family lines) md5 d70fb6c0415236dd3152ae49ee5df3f8;
+  - `run1/results.jsonl` (259 rows) md5 91ea29a1b88b47b995d4d659a057049c;
+  - `run1/certified/*.txt.check`: 13 CERTIFIED;
+  - certificates on the NVMe under `ramsey-scratch.noindex/zerohunt-20261220/run1/`.
+- **2026-12-20 lane sweep** (`results/lanesweep-20261220/`, README): `lanesweep.py` md5
+  87dc02e6f740478011b17a73fea75f7c; `run1/arms.tsv` md5 aeed484d522973030ca063c5fe69596a; `run1/solves.jsonl`.
