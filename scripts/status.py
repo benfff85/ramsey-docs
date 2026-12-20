@@ -99,8 +99,8 @@ The [public index](results-readmes/results/ledger/family-index.tsv) includes wav
 
 Follow the [30-day plan](docs/2026-12-18-plan-claude.md) through January 16, 2027. Its midpoint review is January 4–5.
 
-1. Finish the fresh 282-vertex families, then the parked trees. Since December 19 every tree on the main machine and the rented ones runs with CPU-time limits and one rerun with a new random seed before a stalled case is split. On two test trees this used 24% and 48% less solver CPU than splitting at once (both passed the 5% sample check; full checks are queued). Its effect in production is being measured. Cheap rented ARM machines also solve parked trees; their results count only after local checks.
-2. Fully certify the 81 sampled 282-vertex trees on local machines (47 done on December 19). Each passing tree also certifies the 283–284 families that restrict to it. See [evidence by claim](RESULTS.md).
+1. Finish the fresh 282-vertex families, then the parked trees. Since December 19 every tree on the main machine and the rented ones runs with CPU-time limits and one rerun with a new random seed before a stalled case is split. On two test trees this used 24% and 48% less solver CPU than splitting at once (both passed the 5% sample check; full checks are queued). Its effect in production is being measured. Once the fresh queue is empty, parked trees get rising budgets: every one reaches 24 CPU-hours in total before any gets 48, then 96. Cheap rented ARM machines also solve parked trees; their results count only after local checks.
+2. Done December 20: all 81 sampled 282-vertex trees from the December 18 plan were fully certified on local machines, with no failures. Each also certifies the 283–284 families that restrict to it. Trees closed since then are sample-checked first and fully certified later. See [evidence by claim](RESULTS.md).
 3. Next in the plan: a better split choice for the parked trees, the unrestricted Paley completion pilot, and distance (Toeplitz) colourings within a fixed time limit.
 
 ## Where the numbers come from

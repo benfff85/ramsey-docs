@@ -14,6 +14,7 @@ Can we colour every edge of a complete graph on **282 vertices** red or blue so 
 | Understand families, pieces and proof checks | [Plain-language primer](docs/PRIMER.md) |
 | Follow the methods and arguments in detail | [Research note](docs/2026-12-07-note-r88-draft.md) |
 | Find a previous attempt and why it stopped | [Research archive](docs/README.md) |
+| See every document on one page, with its status and a one-line summary | [Map of this repository](MAP.md) |
 
 ## What we have learned
 
