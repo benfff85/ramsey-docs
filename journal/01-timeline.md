@@ -578,3 +578,8 @@ done). This freed its four lanes for the two most time-sensitive items:
   834 solve CPU-h, 267 check CPU-h). Last base y240_240-40_a49 (14,302 leaves). y440_a199, the base that twice
   filled the M1's disk, passed on the M4 at 16 jobs in 77 min. Production resumed 02:52Z by `resume_after_c3.py`
   (it checks 81 certified and 0 failures first).
+- **12-20 ~04:00Z: family names made reproducible for outsiders.** the owner asked whether an outside researcher could read
+  `y440_220-40-20_f2_a199` from ramsey-docs alone: roughly, but not exactly (N = lcm was undefined, "copies" was wrong,
+  the multiplier's role and the dot numbering were unstated, and no generator files were public). Fixed in the PRIMER
+  and the index guide, and `data/families/` now holds the generator, both family files and a verifier that rebuilds all
+  3,209 lines from their names (all exact; parts match the index).

@@ -29,3 +29,10 @@ recounted by three other independent counters before being claimed.
 
 Verify a file yourself: count monochromatic 8-cliques in both colours. Any exact clique counter works, and for
 n ≤ 300 a straightforward bitset Bron–Kerbosch over each colour class takes seconds.
+
+## Family definitions (2026-12-20)
+
+[`families/`](families/README.md) holds the generator (`perm_families.py`) and the exact generator files of every
+wave-3 family in the family index: the 2,674 at 282–286 as the screen ran them, and the 535 at 282 as our cube trees
+ran them (1.5 MB compressed). `verify_families.py` rebuilds each one from its name alone and checks its part count
+against the index; md5s are in [its README](families/README.md).

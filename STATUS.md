@@ -2,7 +2,7 @@
 
 [Overview](README.md) · [Results and evidence](RESULTS.md) · [Primer](docs/PRIMER.md) · [Archive](docs/README.md)
 
-**Ledger snapshot · 2026-12-20 03:04Z** (UTC)
+**Ledger snapshot · 2026-12-20 04:02Z** (UTC)
 
 ## Wave 3 · 282–286 vertices
 
@@ -43,4 +43,4 @@ Local bookkeeping refreshes the [family index and guide](results-readmes/results
 
 This page uses the published index so the totals are reproducible without private data. Run `python3 scripts/status.py --check` from the repository root to verify the page and local Markdown links. Run `python3 scripts/status.py` to regenerate it. Priorities are editorial.
 
-Index SHA-256 · `6d5ea005a4f2b5896d82b42a7e21c1fedb289f133238e026e9536615aa432ee6`
+Index SHA-256 · `c935abfa348d71d7fb50c1fb671bc368b620d76a9ae2c38a1f511b30790ff7a6`

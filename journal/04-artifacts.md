@@ -146,3 +146,11 @@ Copy anything that matters into `results/`.
   `lost_cert_cpu` in nodes.json; `ytrees.tsv` rows tagged `[12-19 cert repair]`; logs `gb10q-20261218/repair_run.log`
   and `repair_check.log`.
 - **Full certifications of the P3 retry trees:** verdicts in `ptests-20261218/p3tree/<tree>.full.log`.
+- **12-20: wave-3 family definitions published** (ramsey-docs `data/families/`, the owner: "do 1-4 and include the generator
+  files and script"). `perm_families.py` (md5 93e2a80d85100bca1f96a371c5999fa9), `wave3-282-286.txt.gz` (the 2,674
+  index families with screen symmetries, from `perm-screen/wave3-symsub/parents-syms.txt`; gz md5
+  8fb74da0ae66d5434850fbe0fa8777a0), `wave3-282-cube-trees.txt.gz` (the 535 `a3/famx/` files, sorted, extended lex
+  symmetries; gz md5 90894003313e31697302beb0fb933992) and `verify_families.py` (rebuilds every line from its name with
+  `mixed_family` / `mixed_syms`, and checks parts against the index: 2,674/2,674 and 535/535, ~9 min). Naming text fixed
+  in `results/ledger/family_index.py` and the PRIMER (orbits not copies; N = lcm; the multiplier is in the group; dot
+  numbering).
