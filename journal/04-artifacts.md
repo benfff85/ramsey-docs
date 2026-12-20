@@ -160,5 +160,12 @@ Copy anything that matters into `results/`.
   - `run1/results.jsonl` (259 rows) md5 91ea29a1b88b47b995d4d659a057049c;
   - `run1/certified/*.txt.check`: 13 CERTIFIED;
   - certificates on the NVMe under `ramsey-scratch.noindex/zerohunt-20261220/run1/`.
+  - the passes after run1 (12-20 afternoon; README sections run2, run3-m1 and run4): `run2/list-all.txt` (241 family
+    lines, shuffle seed 20261220) md5 54e9eaeefba65b9147c6e7341abe0090; `run3-m1/list.txt` (the M1's 56) md5
+    bf7c6088104baa8315e5158be80bc2e7; `run2.sh` 7783bc4116db913464a8bf29b9c57a84; `run4.sh`
+    7af6c5cca8cb4cc28768d43ff78cf118; `mark_c.py` a2d0de7693e2b4556846f140dbf6d8d6; `pull_m1.py`
+    1c802b87a8d14811ba973006f0902369; `mklist4.py` 9fe40ca6c74b9dc7e3387a52217c0c3e; `certify.py` (one attempt per
+    family) 20a19e6b72fd24403996373c8751112d; `hunt.py` unchanged. Certificates of complete families: NVMe
+    `ramsey-scratch.noindex/zerohunt-20261220/{run2,run3-m1,run4}/`.
 - **2026-12-20 lane sweep** (`results/lanesweep-20261220/`, README): `lanesweep.py` md5
   87dc02e6f740478011b17a73fea75f7c; `run1/arms.tsv` md5 aeed484d522973030ca063c5fe69596a; `run1/solves.jsonl`.

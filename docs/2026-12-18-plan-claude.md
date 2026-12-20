@@ -140,6 +140,9 @@ dated. Estimates are labelled as estimates.
 Drain the fresh 282 queue (to about 12-22). Protect the worker-count comparison: prepare the engine backtests (split
 choice, a CPU-time cap) during it, and run them after it ends.
 
+**Amended 12-20:** before more tree budget, every open 282 family gets whole-family `sat` solves at rising CPU caps
+(300 → 1,200 → 3,600 s, §5 A0). They refute families about 30× more cheaply than the trees now do.
+
 When the replay ends, turn its four lanes to certification that improves the claims:
 - scope Paley h = 1 while a 10-base pilot of restriction-closing full checks runs, if the owner approves the pilot;
 - then commit the lanes by measured cost, Paley first only if a representative hard cube and the coverage proof check
@@ -179,6 +182,22 @@ on 12-17 Codex's solver pilot cut the median production timeout from about 18 to
 ## 5. Tracks
 
 ### A. The 282 search (primary)
+
+- **A0. Whole-family `sat` passes come first (amendment 12-20, the owner: "go right to the 3600s full family pass").**
+  Before an open 282 family gets more cube-tree budget, it gets whole-family solves with CaDiCaL's `sat`
+  configuration, lex 256, unseeded, in a ladder of CPU caps: 300 s (run1), 1,200 s (run2), 3,600 s (run4 on the M4,
+  run3-m1 on the M1). Each pass takes only the previous pass's timeouts. Production is paused while a pass runs.
+  - **Why:** per closure it is about 30× cheaper than the trees are now. run1 refuted 13 of 259 at 1.6 CPU-h each;
+    run2 refuted 18 of 241 at 4.3 CPU-h each. The M1's last 8 fresh trees took ~115 CPU-h per closure, and the 18
+    parked trees these two passes refuted had already spent 191 CPU-h without closing. The refutation rate per pass
+    has not fallen yet (5.0% at 300 s, 7.5% at 1,200 s).
+  - **Same rules as any closure:** a refutation is marked code `C` pending in `a3/ytrees.tsv` at once (so no
+    runner or rented box spends more on it) and counts only after `check_perm_cert.py` CERTIFIES it, at home.
+  - **When to stop the ladder:** when a pass's CPU per refutation exceeds the trees' marginal cost (~100 CPU-h per
+    closure), or when a pass refutes nothing. After run4, production resumes (`run4.sh` removes the pause); a longer
+    pass is the owner's call, priced from run4's curve.
+  - **Not yet tried:** the same ladder at 283–286 (972 open), and on the 283–286 trees' parked families.
+  - Details: `single-flip-check/results/zerohunt-20261220/README.md`; insights §23.
 
 - **A1. Drain the fresh queue (12-18 → about 12-22).** No change to the runners beyond the trial decision. The runners
   already fall back to parked trees (`--fallback-parked`).
@@ -984,3 +1003,6 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
   - Lesson: mark a refutation at once. A fresh tree spent 2.8 CPU-h on y840_140-60-40-40_f2_a449 during certification.
   - Also found: 21 families still carry unrun `started m1` claims from 12-10 (24, less 3 of the 13).
   - Next: a recommendation to the owner, the `sat` cap-curve sample (journal open questions). Not started.
+- **12-20 ~12:30Z, the owner: "Yea try it" (the longer whole-family pass).** run2: 1,200 CPU-s per family on the 241 open 282 families, production paused 12:37Z (four tree runs saved state, code 5), early stop after 36 unless 2 or more refuted (6 were). **17:51Z: 18 refuted, 223 timeouts, 0 zeros, 77.9 CPU-h (4.3 CPU-h per refutation)**, at 340–1,109 CPU-s; 11 were parked trees with 118 CPU-h spent. All 18 marked code `C` pending at once; certification running (`certify-run2.out`).
+- **12-20 15:12–16:50Z: the M1 to the pass ladder.** Its 8-family cheap list ended 15:12Z (2 closed with 5% samples, 6 parked; ~115 CPU-h per closure), unflagged by the health check (fixed). From 15:45Z it runs 3,600 CPU-s on run2's early timeouts (run3-m1; Paley control 0.5 s; 6 jobs from 16:36Z after the owner noticed the fans were off).
+- **12-20 ~16:50Z, the owner: "once ready go right to the 3600s full family pass, make sure all the docs are updated with this full family pass approach." Plan amended: §3 and §5 A0** (the pass ladder 300 → 1,200 → 3,600 s before more tree budget; stop when CPU per refutation exceeds the trees' marginal ~100 CPU-h or a pass refutes nothing). `run2.sh` stopped by hand so that it would not resume production; `run4.sh` (`results/zerohunt-20261220/`) took over. **17:51Z run4: the M4 on 164 of run2's 223 timeouts at 3,600 CPU-s, 18 jobs; the M1 keeps the other 56** (3 closed by trees since are left out). run4.sh pulls and marks the M1's refutations every 5 min, certifies one at a time alongside, and removes PAUSE-PRODUCTION when run4 ends (~03–04Z 12-21). A longer pass after that is the owner's call, priced from run4's curve. Docs: zero-hunt README rewritten around the ladder; journal timeline, insights §23, tools, artifacts, open questions; the public note's method section.

@@ -1,23 +1,41 @@
-# Zero hunt on the 259 open 282 families (2026-12-20)
+# Whole-family `sat` passes on the open 282 families (the "zero hunt", 2026-12-20)
 
-**Why.** Idea 1 of the Sonnet-swarm brainstorm (`ramsey/sonnet-swarm-brainstorm.md`), approved by the owner with Codex's
-refinements. Most compute goes to proving families empty; the only zero hunt on these families was the 12-10 sweep
-(`../zerosweep`, `w3-282-286`), which gave each 20 s wall with CaDiCaL's `sat` configuration and solver 20261207D. All
-259 timed out there.
+**What this is.** Every open wave-3 family at 282 vertices gets whole-family SAT solves with CaDiCaL's `sat`
+configuration (`PERM_UP_CONFIG=sat`), lex-leader symmetry breaking over 256 symmetries, **no seed**, and a CPU cap
+that rises pass by pass: **300 → 1,200 → 3,600 CPU-s**. Each pass takes only the families the previous pass left
+open (timed out). A solve either finds a zero (a K8-free colouring: the goal), refutes the family (UNSAT, with a
+certificate that `check_perm_cert.py` checks independently) or times out (the family stays open).
+
+**Why.** It began as a zero hunt (idea 1 of the Sonnet-swarm brainstorm, `ramsey/sonnet-swarm-brainstorm.md`,
+approved by the owner with Codex's refinements). The only earlier hunt on these families (`../zerosweep`, 12-10) gave each
+20 s wall. It found no zeros, but it **refuted families that the cube trees had parked**, and at about 30× less CPU
+per closure than the trees now spend. So since 12-20 (plan §5 A0, the owner: "go right to the 3600s full family pass") the
+pass ladder runs **before** an open 282 family gets more tree budget, with production paused.
+
+| pass | cap (CPU-s) | families | refuted (UNSAT) | zeros | CPU-h | CPU-h per refutation | refutation times (CPU-s) | certified |
+|---|---|---|---|---|---|---|---|---|
+| run1 (M4, 06:02–07:25Z) | 300 | 259 (all open at 282) | **13** (5.0%) | 0 | 21.4 | 1.6 | 190–300 | **13 of 13** (09:57Z) |
+| run2 (M4, 12:38–17:51Z) | 1,200 | 241 (open at 282 by then) | **18** (7.5%) | 0 | 77.9 | 4.3 | 340–1,109 | running (`certify-run2.out`) |
+| run3-m1 (M1, from 15:45Z) | 3,600 | 56 of run2's timeouts | running | | | | | |
+| run4 (M4, from 17:51Z) | 3,600 | the other 164 of run2's timeouts | running | | | | | |
+
+- **Against the cube trees.** The M1's last 8 fresh trees (the cheapest unclaimed) closed 2 in ~230 CPU-h, about
+  115 per closure, and 5% sample-checked only. Of the 31 families the first two passes refuted, 18 were parked trees
+  that had already spent 191 CPU-h between them (73.1 + 118.0) without closing.
+- **The rate has not fallen yet:** 5% at 300 s, then 7.5% of what was left at 1,200 s. No run2 refutation came
+  below 340 s (run1 had taken everything up to 300 s) or between 1,109 and 1,200 s.
+- **Zeros: none in 500 whole-family solves.** These settings find the Paley(281) control in under a second
+  (below), so this is weak evidence that the families are simply empty.
+- **When to stop the ladder:** when a pass costs more CPU per refutation than the trees' marginal cost (~100 CPU-h
+  per closure) or refutes nothing. After run4 production resumes (`run4.sh` removes the pause); a longer pass is
+  the owner's call.
+
+## run1 (300 CPU-s)
 
 **Result: no zeros. 13 families refuted (UNSAT) within the cap, and all 13 CERTIFIED** by `check_perm_cert.py`
-(LRAT, 09:57Z; table below). 282 open goes 259 → 246.
+(LRAT, 09:57Z; table below). 282 open went 259 → 246. 21.4 CPU-h, 18 jobs, production paused.
 
-| | count |
-|---|---|
-| families | 259 (every open wave-3 family at 282 in the 12-20 ledger) |
-| zeros | **0** |
-| timeouts at 300 CPU-s | 246 (stay open) |
-| complete (UNSAT within the cap) | **13, all CERTIFIED** (`certify-run1.out`: 13 newly CERTIFIED, 0 not; `run1/certified/*.check`) |
-| certification | 07:27–09:57Z, one check at a time (~11.5 min each), temp files on the NVMe |
-| CPU | 21.4 CPU-h, 18 jobs, 06:02–07:25Z, production paused (`cube-tree/a3/PAUSE-PRODUCTION`) |
-
-## The seed was dropped: random decisions wreck zero finding (smoke test)
+### The seed was dropped: random decisions wreck zero finding (smoke test)
 
 Codex proposed one new seed per family. Before the pass, the Paley(281) control `z281_h4_0` (three labellings, from
 `../solver-ab/fam`) was solved with solver 20261218S, `sat`, lex 256 and a 300 CPU-s cap (`smoke/`):
@@ -37,7 +55,7 @@ three controls are relabellings and all were fast unseeded).
 Side effect for production: the retry rule (`--retry-seeds 1`) retries timed-out cubes seeded. That is fine for
 closing empty cubes, and trees stay complete. But a seeded retry is a weaker zero finder than the first attempt.
 
-## The refutations are the surprise
+### The refutations are the surprise
 
 Seven of the 13 refuted families are **parked cube trees** that had used 7.0–24.5 CPU-h each (73.1 CPU-h in all)
 without closing (an earlier draft said eight). The whole-family `sat` solve refuted each in 190–300 CPU-s:
@@ -62,7 +80,7 @@ configuration, and some families that defeat it fall to `sat` in minutes. All 13
 The completions are spread over 190–300 CPU-s with none faster, so the cap, not the families, set the count: a longer
 cap would very likely refute more of the 246. Measure that curve before spending on it (open question below).
 
-## Certification (12-20 07:27–09:57Z)
+### Certification (12-20 07:27–09:57Z)
 
 `certify.py run1` ran `check_perm_cert.py LINEFILE CERT 8` on each certificate: an independent clause rebuild of the
 family plus cadical `--lrat` and lrat-check. All 13 lines read `CERTIFIED: NAME, N clauses in all, 0 zeros, UNSAT
@@ -93,15 +111,74 @@ them. `tally.py` now leaves any family with a CERTIFIED `.check` out of NEEDS AT
 **Lesson:** mark a refuted family in `ytrees.tsv` as soon as the solve completes (code `C` pending), not after
 certification: a fresh M4 tree spent 2.8 CPU-h on y840_140-60-40-40_f2_a449 in the 2.5 h between.
 
-## Open question: the cap curve
+## run2 (1,200 CPU-s; the owner 12:3xZ: "Yea try it")
 
-No completion came below 190 CPU-s, and 13 came in 190–300. Running a random sample of the 246 timeouts at 1,200 CPU-s
-(e.g. 36 families, 12 CPU-h) would give the completion curve to 1,200 s and price a full pass at a longer cap before
-committing 60+ CPU-h to it. Not started: it displaces tree work, so it is the owner's call.
+- **Driver:** `run2.sh` (brace group). Production paused 12:37Z (`touch a3/PAUSE-PRODUCTION`, SIGTERM to the four
+  `cube_tree.py run` processes: they saved state, code 5). The 241 then-open 282 families from
+  `ledger/family-index.tsv`, shuffled with seed 20261220 (`run2/list-all.txt`).
+- **Early stop (agreed):** phase A = the first 36 (two waves, 12 CPU-h); phase B (the other 205) only if phase A
+  refuted at least 2. Phase A refuted 6 (13:23Z), so phase B ran.
+- **Result (17:51Z): 241 solved, 18 complete (UNSAT), 223 timeouts, 0 zeros; 77.9 CPU-h.** Refuted, by CPU-s:
+
+| family | CPU-s | clauses | cube tree before |
+|---|---|---|---|
+| y480_160-120_f2_a209 | 339.6 | 132,225 | parked, 7.3 CPU-h |
+| y480_160-120_f2_a271 | 342.3 | 132,138 | parked, 8.1 CPU-h |
+| y480_160-120_f2_a431 | 351.3 | 131,664 | parked, 8.5 CPU-h |
+| y465_155-93-31_f3_a61 | 545.5 | 174,455 | none |
+| y620_155-124_f3_a61 | 545.6 | 171,764 | none |
+| y465_155-93-31_f3_a371 | 651.9 | 171,815 | none |
+| y620_155-124_f3_a249 | 678.4 | 176,334 | none |
+| y310_155-62-62_f3_a61 | 687.3 | 177,599 | parked, 17.9 CPU-h |
+| y620_155-124_f3_a371 | 696.2 | 171,904 | none |
+| y465_155-93-31_f3_a404 | 700.5 | 193,443 | none |
+| y620_155-124_f3_a559 | 716.5 | 188,900 | none |
+| y480_160-120_f2_a191 | 726.8 | 205,764 | parked, 8.4 CPU-h |
+| y480_160-120_f2_a289 | 746.4 | 208,826 | parked, 7.1 CPU-h |
+| y480_160-120_f2_a449 | 757.3 | 208,159 | parked, 7.5 CPU-h |
+| y336_168-112_f2_a239 | 1,011.7 | 254,270 | parked, 24.1 CPU-h |
+| y336_168-112_f2_a97 | 1,089.7 | 256,495 | parked, 11.5 CPU-h |
+| y336_168-112_f2_a265 | 1,093.1 | 252,722 | parked, 11.3 CPU-h |
+| y336_168-112_f2_a71 | 1,108.6 | 260,345 | parked, 6.5 CPU-h |
+
+- **Clustered by type again,** none of them run1's types: 160-120 (6), 168-112 (4), 155-124 (4), 155-93-31 (3) and
+  155-62-62 (1). Within a type the clause count tracks the solve time.
+- **Marked at once:** `mark_c.py run2 pending` wrote 18 code `C` "certification PENDING" rows at 17:51Z, before
+  anything restarted (run1's lesson). No runner's `.current` named a refuted tree.
+- **Certification:** `certify.py run2`, one check at a time, alongside run4 (`run4.sh`). The verdicts become FINAL rows
+  (`mark_c.py run2 final`) when run4 ends.
+- **Duplicate work:** none on the M4 (production paused). A rented GB10 (gb10q) was resuming parked trees meanwhile;
+  y480_160-120_f2_a79 was among them and is a run4 family, so a refutation there would make that box's work moot.
+
+## run3-m1 and run4 (3,600 CPU-s; the owner ~16:5xZ: "once ready go right to the 3600s full family pass")
+
+- **Split:** run2's 223 timeouts, less 3 closed by trees since (5% sample checks: y1680_140-80-60_f2_a839,
+  y1200_100-80-60-40_f2_a1049, y440_220-40-20_f2_a109), go to two machines with no overlap:
+  - **run3-m1 (M1):** the first 56 of run2's timeouts (6 jobs, ~5.5 families/h);
+  - **run4 (M4):** the other 164 (`mklist4.py` → `run4/list.txt`; 18 jobs, ~15.6 families/h).
+  Both should end around 03:00–04:00Z on 12-21.
+- **Driver `run4.sh`** (started 16:51Z; `run2.sh` was stopped by hand, shell only, so that it would not resume
+  production): it waited for run2, marked run2's refutations pending, built the list and started run4. Every 5 min
+  it pulls the M1's results and certificates (`pull_m1.py`) and marks new refutations pending; certification runs
+  alongside, one at a time (run2 first). When run4 ends it removes PAUSE-PRODUCTION, finishes certifying and marks
+  FINAL rows, then follows the M1 to the end of its share. Log: `run4.log`.
+- **The M1's copy** (`~/ramsey-sat/lexkit/zerohunt/hunt.py`) differs only in the solver and scratch paths. The
+  Paley(281) control was found in 0.5 s there first (`zerohunt/smoke/`). It started at 15:45Z on 4 jobs (8 GB of
+  RAM; solves reach ~0.5–0.8 GB), which left the 4 E-cores idle, so it was restarted on 6 jobs at 16:36Z
+  (`relane.sh`), then trimmed to its 56 at 16:48Z. With 6 jobs, solves share P- and E-cores, so a CPU-second there
+  buys somewhat less search than on the M4.
+- **`health_check.py`** reports both passes and flags a zero claim, an idle M1, and a paused M4 with no pass running.
 
 ## Files
-- `hunt.py LIST OUTDIR JOBS CPU_CAP SEED|none`: the driver (CPU cap via `PERM_UP_SPLIT_CPU`, results keyed by family
-  and seed, the solve's CPU from the kernel, timeouts' certificates deleted, alarms only for n >= 282).
-- `open282.txt`: the 259 family lines. `run1/results.jsonl`: one line per family. `smoke/`: the control runs.
-- `certify.py OUTDIR`: `../zerosweep/certify.py` with this layout's certificate paths.
-- Certificates and family files: NVMe `ramsey-scratch.noindex/zerohunt-20261220/run1/`.
+- `hunt.py LIST OUTDIR JOBS CPU_CAP SEED|none`: the pass driver (CPU cap via `PERM_UP_SPLIT_CPU`, results keyed by family
+  and seed and resumable, the solve's CPU from the kernel, timeouts' certificates deleted, alarms only for n ≥ 282).
+- `certify.py OUTDIR`: one `check_perm_cert.py LINEFILE CERT 8` per complete family into `OUTDIR/certified/`; one
+  attempt per family (a REJECTED check is left for a person).
+- `mark_c.py OUTDIR pending|final`: code `C` rows in `cube-tree/a3/ytrees.tsv` (pending at once; FINAL after
+  certification, or an `R` row "restore the tree by hand").
+- `run2.sh`, `run4.sh`: the drivers (brace groups; never edit while running). `mklist4.py`: run4's list.
+  `pull_m1.py`: the M1's results and certificates. `relane.sh`: the M1's one-off restart on 6 jobs.
+- `open282.txt`: run1's 259 family lines. `run1/`, `run2/`, `run3-m1/`, `run4/`: `list*.txt`, `results.jsonl`,
+  `certified/`. `smoke/`: the control runs. Logs: `run2.log`, `run4.log`, `*.out`.
+- Certificates and family files: NVMe `ramsey-scratch.noindex/zerohunt-20261220/<pass>/` (the M1's are copied there
+  for certification).

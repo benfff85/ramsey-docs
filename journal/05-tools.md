@@ -379,7 +379,31 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - Use `none` for the seed (see insights §23).
 - `certify.py OUTDIR`: `zerosweep/certify.py` with this layout's paths. It runs `check_perm_cert.py LINEFILE CERT 8`
   per complete family into `OUTDIR/certified/`.
-- Afterwards, append a code `C` row per CERTIFIED family to `a3/ytrees.tsv` so that no runner restarts it.
+- Afterwards, append a code `C` row per CERTIFIED family to `a3/ytrees.tsv` so that no runner restarts it
+  (`mark_c.py`, below, does this).
+  - Since 12-20 17Z it makes one attempt per family: a `.check` that exists is skipped, CERTIFIED or not. A REJECTED
+    or NOT-certified check is for a person; `mark_c.py final` turns it into an `R` row.
+- `mark_c.py OUTDIR pending|final`: retires the cube trees of refuted families.
+  - `pending` (run it while production is paused): a code `C` row "closed elsewhere ... certification PENDING
+    (OUTDIR)" for each new complete family. It also empties any `runner-*.current` naming one, because
+    `ytrees6 --auto-resume` restarts that tree without reading ytrees.tsv. `tally.py` shows pending rows under NEEDS
+    ATTENTION until their `.check` is CERTIFIED.
+  - `final` (after certify.py): a `C` "... CERTIFIED (path) FINAL" row, or an `R` "NOT certified ... restore the
+    tree by hand" row. Run it twice and nothing changes.
+- `run2.sh` (the 1,200 CPU-s pass) and `run4.sh` (the 3,600 CPU-s pass): brace-group drivers.
+  - run4.sh waits for a running pass, then marks it pending, builds the next list (`mklist4.py`) and runs the
+    pass with production paused. Every 5 min it pulls the M1's results and marks refutations pending; one
+    certification at a time runs alongside. When the pass ends it removes PAUSE-PRODUCTION, finishes the
+    certification and marks the verdicts FINAL, then keeps following the M1 until its share ends.
+  - `mklist4.py`: every family the previous pass left open (timeout, no zeros), in its order, minus the M1's share
+    and minus anything closed since (ytrees code 0, V or C, or implied by restriction).
+- The M1 copy, `~/ramsey-sat/lexkit/zerohunt/hunt.py`, differs only in the solver and scratch paths. `pull_m1.py`
+  copies the M1's results.jsonl home and the certificates of its complete families to the NVMe (temp name, then
+  rename, size-checked). It raises the zero alarm for an M1 zero.
+- **The whole-family pass ladder** (insights §23): 300 → 1,200 → 3,600 CPU-s, each pass only on the previous pass's
+  timeouts. Before a pass: pause production (`touch a3/PAUSE-PRODUCTION`, SIGTERM the `cube_tree.py run`
+  processes; they save state and exit 5). Check the Paley(281) control on any new machine (`smoke/controls.txt`:
+  found in under 1 s).
 
 ## lanesweep-20261220/lanesweep.py (2026-12-20)
 

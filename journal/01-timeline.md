@@ -606,3 +606,26 @@ done). This freed its four lanes for the two most time-sensitive items:
 - **Found while marking them.** 24 families claimed for the M1 on 12-10 (`m1/assign-20261210.txt`) never ran and
   still carry `started m1` claims, which keep the M4 fresh queue off them. Three of the 13 refuted families were among
   them.
+
+## 2026-12-20 10:10 – 17:55 UTC: the whole-family `sat` pass ladder becomes the first tool for open 282 families
+
+- **the owner, ~12:30Z, on the recommendation of a longer pass: "Yea try it."** run2 = 1,200 CPU-s per family on all 241
+  open 282 families (`results/zerohunt-20261220/`, `run2.sh`). Production paused 12:37Z; four tree runs stopped
+  with their state saved (code 5).
+  - Phase A (the first 36 of a fixed shuffle) refuted 6 by 13:23Z, so phase B ran.
+  - **17:51Z: 241 solved, 18 refuted, 223 timeouts, 0 zeros, 77.9 CPU-h** (4.3 CPU-h per refutation). The 18 came
+    at 340–1,109 CPU-s, in five family types (160-120 ×6, 168-112 ×4, 155-124 ×4, 155-93-31 ×3, 155-62-62 ×1).
+    11 were parked trees with 118 CPU-h already spent. Marked code `C` pending at once (`mark_c.py`).
+- **15:12Z: the M1's 8-family cheap list ended.** It closed 2 (5% sample checks) and parked 6 in ~38 h. The health
+  check did not flag the idle M1 (its rule allowed "list done"); fixed 15:5xZ: it now flags an idle M1.
+- **15:45Z: the M1 starts run3-m1,** 3,600 CPU-s on run2's early timeouts, to measure the cap curve. Paley(281)
+  control first (0.5 s). 4 jobs, then 6 from 16:36Z (the owner noticed the fans were off: the E-cores were idle).
+- **~16:50Z, the owner, after the numbers (3.9 CPU-h per refutation against ~115 for the M1's trees): "once ready go right
+  to the 3600s full family pass, make sure all the docs are updated with this full family pass approach."**
+  - `run2.sh` stopped by hand (shell only) so that it would not resume production; `run4.sh` took over.
+  - The M1 keeps the first 56 of run2's timeouts; **17:51Z run4 starts on the M4 with the other 164** (3,600 CPU-s,
+    18 jobs), production still paused. run4.sh pulls the M1's results every 5 min, marks refutations pending,
+    certifies alongside (run2's 18 first) and resumes production when run4 ends (expected ~03–04Z 12-21).
+  - Plan amended (§3 and §5 A0): the pass ladder 300 → 1,200 → 3,600 s comes before more tree budget.
+- **gb10q:** a cheap Korean GB10 (m156024, $0.0299/h) was back for parked trees from ~14:50Z; spend $1.03 of $3.
+

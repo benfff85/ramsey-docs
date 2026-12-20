@@ -596,5 +596,15 @@ that reads certificates later should check decompressed copies (as `repair_reche
   - For a different search path, relabel the family instead: relabellings stay fast unseeded.
   - Production's seeded retry (`--retry-seeds 1`) is fine for closing empty cubes. But a cube that only timed out
     under its seeded retry was searched weakly for zeros.
+- **The cap curve so far (run2, same day): it keeps paying.** At 1,200 CPU-s, 18 of the 241 families still open
+  were refuted (7.5%, against 5.0% at 300 s), at 4.3 CPU-h each. None came below 340 s or between 1,109 and 1,200 s.
+  Of the 31 refutations in the first two passes, 18 were parked trees that had spent 191 CPU-h without closing.
+  - The M1's last 8 fresh trees took ~115 CPU-h per (sampled) closure. So per closure the passes are about 30×
+    cheaper than the trees at the current frontier, and the plan now runs them first (plan §5 A0).
+  - The refuted families cluster by type, and no type recurs between run1 (140-105-35, 140-84-56, 140-80-60, 140-112-28, 140-60-40-40)
+    and run2 (160-120, 168-112, 155-124, 155-93-31, 155-62-62). Within a type the clause count tracks the solve time.
+  - Still to learn: the 3,600 s pass (run3-m1 and run4, 12-20/21), and whether the same ladder pays at 283–286.
+  - Cost of a pass to the search: none for zeros. `sat` unseeded is the strongest zero finder we have measured (the
+    Paley control in under 1 s), and 500 solves found none.
 - **M4 lanes (lane sweep, same day):** throughput is flat across 14, 18 and 22 lanes (21.8, 22.2 and 21.8 delivered
   M4 lanes). The box saturates by 14, so lanes beyond that buy nothing; 18 stays.
