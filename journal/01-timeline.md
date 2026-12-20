@@ -569,3 +569,12 @@ done). This freed its four lanes for the two most time-sensitive items:
   23 M4-eq is against 12-08 reference times; like for like a box is ~16, one M4 Max (the owner: as expected).
 - **Vast market recorder** started 13:53Z (`scripts/vast_market_recorder.py`): the whole raw market every 30 min to the
   NVMe, ~150 MB/day.
+- **C3 76/81 at 22:40Z** (M4 30, M1 46; 0 failures). The M1's light queue ended 22:25Z; the 5 heavy bases stay on the
+  M4 at 16 jobs (all 81 expected ~03:00–03:30Z 12-20); `tail_jobs.py` raises the last base to 16 jobs.
+- **M1 on fresh 282 families from 23:05Z** (the owner): the 8 cheapest unclaimed (triage 45.7–48.1 CPU-h), solver 20261218S
+  + retry rule (first use on the M1; reference probe bad 0, clause counts identical, 1.09 M4 lanes/lane), 6 lanes,
+  24 M1 CPU-h budget. `m1trees.py --assign`, retry CPU now counted; `m1assign.py --cheapest`.
+- **12-20 02:51Z: C3 complete, 81 of 81 FAMILY CERTIFIED BY TREE, 0 failures** (M4 35, M1 46; 251,622 leaves,
+  834 solve CPU-h, 267 check CPU-h). Last base y240_240-40_a49 (14,302 leaves). y440_a199, the base that twice
+  filled the M1's disk, passed on the M4 at 16 jobs in 77 min. Production resumed 02:52Z by `resume_after_c3.py`
+  (it checks 81 certified and 0 failures first).

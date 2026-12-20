@@ -113,3 +113,25 @@ stop with `kill $(cat …/suggestd_reaper.pid)`. Detached `nohup`, so it does no
   done (`>= 1` counted the running base), so the M1 idled ~11 min between bases (collect latency + 5-min feeder sleep
   + ~2 min copy; seen 15:24–15:35Z after y440_a89). Now `>= 2`: the running base plus one queued, so the runner finds
   the next `.done` waiting. Backup `feed_m1.py.bak-20261219-ahead`. y440_a89 FAMILY CERTIFIED on the M1 15:24Z.
+- **12-19 19:30Z, the owner: production paused so C3 gets the whole M4** ("focus on this and knock it out"; step 12 → 14 → 16).
+  `results/cube-tree/a3/PAUSE-PRODUCTION` stops `supervise.py` restarting the four ytrees6 runners and the reopener
+  (supervise.py edited and restarted; backup `.bak-20261219-pause`); the five running trees got SIGTERM and saved
+  their state (auto-resume picks them up). **To resume production: `rm results/cube-tree/a3/PAUSE-PRODUCTION`**
+  (within 2 min). A second M4 runner (same command, claims keep them apart) took y1680_a419 at 19:31Z, so the M4 runs
+  two bases at 6 jobs each = 12; `jobs-Bens-MBP` 7 from 19:37Z (14 from each runner's next base), 8 next if memory
+  stays fine (at 12: 88% free, swap 0, checkers 0.6 GB RSS, cadical ~1,050% CPU). `runner-Bens-MBP.pid` now names
+  only the second runner; `health_check.py` counts runners by command line instead. Expected: all 81 around
+  12-20 10:00–12:00Z, against ~12-22 with production running (C3 had ~3.7 of the M4's 16 cores).
+- **12-19 22:40Z: 76 of 81 FAMILY CERTIFIED** (M4 30, M1 46), 0 failures. Jobs 8 per runner (16) since ~20:25Z;
+  heavy bases on the M4 at 8 jobs check at ~0.20 x solve CPU (y240_240-20-20_a151, 45 solve-h: 79 min). The M1's
+  light queue finished 22:25Z (y336_a113 last); it is idle, because the 3 remaining heavy bases would take it ~11 h at a
+  disk-safe 3 jobs against ~5 h on the M4. Running: y434_a125 (M4, from 22:00Z) and y220_a89 (from 22:26Z). Left:
+  y840_a769, y240_240-40_a49, y440_a199. Tail plan: when only y440_a199 is unclaimed (expected ~00:20Z), set
+  `jobs-Bens-MBP` to 16 so the last base runs 16 jobs. Otherwise the M4 idles at 8 jobs for its last ~1 h. Estimate: all 81
+  by ~03:00–03:30Z 12-20.
+- **12-20 02:51Z: DONE. 81 of 81 FAMILY CERTIFIED BY TREE, 0 failures.** M4 35 bases (160,988 leaves, 637 solve CPU-h,
+  162 check CPU-h, 0.25 × solve), M1 46 (90,634 leaves, 197 solve CPU-h, 105 check CPU-h, 0.53 ×). Last: y440_a199 at
+  16 jobs (`tail_jobs.py` raised the jobs file once it was the only base left; 77 min) and y240_240-40_a49 at 8 jobs.
+  `resume_after_c3.py` waited for the runners to exit, counted 81 certified and 0 failed rows, then renamed
+  `cube-tree/a3/PAUSE-PRODUCTION` to `.done-20261220`; production resumed 02:52Z. `jobs-Bens-MBP` left at 16 (no
+  runner reads it now). Both runner logs end "queue finished".
