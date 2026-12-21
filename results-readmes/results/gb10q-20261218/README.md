@@ -4,6 +4,22 @@ the owner, 12-18: queue work on GB10s "only when the super cheap ones are free";
 disk, $3 total**; "more than one host is ok if multiple cheap ones are available". Checking stays home (the owner, same day:
 "home use only for the checking"): boxes only solve; every closure is checked here.
 
+## 12-21 04:28Z: a box on trees joins a pass that opens later
+
+- **Why.** A box took its mode only at its gate. The two boxes rented at 01:23Z and 01:45Z found run5 empty and took
+  parked trees; run6 (`zq.json` → run6 at ~03:25Z) then waited for the M4, still on run4. Their trees did little:
+  3 parked at budget in 3 h, none closed, every estimate `inf`.
+- **Change** (restarted pid 15347 at 04:28:22Z; backup `gb10q.py.bak-20261221-tz`). In phase `run`, if the pass in
+  `zq.json` has at least `Z_LOW` (76) unclaimed families, gb10q touches STOP on the box (phase `tz`). It waits until
+  vdrive has written DRIVE-DONE and no `vdrive.py` or `zdrive.py` runs (forced after 420 s), pulls, merges each tree
+  as `stopped` (B row, first in line for the next box), releases queued trees, then starts `zdrive.py 19` and claims
+  152. The 76 floor keeps a few released claims near a pass's end from interrupting trees. The pgrep patterns are
+  written `[v]drive.py` so they never match the remote shell that runs them.
+- **Tests:** `test_tz.py`, five stubbed cases: the switch, too few unclaimed families, a forced stop after 420 s,
+  three failed starts, and the patterns.
+- **Live:** 67047555 switched at 04:29:33Z and 67050171 at 04:30:58Z; 6 trees saved, 2 queued trees released, 304
+  run6 families claimed.
+
 ## 12-20: whole-family passes first, and no trees the 3,600 s pass is about to decide (the owner ~20:30Z: "Yes")
 
 - **Why.** Whole-family `sat` solves (`../zerohunt-20261220/README.md`) close families far more cheaply than trees.

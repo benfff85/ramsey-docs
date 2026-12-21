@@ -26,7 +26,7 @@ Can we colour every edge of a complete graph on **282 vertices** red or blue so 
 
 ## About this log
 
-This is an independent, AI-assisted project directed by one researcher. It began in 2026 and runs primarily on two Apple silicon Macs. [Rented CPUs](journal/02-approaches.md#december-16-compute-comparison) resume selected searches, and the Macs check the results. The [literature review](docs/2026-12-07-literature-update.md) gives the historical bounds and their sources.
+This is an independent, AI-assisted project directed by one researcher. It began in 2026 and runs primarily on two Apple silicon Macs. [Rented CPUs](journal/02-approaches.md#december-16-compute-comparison) resume selected searches, and the Macs check the results. A read-only [admin console](https://github.com/benfff85/ramsey-console) (React, Spring Boot and SQLite; GPL-3.0) reads the same ledgers and run logs and shows every family's status, the cube trees and whole-family passes behind it, the machines at work and the compute history. The [literature review](docs/2026-12-07-literature-update.md) gives the historical bounds and their sources.
 
 The public repository contains [colourings and checksums](data/MANIFEST.md), [family definitions with their generator](data/families/README.md), [selected ledgers](results-readmes/results/ledger/README.md), and [experiment reports](results-readmes/results/). The full run inventory, solver source and raw proof files remain private. Paths marked local, including `results/…`, `~/…` and `$RAMSEY_SCRATCH/…`, identify files on the research machines.
 

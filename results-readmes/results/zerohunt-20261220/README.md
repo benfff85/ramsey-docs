@@ -20,11 +20,13 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
 | run3-m1 (M1, 15:45Z–~01:50Z 12-21) | 3,600 | 56 of run2's timeouts | **0** | 0 | 56.0 | — | — | — |
 | run4 (M4, from 17:51Z) | 3,600 | the other 164 of run2's timeouts | running: **2** of 109 by 02:05Z 12-21 (1.8%) | 0 | 108.2 so far | 54 | 2,030, 2,385 | checks pending |
 | run5 (283–286; GB10s 20:53Z–23:39Z, the last 2 on the M4 after run4) | 300 | 951 (all open at 283–286) | **13** of 949 (1.4%) | 0 | 78.5 (GB10 CPU) | 6.0 | 12–289 | **13 of 13** (by 22:19Z) |
-| run6 (283–286; GB10s from 12-21 ~03:25Z as boxes are rented, the M4 after run4 and run5's last 2) | 1,200 | 913 (run5's timeouts still open; `mklist6.py`) | waiting | | | | | |
+| run6 (283–286; both GB10s from 12-21 04:29Z, the M4 after run4 and run5's last 2) | 1,200 | 913 (run5's timeouts still open; `mklist6.py`) | running | | | | | |
 
 - **12-21 ~03:25Z, the owner: "Yea do the 1200s pass once ready" → run6.** `mklist6.py` → `run6/list.txt`: 913 families
   (run5's 951 less its 13 refutations and 25 closed by restriction since). `zq.json` → `{"dir": "run6", "cap": 1200}`,
-  so every GB10 that passes its gate from now takes run6 claims (a box already on trees keeps its trees). `run6.sh`
+  so every GB10 that passes its gate from now takes run6 claims. A box already on trees kept them until 04:28Z,
+  when gb10q learned to move it to the pass (`../gb10q-20261218/README.md`); both GB10s are on run6 since
+  04:29–04:31Z. `run6.sh`
   (pid 8111) replaced `run5.sh`'s main shell (stopped by hand at 03:25Z in its run4 wait loop): after run4 it runs
   hunt5.py on run5 (its 2 unsolved families, 300 s), then hunt5.py on run6 (18 jobs, 1,200 CPU-s), certifies
   run2–run6, and removes PAUSE-PRODUCTION when run6 ends on the M4. Log `run6.log`; `health_check.py` now watches

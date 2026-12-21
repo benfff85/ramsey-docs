@@ -1023,3 +1023,11 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
 - **12-21 ~03:25Z, the owner: "Yea do the 1200s pass once ready."** run6: 1,200 CPU-s on the 913 run5 timeouts still open,
   on new GB10s at once (`zq.json` → run6) and on the M4 after run4 (`run6.sh` replaced `run5.sh`'s main shell;
   production resumes when run6 ends on the M4). Estimate: ~300 CPU-h, ~8 h on the M4 and one GB10.
+- **12-21 04:28Z: both GB10s moved from parked trees to run6.** gb10q chose a box's mode only at its gate, so the
+  two boxes already on trees would have kept them to their TTLs (~01:30Z 12-22) while run6 waited for the M4. A box
+  on trees now joins a pass with at least 76 unclaimed families. Both switched within 3 min and claimed 304
+  families; their trees had closed nothing in 3 h (every estimate `inf`). run6 should end around 10Z, and
+  production resumes on the M4 then.
+- **12-21: the admin console is public** (github.com/benfff85/ramsey-console, GPL-3.0; the owner: fine to mention in the docs). It is
+  read-only and shows each family's status from the same ledgers (full certificate, 5% sample, pending check or
+  candidate), its trees and passes, the machines at work and the compute history.

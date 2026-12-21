@@ -342,7 +342,9 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   budget per tree). Pulls every 5 min; merges ended trees home (backups first; cert-less closed cases reset to
   pending), runs the 5% sample check, unlocks. On a lost box it crash-merges from the last pull. Commitment rule:
   spent + live boxes to TTL + a new box's 24 h ≤ $3. Stop cleanly with `touch STOP`. `make_kit.py` asserts the solver
-  source md5s (since 12-19: solver S); `test_merge.sh` tests the merge paths on a scratch tree.
+  source md5s (since 12-19: solver S); `test_merge.sh` tests the merge paths on a scratch tree. Since 12-21 04:28Z a
+  box on trees joins a pass that opens later (at least 76 unclaimed families): it stops its trees cleanly and
+  starts zdrive (phase `tz`; `test_tz.py`, stubbed).
 - **`--retry-seeds N` in `scripts/cube_tree.py` (12-18):** a case that times out is rerun up to N times with
   `PERM_UP_SEED=1..N` at the same cap before it splits; `retry_cpu` and `tries` are recorded per node and count toward
   budgets. Needs a solver with the seed switch (20261218S).
@@ -419,3 +421,17 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - To start a new pass: make its list, `mkdir PASS/claims`, point `zq.json` at it (gb10q reads it at every claim),
     and run `hunt5.py` on the M4.
   - `certify.py` holds an flock per OUTDIR, so several callers are safe.
+
+## ramsey-console (2026-12-20; public github.com/benfff85/ramsey-console, GPL-3.0)
+
+- A read-only admin console of the family search, run on the M4 behind the stack's nginx.
+- `collector/collect.py` (standard-library Python) reads `results/`: the family index, `.check` verdicts, the tree
+  ledgers, cube-tree nodes and logs, the zero-hunt passes and gb10q's state, plus `ps` and the M1 over ssh. It prints
+  one JSON snapshot and never writes there.
+- Statuses: closed (full certificate), solved (5% sample), refuted (proof check pending), zero (a candidate colouring;
+  it outranks everything and puts a banner on every page). A missing or short family index makes the collector exit 2,
+  and the site keeps its last snapshot.
+- Spring Boot 4.1 on Java 27 stores a snapshot in SQLite every 5 min and serves a React 19 app that also reads well
+  on a phone. The service runs an installed copy of the collector, so a repo edit changes nothing live until
+  `ops/install.sh`.
+- Tests: `collector/test_collect.py` (a synthetic results tree) and `mvn test` (a throwaway SQLite file).

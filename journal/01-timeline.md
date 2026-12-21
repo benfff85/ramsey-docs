@@ -670,3 +670,16 @@ done). This freed its four lanes for the two most time-sensitive items:
   only; the box on trees keeps them). `run6.sh` replaced `run5.sh`'s main shell (stopped in its run4 wait loop, the
   same hand-over as run4.sh → run5.sh): run4's end → run5's 2 unsolved → run6 on the M4 → production resumes.
   `health_check.py` now watches `run6.sh` (backup `health_check.py.bak-20261221-run6`).
+- **04:28Z: both GB10s moved from parked trees to run6.** gb10q chose a box's mode only at its gate, so the two boxes
+  rented at 01:23Z and 01:45Z (when run5 had nothing left) kept parked trees while run6's 913 families waited for the
+  M4, still on run4. Their trees were weak: 3 parked at budget in 3 h, none closed, every estimate `inf`. Fix
+  (`results/gb10q-20261218/README.md`): a box on trees whose pass has at least 76 unclaimed families stops its trees
+  cleanly (state saved, B rows, first in line for the next box) and starts zdrive. Both switched within 3 min (6 trees
+  saved, 2 queued trees released) and claimed 304 families. run6 should now end around 10Z with the M4 joining at
+  ~05:30Z, instead of ~01Z on 12-22 on the M4 alone.
+- **The admin console is public (the owner 12-21: fine to mention in the docs).** Built 12-20 at the owner's request: a read-only
+  site that shows every family's status (closed = full certificate, solved = 5% sample, refuted = proof check pending,
+  candidate = a zero awaiting independent verification), its trees and passes, the machines at work and the compute
+  history. A Python collector reads the ledgers and run logs (never writes them) → Spring Boot + SQLite on the M4 →
+  React. The 12-21 review gave it one definition of closed (the family index first, then newer checker verdicts),
+  tree CPU that counts a retried case once, and a zero alarm on every page. Source: github.com/benfff85/ramsey-console (GPL-3.0).
