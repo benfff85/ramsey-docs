@@ -661,7 +661,10 @@ done). This freed its four lanes for the two most time-sensitive items:
   parked trees when the pass ran dry; both were later outbid (00:31Z, 01:09Z) and replaced by gb10q (01:27Z, 01:49Z).
   y465_155-93-31_f4_a371 and _a61 were never claimed by a box (not yet explained); the M4's `hunt5.py` runs them.
 - **run4 at 02:05Z: 2 refuted of 109** (y240_120-80-80_f2_a169 at 2,030 CPU-s, y360_180-60-40_f2_a199 at 2,385),
-  108.2 CPU-h. With run3-m1's 0 of 56, the 3,600 s rung at 282 costs ~54 CPU-h per refutation.
+  108.2 CPU-h. With run3-m1's 0 of 56 (56.0 M1 CPU-h), the 3,600 s rung at 282 cost (108.2 + 56.0) / 2 =
+  **82.1 CPU-h per refutation**, 54 on the M4 alone. (Corrected 12-21: first written as ~54 for both machines, which
+  dropped the M1's zero-yield hours.) run2's last 2 checks passed at 02:16Z and 03:03Z: all 31 refutations of the
+  300 s and 1,200 s passes at 282 are independently checked.
 - **~03:25Z, the owner: "Yea do the 1200s pass once ready" → run6** (1,200 CPU-s, 283–286): 913 families (run5's timeouts
   still open, `mklist6.py`; 25 more closed by restriction since run5 began). `zq.json` points gb10q at run6 (new boxes
   only; the box on trees keeps them). `run6.sh` replaced `run5.sh`'s main shell (stopped in its run4 wait loop, the

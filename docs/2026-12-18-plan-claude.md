@@ -1011,9 +1011,11 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
   - **283–286, run5 (300 CPU-s): 13 refuted of 949, all 13 CERTIFIED, 0 zeros**, 78.5 GB10 CPU-h (~6 per refutation),
     solved almost entirely by two cheap GB10s (20:53–23:39Z). The other 2 families run on the M4 after run4.
   - **282 at 3,600 CPU-s: 2 refuted of 165 so far** (run3-m1 0 of 56, ended ~01:50Z; run4 2 of 109, ends ~04Z),
-    ~54 CPU-h per refutation and falling. That is close to the §3 stop rule (the trees' marginal ~100 CPU-h per
-    closure), so I am not proposing a longer pass at 282.
-  - run2's checks: 16 of 18 certified, 2 in the queue. run4's 2 are checked after the run.
+    so (108.2 M4 CPU-h + 56.0 M1 CPU-h) / 2 refutations = **82.1 CPU-h per refutation** (54 on the M4 alone;
+    corrected 12-21, first written as ~54 for both machines). That is close to the §3 stop rule (the trees' marginal
+    ~100 CPU-h per closure), so I am not proposing a longer pass at 282.
+  - run2's checks: 16 of 18 certified, 2 in the queue (both CERTIFIED by 03:03Z: all 31 refutations of the 300 s and
+    1,200 s passes at 282 are independently checked). run4's 2 are checked after the run.
   - **M1 back on cube trees 01:56Z:** the 16 run3-m1 families no tree had claimed (`a3/m1/assign-run3m1-20261221.txt`,
     24 CPU-h budget each, 6 lanes).
   - Open decision for the owner (after run4): a 1,200 s pass at 283–286 on the 936 run5 timeouts. On the 282 evidence the

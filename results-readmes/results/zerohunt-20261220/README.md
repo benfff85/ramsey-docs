@@ -30,9 +30,12 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
   run2–run6, and removes PAUSE-PRODUCTION when run6 ends on the M4. Log `run6.log`; `health_check.py` now watches
   `run6.sh`. The M1 stays on its cube trees.
 - **12-21 02:05Z read.** At 282 the ladder is near its stopping point: 3,600 s refuted 2 of 165 (run3-m1 0 of 56,
-  run4 2 of 109 so far), ~54 CPU-h per refutation against the trees' ~100 per closure, and falling. At 283–286 the
+  run4 2 of 109 so far), so (108.2 M4 CPU-h + 56.0 M1 CPU-h) / 2 refutations = **82.1 CPU-h per refutation**, against
+  the trees' ~100 per closure. (Corrected 12-21: first written as ~54, which is the M4 alone and left out the M1's
+  zero-yield 56.0 CPU-h; the table's run4 row is M4-only and stays 54.) At 283–286 the
   first 300 s pass refuted 13 of 949 for 6 CPU-h each, all certified. run2's checks: 16 of 18 certified, 2 in the
-  queue (y465_155-93-31_f3_a404 checking, y336_168-112_f2_a239 next). The M1 moved to cube trees on 16 run3-m1
+  queue (y465_155-93-31_f3_a404 checking, y336_168-112_f2_a239 next); both were CERTIFIED by 03:03Z, so all 31
+  refutations of the 300 s and 1,200 s passes at 282 are independently checked. The M1 moved to cube trees on 16 run3-m1
   families at 01:56Z (`../cube-tree/a3/m1/assign-run3m1-20261221.txt`).
 - **Against the cube trees.** The M1's last 8 fresh trees (the cheapest unclaimed) closed 2 in ~230 CPU-h, about
   115 per closure, and 5% sample-checked only. Of the 31 families the first two passes refuted, 18 were parked trees
