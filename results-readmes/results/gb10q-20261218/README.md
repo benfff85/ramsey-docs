@@ -4,6 +4,37 @@ the owner, 12-18: queue work on GB10s "only when the super cheap ones are free";
 disk, $3 total**; "more than one host is ok if multiple cheap ones are available". Checking stays home (the owner, same day:
 "home use only for the checking"): boxes only solve; every closure is checked here.
 
+## 12-20: whole-family passes first, and no trees the 3,600 s pass is about to decide (the owner ~20:30Z: "Yes")
+
+- **Why.** Whole-family `sat` solves (`../zerohunt-20261220/README.md`) close families far more cheaply than trees.
+  The 951 open families at 283–286 had no pass at all, while every parked 282 tree in this queue was also waiting
+  for its own 3,600 s solve tonight (run4 on the M4, run3-m1 on the M1).
+- **Trees:** `candidates()` skips a tree whose family is still waiting in run4 or run3-m1 (`zh_pending()`: in the
+  list, no result yet). At 20:34Z that left 25 of 109 parked trees eligible and held back 162 families. Restarted
+  pid 93456 (backup `gb10q.py.bak-20261220-zh`).
+- **Whole-family mode** (restarted pid 93905 at 20:44:57Z; backup `gb10q.py.bak-20261220-zh2`, kit with
+  `kit/zdrive.py`, backup `kit.tgz.bak-20261220-zh`): while `../zerohunt-20261220/zq.json` names a pass with
+  families nobody has claimed or solved (now `run5`, 300 CPU-s), a box that passes the gate runs `zdrive.py 19`, not
+  `vdrive.py`. gb10q claims families in `run5/claims/` (shared with the M4's `hunt5.py`), 152 at a time, topped up
+  below 76 unfinished, and sends them as `zqueue/*.json`. Each pull (5 min) brings home `zres/` (one record per
+  solve) and `zdone/` (certificates of UNSAT results, deleted on the box once home). Records go to
+  `run5/results.jsonl` (flock; host "gb10 IID mMACHINE"), certificates to the NVMe `zerohunt-20261220/run5/`, and
+  the checker thread runs `certify.py run5` (locked per directory). A zero → alarm (`run5/ZEROS.txt`, Desktop line,
+  notification) + ALERT + halt; the box stops. A lost or stopped box's unfinished families are released. When the
+  pass has nothing left for a box, it starts `vdrive.py` and takes trees for the rest of its life. `status.txt` gains
+  a `zq` line and per-box hunt counts.
+- **Tested** against a fake box on the Mac (`ZDRIVE_ROOT`; ssh and rsync redirected): claim, feed, solve (Paley
+  zero, an UNSAT family, a timeout), pull, record, NVMe copy, certify (CERTIFIED), release, status, STOP →
+  ZDRIVE-DONE.
+- **Result on real GB10s (12-20 20:53Z – 12-21 ~00:00Z).** Box 67011804 (machine 156025, gate 20:53Z) and box
+  67019983 (156024, 21:52Z) solved **949 of run5's 951 families** at 19 lanes: **13 refuted, all 13 CERTIFIED at
+  home** (by 22:19Z), 0 zeros, 78.5 GB10 CPU-h. Each box switched itself to trees when the pass had nothing left
+  (23:33Z, 23:39Z). The other 2 (y465_155-93-31_f4_a371 and _a61) were never claimed by a box, for a
+  reason not yet looked into; `hunt5.py` on the M4 runs every unclaimed, unsolved family after run4.
+- **Later boxes:** 67019983 outbid 00:31Z and 67011804 at 01:09Z (both crash-merged, then destroyed). 67047555
+  (156024, gate 01:27Z) and 67050171 (156025, 01:49Z) run parked trees. Spend at 02:02Z: $1.272 (credit drop
+  $1.245), committed $2.68 of $3.00.
+
 ## How it works
 
 `gb10q.py` runs detached on the M4 (`nohup`, not launchd: TCC blocks the NVMe). Each 30 s tick:

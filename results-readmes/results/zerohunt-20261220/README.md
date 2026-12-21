@@ -1,10 +1,11 @@
-# Whole-family `sat` passes on the open 282 families (the "zero hunt", 2026-12-20)
+# Whole-family `sat` passes on the open wave-3 families, 282 first, then 283–286 (the "zero hunt", 2026-12-20)
 
 **What this is.** Every open wave-3 family at 282 vertices gets whole-family SAT solves with CaDiCaL's `sat`
 configuration (`PERM_UP_CONFIG=sat`), lex-leader symmetry breaking over 256 symmetries, **no seed**, and a CPU cap
 that rises pass by pass: **300 → 1,200 → 3,600 CPU-s**. Each pass takes only the families the previous pass left
 open (timed out). A solve either finds a zero (a K8-free colouring: the goal), refutes the family (UNSAT, with a
-certificate that `check_perm_cert.py` checks independently) or times out (the family stays open).
+certificate that `check_perm_cert.py` checks independently) or times out (the family stays open). From run5 on, the
+same ladder covers the 951 open families at 283–286, on the M4 and on cheap GB10s together (below).
 
 **Why.** It began as a zero hunt (idea 1 of the Sonnet-swarm brainstorm, `ramsey/sonnet-swarm-brainstorm.md`,
 approved by the owner with Codex's refinements). The only earlier hunt on these families (`../zerosweep`, 12-10) gave each
@@ -15,10 +16,16 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
 | pass | cap (CPU-s) | families | refuted (UNSAT) | zeros | CPU-h | CPU-h per refutation | refutation times (CPU-s) | certified |
 |---|---|---|---|---|---|---|---|---|
 | run1 (M4, 06:02–07:25Z) | 300 | 259 (all open at 282) | **13** (5.0%) | 0 | 21.4 | 1.6 | 190–300 | **13 of 13** (09:57Z) |
-| run2 (M4, 12:38–17:51Z) | 1,200 | 241 (open at 282 by then) | **18** (7.5%) | 0 | 77.9 | 4.3 | 340–1,109 | running (`certify-run2.out`) |
-| run3-m1 (M1, from 15:45Z) | 3,600 | 56 of run2's timeouts | running | | | | | |
-| run4 (M4, from 17:51Z) | 3,600 | the other 164 of run2's timeouts | running | | | | | |
+| run2 (M4, 12:38–17:51Z) | 1,200 | 241 (open at 282 by then) | **18** (7.5%) | 0 | 77.9 | 4.3 | 340–1,109 | 5 of 18 by 20:3xZ, all passed; running (`certify-run2.out`) |
+| run3-m1 (M1, 15:45Z–~01:50Z 12-21) | 3,600 | 56 of run2's timeouts | **0** | 0 | 56.0 | — | — | — |
+| run4 (M4, from 17:51Z) | 3,600 | the other 164 of run2's timeouts | running: **2** of 109 by 02:05Z 12-21 (1.8%) | 0 | 108.2 so far | 54 | 2,030, 2,385 | checks pending |
+| run5 (283–286; GB10s 20:53Z–23:39Z, the last 2 on the M4 after run4) | 300 | 951 (all open at 283–286) | **13** of 949 (1.4%) | 0 | 78.5 (GB10 CPU) | 6.0 | 12–289 | **13 of 13** (by 22:19Z) |
 
+- **12-21 02:05Z read.** At 282 the ladder is near its stopping point: 3,600 s refuted 2 of 165 (run3-m1 0 of 56,
+  run4 2 of 109 so far), ~54 CPU-h per refutation against the trees' ~100 per closure, and falling. At 283–286 the
+  first 300 s pass refuted 13 of 949 for 6 CPU-h each, all certified. run2's checks: 16 of 18 certified, 2 in the
+  queue (y465_155-93-31_f3_a404 checking, y336_168-112_f2_a239 next). The M1 moved to cube trees on 16 run3-m1
+  families at 01:56Z (`../cube-tree/a3/m1/assign-run3m1-20261221.txt`).
 - **Against the cube trees.** The M1's last 8 fresh trees (the cheapest unclaimed) closed 2 in ~230 CPU-h, about
   115 per closure, and 5% sample-checked only. Of the 31 families the first two passes refuted, 18 were parked trees
   that had already spent 191 CPU-h between them (73.1 + 118.0) without closing.
@@ -27,8 +34,8 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
 - **Zeros: none in 500 whole-family solves.** These settings find the Paley(281) control in under a second
   (below), so this is weak evidence that the families are simply empty.
 - **When to stop the ladder:** when a pass costs more CPU per refutation than the trees' marginal cost (~100 CPU-h
-  per closure) or refutes nothing. After run4 production resumes (`run4.sh` removes the pause); a longer pass is
-  the owner's call.
+  per closure) or refutes nothing. After run4 the M4 runs run5 (283–286, 300 s) and production resumes when run5
+  ends on the M4 (`run5.sh` removes the pause); a longer pass at 282 or a 1,200 s pass at 283–286 is the owner's call.
 
 ## run1 (300 CPU-s)
 
@@ -169,6 +176,37 @@ certification: a fresh M4 tree spent 2.8 CPU-h on y840_140-60-40-40_f2_a449 in t
   buys somewhat less search than on the M4.
 - **`health_check.py`** reports both passes and flags a zero claim, an idle M1, and a paused M4 with no pass running.
 
+## run5: the open 283–286 families (300 CPU-s; the owner ~20:30Z: "Yes")
+
+- **Why.** The ladder had only been tried at 282. At 283–286, 951 families were still open (286: 414, 285: 23,
+  284: 235, 283: 279; `tally.py` 20:40Z) and nothing was running on them. At 300 s the whole pass costs ~80 CPU-h,
+  ~4.4 h of the M4 or ~4–5 h of one GB10 (~$0.15). If they refute at run1's 5%, that is ~45 closures, several times
+  what trees close per hour. 283 and 284 go last in the list: restriction keeps closing them for free as 282
+  refutations are certified (`hunt5.py` skips a family once it is in the implied ledger).
+- **List:** `mklist5.py` → `run5/list.txt` (md5 16ff14a92d23c94c24d2c097422941c2): every wave-3 family at 283–286
+  that is open by tally.py's rule, as its batch line, n = 286 first.
+- **Shared between the M4 and the GB10s, never solved twice.** A family is claimed by creating `run5/claims/NAME`
+  (O_EXCL) before its solve: the M4 writes `m4 PID UTC`, gb10q `gb10 IID UTC`. `hunt5.py` (hunt.py plus claims, the
+  implied-ledger skip and a final sweep for released families) runs on the M4; gb10q (`../gb10q-20261218`, mode added
+  12-20) runs `kit/zdrive.py` on a box: 19 one-thread solves with hunt.py's settings, fed 152 claimed families at a
+  time. Every 5 min gb10q pulls the box's records and the certificates of UNSAT results (then deletes them there),
+  appends the records to `run5/results.jsonl` (flock; `host` "gb10 IID mMACHINE"), puts the certificates on the NVMe
+  and runs `certify.py run5`. A lost or stopped box's unfinished families are released and solved later. A box
+  with nothing left in the pass switches to parked trees. `zq.json` names the pass gb10q joins (`{"dir": "run5",
+  "cap": 300}`).
+- **Cap on a GB10** is 300 of the GB10's own CPU-s (its lanes measured 0.85–1.28 M4 lanes), so a GB10 solve searches
+  about as far as an M4 one. Every record says where it ran.
+- **Driver `run5.sh`** (from 20:46Z) took over from `run4.sh`, whose main shell was stopped by hand before it could
+  remove PAUSE-PRODUCTION; run4's hunt.py and certification subshell were left running. It keeps run4.sh's 5-minute
+  pulls and marks, starts run5 on the M4 when run4 ends, certifies run2/run3-m1/run4/run5 one check at a time
+  (`certify.py` now holds a per-directory lock, so gb10q and run5.sh never check the same family at once), removes
+  PAUSE-PRODUCTION when run5 ends on the M4, then follows the M1's share to its end. Log: `run5.log`.
+- **Tested before use (12-20 20:41–20:47Z):** zdrive on the Mac with the Paley(281) control (zero found in 0.5 s,
+  files kept), a quick UNSAT family (certificate moved to `zdone/`) and a 5 s timeout (cleaned up); gb10q's claim →
+  feed → pull → record → NVMe → certify (CERTIFIED) → release cycle against a fake box, with the zero alarm (ZEROS.txt,
+  Desktop line, notification, ALERT, halt); hunt5.py skipping a GB10-claimed family and taking over a stale M4 claim.
+  Test files were removed from the NVMe.
+
 ## Files
 - `hunt.py LIST OUTDIR JOBS CPU_CAP SEED|none`: the pass driver (CPU cap via `PERM_UP_SPLIT_CPU`, results keyed by family
   and seed and resumable, the solve's CPU from the kernel, timeouts' certificates deleted, alarms only for n ≥ 282).
@@ -176,9 +214,10 @@ certification: a fresh M4 tree spent 2.8 CPU-h on y840_140-60-40-40_f2_a449 in t
   attempt per family (a REJECTED check is left for a person).
 - `mark_c.py OUTDIR pending|final`: code `C` rows in `cube-tree/a3/ytrees.tsv` (pending at once; FINAL after
   certification, or an `R` row "restore the tree by hand").
-- `run2.sh`, `run4.sh`: the drivers (brace groups; never edit while running). `mklist4.py`: run4's list.
+- `run2.sh`, `run4.sh`, `run5.sh`: the drivers (brace groups; never edit while running). `mklist4.py`: run4's list.
+  `mklist5.py`: run5's list. `hunt5.py`: hunt.py with shared claims (run5). `zq.json`: the pass gb10q joins.
   `pull_m1.py`: the M1's results and certificates. `relane.sh`: the M1's one-off restart on 6 jobs.
-- `open282.txt`: run1's 259 family lines. `run1/`, `run2/`, `run3-m1/`, `run4/`: `list*.txt`, `results.jsonl`,
-  `certified/`. `smoke/`: the control runs. Logs: `run2.log`, `run4.log`, `*.out`.
+- `open282.txt`: run1's 259 family lines. `run1/`, `run2/`, `run3-m1/`, `run4/`, `run5/` (+ `claims/`): `list*.txt`,
+  `results.jsonl`, `certified/`. `smoke/`: the control runs. Logs: `run2.log`, `run4.log`, `run5.log`, `*.out`.
 - Certificates and family files: NVMe `ramsey-scratch.noindex/zerohunt-20261220/<pass>/` (the M1's are copied there
   for certification).

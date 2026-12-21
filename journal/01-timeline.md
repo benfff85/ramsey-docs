@@ -629,3 +629,36 @@ done). This freed its four lanes for the two most time-sensitive items:
   - Plan amended (§3 and §5 A0): the pass ladder 300 → 1,200 → 3,600 s comes before more tree budget.
 - **gb10q:** a cheap Korean GB10 (m156024, $0.0299/h) was back for parked trees from ~14:50Z; spend $1.03 of $3.
 
+
+## 2026-12-20 20:30 – 20:50 UTC: the pass ladder extends to 283–286, and GB10s join it
+
+- the owner asked how many families the approach had closed and whether the GB10s had the best work lined up. Counts:
+  32 refuted at 282 (run1 13, all certified; run2 18, 5 certified so far; run4 1 by its 36th solve), and 21 more at
+  283/284 by restriction. The GB10 queue was not optimal: all 109 parked trees in it were also waiting for tonight's
+  3,600 s solve (88 not yet solved), and the 951 open 283–286 families had never had a whole-family pass. the owner: "Yes"
+  to all three proposals:
+  1. gb10q skips trees whose family is still waiting in run4/run3-m1 (25 of 109 eligible at 20:34Z);
+  2. gb10q whole-family mode: a box runs `zdrive.py` (19 one-thread `sat` solves) on families it claims from
+     `zerohunt-20261220/run5/claims/`, which it shares with the M4. Records and certificates come home every 5 min,
+     certification is at home, and a zero raises the alarm and halts. A box with no pass work left takes trees;
+  3. `run5.sh` replaced `run4.sh`'s main shell (stopped by hand at 20:46Z). When run4 ends (~03Z) the M4 runs
+     `hunt5.py` on the 951 families at 300 CPU-s, then resumes production.
+- Tested on the Mac before use (fake box; Paley control, an UNSAT family, a timeout; the claims; certify).
+- A bug in the first `mklist5.py`: it rebuilt a 4-way set union inside a comprehension for each of 2,674 families,
+  and ran for 9 min. Hoisted, it takes 48 s.
+
+### 2026-12-21
+
+- **run3-m1 ended ~01:50Z: 0 of 56 refuted at 3,600 CPU-s** (all timeouts, per the M1's `run3-m1/results.jsonl`; home had 52 of them at 01:55Z, and `run5.sh` pulls the rest). The
+  M1 then sat idle a few minutes.
+- **M1 back on cube trees 01:56Z:** the 16 run3-m1 families that no tree had claimed (triage 53.2–59.0 CPU-h; the
+  other 40 are parked trees or claimed), claimed in `a3/ytrees.tsv` as `started m1` (backup
+  `ytrees.tsv.bak-20261221-m1run3`), list `a3/m1/assign-run3m1-20261221.txt`; `m1trees.py . 6 --assign
+  assign-run3m1-20261221.txt --budget 24` (solver 20261218S + retry rule, 6 lanes, same as 12-19). These families
+  have now failed every whole-family pass up to 3,600 CPU-s, so trees are the next tool for them.
+- **run5 on the GB10s (12-20 20:53Z–23:39Z): 949 of 951 families at 300 CPU-s, 13 refuted, all 13 CERTIFIED at home
+  (by 22:19Z), 0 zeros, 78.5 GB10 CPU-h (~6 per refutation).** Refutation times 12–289 CPU-s. Both boxes switched to
+  parked trees when the pass ran dry; both were later outbid (00:31Z, 01:09Z) and replaced by gb10q (01:27Z, 01:49Z).
+  y465_155-93-31_f4_a371 and _a61 were never claimed by a box (not yet explained); the M4's `hunt5.py` runs them.
+- **run4 at 02:05Z: 2 refuted of 109** (y240_120-80-80_f2_a169 at 2,030 CPU-s, y360_180-60-40_f2_a199 at 2,385),
+  108.2 CPU-h. With run3-m1's 0 of 56, the 3,600 s rung at 282 costs ~54 CPU-h per refutation.

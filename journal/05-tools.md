@@ -411,3 +411,11 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   the 16 probe-ref cubes.
 - Delivered = M4-reference CPU of the solves that end inside the window ÷ the window. Run the arms ABCCBA, with
   production paused.
+- **Shared whole-family passes (12-20, `results/zerohunt-20261220/`):**
+  - `hunt5.py LIST OUTDIR JOBS CAP none` is `hunt.py` plus claims: `OUTDIR/claims/NAME` is created with O_EXCL before a
+    solve. It skips families others claimed and families now in the implied ledger, and finishes with a sweep for
+    released families.
+  - gb10q runs the GB10 side (`kit/zdrive.py`). `zq.json` names the pass the GB10s join.
+  - To start a new pass: make its list, `mkdir PASS/claims`, point `zq.json` at it (gb10q reads it at every claim),
+    and run `hunt5.py` on the M4.
+  - `certify.py` holds an flock per OUTDIR, so several callers are safe.

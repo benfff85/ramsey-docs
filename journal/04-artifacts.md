@@ -169,3 +169,9 @@ Copy anything that matters into `results/`.
     `ramsey-scratch.noindex/zerohunt-20261220/{run2,run3-m1,run4}/`.
 - **2026-12-20 lane sweep** (`results/lanesweep-20261220/`, README): `lanesweep.py` md5
   87dc02e6f740478011b17a73fea75f7c; `run1/arms.tsv` md5 aeed484d522973030ca063c5fe69596a; `run1/solves.jsonl`.
+- **2026-12-20 run5 (283–286 pass) and gb10q whole-family mode:** `zerohunt-20261220/run5/list.txt` md5
+  16ff14a92d23c94c24d2c097422941c2 (951 families); `mklist5.py` 1221cfa56dd9b86f89c23bd3a8733144;
+  `hunt5.py` 0d9f08cfe88e5f11781d94d6f789b835; `run5.sh` 8373e5cc3c2646bd89e79f7f41610aa4;
+  `certify.py` (per-directory lock) 5412fe3494f0cea0c0a05735981af77d; `zq.json` = {"dir": "run5", "cap": 300}.
+  gb10q: `gb10q.py` c173c1944af2a154284febd79a1e098e, `kit/zdrive.py` 4165885acdd1fd7d411eb62997cf81ef,
+  `kit.tgz` d7dd9773db562b780d5e0c089f5b51d3. `health_check.py` 0d3d25eda1550f106b34878547c3ea26.
