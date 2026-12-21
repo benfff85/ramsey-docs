@@ -662,3 +662,8 @@ done). This freed its four lanes for the two most time-sensitive items:
   y465_155-93-31_f4_a371 and _a61 were never claimed by a box (not yet explained); the M4's `hunt5.py` runs them.
 - **run4 at 02:05Z: 2 refuted of 109** (y240_120-80-80_f2_a169 at 2,030 CPU-s, y360_180-60-40_f2_a199 at 2,385),
   108.2 CPU-h. With run3-m1's 0 of 56, the 3,600 s rung at 282 costs ~54 CPU-h per refutation.
+- **~03:25Z, the owner: "Yea do the 1200s pass once ready" → run6** (1,200 CPU-s, 283–286): 913 families (run5's timeouts
+  still open, `mklist6.py`; 25 more closed by restriction since run5 began). `zq.json` points gb10q at run6 (new boxes
+  only; the box on trees keeps them). `run6.sh` replaced `run5.sh`'s main shell (stopped in its run4 wait loop, the
+  same hand-over as run4.sh → run5.sh): run4's end → run5's 2 unsolved → run6 on the M4 → production resumes.
+  `health_check.py` now watches `run6.sh` (backup `health_check.py.bak-20261221-run6`).

@@ -1018,3 +1018,6 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
     24 CPU-h budget each, 6 lanes).
   - Open decision for the owner (after run4): a 1,200 s pass at 283–286 on the 936 run5 timeouts. On the 282 evidence the
     1,200 s step refuted 7.5% of what 300 s left, at ~4 CPU-h per refutation.
+- **12-21 ~03:25Z, the owner: "Yea do the 1200s pass once ready."** run6: 1,200 CPU-s on the 913 run5 timeouts still open,
+  on new GB10s at once (`zq.json` → run6) and on the M4 after run4 (`run6.sh` replaced `run5.sh`'s main shell;
+  production resumes when run6 ends on the M4). Estimate: ~300 CPU-h, ~8 h on the M4 and one GB10.
