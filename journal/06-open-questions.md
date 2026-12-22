@@ -6,6 +6,8 @@
 
 1. **Do families like wave 3 have K8-free colourings near 282 at all?** Being tested on 140 to 281 vertices
    ([report](../experiments/below-282.md)). Outside Paley(281), the largest symmetric colouring we know has about 220 vertices.
+   **First answer (12-22):** with up to 100 parts they stop at 196 vertices. None of 45,879 families settled at 200–281 has one. Open: 3,426 timeouts, and larger families,
+   which include all the open ones at 282.
    The answer decides whether the 217 open families at 282 are worth 100 or more CPU-hours each.
 2. **How do you find a rare zero in a family of 120 or more parts?** The current settings miss Paley(281) there in 300 CPU-seconds
    ([lessons §24](03-insights.md)). Would an hour help? Would local search over the parts work better? Would cutting into cases? To be
@@ -227,10 +229,10 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
   y840_a769 67, y220_a89 64) each decompress to ~10 GB, and six checkers' temporary proofs added ~13 GB more. Is 4
   jobs enough to stay above the 8 GB floor, and should the biggest go to the M4 (NVMe) instead?
 - **The `sat` cap curve (12-20; partly answered).** 300 s refuted 13 of 259 (5.0%); 1,200 s refuted 18 of the 241
-  then open (7.5%), at 4.3 CPU-h each. The 3,600 s pass is running on the other 220 (run3-m1 on the M1, run4 on the
+  then open (7.5%), at 4.3 CPU-h each. The 3,600 s pass ran on the other 220 (run3-m1 on the M1, run4 on the
   M4; [`results/zerohunt-20261220/README.md`](../experiments/wave-3/whole-family-passes.md)).
   - **Answered 12-21.** 3,600 s refuted 3 of the 220 left at 282, at 73 CPU-h each: near the stop rule, so no longer pass.
-  - At 283–286: 13 of 949 at 300 s (6.0 CPU-h each), 39 of 909 at 1,200 s (7.6); 3,600 s is running (~25 so far).
+  - At 283–286: 13 of 949 at 300 s (6.0 CPU-h each), 39 of 909 at 1,200 s (7.6); 3,600 s: 27 of the first 733 (12-22).
   - Why do the refuted families cluster by type? Five types in run2, none of them among run1's five.
 - **21 orphaned M1 claims (12-20).** Families claimed `started m1` on 12-10 that never ran (24, less 3 refuted by the zero hunt). Assign them to the M1 when
   its current list ends, or release them to the M4 fresh queue (which means removing the claim lines).

@@ -44,6 +44,10 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **06:16Z: the census of 60,839 families below 282 is done at 60 CPU-s.** 2,104 have a K8-free colouring, the largest on 196 vertices. The share falls from half the
   families at 140–149 to almost none at 190–199, and none of the 45,879 decided at 200–281 has one (2,200 timeouts there). [`results/below282-20261221/README.md`](../experiments/below-282.md). The M4
   went back to run7 at the same minute.
+- **12:22Z: the GB10s get run9 (300 CPU-s) and the M4 finishes run7 alone** (the owner). GB10s came and went all night (four stays between 07:08Z and 11:56Z, the longest
+  83 minutes), and an hour-long solve dies with its machine. Now a lost machine costs at most five minutes per lane.
+- **Overnight upkeep:** 07:32Z `filler9.py` puts run9 on the M4's lanes when run7 leaves them idle. 08:07Z the M1 finished its 900 families and got 1,000 more from run8. 13:28Z
+  the M4 took up the 133 families the last lost GB10 had returned. By 14:00Z run7 had refuted 27 of 733, no zeros.
 
 ## 2026-12-21
 

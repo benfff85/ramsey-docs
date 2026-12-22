@@ -41,6 +41,9 @@ families of 51–100 parts). Colourings found and proofs count. Timeouts do not.
 
 ## Order of work
 
+*As it turned out (12-22): the census ran 02:41–06:16Z, then the M4 went back to run7 (families returned by lost GB10s). run9 runs on the GB10s and on any idle
+M4 lane (`filler9.py`), and the M1 took 1,000 of run8's families after finishing its 900.* The plan was:
+
 `../zerohunt-20261220/run8.sh` took over from `run7.sh` at 23:21Z. When run7 ends on the M4: `zq.json` → run8, so each GB10
 moves over as its run7 share runs out; the M4 runs the census, then run9, then run8, with sweeps for any families a lost
 box releases; then the 282 trees resume. The M1 started at 22:50Z (`chain8.sh`: run8-m1's 400, its census share, 500
@@ -84,3 +87,16 @@ Running since 12-21 22:50Z. Live counts are on the [status page](../STATUS.md#ru
   2,200 timed out.
 - **What it does not show.** Timeouts are still open (300 CPU-s each next, as run9). Families of more than 100 parts, which include all 217 open ones at 282,
   are only sampled (run8), and the solver is weak at finding colourings there.
+
+**The sample of larger families so far** (the M1's share, 12-22 14:00Z, 300 CPU-s each):
+
+| Parts | Tried | With a colouring | Proved to have none | Timeout |
+|---|---:|---:|---:|---:|
+| 51–100 | 102 | 0 | 95 | 7 |
+| 101–150 | 556 | 4 | 293 | 259 |
+| 151–224 | 552 | 0 | 182 | 370 |
+| 225 or more | 444 | 0 | 177 | 267 |
+
+- **The four:** 187 vertices (`y148_148-37_f2_a75`, 116 parts), 185 (`y148_148-37_a75`, 111), and 180 twice (`y120_120-40-20_a61`, 140 parts, and `_a71`, 115). So the solver can find
+  a colouring in a family of 140 parts, when the size is well below 200. These sizes match where the census stops.
+- **The retries settle little:** of the first 400 census timeouts given 300 CPU-s, starting with the largest sizes, 31 were proved empty and none held a colouring.

@@ -12,16 +12,16 @@ of structured families near 282 that nobody had searched, and they have 61 to 20
 **The answer so far.** No K8-free colouring. Most families are ruled out:
 
 <!-- w3status:begin -->
-Counts as of 2026-12-22 04:49Z, from the [ledgers](../../ledgers/README.md):
+Counts as of 2026-12-22 14:40Z, from the [ledgers](../../ledgers/README.md):
 
 | Vertices | Families | Direct proof | Full tree | Certified (5% sample) | Restriction | Open |
 |---:|---:|---:|---:|---:|---:|---:|
 | 282 | 808 | 289 | 232 | 70 | 0 | 217 |
-| 283 | 711 | 171 | 0 | 0 | 291 | 249 |
-| 284 | 585 | 139 | 0 | 0 | 233 | 213 |
+| 283 | 711 | 177 | 0 | 0 | 291 | 243 |
+| 284 | 585 | 141 | 0 | 0 | 235 | 209 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
-| 286 | 542 | 169 | 0 | 0 | 0 | 373 |
-| **All** | **2,674** | **773** | **232** | **70** | **524** | **1,075** |
+| 286 | 542 | 173 | 0 | 0 | 0 | 369 |
+| **All** | **2,674** | **785** | **232** | **70** | **526** | **1,061** |
 <!-- w3status:end -->
 
 ## How the families were attacked

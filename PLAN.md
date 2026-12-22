@@ -16,11 +16,14 @@ families still open at 282, we ask whether colourings of this kind can exist the
 
 ## Now
 
-1. **Finish the last pass at 283–286:** 866 families, one CPU-hour each. It should end on December 22.
+1. **Finish the last pass at 283–286:** 866 families, one CPU-hour each. The M4 is on the last 133, and should end on the evening of
+   December 22 (US time).
 2. **Test the same kinds of families on 140–281 vertices.** Do they have K8-free colourings, and at what size do these stop?
-   Every family with at most 100 parts, 60,839 of them, and a random sample of about 3,600 larger ones. Up to 300
-   CPU-seconds each, and no longer until all of them are in. The M1 started on December 21. The M4 and the rented machines
-   join when the pass above ends. [How the test works](experiments/below-282.md)
+   [How the test works, and its results](experiments/below-282.md)
+   - **Done:** every family with at most 100 parts, 60,839 of them, at 60 CPU-seconds. 2,104 have a colouring. **The largest has 196 vertices, and none of
+     the 45,879 families settled at 200–281 has one.**
+   - **Under way:** the 3,426 of those that ran out of time get 300 CPU-seconds each, on the rented machines first and then the M4. A sample of 3,644 larger families gets
+     the same, on the M1 now and the M4 afterwards. The last results should come around December 23–24.
 
 [Live counts](STATUS.md#running-now)
 
@@ -79,6 +82,7 @@ we tested, and 185 of the 217 open families at 282 are that large. Its refutatio
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | The pass at 283–286 is finished before the rest of the test below 282. The M4 does it alone, and the rented machines get the short solves, because they come and go |
 | 2026-12-22 | 300 CPU-seconds for every family in the test below 282. Then look at the results before any longer trial |
 | 2026-12-21 | After the last pass, all machines go to families below 282. The M1 started at once |
 | 2026-12-21 | A 5% sample of proofs is enough. The remaining full checks and the replay of November's proofs are dropped |

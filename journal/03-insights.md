@@ -629,7 +629,7 @@ that reads certificates later should check decompressed copies (as `repair_reche
 - **What it changes.** The earlier control, z281_h4_0, has 70 parts, on the easy side of this line. The open 282 families
   have 102–200 parts, and 185 of the 217 have 120 or more. So "no zeros in N solves" there says little about a rare zero. Refutations and certificates stand.
 - **What it does not show.** Paley is close to the only zero in its family. A family with many zeros could still give one
-  up quickly: y148_148-37_a75 (111 parts, 185 vertices) did in 14 CPU-s. Whether a longer limit helps is untested.
+  up quickly: y148_148-37_a75 (111 parts, 185 vertices) did in 14 CPU-s, and y120_120-40-20_a61 (140 parts, 180 vertices) within 300. Whether a longer limit helps is untested.
 - **The lesson:** a positive control must match the size of the search space it vouches for, not only the order.
 
 ## 25. A family and its fixed-point extensions are about equally hard (2026-12-21)
@@ -646,4 +646,5 @@ that reads certificates later should check decompressed copies (as `repair_reche
   The share that timed out rises with the number of parts: 8% up to 100, 43% at 101–150, 71% at 151–224.
 - At 282–286 each fourfold increase of the limit settled about 4% of what was left (run5 → run6 → run7).
 - So a limit two or three times longer changes little. Only a much longer one, or another method, could.
-
+- **Confirmed on the whole census (12-22):** 57,413 of 60,839 families of up to 100 parts were settled within 60 CPU-s, and about 96% of the answers took under a second. Of the first 400 timeouts
+  given five times as long, 31 were settled (8%).

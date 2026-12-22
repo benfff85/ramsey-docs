@@ -4,15 +4,16 @@
 
 **No K8-free colouring of 282 vertices has been found.** The best has 24,927 one-colour copies of K8. We need zero.
 
-This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-22 04:49Z, searches as of 2026-12-22 06:41Z
+This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-22 14:40Z, searches as of 2026-12-22 14:40Z
 (UTC). A colouring is counted here only after independent programs have recounted it.
 
 ## Running now
 
 | Search | Limit per family | Families | Tried | Ruled out | K8-free colourings found | State |
 |---|---:|---:|---:|---:|---:|---|
-| Wave 3, 283–286 vertices | 3,600 s | 866 | 602 | 24 | 0 | running |
-| Below 282: larger families (a sample) | 300 s | 3,644 | 730 | 350 | 2 (largest: 185 vertices) | running |
+| Wave 3, 283–286 vertices | 3,600 s | 864 | 733 | 27 | 0 | running |
+| Below 282: larger families (a sample) | 300 s | 3,644 | 1,676 | 757 | 4 (largest: 187 vertices) | running |
+| Below 282: census families with no answer yet | 300 s | 3,426 | 581 | 47 | 0 | running |
 
 A *family* is every colouring that keeps one symmetry. A search either rules a family out, finds a colouring, or reaches
 its time limit, which settles nothing. The [plan](PLAN.md) says why these searches come next.
@@ -21,17 +22,17 @@ its time limit, which settles nothing. The [plan](PLAN.md) says why these search
 
 ![Wave 3 families by number of vertices](docs/img/wave-3.svg)
 
-**1,529 of 2,674 families are ruled out.** Another 70 are certified on a 5% sample of their
-proofs, and 1,075 are open, 217 of them at the target of 282 vertices.
+**1,543 of 2,674 families are ruled out.** Another 70 are certified on a 5% sample of their
+proofs, and 1,061 are open, 217 of them at the target of 282 vertices.
 
 | Vertices | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---:|---:|---:|---:|---:|---:|---:|
 | 282 | 808 | 289 | 232 | 0 | 70 | 217 |
-| 283 | 711 | 171 | 0 | 291 | 0 | 249 |
-| 284 | 585 | 139 | 0 | 233 | 0 | 213 |
+| 283 | 711 | 177 | 0 | 291 | 0 | 243 |
+| 284 | 585 | 141 | 0 | 235 | 0 | 209 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
-| 286 | 542 | 169 | 0 | 0 | 0 | 373 |
-| **All** | 2,674 | 773 | 232 | 524 | 70 | 1,075 |
+| 286 | 542 | 173 | 0 | 0 | 0 | 369 |
+| **All** | 2,674 | 785 | 232 | 526 | 70 | 1,061 |
 
 - **Direct proof:** the whole family was refuted in one run, and an independent checker verified the proof.
 - **Full tree:** the family was split into cases, and every case's proof was checked.
@@ -65,9 +66,9 @@ wave 3 counts above.
 
 | Scope | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---|---:|---:|---:|---:|---:|---:|
-| All indexed families | 2,880 | 970 | 239 | 524 | 72 | 1,075 |
+| All indexed families | 2,880 | 982 | 239 | 526 | 72 | 1,061 |
 
 The other searches, with their own counts, are summarised in [Experiments by topic](experiments/README.md).
 
 ---
-`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `74cd108dfa0df63205f7a078a1473b263425b80abf1fd2e3c84fc246b8f35b7e`
+`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `886837b354221b7175c9dd8afd5e2b46741604668dc2dc51d7a7f31cf894d7be`

@@ -25,7 +25,7 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
 | run4 (M4, 17:51Z – 12-21 morning) | 3,600 | the other 164 of run2's timeouts | **3** (1.8%) | 0 | 163.0 | 54 (73 with run3-m1's 56.0) | 2,030–2,882 | **3 of 3** |
 | run5 (283–286; GB10s 20:53Z–23:39Z, the last 2 on the M4 after run4) | 300 | 951 (all open at 283–286) | **13** of 949 (1.4%) | 0 | 78.5 (GB10 CPU) | 6.0 | 12–289 | **13 of 13** (by 22:19Z) |
 | run6 (283–286; GB10s from 12-21 04:29Z and the M4) | 1,200 | 909 of 913 (4 closed by restriction before their turn) | **39** (4.3%) | 0 | 297.3 | 7.6 | 238–1,144 | **39 of 39** (14:28Z) |
-| run7 (283–286; GB10s and the M4, from 12-21 12:40Z) | 3,600 | 866 | running: **15** of 376 by 12-22 00:28Z | 0 | 370.6 so far | 25 | 563–3,534 | 7 so far, all passed |
+| run7 (283–286; GB10s and the M4, from 12-21 12:40Z) | 3,600 | 866 | running: **27** of 733 by 12-22 14:00Z | 0 | 724.5 so far | 27 | from 563 | under way |
 | run8, run8-m1, run9 (**below 282**, from 12-21 22:50Z) | 300 | see [the test below 282](../below-282.md) | | | | | | 5% sample |
 
 - **12-21 ~03:25Z, the owner: "Yea do the 1200s pass once ready" → run6.** `mklist6.py` → `run6/list.txt`: 913 families
@@ -277,13 +277,14 @@ certification: a fresh M4 tree spent 2.8 CPU-h on y840_140-60-40-40_f2_a449 in t
     well." Claude had suggested stopping after 286 (see "283–284 mostly repeats 282" above).
   - **23:21Z:** `run8.sh` took over from `run7.sh`'s main shell. The end of run7 on the M4 starts the test below 282, not
     the 282 trees.
-  - **Estimate at 12-22 00:28Z:** the M4's share ends about 03:55Z, all of run7 about 09:45Z on 12-22, if the three GB10s
-    stay.
+  - **12-22:** the M4 ran out of unclaimed families at 02:41Z and did the below-282 census. Two GB10s then left (03:15Z) and returned 227 families, so the
+    M4 came back to run7 at 06:16Z. GB10s came and went all night, and an hour-long solve dies with its machine. From 12:30Z the
+    GB10s do 300 s solves instead and the M4 finishes run7 alone: 133 families from 13:28Z, about 9 hours.
 
 ## run8, run8-m1 and run9: the test below 282
 
 Same solver and settings, 300 CPU-s, on families with 140–281 vertices. A zero there is a result, not an alarm: `hunt5.py`,
 gb10q, the health check and the console treat only n ≥ 282 as a candidate. Design, controls and results:
-[`../below282-20261221/README.md`](../below-282.md). Files here: `mklist8.py`, `mklist9.py`, `run8.sh`,
+[`../below282-20261221/README.md`](../below-282.md). Files here: `filler9.py` (12-22: gives run7's idle M4 lanes to run9, and takes them back when run7 needs them), `mklist8.py`, `mklist9.py`, `run8.sh`,
 `pull_m1b.py`; `SAMPLE5` in a pass folder makes `certify.py` check a random 5% of its refutations.
 

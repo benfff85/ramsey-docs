@@ -1,6 +1,6 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 181 pages, 29,427 lines. 44 are live or reference pages (6,177 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 181 pages, 29,464 lines. 44 are live or reference pages (6,214 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
@@ -8,16 +8,16 @@ Every page, with its status and a one-line summary: 181 pages, 29,427 lines. 44 
 ## Start here
 
 - [Searching for R(8,8) ≥ 283](README.md) (live, 87 lines). The front page: the question, what we have found, how to check it, and where to go next.
-- [Search status](STATUS.md) (live, 73 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
+- [Search status](STATUS.md) (live, 74 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
 - [Results and evidence](RESULTS.md) (live, 90 lines). One row per claim: its exact scope, the proof behind it, and what is missing.
-- [Plan](PLAN.md) (live, 97 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
+- [Plan](PLAN.md) (live, 101 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
 
 ## Guides and the research note
 
 - [Reading guide](docs/README.md) (live, 63 lines). What to read for which purpose, and how this repository is organised and maintained.
 - [Primer: how the search works](docs/PRIMER.md) (live, 109 lines). The search in plain words: families, parts, the solver, cube trees, proofs, and how a family gets from “open” to “ruled out”.
 - [Glossary](docs/glossary.md) (reference, 96 lines). Every term, family name and abbreviation used in these pages, in one or two lines each.
-- [Research note: certified negative results for structured colourings](docs/research-note.md) (live, 2026-12-07 to 2026-12-22, 220 lines). The living research note: the question, methods, results with their proof status, observations on method, and what stays open. No new bound is claimed.
+- [Research note: certified negative results for structured colourings](docs/research-note.md) (live, 2026-12-07 to 2026-12-22, 221 lines). The living research note: the question, methods, results with their proof status, observations on method, and what stays open. No new bound is claimed.
 - [Closed approaches: do not repeat these](docs/closed-approaches.md) (live, 67 lines). Every line of attack that is finished, with its result, why it stopped, and what would justify trying it again.
 - [Known traps](docs/known-traps.md) (live, 74 lines). Mistakes that cost us time or nearly a false result, and the habit that prevents each one.
 - [References](docs/references.md) (reference, 62 lines). The papers and tables this work relies on, and what each one means for R(8,8).
@@ -27,7 +27,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,427 lines. 44 
 ## Experiments
 
 - [Experiments by topic](experiments/README.md) (live, 18 lines). The experiments grouped by question, with the answer so far for each group.
-- [The test below 282 vertices](experiments/below-282.md) (live, 2026-12-21 to 2026-12-22, 86 lines). Do wave-3-type families have K8-free colourings on 140-281 vertices, and where do they stop? Census of 60,839 families plus a sample of larger ones, running. Controls: the solver misses known Paley colourings at 120+ parts.
+- [The test below 282 vertices](experiments/below-282.md) (live, 2026-12-21 to 2026-12-22, 102 lines). Do wave-3-type families have K8-free colourings on 140-281 vertices, and where do they stop? Census of 60,839 families plus a sample of larger ones, running. Controls: the solver misses known Paley colourings at 120+ parts.
 - [Distance (Toeplitz) colourings: built, waiting](experiments/toeplitz.md) (live, 2026-12-21, 160 lines). Colourings where the colour depends only on |i − j|. The solver, checker and runner are built and pass their k = 4 controls. No k = 8 run has been launched.
 
 ## Wave 3: the main search at 282–286
@@ -48,7 +48,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,427 lines. 44 
 - [Zero sweep over 19,461 open families](experiments/wave-3/zero-sweep.md) (finished, 2026-12-10, 64 lines). Zero-search sweeps of 19,461 open families with CaDiCaL's sat configuration (12-10) found 0 zeros; 518 refuted families certified as closures.
 - [Full proof checks of 81 sampled trees](experiments/wave-3/full-certification.md) (finished, 2026-12-18 to 2026-12-20, 143 lines). Full tree certification of the 81 remaining sampled 282 bases, all done 2026-12-20 02:51Z: 81 of 81 certified, 0 failures, checked on home machines only (M4 and M1), not Vast.
 - [Tests for stalled trees: retry before splitting](experiments/wave-3/parked-tree-tests.md) (finished, 2026-12-18 to 2026-12-19, 153 lines). One retry with a new seed before splitting closed 74% of the hard pieces and cut whole-tree CPU by 48% and 24%, so it has been the rule since 2026-12-19. The test of better split choices (P1) has not been run.
-- [Whole-family passes at rising time limits](experiments/wave-3/whole-family-passes.md) (live, 2026-12-20 to 2026-12-22, 289 lines). Each open family solved whole with CaDiCaL’s `sat` settings, at 300, 1,200 and 3,600 CPU-seconds. At 282 they refuted 34 of 259 families and at 283–286 the first two refuted 52 of 951, with no zeros. The cost per refutation at 282 rose from 1.6 to 73 CPU-hours.
+- [Whole-family passes at rising time limits](experiments/wave-3/whole-family-passes.md) (live, 2026-12-20 to 2026-12-22, 290 lines). Each open family solved whole with CaDiCaL’s `sat` settings, at 300, 1,200 and 3,600 CPU-seconds. At 282 they refuted 34 of 259 families and at 283–286 the first two refuted 52 of 951, with no zeros. The cost per refutation at 282 rose from 1.6 to 73 CPU-hours.
 
 ## Symmetry screens (October to December 2026)
 
@@ -126,7 +126,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,427 lines. 44 
 - [Renting desktop CPUs: the $1 trial](experiments/solver-and-machines/rented-pc-trial.md) (finished, 2026-12-11 to 2026-12-12, 217 lines). Vast.ai SSH trial, $1.00 total: seven parked cube trees closed, each passing a 5% sample check at home. Per-lane speed, not benchmark score, decided value; big hosts are capped by memory channels.
 - [Rented machines compared](experiments/solver-and-machines/rented-compute-benchmarks.md) (finished, 2026-12-16 to 2026-12-17, 230 lines). The same 16 solves timed on two Macs and three kinds of rented machine, plus CPU and GPU tests on the NVIDIA GB10. A GB10 does the work of about 16 M4 Max cores for about $0.08 an hour; its GPU does not help the solver.
 - [Worker count on the M4: 18 against 14](experiments/solver-and-machines/worker-count-trial.md) (finished, 2026-12-17 to 2026-12-18, 139 lines). M4 trial of fewer exact-search workers. After 11.9 h, 20 workers were kept permanently: subtrees per hour rose 23% to 1,469 and CPU per timeout rose to 23.7 s.
-- [The rented GB10 queue](experiments/solver-and-machines/gb10-queue.md) (live, 2026-12-18 to 2026-12-22, 213 lines). The controller that rents GB10 machines at no more than $0.03 an hour each and $5 in total, for stalled trees and whole-family passes. Every result is checked at home.
+- [The rented GB10 queue](experiments/solver-and-machines/gb10-queue.md) (live, 2026-12-18 to 2026-12-22, 220 lines). The controller that rents GB10 machines at no more than $0.03 an hour each and $5 in total, for stalled trees and whole-family passes. Every result is checked at home.
 - [Lane sweep on the M4: 14, 18 and 22](experiments/solver-and-machines/lane-sweep.md) (reference, 2026-12-20, 46 lines). ABCCBA sweep on identical cubes: 14, 18 and 22 solver lanes deliver 21.8, 22.2 and 21.8 M4 lanes of work, flat within about 4%, so the M4 stays at 18.
 
 ## Ledgers
@@ -150,11 +150,11 @@ Every page, with its status and a one-line summary: 181 pages, 29,427 lines. 44 
 - [Research journal](journal/README.md) (live, 50 lines). What the journal holds, and the conventions needed to read it.
 - [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 326 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
 - [Timeline, April to 17 December 2026](journal/01-timeline-to-2026-12-17.md) (finished, 2026-04-01 to 2026-12-17, 464 lines). The log from the first local searches in April to the end of plan v5.
-- [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 649 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
-- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 339 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
+- [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 650 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
+- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 343 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
 - [Artifacts: records and saved states](journal/04-artifacts.md) (live, 181 lines). Index of records and their locations: Paley(281) witness, best 24,927-mono-K8 K282 (graph 5578937), K246 K8-free ladder seed, frontier states, with md5s and recount checks.
 - [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 495 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
-- [Open questions](journal/06-open-questions.md) (live, 236 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.
+- [Open questions](journal/06-open-questions.md) (live, 238 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.
 
 ## Archive
 

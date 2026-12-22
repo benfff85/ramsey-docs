@@ -5,8 +5,15 @@
 > **In short:** The controller that rents GB10 machines at no more than $0.03 an hour each and $5 in total, for stalled trees and whole-family passes. Every result is checked at home.
 
 The owner, 12-18: queue work on GB10s "only when the super cheap ones are free"; limits **≤ $0.03/h all-in per box, 20 GB
-disk, $3 total**; "more than one host is ok if multiple cheap ones are available". Checking stays home (the owner, same day:
+disk, $3 total** ($5 since 12-21); "more than one host is ok if multiple cheap ones are available". Checking stays home (the owner, same day:
 "home use only for the checking"): boxes only solve; every closure is checked here.
+
+## 12-22: short solves for boxes that come and go
+
+- **What happened.** Two of three boxes left at 03:15Z. After that, four stays between 07:08Z and 11:56Z lasted 32, 48, 9 and 83 minutes. Several dozen launches were refused, although
+  the machine was still listed. With 3,600 s solves, the three stays under an hour brought home almost nothing.
+- **Change (12:30Z, the owner):** `zq.json` names run9 (300 s solves), and the M4 keeps the hour-long ones. A lost box now costs at most five minutes per lane.
+- **Rule:** match the length of a solve to how long the machine is likely to stay.
 
 ## 12-21 04:28Z: a box on trees joins a pass that opens later
 
