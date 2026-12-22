@@ -85,4 +85,6 @@ another name. The only K8-free colouring these searches ever returned near that 
   sampled this way and later checked in full, about 263,000 proofs, passed.
 - **Different names can mean the same family.** Results are counted by name unless a page says otherwise.
 - **Where to look things up:** the [ledgers](ledgers/README.md) list every wave-3 family and tree with its evidence, and the
-  [index guide](ledgers/family-index-guide.md) explains the names. Replaying a proof needs the private certificate files.
+  [index guide](ledgers/family-index-guide.md) explains the names. Replaying a proof needs its certificate. Those of the case trees and
+  recent passes are kept privately. The large screens deleted theirs after checking; the [test of 100](experiments/symmetry-screens/cayley-301-400.md)
+  shows they can be made again.

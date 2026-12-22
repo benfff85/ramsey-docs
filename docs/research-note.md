@@ -180,8 +180,10 @@ The [lessons](../journal/03-insights.md) give each of these in full, with its da
 - **The solver and the checker have the same authors.** The checker trusts nothing the solver wrote, and the final steps use third-party programs
   (CaDiCaL, `lrat-check`), but both start from the same family definitions. An error there would give a correct proof of the wrong statement. The
   wave 3 definitions are [public with their generator](../data/families/README.md) for that reason.
-- **The proof files are not public.** They run to hundreds of gigabytes. Until they are, others can check the colourings and rebuild the wave 3 families, but
-  cannot replay the refutations.
+- **Most proof files no longer exist, and the rest are not public.** The large screens (Cayley, coset, sub-families, and wave 3's first two passes) deleted each
+  proof once the checker had passed it. The verdicts, inputs and solver binaries are kept, so the proofs can be made again: 100 of 100
+  random families from the Cayley screen at orders 301–400 gave the same refutation and a proof that verified (2026-12-22). The proofs of the case trees and the
+  later whole-family passes are kept. Until others have them, they can check the colourings and rebuild the wave 3 families, but not replay the refutations.
 - **A 5% sample can miss a bad leaf.** A single wrong leaf in a tree would escape it 95% of the time. The case for these trees rests on the solver's record:
   no failure in about 263,000 proofs checked in full.
 - **The unrestricted Paley case is computed, not certified.** Two well-known solvers refuted its cases, 840 and 344 of them, with only 2 solved by both.
@@ -208,7 +210,7 @@ The [lessons](../journal/03-insights.md) give each of these in full, with its da
 - **The ledgers** list every wave 3 family and every cube tree with its evidence. `python3 scripts/status.py --check` verifies the
   totals against them.
 - **Reproducing a closure:** the family files are fully specified by their generators, and the checker recomputes
-  everything from them, so a certificate can be checked without trusting the solver that produced it. Certificates are available on request.
+  everything from them, so a certificate can be checked without trusting the solver that produced it. Certificates that were kept (§5) are available on request.
 
 ## Provenance
 

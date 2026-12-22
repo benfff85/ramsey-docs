@@ -1,15 +1,15 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 181 pages, 29,353 lines. 44 are live or reference pages (6,137 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 181 pages, 29,396 lines. 44 are live or reference pages (6,146 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
 
 ## Start here
 
-- [Searching for R(8,8) ≥ 283](README.md) (live, 86 lines). The front page: the question, what we have found, how to check it, and where to go next.
+- [Searching for R(8,8) ≥ 283](README.md) (live, 87 lines). The front page: the question, what we have found, how to check it, and where to go next.
 - [Search status](STATUS.md) (live, 73 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
-- [Results and evidence](RESULTS.md) (live, 88 lines). One row per claim: its exact scope, the proof behind it, and what is missing.
+- [Results and evidence](RESULTS.md) (live, 90 lines). One row per claim: its exact scope, the proof behind it, and what is missing.
 - [Plan](PLAN.md) (live, 97 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
 
 ## Guides and the research note
@@ -17,7 +17,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,353 lines. 44 
 - [Reading guide](docs/README.md) (live, 63 lines). What to read for which purpose, and how this repository is organised and maintained.
 - [Primer: how the search works](docs/PRIMER.md) (live, 109 lines). The search in plain words: families, parts, the solver, cube trees, proofs, and how a family gets from “open” to “ruled out”.
 - [Glossary](docs/glossary.md) (reference, 96 lines). Every term, family name and abbreviation used in these pages, in one or two lines each.
-- [Research note: certified negative results for structured colourings](docs/research-note.md) (live, 2026-12-07 to 2026-12-22, 218 lines). The living research note: the question, methods, results with their proof status, observations on method, and what stays open. No new bound is claimed.
+- [Research note: certified negative results for structured colourings](docs/research-note.md) (live, 2026-12-07 to 2026-12-22, 220 lines). The living research note: the question, methods, results with their proof status, observations on method, and what stays open. No new bound is claimed.
 - [Closed approaches: do not repeat these](docs/closed-approaches.md) (live, 67 lines). Every line of attack that is finished, with its result, why it stopped, and what would justify trying it again.
 - [Known traps](docs/known-traps.md) (live, 74 lines). Mistakes that cost us time or nearly a false result, and the habit that prevents each one.
 - [References](docs/references.md) (reference, 62 lines). The papers and tables this work relies on, and what each one means for R(8,8).
@@ -65,7 +65,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,353 lines. 44 
 - [Circulants with a multiplier symmetry, 171–300](experiments/symmetry-screens/multiplier-circulants.md) (finished, 2026-11-12 to 2026-12-14, 135 lines). Multiplier-group circulants at orders 171-300: zeros only up to 218 plus Paley at 241, 257, 281; at 282-300, 161 of 187 families certified with no zero.
 - [Case splitting, bulk run on coset timeouts](experiments/symmetry-screens/cube-bulk.md) (finished, 2026-11-15 to 2026-12-05, 65 lines). Fifth-pass coset timeouts split into 2^6 colour cases and certified by cases. By 2026-11-19, 124 of 530 were settled with zero zeros. Two field families stopped 12-05 as too hard.
 - [Case splitting, pilot](experiments/symmetry-screens/cube-pilot.md) (finished, 2026-11-15 to 2026-12-17, 72 lines). Splitting timed-out families into 2^6 colour cases: 3 of 5 hour-long timeouts certified by 64 cases, with two controls. No zeros. Splitting saved work on one control and cost 1.2x on the other.
-- [Cayley families of orders 301–400](experiments/symmetry-screens/cayley-301-400.md) (finished, 2026-11-20 to 2026-11-21, 62 lines). Cayley families of orders 301-400: up to 40 parts, all 50,529 certified; 41-60 parts, 180,471 of 180,668 certified. No K8-free colouring found, 0 zeros.
+- [Cayley families of orders 301–400](experiments/symmetry-screens/cayley-301-400.md) (finished, 2026-11-20 to 2026-11-25, 96 lines). 729,051 families of up to 100 parts, one 60 s attempt each: 716,126 certified empty, 12,925 timeouts, no zeros. 347 solver hours. Why they were easy, and which evidence is kept.
 - [Case splitting, control: does it find hidden zeros?](experiments/symmetry-screens/cube-hunt.md) (finished, 2026-11-20, 22 lines). Control test on c281_1_53_m70: splitting into 64 cases did not find Paley(281). Both candidate cases timed out at 300 s with no zero. Symmetric sub-families find it instead.
 - [The six open field families, solved again](experiments/symmetry-screens/field-families.md) (finished, 2026-12-04 to 2026-12-05, 86 lines). Re-solve of six open field families: the GF(7³) pair is certified zero-free. The Z17² and Z19² families stay open after 4 h runs, sub-families and a cube split.
 - [Two quick checks: Cayley sum graphs and K7 counts](experiments/symmetry-screens/quick-checks.md) (finished, 2026-12-05, 42 lines). Two dropped ideas: Cayley sum graphs carry 0.7-3.4M mono K8, 30-140 times worse than Paley+1, and mono-K7 counts do not predict where ladders stall.
@@ -151,7 +151,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,353 lines. 44 
 - [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 326 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
 - [Timeline, April to 17 December 2026](journal/01-timeline-to-2026-12-17.md) (finished, 2026-04-01 to 2026-12-17, 464 lines). The log from the first local searches in April to the end of plan v5.
 - [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 649 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
-- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 328 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
+- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 332 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
 - [Artifacts: records and saved states](journal/04-artifacts.md) (live, 181 lines). Index of records and their locations: Paley(281) witness, best 24,927-mono-K8 K282 (graph 5578937), K246 K8-free ladder seed, frontier states, with md5s and recount checks.
 - [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 495 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
 - [Open questions](journal/06-open-questions.md) (live, 236 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.

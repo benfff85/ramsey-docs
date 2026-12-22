@@ -75,7 +75,8 @@ Because the work is automated, nothing is taken on trust:
   instead, the page says so.
 - **A search that ran out of time** proves nothing, and is listed as open.
 
-The solver's source and the proof files (hundreds of gigabytes) are not public. The colourings, family definitions and
+The solver's source and the proof files are not public. For the largest searches the proofs were deleted once checked, and can be
+made again. The colourings, family definitions and
 ledgers are. The [admin console](https://github.com/benfff85/ramsey-console) that shows the live state of the search is
 open source.
 
