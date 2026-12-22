@@ -384,13 +384,16 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 `python3 scripts/publish_ramsey_docs.py --push` builds the whole public repository in a staging folder, checks it, and only then replaces
 the public copy.
 - **The private folders keep their layout.** `scripts/docsite.py` maps each source to its public place, rewrites links whichever layout they were
-  written for, turns quoted paths of published pages into links, and puts a status line under each title. 31 tests.
+  written for, turns quoted paths of published pages into links, and puts a status line under each title. Tests:
+  `test_docsite.py`.
 - **The registry** is `docs/docmap.jsonl`: one row per page with `src`, `public`, `title`, `status`, `covers` and a one-line `summary`. **A new
   README or dated doc without a row is published under `experiments/unfiled/` and reported:** add its row.
 - **Hand-written public pages** live in [`docs/site/`](../README.md), laid out like the public repository: front page, results, topic pages, archive indexes, images.
 - **Generated:** [`STATUS.md`](../STATUS.md) and its chart (by the public [`scripts/status.py`](../scripts/status.py), from the ledgers and [`ledgers/passes.tsv`](../ledgers/passes.tsv)), [`MAP.md`](../MAP.md), and the page
-  lists on topic pages. `scripts/pass_table.py` writes `passes.tsv`. 8 tests.
-- **It refuses to publish** on a broken link or anchor, a count that disagrees with the ledgers, or a hit in the privacy scan.
+  lists on topic pages. `scripts/pass_table.py` writes `passes.tsv`: a colouring counts only after its recount.
+  Tests: `test_pass_table.py`.
+- **It refuses to publish** on a broken link or anchor, a count that disagrees with the ledgers, a hit in the privacy scan, or an
+  unverified zero reported at 282 or more vertices.
 - `--out DIR` builds and checks without touching the public copy. `--preview` updates it without a commit.
 
 ## zerohunt-20261220/hunt.py and certify.py (2026-12-20)

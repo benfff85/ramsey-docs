@@ -120,7 +120,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
   - **Controls changed the design.** The pass settings find known Paley colourings in families of 30–70 parts within
     seconds (5 of 6) and miss all 9 with 120 parts or more, with or without lex, `sat` or default (300 CPU-s). So a
     timeout at 120+ parts is weak evidence of emptiness. That includes the `sat` passes on the open 282 families
-    (101–224 parts); their refutations are unaffected.
+    (102–200 parts; first written here as 101–224); their refutations are unaffected.
   - **Census:** every family with at most 100 parts on 140–281 vertices (60,839). **Sample:** ~3,500 larger ones.
   - `run8.sh` replaced `run7.sh`'s main shell: the end of run7 on the M4 now starts this test, not the 282 trees.
   - Console: a "Below 282" page with its own table, so the 282–286 counts are unchanged.

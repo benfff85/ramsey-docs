@@ -30,6 +30,6 @@ breaking kept in each case, they fell in 0.35 to 9.7 CPU-hours. That result made
 
 | Page | Dates | In short |
 |---|---|---|
-| [Doubled circulant and semiregular families](doubled-circulants.md) | 2026-11-30 to 2026-12-08 | Exact SAT closures of doubled circulant and semiregular families at 282-286: every one-orbit cyclic family and all 11 groups of order 140 certified empty by 2026-12-08; no K8-free colouring found. |
-| [A fast check, and the Kronecker sub-family of Z141](kronecker-check.md) | 2026-12-05 | A validated checker for doubled two-graphs. It settled the 2^24-member Kronecker sub-family of the Z141 double: empty, every member with over 3.5 million one-colour K8. The full Z141 family was certified empty on 2026-12-07. |
-| [No twisted doubles at 282–286](twisted-doubles.md) | 2026-12-07 | Sylow-2 theorem shows twisted doubled two-graph families are empty at 282-286, so untwisted families cover them; twisting first possible at 288. Brute force for n<=8 confirms. |
+| [Doubled circulant and semiregular families](doubled-circulants.md) | 2026‑11‑30<br>to 2026‑12‑08 | Exact SAT closures of doubled circulant and semiregular families at 282-286: every one-orbit cyclic family and all 11 groups of order 140 certified empty by 2026-12-08; no K8-free colouring found. |
+| [A fast check, and the Kronecker sub-family of Z141](kronecker-check.md) | 2026‑12‑05 | A validated checker for doubled two-graphs. It settled the 2^24-member Kronecker sub-family of the Z141 double: empty, every member with over 3.5 million one-colour K8. The full Z141 family was certified empty on 2026-12-07. |
+| [No twisted doubles at 282–286](twisted-doubles.md) | 2026‑12‑07 | Sylow-2 theorem shows twisted doubled two-graph families are empty at 282-286, so untwisted families cover them; twisting first possible at 288. Brute force for n<=8 confirms. |

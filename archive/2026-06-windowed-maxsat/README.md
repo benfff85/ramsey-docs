@@ -30,6 +30,6 @@ result says that no K8-free colouring on 282 vertices contains even that core mi
 
 | Page | Dates | In short |
 |---|---|---|
-| [Windowed MaxSAT: design](2026-06-25-design.md) | 2026-06-25 | Design for an exact windowed MaxSAT move-finder that re-optimises small sets of free edges on graph 8644 (25,840 floor), proving the best move per window or certifying a lock. |
-| [Phase 2: a better 281-vertex base](2026-06-25-phase-2-design.md) | 2026-06-25 | Phase 2 design: keep mono-8 at zero as a hard constraint and minimise mono-7 with z3 over small windows on Paley(281), seeking a base below 5,979,680 mono-7s. |
-| [Phase 3: a 100× faster window](2026-06-27-phase-3-design.md) | 2026-06-27 | Design to enumerate only cliques through window edges and recount fully only candidate hits, cutting per-window time from about 5 s to 10-50 ms. |
+| [Windowed MaxSAT: design](2026-06-25-design.md) | 2026‑06‑25 | Design for an exact windowed MaxSAT move-finder that re-optimises small sets of free edges on graph 8644 (25,840 floor), proving the best move per window or certifying a lock. |
+| [Phase 2: a better 281-vertex base](2026-06-25-phase-2-design.md) | 2026‑06‑25 | Phase 2 design: keep mono-8 at zero as a hard constraint and minimise mono-7 with z3 over small windows on Paley(281), seeking a base below 5,979,680 mono-7s. |
+| [Phase 3: a 100× faster window](2026-06-27-phase-3-design.md) | 2026‑06‑27 | Design to enumerate only cliques through window edges and recount fully only candidate hits, cutting per-window time from about 5 s to 10-50 ms. |
