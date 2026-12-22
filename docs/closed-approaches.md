@@ -22,7 +22,7 @@ is settled or the return is too poor. “Paused” means it could be picked up.
 |---|---|---|
 | Solving windows of up to 128 lines exactly | No improvement in about 1.1 million windows ([June closeout](../archive/2026-06-windowed-maxsat/README.md)) | Windows can be thousands of lines wide |
 | Boundary repair, clause sharing, week-long window searches | About 180,000 solves, all without result | – |
-| Extending Paley(281) by one vertex | Impossible ([report](../experiments/paley-281/2026-10-10-completion-uniqueness.md)) | Never |
+| Extending Paley(281) by one vertex | Ruled out by computer in all 1,182 cases ([report](../experiments/paley-281/2026-10-10-completion-uniqueness.md)) | A checked proof of the general case is wanted, nothing else |
 | Deleting a few vertices of Paley(281) and extending | Hopeless at the smaller prime 101 up to seven deleted vertices; out of reach at 281 beyond one | A much stronger solver |
 | Encoding all of K282 as one SAT problem | About 10^14 clauses | – |
 
