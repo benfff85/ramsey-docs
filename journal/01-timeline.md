@@ -33,10 +33,12 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
     certified, no zeros). The total of families certified one by one at 282 or more vertices is about 4.47 million, not "over a
     million" as the note said.
   - **A silent failure fixed:** the daily rebuild of the private family inventory had crashed every day since 12-17 on one malformed line.
-- **02:10–02:35Z: the November Cayley runs at orders 301–400 looked at again** (the owner asked how they closed so many families).
+- **02:10–02:25Z: the November Cayley runs at orders 301–400 looked at again** (the owner asked how they closed so many families).
   They took 347 solver hours for 729,051 families, 216 of them on timeouts. They were easy because they have few parts, not few points.
   Their proofs were deleted after checking, as in all the large screens, and the public pages wrongly implied that they were kept. Corrected. 100 of
   100 random families were refuted again with identical clause counts, and the new proofs verified ([`results/cayley-301-400/README.md`](../experiments/symmetry-screens/cayley-301-400.md)).
+- **02:41Z: the M4 moved from run7 to the test below 282.** run7's last solve on the M4 ended at 02:41:08Z (its share: 14 refuted of 201, no zeros), and the
+  census of 48,839 families began at 02:41:11Z. The GB10s finish the 283–286 families they hold, then join.
 
 ## 2026-12-21
 
