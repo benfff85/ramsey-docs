@@ -8,7 +8,7 @@ Each file is one red/blue colouring of the lines between n points. “One-colour
 ## Check a file
 
 ```
-python3 scripts/count_k8.py data/k246.txt      # from the repository's top folder; Python 3.10+, a few seconds
+python3 scripts/count_k8.py data/k246.txt      # from the repository's top folder; Python 3.8+, a few seconds
 ```
 
 **Format:** line 1 is n. Line 2 has one character for each pair u < v, row by row (0-1, 0-2, …, 1-2, 1-3, …): `1` is red, `0` is

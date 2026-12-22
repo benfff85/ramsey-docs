@@ -4,7 +4,7 @@
 
 **No K8-free colouring of 282 vertices has been found.** The best has 24,927 one-colour copies of K8. We need zero.
 
-This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-22 01:46Z, searches as of 2026-12-22 01:53Z
+This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-22 01:46Z, searches as of 2026-12-22 01:58Z
 (UTC). A colouring is counted here only after independent programs have recounted it.
 
 ## Running now
@@ -12,7 +12,7 @@ This page is generated from the public [ledgers](ledgers/README.md). Family coun
 | Search | Limit per family | Families | Tried | Ruled out | K8-free colourings found | State |
 |---|---:|---:|---:|---:|---:|---|
 | Wave 3, 283–286 vertices | 3,600 s | 866 | 452 | 19 | 0 | running |
-| Below 282: every family up to 100 parts | 60 s | 60,839 | 1,154 | 1,049 | 36 (largest: 180 vertices) | running |
+| Below 282: every family up to 100 parts | 60 s | 60,839 | 1,719 | 1,565 | 36 (largest: 180 vertices) | running |
 | Below 282: larger families (a sample) | 300 s | 3,644 | 400 | 209 | 1 (largest: 185 vertices) | running |
 
 A *family* is every colouring that keeps one symmetry. A search either rules a family out, finds a colouring, or reaches

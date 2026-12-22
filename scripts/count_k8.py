@@ -1,4 +1,4 @@
-"""Count the one-colour copies of K8 in a colouring file from data/. Python 3.10+, standard library only.
+"""Count the one-colour copies of K8 in a colouring file from data/. Python 3.8+, standard library only.
 
     python3 scripts/count_k8.py data/k246.txt                # prints 0: no eight vertices joined in one colour
     python3 scripts/count_k8.py data/k282-best-24927.txt     # prints 24,927
@@ -10,6 +10,9 @@ File format: line 1 is the number of vertices n; line 2 has one character for ea
 import argparse
 import multiprocessing
 import sys
+
+# int.bit_count needs Python 3.10; the fallback is slower and gives the same number
+bit_count = getattr(int, "bit_count", None) or (lambda x: bin(x).count("1"))
 
 
 def neighbours(path):
@@ -29,19 +32,19 @@ def neighbours(path):
 def count(nb, candidates, size):
     """Cliques of this size inside the candidate set. Every clique is met once, in increasing order of its vertices."""
     if size == 1:
-        return candidates.bit_count()
+        return bit_count(candidates)
     total = 0
     if size == 2:
         while candidates:
             low = candidates & -candidates
-            total += (candidates & nb[low.bit_length() - 1]).bit_count()
+            total += bit_count(candidates & nb[low.bit_length() - 1])
             candidates ^= low
         return total
     while candidates:
         low = candidates & -candidates
         candidates ^= low
         inner = candidates & nb[low.bit_length() - 1]
-        if inner.bit_count() >= size - 1:
+        if bit_count(inner) >= size - 1:
             total += count(nb, inner, size - 1)
     return total
 

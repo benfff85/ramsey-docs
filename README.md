@@ -39,7 +39,7 @@ short of 282, more work on the open ones is probably wasted. See the [live statu
 
 ## Check it yourself
 
-You need Python 3.10 or newer and nothing else. Each count takes a few seconds.
+You need Python 3.8 or newer and nothing else. Each count takes a few seconds.
 
 ```
 git clone https://github.com/benfff85/ramsey-docs
