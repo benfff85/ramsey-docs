@@ -39,6 +39,11 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
   100 random families were refuted again with identical clause counts, and the new proofs verified ([`results/cayley-301-400/README.md`](../experiments/symmetry-screens/cayley-301-400.md)).
 - **02:41Z: the M4 moved from run7 to the test below 282.** run7's last solve on the M4 ended at 02:41:08Z (its share: 14 refuted of 201, no zeros), and the
   census of 48,839 families began at 02:41:11Z. The GB10s finish the 283–286 families they hold, then join.
+- **04:30Z: run7 will be finished before the rest of the below-282 test** (the owner: "finish what we started"). Two of the three GB10s left at 03:15Z and
+  returned 227 families to the queue. The rented queue points at run7 again, and the M4 takes what is left when the census ends.
+- **06:16Z: the census of 60,839 families below 282 is done at 60 CPU-s.** 2,104 have a K8-free colouring, the largest on 196 vertices. The share falls from half the
+  families at 140–149 to almost none at 190–199, and none of the 45,879 decided at 200–281 has one (2,200 timeouts there). [`results/below282-20261221/README.md`](../experiments/below-282.md). The M4
+  went back to run7 at the same minute.
 
 ## 2026-12-21
 

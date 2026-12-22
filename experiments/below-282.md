@@ -60,3 +60,27 @@ more). Its tree y210_210-70_f2_a209 is parked with its state saved (14.1 CPU-h).
 Running since 12-21 22:50Z. Live counts are on the [status page](../STATUS.md#running-now).
 
 - **12-21 23:37Z: the first colouring,** y148_148-37_a75: 185 vertices, 111 parts, found by the M1 in 14 CPU-seconds and recounted.
+- **12-22 06:16Z: the census at 60 CPU-s is done,** 60,839 families of up to 100 parts. Every colouring was recounted.
+
+| Vertices | Families | With a K8-free colouring | Proved to have none | Timeout | Share with one, of those decided |
+|---|---:|---:|---:|---:|---:|
+| 140–149 | 1,731 | 901 | 815 | 15 | 52.5% |
+| 150–159 | 1,341 | 516 | 788 | 37 | 39.6% |
+| 160–169 | 2,084 | 407 | 1,457 | 220 | 21.8% |
+| 170–179 | 1,775 | 208 | 1,422 | 145 | 12.8% |
+| 180–189 | 2,779 | 70 | 2,365 | 344 | 2.9% |
+| 190–199 | 3,050 | 2 | 2,583 | 465 | 0.1% |
+| 200–209 | 3,309 | 0 | 3,026 | 283 | 0.0% |
+| 210–219 | 3,604 | 0 | 3,238 | 366 | 0.0% |
+| 220–229 | 4,411 | 0 | 4,071 | 340 | 0.0% |
+| 230–239 | 5,395 | 0 | 5,134 | 261 | 0.0% |
+| 240–249 | 5,600 | 0 | 5,308 | 292 | 0.0% |
+| 250–259 | 6,052 | 0 | 5,919 | 133 | 0.0% |
+| 260–269 | 8,396 | 0 | 8,090 | 306 | 0.0% |
+| 270–279 | 8,288 | 0 | 8,100 | 188 | 0.0% |
+| 280–281 | 3,024 | 0 | 2,993 | 31 | 0.0% |
+
+- **The colourings thin out fast and stop at 196 vertices** (`y168_168-28_a25`, 54 parts, and `y98_98-49-49_a67`, 84 parts). From 200 up, 45,879 families have none and
+  2,200 timed out.
+- **What it does not show.** Timeouts are still open (300 CPU-s each next, as run9). Families of more than 100 parts, which include all 217 open ones at 282,
+  are only sampled (run8), and the solver is weak at finding colourings there.

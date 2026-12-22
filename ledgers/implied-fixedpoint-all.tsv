@@ -668,6 +668,7 @@ y880_176-110_f1_a153	287	y880_176-110_a153	286	1	results/zerohunt-20261220/run6/
 y880_176-110_f1_a23	287	y880_176-110_a23	286	1	results/zerohunt-20261220/run7/certified/y880_176-110_a23.txt.check
 y880_176-110_f1_a417	287	y880_176-110_a417	286	1	results/zerohunt-20261220/run6/certified/y880_176-110_a417.txt.check
 y880_176-110_f1_a527	287	y880_176-110_a527	286	1	results/perm-screen/wave3-lex-282/b0023.jsonl.check
+y924_154-66-44-22_f1_a505	287	y924_154-66-44-22_a505	286	1	results/zerohunt-20261220/run7/certified/y924_154-66-44-22_a505.txt.check
 y104_104-104-26-26-26_f2_a31	288	y104_104-104-26-26-26_a31	286	2	results/perm-screen/wave3-lex-282/b0023.jsonl.check
 y104_104-104-26-26-26_f2_a5	288	y104_104-104-26-26-26_a5	286	2	results/zerohunt-20261220/run5/certified/y104_104-104-26-26-26_a5.txt.check
 y104_104-104-26-26-26_f2_a57	288	y104_104-104-26-26-26_a57	286	2	results/zerohunt-20261220/run6/certified/y104_104-104-26-26-26_a57.txt.check
@@ -796,6 +797,7 @@ y880_176-110_f2_a153	288	y880_176-110_a153	286	2	results/zerohunt-20261220/run6/
 y880_176-110_f2_a23	288	y880_176-110_a23	286	2	results/zerohunt-20261220/run7/certified/y880_176-110_a23.txt.check
 y880_176-110_f2_a417	288	y880_176-110_a417	286	2	results/zerohunt-20261220/run6/certified/y880_176-110_a417.txt.check
 y880_176-110_f2_a527	288	y880_176-110_a527	286	2	results/perm-screen/wave3-lex-282/b0023.jsonl.check
+y924_154-66-44-22_f2_a505	288	y924_154-66-44-22_a505	286	2	results/zerohunt-20261220/run7/certified/y924_154-66-44-22_a505.txt.check
 y1008_168-72-48_f1_a155	289	y1008_168-72-48_a155	288	1	results/perm-screen/sat-wave3b-m1.jsonl.check
 y1008_168-72-48_f1_a335	289	y1008_168-72-48_a335	288	1	results/perm-screen/wave3-lex-287/b0027.jsonl.check
 y1008_168-72-48_f1_a85	289	y1008_168-72-48_a85	288	1	results/perm-screen/sat-wave3b-m1.jsonl.check
@@ -932,6 +934,7 @@ y880_176-110_f3_a153	289	y880_176-110_a153	286	3	results/zerohunt-20261220/run6/
 y880_176-110_f3_a23	289	y880_176-110_a23	286	3	results/zerohunt-20261220/run7/certified/y880_176-110_a23.txt.check
 y880_176-110_f3_a417	289	y880_176-110_a417	286	3	results/zerohunt-20261220/run6/certified/y880_176-110_a417.txt.check
 y880_176-110_f3_a527	289	y880_176-110_a527	286	3	results/perm-screen/wave3-lex-282/b0023.jsonl.check
+y924_154-66-44-22_f3_a505	289	y924_154-66-44-22_a505	286	3	results/zerohunt-20261220/run7/certified/y924_154-66-44-22_a505.txt.check
 y104_104-104-26-26-26_f4_a31	290	y104_104-104-26-26-26_a31	286	4	results/perm-screen/wave3-lex-282/b0023.jsonl.check
 y104_104-104-26-26-26_f4_a5	290	y104_104-104-26-26-26_a5	286	4	results/zerohunt-20261220/run5/certified/y104_104-104-26-26-26_a5.txt.check
 y104_104-104-26-26-26_f4_a57	290	y104_104-104-26-26-26_a57	286	4	results/zerohunt-20261220/run6/certified/y104_104-104-26-26-26_a57.txt.check
@@ -1078,6 +1081,7 @@ y880_176-110_f4_a153	290	y880_176-110_a153	286	4	results/zerohunt-20261220/run6/
 y880_176-110_f4_a23	290	y880_176-110_a23	286	4	results/zerohunt-20261220/run7/certified/y880_176-110_a23.txt.check
 y880_176-110_f4_a417	290	y880_176-110_a417	286	4	results/zerohunt-20261220/run6/certified/y880_176-110_a417.txt.check
 y880_176-110_f4_a527	290	y880_176-110_a527	286	4	results/perm-screen/wave3-lex-282/b0023.jsonl.check
+y924_154-66-44-22_f4_a505	290	y924_154-66-44-22_a505	286	4	results/zerohunt-20261220/run7/certified/y924_154-66-44-22_a505.txt.check
 y1008_168-72-48_f3_a13	291	y1008_168-72-48_f2_a13	290	1	results/perm-screen/sat-wave3b-m4.jsonl.check
 y120_120-120-24-24_f3_a43	291	y120_120-120-24-24_f2_a43	290	1	results/perm-screen/wave3-lex-287/b0029.jsonl.check
 y123_123-41-41-41-41_f4_a32	291	y123_123-41-41-41-41_f1_a32	288	3	results/zerosweep/w3-287-300/certified/y123_123-41-41-41-41_f1_a32.txt.check
