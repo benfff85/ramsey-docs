@@ -42,7 +42,7 @@ the ladder records by four ([report](ledgers/verification-pack.md)).
 ## Structured families at 282 vertices and above
 
 A *family* is every colouring that keeps a given symmetry. Across all these searches, about **4.47 million** families at 282
-or more vertices are certified empty one by one (inventory of 2026-12-16). Many are sub-families of others, or copies under
+or more vertices are certified empty one by one (4,467,142 in the inventory of 2026-12-22). Many are sub-families of others, or copies under
 another name. The only K8-free colouring these searches ever returned near that size is Paley(281) itself, in control runs.
 
 | Scope | Result | Level | What is missing | Details |

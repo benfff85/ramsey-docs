@@ -44,9 +44,9 @@ You need Python 3.10 or newer and nothing else. Each count takes a few seconds.
 ```
 git clone https://github.com/benfff85/ramsey-docs
 cd ramsey-docs
-python3 scripts/count_k8.py data/k246.txt               # 246 points, 0 one-colour groups of eight
-python3 scripts/count_k8.py data/k282-best-24927.txt    # 282 points, 24,927 of them
-python3 scripts/status.py --check                       # the status page agrees with the ledgers
+python3 scripts/count_k8.py data/k246.txt             # 246 points, none
+python3 scripts/count_k8.py data/k282-best-24927.txt  # 282 points, 24,927
+python3 scripts/status.py --check                     # status against the ledgers
 ```
 
 ## Where to go next

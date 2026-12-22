@@ -1,6 +1,6 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 181 pages, 29,348 lines. 44 are live or reference pages (6,132 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 181 pages, 29,350 lines. 44 are live or reference pages (6,134 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
@@ -8,7 +8,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,348 lines. 44 
 ## Start here
 
 - [Searching for R(8,8) ≥ 283](README.md) (live, 86 lines). The front page: the question, what we have found, how to check it, and where to go next.
-- [Search status](STATUS.md) (live, 71 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
+- [Search status](STATUS.md) (live, 73 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
 - [Results and evidence](RESULTS.md) (live, 88 lines). One row per claim: its exact scope, the proof behind it, and what is missing.
 - [Plan](PLAN.md) (live, 97 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
 

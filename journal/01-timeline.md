@@ -23,7 +23,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **12-22 00:28Z:** run7 at 376 of 866 with 15 refuted; the M4's share should end ~03:55Z and all of it ~09:45Z. The M1's
   first 226 families: 119 answered (118 within 60 s; 1 is that colouring), 107 timeouts. The owner: 300 CPU-s for everything, then decide
   on a longer pilot. All documents brought up to date (plan Revision 4, "certified (5% sample)" wording).
-- **~01:10–04:00Z: these documents reorganised** (the owner: "restructure docs as you see fit and push"), after 14 reviewers had read all 187 pages.
+- **01:10–02:05Z: these documents reorganised** (the owner: "restructure docs as you see fit and push"), after 14 reviewers had read all 187 pages.
   - Pages are now filed by topic, with finished work marked as finished and older plans and reports in an archive. The plan holds only what is in
     force. New: a results page with one row per claim, a glossary, a list of closed approaches, known traps, references, and a
     live table of running searches.

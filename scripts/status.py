@@ -17,6 +17,7 @@ CHART = ROOT / "docs/img/wave-3.svg"
 # evidence level in the index -> what we may say about the family
 STATES = {"certified": "closed", "tree-full": "closed", "restriction": "closed",
           "tree-sample": "solved", "none": "open"}
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 RULED_OUT, SAMPLE, OPEN, INK, MUTED, GRID = "#1757ac", "#519ced", "#dedede", "#191919", "#666666", "#efefef"
 
 
@@ -117,22 +118,22 @@ def passes():
 def pass_tables(rows):
     """Markdown for the passes in progress and for the finished ones."""
     limit = lambda r: f"{int(r['limit_cpu_s']):,} s"
-    what = {"282": "Wave 3 on 282 vertices, families still open",
-            "283–286": "Wave 3 on 283–286 vertices, families still open"}
+    what = {"282": "Wave 3, 282 vertices", "283–286": "Wave 3, 283–286 vertices"}
     name = lambda r: what.get(r["vertices"]) or r["pass"].rsplit(",", 1)[0].replace("140–281, ", "Below 282: ")
     found = lambda r: f"{r['colourings']} (largest: {r['largest']} vertices)" if r["largest"] else r["colourings"]
     live = ["| Search | Limit per family | Families | Tried | Ruled out | K8-free colourings found | State |",
             "|---|---:|---:|---:|---:|---:|---|"]
-    done = ["| Search | Limit per family | Families | Ruled out | K8-free colourings found | CPU-hours | CPU-hours per family ruled out | Dates |",
+    done = ["| Search | Limit per family | Families | Ruled out | K8-free colourings | CPU-hours | CPU-hours per family ruled out | Ended |",
             "|---|---:|---:|---:|---:|---:|---:|---|"]
     for r in rows:
         n = int(r["families"])
         if r["state"] == "finished":
             k, cpu = int(r["ruled_out"]), float(r["cpu_hours"])
-            dates = r["from"] if r["from"] == r["to"] else f"{r['from']} to {r['to']}"
-            done.append(f"| {name(r)} | {limit(r)} | {n:,} | {k} | {found(r)} | {cpu:,.0f} | {f'{cpu / k:.1f}' if k else '–'} | {dates} |")
+            year, month, day = r["to"].split("-")
+            ended = f"{day}\u00a0{MONTHS[int(month) - 1]}\u00a0{year}"
+            done.append(f"| {name(r)} | {limit(r)} | {n:,} | {k:,} | {found(r)} | {cpu:,.0f} | {f'{cpu / k:.1f}' if k else '–'} | {ended} |")
         else:
-            live.append(f"| {name(r)} | {limit(r)} | {n:,} | {int(r['tried']):,} | {r['ruled_out']} | {found(r)} | {r['state']} |")
+            live.append(f"| {name(r)} | {limit(r)} | {n:,} | {int(r['tried']):,} | {int(r['ruled_out']):,} | {found(r)} | {r['state']} |")
     return "\n".join(live), "\n".join(done)
 
 
@@ -192,6 +193,8 @@ Being ruled out applies to that family only. The share of families finished says
 explored, and other kinds of colouring remain possible. [More on wave 3](experiments/wave-3/README.md).
 
 ## Finished passes over whole families
+
+Each pass gave every family that was still open one attempt, with the time limit shown.
 
 {done}
 

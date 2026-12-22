@@ -11,8 +11,8 @@ This page is generated from the public [ledgers](ledgers/README.md). Family coun
 
 | Search | Limit per family | Families | Tried | Ruled out | K8-free colourings found | State |
 |---|---:|---:|---:|---:|---:|---|
-| Wave 3 on 283–286 vertices, families still open | 3,600 s | 866 | 452 | 19 | 0 | running |
-| Below 282: every family up to 100 parts | 60 s | 60,839 | 1,154 | 1049 | 21 (largest: 180 vertices) | running |
+| Wave 3, 283–286 vertices | 3,600 s | 866 | 452 | 19 | 0 | running |
+| Below 282: every family up to 100 parts | 60 s | 60,839 | 1,154 | 1,049 | 36 (largest: 180 vertices) | running |
 | Below 282: larger families (a sample) | 300 s | 3,644 | 400 | 209 | 1 (largest: 185 vertices) | running |
 
 A *family* is every colouring that keeps one symmetry. A search either rules a family out, finds a colouring, or reaches
@@ -45,13 +45,15 @@ explored, and other kinds of colouring remain possible. [More on wave 3](experim
 
 ## Finished passes over whole families
 
-| Search | Limit per family | Families | Ruled out | K8-free colourings found | CPU-hours | CPU-hours per family ruled out | Dates |
+Each pass gave every family that was still open one attempt, with the time limit shown.
+
+| Search | Limit per family | Families | Ruled out | K8-free colourings | CPU-hours | CPU-hours per family ruled out | Ended |
 |---|---:|---:|---:|---:|---:|---:|---|
-| Wave 3 on 282 vertices, families still open | 300 s | 259 | 13 | 0 | 21 | 1.6 | 2026-12-20 |
-| Wave 3 on 282 vertices, families still open | 1,200 s | 241 | 18 | 0 | 78 | 4.3 | 2026-12-20 |
-| Wave 3 on 282 vertices, families still open | 3,600 s | 220 | 3 | 0 | 219 | 73.0 | 2026-12-20 to 2026-12-21 |
-| Wave 3 on 283–286 vertices, families still open | 300 s | 949 | 13 | 0 | 78 | 6.0 | 2026-12-20 |
-| Wave 3 on 283–286 vertices, families still open | 1,200 s | 909 | 39 | 0 | 297 | 7.6 | 2026-12-21 |
+| Wave 3, 282 vertices | 300 s | 259 | 13 | 0 | 21 | 1.6 | 20 Dec 2026 |
+| Wave 3, 282 vertices | 1,200 s | 241 | 18 | 0 | 78 | 4.3 | 20 Dec 2026 |
+| Wave 3, 282 vertices | 3,600 s | 220 | 3 | 0 | 219 | 73.0 | 21 Dec 2026 |
+| Wave 3, 283–286 vertices | 300 s | 949 | 13 | 0 | 78 | 6.0 | 20 Dec 2026 |
+| Wave 3, 283–286 vertices | 1,200 s | 909 | 39 | 0 | 297 | 7.6 | 21 Dec 2026 |
 
 A timeout is weak evidence that a family is empty: in families of 120 or more parts the solver has
 [missed colourings known to be there](experiments/below-282.md).
