@@ -1,14 +1,29 @@
 # Search status
 
-[Overview](README.md) · [Results and evidence](RESULTS.md) · [Primer](docs/PRIMER.md) · [Archive](docs/README.md)
+[Home](README.md) · [Results](RESULTS.md) · [Plan](PLAN.md) · [Primer](docs/PRIMER.md) · [Map](MAP.md)
 
-**Ledger snapshot · 2026-12-22 00:40Z** (UTC)
+**No K8-free colouring of 282 vertices has been found.** The best has 24,927 one-colour copies of K8. We need zero.
 
-## Wave 3 · 282–286 vertices
+This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-22 01:46Z, searches as of 2026-12-22 01:53Z
+(UTC). A colouring is counted here only after independent programs have recounted it.
 
-**1,528 of 2,674 families closed** under their recorded symmetry assumptions. Another **70** are certified on a 5% sample of their proofs. **1,076** remain open, including **217** at the target order of 282.
+## Running now
 
-These families use one cyclic symmetry acting on groups of vertices of unequal sizes. Each row counts named families, including equivalent presentations. The percentages of families finished do not measure the fraction of all colourings explored.
+| Search | Limit per family | Families | Tried | Ruled out | K8-free colourings found | State |
+|---|---:|---:|---:|---:|---:|---|
+| Wave 3 on 283–286 vertices, families still open | 3,600 s | 866 | 452 | 19 | 0 | running |
+| Below 282: every family up to 100 parts | 60 s | 60,839 | 1,154 | 1049 | 21 (largest: 180 vertices) | running |
+| Below 282: larger families (a sample) | 300 s | 3,644 | 400 | 209 | 1 (largest: 185 vertices) | running |
+
+A *family* is every colouring that keeps one symmetry. A search either rules a family out, finds a colouring, or reaches
+its time limit, which settles nothing. The [plan](PLAN.md) says why these searches come next.
+
+## Wave 3: the main search at 282–286 vertices
+
+![Wave 3 families by number of vertices](docs/img/wave-3.svg)
+
+**1,528 of 2,674 families are ruled out.** Another 70 are certified on a 5% sample of their
+proofs, and 1,076 are open, 217 of them at the target of 282 vertices.
 
 | Vertices | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -17,34 +32,40 @@ These families use one cyclic symmetry acting on groups of vertices of unequal s
 | 284 | 585 | 139 | 0 | 233 | 0 | 213 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
 | 286 | 542 | 168 | 0 | 0 | 0 | 374 |
-| **Wave 3** | 2,674 | 772 | 232 | 524 | 70 | 1,076 |
+| **All** | 2,674 | 772 | 232 | 524 | 70 | 1,076 |
 
-**Closed** adds the first three evidence columns. A full tree has a proof for every leaf and a coverage check. Restriction transfers a certified result by deleting fixed vertices. **Certified (5% sample)** is a tree whose coverage is checked completely and whose proofs are checked on a random 5% sample. It has its own column so the caveat stays visible. All 91 sampled trees that were later checked in full, about 263,000 proofs, passed.
+- **Direct proof:** the whole family was refuted in one run, and an independent checker verified the proof.
+- **Full tree:** the family was split into cases, and every case's proof was checked.
+- **Restriction:** deleting fixed vertices turns the family into one that is already ruled out.
+- **Certified (5% sample):** the family was split into cases that provably cover everything, and a random 5% of the proofs
+  were checked. All 91 sampled trees that were later checked in full, about 263,000 proofs, passed.
 
-## Wider public index
+Being ruled out applies to that family only. The share of families finished says nothing about the share of all colourings
+explored, and other kinds of colouring remain possible. [More on wave 3](experiments/wave-3/README.md).
 
-The [public index](results-readmes/results/ledger/family-index.tsv) includes wave 3 plus selected other screens and trees. The following row already contains the wave 3 counts above.
+## Finished passes over whole families
+
+| Search | Limit per family | Families | Ruled out | K8-free colourings found | CPU-hours | CPU-hours per family ruled out | Dates |
+|---|---:|---:|---:|---:|---:|---:|---|
+| Wave 3 on 282 vertices, families still open | 300 s | 259 | 13 | 0 | 21 | 1.6 | 2026-12-20 |
+| Wave 3 on 282 vertices, families still open | 1,200 s | 241 | 18 | 0 | 78 | 4.3 | 2026-12-20 |
+| Wave 3 on 282 vertices, families still open | 3,600 s | 220 | 3 | 0 | 219 | 73.0 | 2026-12-20 to 2026-12-21 |
+| Wave 3 on 283–286 vertices, families still open | 300 s | 949 | 13 | 0 | 78 | 6.0 | 2026-12-20 |
+| Wave 3 on 283–286 vertices, families still open | 1,200 s | 909 | 39 | 0 | 297 | 7.6 | 2026-12-21 |
+
+A timeout is weak evidence that a family is empty: in families of 120 or more parts the solver has
+[missed colourings known to be there](experiments/below-282.md).
+
+## Everything in the public index
+
+The [family index](ledgers/family-index.tsv) holds wave 3 plus selected families from other searches. This row includes the
+wave 3 counts above.
 
 | Scope | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---|---:|---:|---:|---:|---:|---:|
-| All indexed names | 2,880 | 969 | 239 | 524 | 72 | 1,076 |
+| All indexed families | 2,880 | 969 | 239 | 524 | 72 | 1,076 |
 
-## Research priorities
+The other searches, with their own counts, are summarised in [Experiments by topic](experiments/README.md).
 
-Follow the [30-day plan](docs/2026-12-18-plan-claude.md) through January 16, 2027. Revision 4 (December 21–22) at its top is the current version, and the next review comes when the test below 282 ends.
-
-1. **Now (December 21–23): the last whole-family pass at 283–286**, with one CPU-hour per family still open there. Whole-family solves with CaDiCaL's `sat` configuration refuted 34 of the 259 families then open at 282, for 1.6, 4.3 and 73 CPU-hours per refutation at limits of 300, 1,200 and 3,600 seconds. At 283–286 the first two limits refuted 52 of 951, for 6.0 and 7.6 CPU-hours each. No pass has found a K8-free colouring. Dates and tables are in the [pass report](results-readmes/results/zerohunt-20261220/README.md).
-2. **Next, on every machine: do families of this kind have K8-free colourings below 282 vertices, and where do they stop?** All 60,839 families with at most 100 parts on 140–281 vertices, and a random sample of about 3,500 larger ones, get up to 300 CPU-seconds each. The answer decides whether more work on the remaining 282 families is worth its cost. See the [test below 282](results-readmes/results/below282-20261221/README.md).
-3. **Then, by that result:** either extend a colouring found near 281, or decide between the remaining 282 trees, longer limits, and new kinds of families. The cube trees at 282 are paused meanwhile; their cost had risen above 100 CPU-hours per closure.
-4. **Waiting:** distance (Toeplitz) colourings, whose tools are built and tested, and a better way to split the stalled trees.
-5. **Paused in the backlog:** a proof certificate for the unrestricted Paley completion case. The result stands on complete solver runs with checked coverage, and a certificate would not change the search.
-
-Trees are certified on a 5% sample of their proofs, and no further full tree checks are planned.
-
-## Where the numbers come from
-
-Local bookkeeping refreshes the [family index and guide](results-readmes/results/ledger/README-family-index.md) every six hours from run files, checker verdicts and ledgers. The private SQLite inventory rebuilds daily from those records and includes the public index plus millions of other names. Its snapshot can lag the ledger. Publication is a separate step.
-
-This page uses the published index so the totals are reproducible without private data. Run `python3 scripts/status.py --check` from the repository root to verify the page and local Markdown links. Run `python3 scripts/status.py` to regenerate it. Priorities are editorial.
-
-Index SHA-256 · `6ef717b3a3900ee06eed00161ec059518a007cf01740e2163aaf7e5bfe7704c6`
+---
+`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `6ef717b3a3900ee06eed00161ec059518a007cf01740e2163aaf7e5bfe7704c6`

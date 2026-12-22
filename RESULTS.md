@@ -1,39 +1,88 @@
 # Results and evidence
 
-[Overview](README.md) · [Status by order](STATUS.md) · [Primer](docs/PRIMER.md) · [Research note](docs/2026-12-07-note-r88-draft.md)
+[Home](README.md) · [Status](STATUS.md) · [Research note](docs/research-note.md) · [Primer](docs/PRIMER.md) · [Glossary](docs/glossary.md)
 
-A single colouring with zero monochromatic K8 on 282 or more vertices would establish the new lower bound. **We have found none.** A search that rules out a particular symmetry leaves other colourings possible.
+**No new bound on R(8,8) is claimed.** A colouring of 282 or more vertices with no one-colour K8 would raise the lower
+bound to 283. We have found none. Everything below is either a colouring you can check in seconds, or a “no” that applies
+only to the exact scope stated.
 
-## Colourings you can check
+## How strong is each claim?
 
-| Vertices | Monochromatic K8 | What the file shows |
-|---:|---:|---|
-| [282](data/k282-best-24927.txt) | 24,927 | Best project result at the target order, obtained by extending Paley(281) |
-| [281](data/paley281.txt) | 0 | Paley witness for the existing lower bound |
-| [247](data/frontier-k247-14conflicts.txt) | 14 | A near miss from the extension ladder |
-| [246](data/k246.txt) | 0 | The [Mathon construction and repair ladder](results-readmes/results/repair/README.md) |
-| [218](data/c218-circulant.txt) and [217](data/c217-circulant.txt) | 0 each | [Multiplier circulant screen](results-readmes/results/recall-circulants/mult/README.md) |
+| Level | What it means |
+|---|---|
+| **Checkable** | A file you can recount yourself with [`count_k8.py`](scripts/count_k8.py) |
+| **Proved** | A written mathematical proof, using published results |
+| **Certified** | A solver refuted it, and a separate program checked the solver's proof step by step |
+| **Certified (5% sample)** | The case split was checked in full, and a random 5% of the cases' proofs were checked |
+| **Computed** | A complete computer run with internal cross-checks, but no independently checked proof |
+| **Observed** | A search that found nothing. It does not rule anything out |
 
-The [data manifest](data/MANIFEST.md) gives the encoding, checksums and recounts. Read the upper triangle of the graph row by row, construct both colour graphs, count 8-cliques in each and add the counts. The [verification report](results-readmes/results/verification-pack/README.md) describes independent checks.
+## Colourings
 
-## What negative results establish
+| Vertices | One-colour K8 | What it is | File |
+|---:|---:|---|---|
+| 282 | 24,927 | The best colouring we have at the target size: Paley(281) plus one vertex ([report](experiments/paley-281/2026-10-30-record-24927.md)) | [k282-best-24927.txt](data/k282-best-24927.txt) |
+| 281 | 0 | Paley(281), the known record that gives R(8,8) ≥ 282. Not ours: Burling and Reyner, 1972 | [paley281.txt](data/paley281.txt) |
+| 247 | 14 | Closest approach past 246 ([ladder](experiments/ladder-k246/README.md)) | [frontier-k247-14conflicts.txt](data/frontier-k247-14conflicts.txt) |
+| **246** | **0** | Grown from Mathon's 204-vertex colouring. We know of no larger K8-free colouring that is not a piece of Paley(281); nobody keeps a list, so “that we know of” is the claim | [k246.txt](data/k246.txt) |
+| 218 and 217 | 0 | Circulant colourings, at sizes where the published tables of cyclic colourings list none ([report](experiments/symmetry-screens/multiplier-circulants.md)) | [c218](data/c218-circulant.txt), [c217](data/c217-circulant.txt) |
 
-| Scope | Finding | Evidence and remaining work |
+[All 18 files](data/README.md), with checksums and the format. Every count was confirmed by at least two independent programs, and
+the ladder records by four ([report](ledgers/verification-pack.md)).
+
+## Paley(281) and its neighbourhood
+
+| Claim | Level | What is missing | Details |
+|---|---|---|---|
+| **Paley(281) cannot be extended by one vertex.** Its quadratic-residue row is the only K8-free way to complete Paley(281) minus a vertex, so no K8-free K282 contains Paley(281) minus a vertex | Computed: all 1,182 symmetry-reduced cases are refuted, each by CaDiCaL or Kissat, and the cases were checked to cover everything | A checked proof for the unrestricted case (about 260 CPU-hours, in the backlog) | [Completion uniqueness](experiments/paley-281/2026-10-10-completion-uniqueness.md) |
+| No one-vertex extension is invariant under any nontrivial group of residue multipliers | Certified (11 of 11, DRAT) | Nothing | [Symmetric extensions](experiments/paley-281/2026-10-08-symmetric-extensions.md) |
+| Any other K8-free colouring of K281 differs from Paley(281) in at least 19 edges | Computed (integer-programming bound) | An independently checked bound | [Neighbourhood](experiments/paley-281/2026-10-11-neighbourhood.md) |
+| No better colouring lies within about 1.1 million sampled windows of up to 128 edges | Observed | The windows are a sample | [June closeout](archive/2026-06-windowed-maxsat/README.md) |
+
+## Structured families at 282 vertices and above
+
+A *family* is every colouring that keeps a given symmetry. Across all these searches, about **4.47 million** families at 282
+or more vertices are certified empty one by one (inventory of 2026-12-16). Many are sub-families of others, or copies under
+another name. The only K8-free colouring these searches ever returned near that size is Paley(281) itself, in control runs.
+
+| Scope | Result | Level | What is missing | Details |
+|---|---|---|---|---|
+| **Wave 3, 282–286:** one cyclic symmetry on orbits of unequal sizes, 2,674 families | 1,528 ruled out | Certified: 772 directly, 232 by complete case trees, 524 by deleting fixed vertices | 1,076 open, 217 of them at 282 | [Wave 3](experiments/wave-3/README.md) |
+| The same families | 70 more | Certified (5% sample) | The other 95% of their proofs rest on the solver | [Sample ledger](ledgers/cube-tree-sampled.tsv) |
+| **Cyclic doubled two-graphs**, one orbit with or without a fixed point, 282–286; and all 11 groups of order 140 plus a fixed point | All ruled out | Certified | Families with several orbits | [Doubled families](experiments/doubled-families/README.md) |
+| **Cayley colourings, orders 282–300**, invariant under an automorphism with at most 26 orbits | None (22.8 billion colourings tried) | Computed: exhaustive enumeration, cross-checked against brute force | A proof certificate; families with more parts | [Cayley screen](experiments/symmetry-screens/2026-10-13-cayley-screen.md) |
+| **Cayley families, orders 301–400** (not 384), up to 100 parts: 729,051 | 716,126 ruled out | Certified | 12,925 timeouts, nearly all above 80 parts | [Report](experiments/symmetry-screens/cayley-301-400.md) |
+| **Symmetric sub-families** of the prescribed-automorphism screen's timeouts: 1,717,584 | 1,701,659 ruled out | Certified | 15,925 timeouts | [Notebook](experiments/symmetry-screens/2026-10-26-prescribed-automorphisms.md) |
+| **Coset families on 288 vertices:** 816,067 sub-families | 811,934 ruled out | Certified | 4,133 timeouts | [Report](experiments/symmetry-screens/coset-families.md) |
+| **Primitive groups**, degree 282–400: 448 families | 445 ruled out, including every non-affine one | Certified | 3 affine timeouts | [Report](experiments/symmetry-screens/primitive-groups.md) |
+| **Almost simple groups**, degree 282–400: 382 families | 379 ruled out | Certified | 3 timeouts | [Report](experiments/symmetry-screens/almost-simple-groups.md) |
+| **Circulants with a multiplier group of order 4 or more**, 282–300: 187 families | 161 ruled out | Certified | 26, one of them since certified on a 5% sample | [Report](experiments/symmetry-screens/multiplier-circulants.md) |
+| **Field (cyclotomic) colourings**, orders 283–512: 54 families | 50 ruled out | Certified | GF(17²) and GF(19²): 4 families, 2 distinct | [Report](experiments/symmetry-screens/field-families.md) |
+| **SL(2,q) homogeneous spaces** on 288, 320, 336 and 360 vertices | All 4 ruled out | Certified | Nothing in this scope | [Report](experiments/symmetry-screens/sl2-spaces.md) |
+| **Kejriwal's 346 undecided graphs** on 282 or more vertices (arXiv 2612.04412) | None is K8-free | Checkable: each contains an explicit one-colour K8 | Nothing | [Report](experiments/symmetry-screens/kejriwal-undecided-graphs.md) |
+
+## Theorems
+
+| Statement | Level | Details |
 |---|---|---|
-| Paley(281) minus a vertex | Only the original completion was found. An alternative was ruled out computationally in all 1,182 cases. | [Completion experiment](docs/2026-10-10-completion-uniqueness.md) and [research note §3.1](docs/2026-12-07-note-r88-draft.md). Coverage checked. DRAT proofs for symmetric cases. The unrestricted case still lacks independent certification. |
-| Cyclic doubled families on 282–286 vertices | The five one-orbit cases with or without a fixed point were ruled out. | [Full tree ledger](results-readmes/results/ledger/cube-tree-closures.tsv) lists d141, d141i, semi142, semi142i and semi143. Every leaf was checked. Multi-orbit cases remain separate. |
-| Structured families in wave 3 | Only the families counted as closed in the [status table](STATUS.md) are excluded under their recorded scope. | [Direct checks](results-readmes/results/ledger/family-index.tsv), [full trees](results-readmes/results/ledger/cube-tree-closures.tsv) and [restrictions](results-readmes/results/ledger/implied-fixedpoint-all.tsv) have distinct evidence. |
-| Trees certified on a 5% sample | The solver finished and the leaves cover the search. For each tree the checker selects a reproducible random sample of 5% of its leaves, rounded up, and checks their proofs. | [Sample ledger](results-readmes/results/ledger/cube-tree-sampled.tsv). The other 95% rest on the solver. All 91 sampled trees later checked in full, about 263,000 proofs, passed. |
-| The same kinds of families below 282 vertices | A test in progress since December 21: do they have K8-free colourings on 140–281 vertices, and where do they stop? | [Test below 282](results-readmes/results/below282-20261221/README.md). Each colouring is recounted independently. |
-| Multiplier circulants at orders 171–280 | Each of the 960 replayed inputs rules out a solution with its prescribed symmetry. | [Multiplier report](results-readmes/results/recall-circulants/mult/README.md). Every replay has a retained certificate and an independent LRAT check. |
-| Wide field batch at orders 513–1024 | Six of 218 input names have independently checked negative results, four at 529 and two at 625. | [Inventory audit](results-readmes/results/inventory-audit-20261214/README.md). No completion in this batch for the other 212 inputs. |
+| A K8-free colouring of K282 has no automorphism of prime order 97 or 149–241 | Proved, from published upper bounds on smaller Ramsey numbers | [Report](experiments/symmetry-screens/automorphism-theorem.md) |
+| There is no nontrivial regular two-graph on 141, 142 or 143 points, so none can be doubled into a colouring at 282–286 | Proved | [Literature update §3](docs/literature-update-2026-12-07.md) |
+| Doubling a “twisted” two-graph gives nothing new at 282–286 | Proved, and confirmed by brute force up to 8 points | [Report](experiments/doubled-families/twisted-doubles.md) |
 
-## Reading the evidence
+## In progress
 
-For example, the M4 checked the partition of all 8,236 leaves of `y434_217-62_f3_a125` and verified 412 leaf proofs. Coverage tells us every colouring belongs to exactly one leaf. That makes it certified on a 5% sample. The other 7,824 proofs were not checked independently, so it is listed apart from the families where every proof was. The [research journal](journal/01-timeline.md) records when the search and checks finished.
+| Question | State |
+|---|---|
+| Do the wave-3 kinds of family have K8-free colourings on 140–281 vertices, and where do they stop? | Running since 2026-12-21. [Report](experiments/below-282.md), [live counts](STATUS.md) |
 
-The [family index guide](results-readmes/results/ledger/README-family-index.md) decodes names and proof levels. Check the scope column in the [per-family ledger](results-readmes/results/ledger/ledger-per-family-v1.tsv) for restrictions such as tied variables. A timeout leaves the question open, and in families of 120 or more parts our solver has [missed colourings known to be there](results-readmes/results/below282-20261221/README.md). A solver completion alone does not establish a certified exclusion.
+## How to read the evidence
 
-A relabelled benchmark can share a proof with its original when a vertex bijection preserves the entire edge partition. The [audit of 999 names](results-readmes/results/inventory-audit-20261214/README.md) found 966 direct LRAT checks and 33 matches to previously certified inputs. These matches add no new exclusions.
-
-The [research note](docs/2026-12-07-note-r88-draft.md) covers the wider screens, theoretical arguments, performance experiments and dated changes. Public ledgers record verdicts and paths. Replaying private proofs requires the underlying inputs, certificates and checkers.
+- **A “no” covers its family and nothing else.** It says nothing about colourings with other symmetries, or with none.
+- **A timeout is not a “no”.** In families of 120 or more parts, our solver has
+  [missed colourings known to be there](experiments/below-282.md).
+- **What a 5% sample means, by example.** For the family `z282_h4_p95`, a checker confirmed that its 16,384 cases cover every
+  colouring, and then verified the proofs of 820 randomly chosen cases. The other 15,564 rest on the solver. All 91 trees
+  sampled this way and later checked in full, about 263,000 proofs, passed.
+- **Different names can mean the same family.** Results are counted by name unless a page says otherwise.
+- **Where to look things up:** the [ledgers](ledgers/README.md) list every wave-3 family and tree with its evidence, and the
+  [index guide](ledgers/family-index-guide.md) explains the names. Replaying a proof needs the private certificate files.

@@ -1,7 +1,7 @@
 # Artifacts: records, important states, and how to verify them
 
 All paths are relative to `single-flip-check/` unless they start with `~` or name an app repo. The seed format is in
-`00-README.md`. **Verify before trusting:** `05-tools.md` §1 gives the counter commands.
+[`00-README.md`](README.md). **Verify before trusting:** [`05-tools.md`](05-tools.md) §1 gives the counter commands.
 
 ## Records
 
@@ -16,7 +16,7 @@ All paths are relative to `single-flip-check/` unless they start with `~` or nam
 | K243 seeds | `ladder-seeds/n243*.txt` (n243, -b … -n, -u*) | see `ls` | -u* = n244-u minus one red-heavy vertex |
 | K221 / K234 symmetric zeros | `results/repair/gspace/sym/z17a.zero.txt`, `o3-10.zero.txt` | bb789496… (o3-10) | c204 + orbits of extras |
 
-**Verification pack (12-07):** `results/verification-pack/` holds n246, n245, n245-b and the K247 14-state with md5s and four-counter
+**Verification pack (12-07):** [`results/verification-pack/`](../ledgers/verification-pack.md) holds n246, n245, n245-b and the K247 14-state with md5s and four-counter
 recounts from both machines (0, 0, 0 and 14 mono K8).
 
 **Copies on the M1:** `~/ramsey-sat/results/repair/ladder-seeds/` mirrors the ladder seeds (checked by md5 for
@@ -46,11 +46,11 @@ Copy anything that matters into `results/`.
 - **Structured-family screens:** `results/{cayley-families,coset-families,perm-screen,primitive-families,cube-bulk,field-screen}/`.
   - Each `*.jsonl` record holds one family's status. A "complete" verdict counts only with a CERTIFIED check line.
   - Large chunk directories are gzipped after use.
-- **Completion uniqueness of Paley(281) − v:** `docs/2026-10-10-completion-uniqueness.md`, with its cube logs.
+- **Completion uniqueness of Paley(281) − v:** [`docs/2026-10-10-completion-uniqueness.md`](../experiments/paley-281/2026-10-10-completion-uniqueness.md), with its cube logs.
 
 ## Recorded oracles for kernel changes
 
-- `results/repair/dead/speed/`:
+- [`results/repair/dead/speed/`](../experiments/ladder-k246/repair-speedups.md):
   - `runs.sh`: six fixed runs;
   - `oracle.end` / `oracle.md5`;
   - the inputs `i1`–`i4`.
@@ -58,7 +58,7 @@ Copy anything that matters into `results/`.
 - **2026-12-07, A3 and X2:**
   - `scripts/cube_tree.py` (md5 689975baa4250096ad2ebd5ae8728df7) and `scripts/test_cube_tree.py` (md5 33214b84704951d0e57a186ec2d2acb5): 17 tests, 4 slow.
   - `scripts/check_perm_cert_cube.py` with ties (md5 dfb2df76990103e66a2cca08414aa074); backup `.bak-20261207-preties`.
-  - `results/cube-tree/`:
+  - [`results/cube-tree/`](../experiments/wave-3/cube-trees.md):
     - `tfam/`, the test families: circulants t17–t106 and doubled ds/dd families;
     - `mini/`, the small calibration;
     - `cal-c282/`, the 282 calibration (A.jsonl, A.time, A.check, B/, C/; certificates on the NVMe `cube-tree/cal-c282/`);
@@ -67,7 +67,7 @@ Copy anything that matters into `results/`.
     (md5 3b1314ce…, identical).
   - `results/x2-twisted/x2_twist_check.py` (md5 d228ba7ddd7d051031ea622beb6551bd) and `run8.log`, the 8-point brute force.
   - 2026-12-08:
-    - `results/ledger/implied-fixedpoint.tsv` (84 rows, md5 fa35d7a398474049318e0abd0ce64c92) and `implied-fixedpoint-all.tsv` (602 rows, md5 ba5c6006f5ef66c9ed282603b83e8af6);
+    - [`results/ledger/implied-fixedpoint.tsv`](../ledgers/implied-fixedpoint.tsv) (84 rows, md5 fa35d7a398474049318e0abd0ce64c92) and `implied-fixedpoint-all.tsv` (602 rows, md5 ba5c6006f5ef66c9ed282603b83e8af6);
     - `scripts/implied_closures.py` (md5 16cbe51be12c19180374ec7d2506eb21);
     - `results/cube-tree/a3/basefam.py` (md5 424dcf90fb94fae10e943530ecdb58b3), with `basefam.tsv` and the 72 base family files `fam/*_a1.txt`;
     - `a3/ycontain.py` (md5 e1f1fb080795935b5a2391a74cb97ed8), with `y-certified-20261208.txt.gz` (175,621 certified y-names).
@@ -91,21 +91,21 @@ Copy anything that matters into `results/`.
 - **December 16, 2026.** The Ryzen 9 9900X and Threadripper PRO 9975WX probes added two rows to
   `sat-factors.tsv` (snapshot MD5 `bff01c5fcd8ba00151ba36c6a0440c7b`). The
   [comparison](02-approaches.md#december-16-compute-comparison) also uses one pass through the same
-  16 inputs on each Mac. The public [sample ledger](../results-readmes/results/ledger/cube-tree-sampled.tsv)
+  16 inputs on each Mac. The public [sample ledger](../ledgers/cube-tree-sampled.tsv)
   identifies the local checker and its seed. The raw checkpoints and proof files remain private.
 
-- **2026-12-16, 23:54 UTC.** Added the [GB10 CPU measurement](02-approaches.md#gb10-cpu-benchmark)
+- **2026-12-16, 23:54 UTC.** Added the [GB10 CPU measurement](../experiments/solver-and-machines/rented-compute-benchmarks.md#gb10-cpu-benchmark)
   to `sat-factors.tsv` (snapshot MD5 `8d16ec2f9a26dab39ba8238d32fbb765`). The marketplace calls the CPU Cortex-A725.
   The reference set and solver source match the x86 tests. The local trial kit retains the raw probe output.
 
-- **2026-12-17.** The [hour-long GB10 probe](02-approaches.md#gb10-one-hour-cpu-test) adds a second
+- **2026-12-17.** The [hour-long GB10 probe](../experiments/solver-and-machines/rented-compute-benchmarks.md#gb10-one-hour-cpu-test) adds a second
   host to the comparison. The private trial kit retains the per-solve trace, its SHA-256 digest and a
   replayable analysis. The updated `sat-factors.tsv` has snapshot MD5 `871ee5dff8e557fe639010deba065564`.
 
-- **2026-12-17.** The [CUDA comparison](02-approaches.md#gb10-cuda-benchmark) uses the public
+- **2026-12-17.** The [CUDA comparison](../experiments/solver-and-machines/rented-compute-benchmarks.md#gb10-cuda-benchmark) uses the public
   [graph with 24,927 monochromatic cliques](../data/k282-best-24927.txt). The private trial kit
   retains the CUDA kernels, Rust replay, checksums, timing records, per-solve traces, sensor samples
-  and a dated [ARM inventory](02-approaches.md#vast-arm-options). The benchmark used solved cases.
+  and a dated [ARM inventory](../experiments/solver-and-machines/rented-compute-benchmarks.md#vast-arm-options). The benchmark used solved cases.
   It changed no search results or proof classifications.
 
 ### December 11–12 snapshots
@@ -146,7 +146,7 @@ Copy anything that matters into `results/`.
   `lost_cert_cpu` in nodes.json; `ytrees.tsv` rows tagged `[12-19 cert repair]`; logs `gb10q-20261218/repair_run.log`
   and `repair_check.log`.
 - **Full certifications of the P3 retry trees:** verdicts in `ptests-20261218/p3tree/<tree>.full.log`.
-- **12-20: wave-3 family definitions published** (ramsey-docs `data/families/`, the owner: "do 1-4 and include the generator
+- **12-20: wave-3 family definitions published** (ramsey-docs [`data/families/`](../data/families/README.md), the owner: "do 1-4 and include the generator
   files and script"). `perm_families.py` (md5 93e2a80d85100bca1f96a371c5999fa9), `wave3-282-286.txt.gz` (the 2,674
   index families with screen symmetries, from `perm-screen/wave3-symsub/parents-syms.txt`; gz md5
   8fb74da0ae66d5434850fbe0fa8777a0), `wave3-282-cube-trees.txt.gz` (the 535 `a3/famx/` files, sorted, extended lex
@@ -154,7 +154,7 @@ Copy anything that matters into `results/`.
   `mixed_family` / `mixed_syms`, and checks parts against the index: 2,674/2,674 and 535/535, ~9 min). Naming text fixed
   in `results/ledger/family_index.py` and the PRIMER (orbits not copies; N = lcm; the multiplier is in the group; dot
   numbering).
-- **2026-12-20 zero hunt** (`results/zerohunt-20261220/`, README):
+- **2026-12-20 zero hunt** ([`results/zerohunt-20261220/`](../experiments/wave-3/whole-family-passes.md), README):
   - `hunt.py` md5 70588f6b45c3ed7febd742c1ef577b48;
   - `open282.txt` (259 family lines) md5 d70fb6c0415236dd3152ae49ee5df3f8;
   - `run1/results.jsonl` (259 rows) md5 91ea29a1b88b47b995d4d659a057049c;
@@ -167,7 +167,7 @@ Copy anything that matters into `results/`.
     1c802b87a8d14811ba973006f0902369; `mklist4.py` 9fe40ca6c74b9dc7e3387a52217c0c3e; `certify.py` (one attempt per
     family) 20a19e6b72fd24403996373c8751112d; `hunt.py` unchanged. Certificates of complete families: NVMe
     `ramsey-scratch.noindex/zerohunt-20261220/{run2,run3-m1,run4}/`.
-- **2026-12-20 lane sweep** (`results/lanesweep-20261220/`, README): `lanesweep.py` md5
+- **2026-12-20 lane sweep** ([`results/lanesweep-20261220/`](../experiments/solver-and-machines/lane-sweep.md), README): `lanesweep.py` md5
   87dc02e6f740478011b17a73fea75f7c; `run1/arms.tsv` md5 aeed484d522973030ca063c5fe69596a; `run1/solves.jsonl`.
 - **2026-12-20 run5 (283–286 pass) and gb10q whole-family mode:** `zerohunt-20261220/run5/list.txt` md5
   16ff14a92d23c94c24d2c097422941c2 (951 families); `mklist5.py` 1221cfa56dd9b86f89c23bd3a8733144;
@@ -175,7 +175,7 @@ Copy anything that matters into `results/`.
   `certify.py` (per-directory lock) 5412fe3494f0cea0c0a05735981af77d; `zq.json` = {"dir": "run5", "cap": 300}.
   gb10q: `gb10q.py` c173c1944af2a154284febd79a1e098e, `kit/zdrive.py` 4165885acdd1fd7d411eb62997cf81ef,
   `kit.tgz` d7dd9773db562b780d5e0c089f5b51d3. `health_check.py` 0d3d25eda1550f106b34878547c3ea26.
-- **2026-12-21 test below 282** (`results/below282-20261221/`): `census.tsv` (48,839 families, M4), `census-m1.tsv` (12,000,
+- **2026-12-21 test below 282** ([`results/below282-20261221/`](../experiments/below-282.md)): `census.tsv` (48,839 families, M4), `census-m1.tsv` (12,000,
   M1), from `perm_families.py --mixed CAND 140 281 20 2` and `perm_orbits CAND 8 0`, shuffle seed 20261221;
   `../zerohunt-20261220/run8/families.tsv` (the sample, same seed). Zeros in `zeros.tsv`. Kept proofs on the NVMe under
   `ramsey-scratch.noindex/below282-20261221/`.

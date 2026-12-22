@@ -1,0 +1,97 @@
+# Plan
+
+[Home](README.md) · [Status](STATUS.md) · [Results](RESULTS.md) · [Closed approaches](docs/closed-approaches.md)
+
+**In force from 2026-12-22 to 2027-01-16.** This page holds only what applies now. The next review comes as soon as the
+test below 282 ends. The [full plan of December 18](archive/plans/2026-12-18-30-day-plan.md), with its review comments and log,
+is in the archive, and new log entries go in the [timeline](journal/01-timeline.md).
+
+**The goal has not changed:** a colouring of K282 with no one-colour K8, which would prove R(8,8) ≥ 283.
+
+## Why the plan changed on December 21
+
+The cheap refutations ran out. At 282 vertices, solving whole families cost 1.6, then 4.3, then 73 CPU-hours per family ruled
+out as the time limit rose, and the case trees passed 100. Nothing has found a zero. So before spending more on the 217
+families still open at 282, we ask whether colourings of this kind can exist there at all.
+
+## Now
+
+1. **Finish the last pass at 283–286:** 866 families, one CPU-hour each. It should end on December 22.
+2. **Test the same kinds of families on 140–281 vertices.** Do they have K8-free colourings, and at what size do these stop?
+   Every family with at most 100 parts, 60,839 of them, and a random sample of about 3,600 larger ones. Up to 300
+   CPU-seconds each, and no longer until all of them are in. The M1 started on December 21. The M4 and the rented machines
+   join when the pass above ends. [How the test works](experiments/below-282.md)
+
+[Live counts](STATUS.md#running-now)
+
+## Next: the review
+
+As soon as the test ends, we look at the results and decide whether a trial with a longer time limit makes sense. This is a
+proposal for how to read them, not a decision:
+
+| If the test shows | Then |
+|---|---|
+| A colouring near 270–281 that is not a piece of Paley(281) | Try at once to extend it to 282 |
+| Colourings that stop well below 282 | Stop the 282 trees, and publish the list of open families as the result |
+| Something in between, or mostly timeouts | Consider a trial with much longer limits, a better way to split stalled trees, or distance colourings, before any more work on the 282 trees |
+
+**How much a timeout tells us:** little. In families of 120 or more parts, the solver missed all nine known colourings
+we tested, and 185 of the 217 open families at 282 are that large. Its refutations are not affected.
+
+## Waiting
+
+| Work | State | What would start it |
+|---|---|---|
+| Case trees at 282 | Paused. The M4 returns to them when the test ends, so it never sits idle | Automatic, unless the review decides otherwise |
+| [Distance (Toeplitz) colourings](experiments/toeplitz.md): colour depends only on \|i − j\| | Solver, checker and runner built and tested on small cases. Nothing launched | A decision, and two free workers |
+| A better choice of where to split a stalled case (test P1) | Designed, not run | The review |
+| A checked proof that Paley(281) has no one-vertex extension | Paused in the backlog. About 260 CPU-hours of solving again, plus a 5% check. It would back up a result the search already uses | A decision |
+| Second passes at 287–300 | Not started | Spare capacity |
+
+## Rules in force
+
+**What counts**
+- A family is ruled out only by a proof that a separate checker has verified, at home.
+- A case tree is certified on a random 5% sample of its proofs, together with a full check that its cases cover everything.
+  We always write “certified (5% sample)”. No more full checks of trees are planned.
+- A proof that is unexpectedly rejected stops its queue until we understand why.
+
+**If a zero turns up**
+- **On 282 or more vertices:** stop everything, save the files, recount with four independent programs, and tell the owner.
+  Nothing is made public until it is verified.
+- **On fewer than 282, outside a control run:** save it, recount it, record it. The work goes on.
+- **Before calling a distance colouring new:** recount it, rule out pieces of Paley(281) and their colour swaps, and rule out
+  sequences already tested.
+
+**Money and machines**
+- Rented machines cost at most $0.03 an hour each, all included, and $5 in total. Credit is never topped up. Proof checks run
+  at home only.
+- Heavy temporary files go to the external drive, never to the M4's internal disk.
+- The M4 runs 18 solver jobs. More brings nothing: 14, 18 and 22 deliver the same work.
+- Speed is measured in CPU time, with the alternatives run in turns and the baseline measured again alongside.
+
+**Working**
+- Experiments never touch the application code.
+- A running script is never edited.
+- Before a new screen, remove families that are copies of others, and those that follow by restriction from a solved one.
+
+## Decisions so far
+
+| Date | Decision |
+|---|---|
+| 2026-12-22 | 300 CPU-seconds for every family in the test below 282. Then look at the results before any longer trial |
+| 2026-12-21 | After the last pass, all machines go to families below 282. The M1 started at once |
+| 2026-12-21 | A 5% sample of proofs is enough. The remaining full checks and the replay of November's proofs are dropped |
+| 2026-12-21 | The certificate for the unrestricted Paley case stays in the backlog, paused |
+| 2026-12-21 | Rented machines: total raised from $3 to $5, price ceiling unchanged at $0.03 an hour |
+| 2026-12-20 | Whole-family solves come before case trees for every open family |
+| 2026-12-19 | A stalled case is retried once with a new seed before it is split. This cut the CPU of two test trees by 48% and 24% |
+| 2026-12-18 | The repair ladder is retired. It cannot reach 282 |
+| 2026-12-18 | The plan was adopted, replacing [plan v5](archive/plans/2026-12-07-plan-v5.md) |
+
+## Not in this plan
+
+- Complete cyclic families (every colouring invariant under one rotation) at 282 and above. Even Paley(281) was not found in its
+  own complete family within 6 hours.
+- The field families on GF(17²) and GF(19²), which would take thousands of core-hours and look hopeless.
+- New features for the ladder or for the old local-search application.

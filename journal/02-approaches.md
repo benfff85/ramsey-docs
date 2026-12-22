@@ -1,5 +1,13 @@
 # Every approach tried, with outcomes
 
+**Contents:** [A. Local search on 282 vertices](#a-local-search-on-282-vertex-colourings-the-fleet-maroct-2026) · [B. Exact methods around
+Paley(281)](#b-exact-and-windowed-methods-around-paley281-junoct-2026) · [C. Exact screens of structured families](#c-exact-screens-of-structured-families-at-n--282-octdec-2026-track-c--the-hunt) ·
+[D. The c204 ladder](#d-the-c204-ladder-k8-free-colourings-built-up-from-mathons-77-colouring-novdec-2026) · [E. Rejected without running](#e-ideas-considered-and-rejected-without-running-and-why) ·
+[F. Quick checks](#f-quick-checks-minutes-each-resultsquick-checksreadmemd) · [G. Rented compute](#g-rented-burst-compute-on-vastai-2026-12-11-kit-resultsvast-trial-20261211) ·
+[H. December passes and the test below 282](#h-december-2026-whole-family-passes-the-test-below-282-distance-colourings)
+
+The short version is [Closed approaches](../docs/closed-approaches.md).
+
 Grouped by family, roughly in the order they were tried. Each entry gives the **method**, the **scale**, the
 **outcome** (numbers), and **why** it failed or what it taught. The raw detail is in the sources named in brackets.
 In counts, "K8" means monochromatic 8-cliques.
@@ -18,15 +26,15 @@ In counts, "K8" means monochromatic 8-cliques.
 - [raw `project_2flip_wall.md`, `project_overview.md`]
 
 **A2. Simulated annealing** (2026-03/04): 45,000+ iterations over three phases, **0 improvements**. Every 2-pair move
-was a cliff of +1,500 to +8,000 K8 at ~980K. [`fleet-era/investigations/retired-trajectory-methods.md`, raw
+was a cliff of +1,500 to +8,000 K8 at ~980K. [[`fleet-era/investigations/retired-trajectory-methods.md`](../archive/fleet-era/retired-trajectory-methods.md), raw
 `project_sa_decision.md`]
 
 **A3. Variable-depth search** (Lin–Kernighan style; 2026-05-03): 51,994 attempts at literature settings, **0
 improvements**. The landscape has no compensating-move chains, so improvements come from changing basin, not from
-deeper chains. [`fleet-era/investigations/retired-trajectory-methods.md`, raw `project_vds_history.md`]
+deeper chains. [[`fleet-era/investigations/retired-trajectory-methods.md`](../archive/fleet-era/retired-trajectory-methods.md), raw `project_vds_history.md`]
 
 **A4. Tabu + clique-guided mutation** (2026-05-04/06): 48.5 h, 6.75M iterations, **0 improvements**, at tenure 30–200.
-The bottleneck is the move space, not the trajectory policy. [`fleet-era/investigations/retired-trajectory-methods.md`, raw
+The bottleneck is the move space, not the trajectory policy. [[`fleet-era/investigations/retired-trajectory-methods.md`](../archive/fleet-era/retired-trajectory-methods.md), raw
 `project_tabu_decision.md`]
 
 **A5. Ordering work by clique participation** (backtest, 2026-06-12): over 4,637 historical improving moves, the
@@ -84,7 +92,7 @@ random pairs). [raw `project_joint_reopt.md`]
   - forced core departure, targeted and wide repair;
   - ~138K core-distance solves.
 - **Outcome: all null** (nothing below 25,439).
-- [`../2026-09-09-durable-boundary-progress.md` and the September docs; raw `project_codex_offline_sat_sep2026.md`]
+- [[`../2026-09-09-durable-boundary-progress.md`](../archive/2026-09-offline-sat/2026-09-30-handoff-log.md) and the September docs; raw `project_codex_offline_sat_sep2026.md`]
 
 **B5. Seidel switching, cyclotomic and circulant bases:**
 - Seidel switching: 0 hits in 8M;
@@ -98,7 +106,7 @@ random pairs). [raw `project_joint_reopt.md`]
 - **Result:** QR is the **unique** K8-free completion of Paley(281) − v.
 - **So:** Paley(281) has **no one-vertex K8-free extension**, and the frozen-core descent (A7) can never reach 0.
 - The symmetric cases are DRAT-certified; the h = 1 case is not.
-- [`../2026-10-10-completion-uniqueness.md`]
+- [[`../2026-10-10-completion-uniqueness.md`](../experiments/paley-281/2026-10-10-completion-uniqueness.md)]
 
 **B7. Paley neighbourhood and extension pilots** (Oct 2026): the extension SAT and symmetric-extension SAT (October
 docs). Null, consistent with B6.
@@ -110,7 +118,7 @@ faster). Each "complete" verdict is **certified independently** (`scripts/check_
 n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
 
 - **Cayley colourings:** every group of order 282–300, orbit partitions of up to 26 parts, plus orders 301–400.
-  **Empty.** [`../2026-10-13-cayley-lazy-sat.md`]
+  **Empty.** [[`../2026-10-13-cayley-lazy-sat.md`](../experiments/symmetry-screens/2026-10-13-cayley-lazy-sat.md)]
 - **Prescribed automorphism groups** that are not transitive (bicirculants Z141 × 2, Z94 × 3, Z47 × 6, Z71 × 4, with
   multipliers):
   - tens of thousands of families;
@@ -119,29 +127,32 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
   - coset actions with small stabilisers;
   - imprimitive almost-simple actions.
 
-  **The only zeros found were Paley(281) itself** (order 281). [`../2026-10-26-prescribed-automorphism-screen.md`]
+  **The only zeros found were Paley(281) itself** (order 281). [[`../2026-10-26-prescribed-automorphism-screen.md`](../experiments/symmetry-screens/2026-10-26-prescribed-automorphisms.md)]
 - **Automorphism theorem:** no K8-free colouring of K282 has an automorphism of prime order 97 or 149–241 (Ramsey
-  upper bounds alone). [`../../results/automorphism-theorem/README.md`]
+  upper bounds alone). [[`../../results/automorphism-theorem/README.md`](../experiments/symmetry-screens/automorphism-theorem.md)]
 - **Field screen:** cyclotomic colourings of GF(q) for prime powers q = 283…512, unions of cyclotomic classes, with
   and without Frobenius. In 283–512, **48 of 54 complete with no zero; 6 timed out at 600 s** (n = 289, 343, 361),
   run on the old solver. Re-run for 4 h each on `perm_sat_up` (2026-12-04/05,
-  `../../results/field-screen/open6/`): the 6 are 3 distinct partitions. GF(7³) is **CERTIFIED** empty. GF(17²)
+  [`../../results/field-screen/open6/`](../experiments/symmetry-screens/field-families.md)): the 6 are 3 distinct partitions. GF(7³) is **CERTIFIED** empty. GF(17²)
   and GF(19²) time out again; all 5 of their symmetric sub-families are certified empty, and a 72 h run and a cube
   split were both stopped as too slow, so they stay **OPEN**.
-  The [separate 513–1024 batch](../results-readmes/results/inventory-audit-20261214/README.md) has six verified completions in 218 inputs.
-- **Doubled (Mathon-type) families at 282** (`../../results/repair/gspace/dcirc/`, 2026-11-30):
+  The [separate 513–1024 batch](../ledgers/inventory-audit-2026-12-14.md) has six verified completions in 218 inputs.
+- **Doubled (Mathon-type) families at 282** ([`../../results/repair/gspace/dcirc/`](../experiments/doubled-families/doubled-circulants.md), 2026-11-30):
   - every doubled circulant with a multiplier symmetry on N = 110–141 points, with and without ∞: **empty**;
   - the full Z140 + ∞ family (d140i) and 6 more of the 11 groups of order 140 (+ ∞): **empty**, complete within
     ties (uncertified, because the certificates do not record ties);
-  - **open after 2-hour timeouts:** Z141 (d141) and groups 5, 7, 9 and 11 of order 140;
+  - **open after 2-hour timeouts:** Z141 (d141) and groups 5, 7, 9 and 11 of order 140. *All were certified by 12-08* (lex runs
+    and case trees), as were the one-orbit families on 142 and 143 points;
   - the encoding searched for K8 in the 282-vertex double and never found Mathon's known 220 (d109i) in 2 h. Plan v4
-    replaces it with one descendant check per orbit (`03-insights.md` §8).
-  - **the Kronecker sub-family of d141** (2026-12-05, `../../results/twograph/`): s = χ47·χ3 off the axes, free on
+    replaces it with one descendant check per orbit ([`03-insights.md`](03-insights.md) §8).
+  - **the Kronecker sub-family of d141** (2026-12-05, [`../../results/twograph/`](../experiments/doubled-families/kronecker-check.md)): s = χ47·χ3 off the axes, free on
     the axes, 2^24 members. **Empty**, and every double has more than 3.5M mono K8. A brute-force descendant check
     (37 µs per member at cap 1,000) settled it in 14 s.
-- **Status on 2026-12-05:** g288 large sub-families at 3,760 of 4,081 batches (745,095 families certified, 6,905
-  timeouts, 0 zeros); perm wave 3 sub-families done; coset timeouts (rerun900, 42 batches) paused.
-- **Lex-aware cube trees and wave 3 at 282–286** ([method and experiments](../results-readmes/results/cube-tree/README.md)):
+- **Final counts:** g288 sub-families 816,067, of which 811,934 certified and 4,133 timed out (done 12-06, reruns to 12-10).
+  Wave-3 sub-families, the coset reruns and the Cayley reruns are done. Orders 301–400 finished on 11-25: 716,126 of 729,051
+  families with up to 100 parts certified. In all, about 4.47 million families at 282 or more vertices are certified one by one, and
+  none holds a zero (inventory of 2026-12-22).
+- **Lex-aware cube trees and wave 3 at 282–286** ([method and experiments](../experiments/wave-3/cube-trees.md)):
   - **Method:**
     - lex symmetry breaking made the families of 70–200 parts tractable;
     - a family too hard for one run is cut into pieces by fixing a few parts (depth 10 = 1,024 pieces);
@@ -149,7 +160,7 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
   - **Wave 3 at 282–286.** The [status table](../STATUS.md) counts the 2,674 families by order and
     distinguishes direct proofs, fully checked trees, restrictions, sampled trees and open searches.
   - **Certification:** every leaf was certified until 12-12; since then a random 5% plus a partition check
-    (`03-insights.md`).
+    ([`03-insights.md`](03-insights.md)).
   - **Budget:** 12 CPU-h per tree from 12-09. From 12-13:
     - a tree is parked early once its pending pieces alone cannot finish (rule R1). Backtested on 182 trees, it lost
       no within-budget closure and saved 136 CPU-h on 37 parked trees;
@@ -159,7 +170,7 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
   - **No zero.**
 - **Why it might still matter:** the literature's diagonal records since 1989 all came from **near-misses** (a
   structured colouring with very few bad-clique orbits) followed by deletion and repair. The screens keep only exact
-  zeros, so they discard exactly those seeds (`06-open-questions.md`).
+  zeros, so they discard exactly those seeds ([`06-open-questions.md`](06-open-questions.md)).
 
 ## D. The c204 ladder: K8-free colourings built up from Mathon's (7,7) colouring (Nov–Dec 2026)
 
@@ -169,7 +180,7 @@ n ≥ 283 would prove R(8,8) ≥ n + 1, deleting vertices if needed.
   then repaired by `repair.rs`: exact incremental K8 bookkeeping, tabu + SA acceptance, Cremer-style preparation,
   ejection and risk chains.
 - **Outcome:** **K221 → K244** (K242 on 11-22, K243 on 11-25, K244 on 11-29). Rung cost grew ~5–6× per rung.
-- [`../../results/repair/README.md`, `HISTORY-2026-11.md`]
+- [[`../../results/repair/README.md`](../experiments/ladder-k246/repair-ladder.md), [`HISTORY-2026-11.md`](../experiments/ladder-k246/notebook-2026-11.md)]
 
 **D2. The Mathon ∞ lift:** a c202-core K244 plus the anti-twin pair ∞0/∞1. An exact ILP sets ∞'s edges to the extras.
 This gave **K246** (11-29), which is +2 once per c202-core lineage. [`gspace/inf/infins.py`, `make246.py`]
@@ -183,7 +194,7 @@ by perm_sat_up and an orbit-tied local search (`symc`, and `symcw` with breakout
 - Small orbits reach zeros: z17a = K221, an order-3 orbit ladder to **K234**.
 - One big orbit (50 or 51 extras) is far from a zero (5,769–8,002).
 - **The order-3 ladder stalled at rung 11 (K237).**
-- [`../../results/repair/gspace/sym/README.md`]
+- [[`../../results/repair/gspace/sym/README.md`](../experiments/ladder-k246/symmetric-extras.md)]
 
 **D5. The dead basin** (found 2026-11-30): the most important lesson of the ladder era.
 - **Low states were trapped:**
@@ -194,7 +205,7 @@ by perm_sat_up and an orbit-tied local search (`symc`, and `symcw` with breakout
   - `repair --guard-file` (moves may never complete a rigid K7 into a K8);
   - `repair_ladder.py --avoid` (never start from such a copy).
 - **Result:** the viable frontier fell 104 → 48 → 10 → 9.
-- [`../../results/repair/dead/README.md`]
+- [[`../../results/repair/dead/README.md`](../experiments/ladder-k246/dead-basin.md)]
 
 **D6. G-space doubling and doubled local search:**
 - adding new points to the 102-point two-graph in pairs was tight (rung 2, K216, never closed);
@@ -202,21 +213,21 @@ by perm_sat_up and an orbit-tied local search (`symc`, and `symcw` with breakout
   although a zero double exists;
 - larger Mathon doubles D(P(137)+∞) and D(P(149)+∞) carry 1.93M and 1.65M K8.
 
-[`dead/README.md`, `gspace/sym/README.md`]
+[[`dead/README.md`](../experiments/ladder-k246/dead-basin.md), [`gspace/sym/README.md`](../experiments/ladder-k246/symmetric-extras.md)]
 
 **D7. Point-like one-row extension SAT** (n246 + one point-like vertex): even the planted calibration timed out at 30
-min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §4).
+min (6.9M clauses). Closed; it is also predicted infeasible ([`03-insights.md`](03-insights.md) §4).
 
 **D8. Engine work, Dec 2026:**
 - **Branch-free local-row compress and a guard index:** 1.09–1.22×, verified byte-identical against a recorded
-  oracle (`dead/speed/README.md`).
+  oracle ([`dead/speed/README.md`](../experiments/ladder-k246/repair-speedups.md)).
 - **Breakout weights in repair.rs** (`--breakout B`, plan v3 B2): built and verified exact. **Null** on the viable
   plateaus: the 9-, 10- and 48-states, at B = 300/1000/3000, 30 min each, none improved.
 - **Exact window repair** (`repair --window U`) of the K245 9-state and the K247 18-state: **unsat for every window
   up to 120 vertices** (7,140 free edges). Both are far from a zero, so low counts here do not mean nearly solved.
 - **Near-miss mining, first look** (`dead/nearmiss/`): the best member of f343_e171 (Cayley on GF(343)) carries
   **7.67M** mono K8. Not a near-miss.
-- [`dead/bw/README.md`]
+- [[`dead/bw/README.md`](../experiments/ladder-k246/breakout-weights.md)]
 
 ## E. Ideas considered and rejected without running (and why)
 
@@ -259,222 +270,9 @@ min (6.9M clauses). Closed; it is also predicted infeasible (`03-insights.md` §
 
 ### December 16 compute comparison
 
-We timed the same 16 reference cases on five machines. One unit of throughput is the work of one
-reference M4 Max core in the December 8 SAT run. For each solve we divided its CPU time by the reference
-time for that case. We divided the number of available cores on each Mac or tested lanes on each rental by the median ratio.
-
-| CPU | Concurrent probe lanes | Timed solves | Relative speed per lane | Estimated capacity in reference cores |
-|---|---:|---:|---:|---:|
-| Apple M1 | 1 | 16 | 0.546 | 4.4 |
-| Apple M4 Max | 1 | 16 | 1.063 | 17.0 |
-| Ryzen 9 9900X | 23 | 193 | 0.684 | 15.7 |
-| Threadripper PRO 9975WX | 61 | 463 | 0.611 | 37.3 |
-| NVIDIA GB10 (ARM64 CPU) | 19 | 193 | 0.851 | 16.2 |
-
-The Mac estimates extrapolate a low-priority single process to 8 and 16 cores. Both Macs were already
-busy, and performance and efficiency cores differ. The rented machines repeated the cases under load
-after a 20-second warm-up. All timed solves matched the reference clause counts. These measurements
-describe this solver and input set. They cannot predict how many families will finish in an hour.
-
-The 9975WX delivered about 2.4 times the probe throughput of the 9900X. In the actual search we used
-60 and 21 solver processes respectively. We sent different parked trees to each host and returned
-checkpoints about every five minutes. The M4 checked the returned assignments against the original
-tree, checked coverage, and independently verified a seeded sample of leaf proofs on completed trees.
-The [status table](../STATUS.md) keeps those results separate from fully certified exclusions.
-
-### GB10 CPU benchmark
-
-On 2026-12-16 at 23:54 UTC we ran the same SAT solver on a GB10 host. We compiled the Rust
-code and its C++ dependency for Linux ARM64 and used the CPU only. The container exposed
-20 cores, ten each of CPU parts `0xd85` and `0xd87`, with a 19.2-core quota. The probe cycled through
-16 previously solved inputs, staggered the workers over 10 seconds and excluded starts before
-20 seconds. The 60-second window took 65 seconds including time for active solves to finish.
-All 193 timed runs matched the reference clause counts, with zero failed attempts.
-
-**The GB10 roughly matched the Ryzen 9 9900X** and delivered about 43% of the 9975WX's
-estimated throughput. Its median CPU time per case was 1.175 times the M4 reference.
-The 10th and 90th percentiles were 0.841 and 2.032. With this much variation,
-a single short run cannot establish a speed advantage over the Ryzen. As a cross-check,
-weighting by total CPU time gives 15.8 reference cores (19 × 628.76 / 754.785).
-These estimates apply to CPU solving only. We did not measure GPU performance or proof transfers.
-
-At the interruptible rate of $0.07686/hour, 10 GB of disk brought the estimate to $0.0796/hour,
-or $0.00492 per reference core-hour before transfers. The trial cost less than $0.01
-including startup attempts. Only the benchmark ran. Search counts and proof coverage are unchanged.
-
-### GB10 one-hour CPU test
-
-From 00:05:12 to 01:05:12 UTC on December 17 we tested another GB10 with the same CPU configuration.
-The workers cycled through the same 16 solved cases. We kept 19 workers busy for an hour after a
-20-second warm-up. We allowed in-flight solves to finish, then released the host. The test used
-no GPU time and made no changes to the search ledger.
-
-The median CPU-time method gives **15.9 reference M4 cores**, compared with 16.2 in the short test.
-For a sustained workload we also measured how much work finished per second of wall time.
-For each completed solve we credited the M4 reference time for that input and divided the sum by
-the interval length. This measure includes scheduling and process startup overhead.
-
-| Minutes after warm-up | Solves finished | Reference cores delivered |
-|---|---:|---:|
-| 0–10 | 2,877 | 15.64 |
-| 10–20 | 2,877 | 15.63 |
-| 20–30 | 2,852 | 15.50 |
-| 30–40 | 2,876 | 15.63 |
-| 40–50 | 2,868 | 15.58 |
-| 50–60 | 2,876 | 15.64 |
-| **Full hour** | **17,226** | **15.60** |
-
-The median calculation uses solves that started during the measured hour. The table counts solves
-that finished during it. Both totals were 17,226 because 19 solves crossed each boundary.
-All 17,322 attempts, including warm-up and drain, matched the reference clause counts. None failed.
-The first and last intervals delivered the same throughput to two decimal places.
-
-The interruptible bid was $0.07686/hour. Including 10 GB of disk brought the rate to
-$0.07964/hour, or $0.00510 per delivered reference core-hour before transfer costs.
-The full rental cost about $0.082 with startup and teardown. These prices describe one rental.
-A search that returns large proof archives would need a separate transfer and storage estimate.
-
-### Vast ARM options
-
-At 02:02 UTC on December 17 we found 29 distinct rentable ARM64 machines. For each machine
-we kept the cheaper of its on-demand price and a planning bid 26% above its advertised minimum.
-Both include 10 GB of disk. The bid is an estimate and can fail or be interrupted.
-
-| Listed CPU | Accelerator | Machines | Effective CPU cores | Lowest on-demand $/h |
-|---|---|---:|---:|---:|
-| Cortex-A725 | GB10 | 24 | 20 | 0.2961 |
-| Neoverse-V2 | RTX PRO 6000 Max-Q | 1 | 16 | 1.2943 |
-| Neoverse-V2 | GB200 | 3 | 36–144 | 9.3880 |
-| Neoverse-V2 | GB300 | 1 | 72 | 8.4392 |
-
-Four GB10s came in under $0.10/hour at the planning bid. Two were verified, one was unverified
-and one was marked deverified. The median across all 24 was $0.3335/hour. The inexpensive
-offers depended on bidding. We paid about $0.081/hour including disk for the CUDA test.
-At the delivery rate from the [one-hour CPU test](#gb10-one-hour-cpu-test), that price buys a reference
-core-hour for about $0.0052 before network charges. Recheck both transfer prices and the
-available CPU quota before renting. We have no solver measurements for Neoverse-V2.
-
-### GB10 CUDA benchmark
-
-The GB10 can count many independent clique extensions at once. Our SAT solver uses a different
-operation. It looks for a witness in a changing partial assignment and can learn a clause as soon
-as it finds one. We ran the two workloads side by side to measure competition for the same machine.
-
-#### Kernel profile
-
-We sampled legal red and blue edge pairs from the [282-vertex graph](../data/k282-best-24927.txt).
-We kept pairs that need a correction. The four sets covered a mix of endpoint counts, shared
-endpoints only, disjoint endpoints only and a second mixed sample grouped by shape. Each of the four kernels returned the same counts as the Rust worker for all
-1,048,576 requests. We also checked every 127th request with a separate list-based recursion.
-
-| CUDA method | Median kernel time for 65,536 mixed requests |
-|---|---:|
-| One thread per request | 10,955 µs |
-| One warp per request using full adjacency rows | 4,642 µs |
-| One warp with a 64-bit local graph | 363 µs |
-| One warp with 32-bit or 64-bit masks according to candidate count | 305 µs |
-
-These are device event times at 128 threads per block. For the last row, median input and output
-copies took 30 and 8 µs. The median wall time for a synchronous submission was 942 µs. The
-difference includes host scheduling and synchronization. With the same kernel, a batch of
-three-vertex seeds took 1,115 µs versus 143 µs for four-vertex seeds. The mix matters.
-
-#### Concurrent CPU and GPU throughput
-
-We warmed up for 20 seconds and measured 205 seconds per SAT window. GPU rates use complete
-five-second intervals inside those windows. Each GPU submission used
-65,536 requests, with four submissions per wait and a full CPU comparison of the returned arrays.
-The GPU replayed prebuilt requests. The CPU solved the 16 reference SAT cases independently.
-
-| Workloads | Windows | Delivered reference M4 cores | Million checked corrections/s |
-|---|---:|---:|---:|
-| GPU only | 1 | — | 134.6 |
-| 19 SAT workers | 3 | 15.48 | — |
-| 19 SAT workers and GPU | 2 | 14.99 | 157.3 |
-| 18 SAT workers | 2 | 15.35 | — |
-| 18 SAT workers and GPU | 2 | 14.91 | 158.4 |
-
-All 9,434 SAT attempts matched the expected status and clause count. Of those, 8,608 finished
-inside measured windows. The averages on the first machine imply a 3.2% SAT cost at 19 workers and 2.8%
-at 18. The difference between worker counts is small relative to the variation between windows.
-We would keep 19 workers for SAT alone. Concurrent CUDA is attractive only with useful independent
-work. The interruptible rental stopped during the final GPU-only repeat, so we excluded that
-partial window. We used a second GB10 for the replay and callback tests within the original time limit.
-
-#### Replay with the worker’s filters
-
-On the same graph we held the cutoff at 24,928, which accepts ties with the current score
-or improvements. The Rust row selector and pair classifier produced 119,000 correction requests
-from 392,455,910 red–blue edge pairs. Of those requests, 19,264 had three distinct vertices.
-The ordering of the edges, the requests and the Rust counts matched checksums from the Mac.
-
-The replay’s single-threaded request generation took a median 299 ms. The 19-thread Rust count
-then took 12.7 ms. Replacing only that count with CUDA took 1.51 ms for a single submission
-including packing and scattering. This saves about 11 ms on a path dominated by request generation.
-
-We also tested a way to avoid most of that preparation. Sort the opposite-color edges by the number
-of existing cliques they break. For each edge, stop scanning as soon as the remaining edges cannot
-meet the lower bound. Check the remaining cross-edge colors and send only eligible requests to
-the counter. The sorted CPU filter alone took 5.17 ms with one thread and 1.21 ms with 19.
-Moving selection and counting to CUDA took 1.96–3.60 ms across four block sizes, including
-uploads, synchronization and return of pair IDs and counts. Sorting took another 0.43 ms.
-We compared every returned ID, seed set and count with Rust, regardless of output order.
-
-This is a fixed-cutoff test of the correction step on one graph. It excludes building edge tables
-(2.94 seconds from scratch), resolving pairs that need no correction, updating the cutoff,
-ranking candidates and coordinating workers. It cannot establish a full search speedup.
-
-#### SAT callback measurements
-
-We reran the same 16 solved inputs with timers around the SAT solver’s pending checks.
-The instrumented and original binaries agreed on status, clause counts and check counts.
-Across 3,574,941 checks, each nonempty call averaged 2.38 checks. About 53% handled just one
-and 88% handled four or fewer. The largest handled 40. The solver can learn a clause at the
-first witness and backtrack, invalidating queued work.
-
-The timed search for a clique averaged 2.32 µs per check. A nonempty call took 6.76 µs on
-average including learning and instrumentation. The clique search accounted for roughly 21% of
-summed elapsed solver time on this reference set. These are GB10 timings for these cases.
-
-That second interruptible rental stopped after the replay and callback runs. We returned to the
-first machine for a minimal CUDA test. For four items, the median time to send inputs, add an
-integer on the GPU and read back outputs was 8.10 µs when the CPU spun and 17.79 µs when
-it blocked. Each median uses 4,000 observations after 96 warm-ups. Even a trivial round trip
-cost more than the average useful callback on the other GB10. The two measurements give a
-scale comparison across similar hosts. We have no evidence of faster SAT solving with CUDA.
-
-#### Batching and synchronization
-
-The final rental also tested how often to wait for the GPU. We repeated each configuration
-twice for seven seconds with 65,536 requests per submission, checking every result. With blocking
-waits, issuing one, four or sixteen batches before waiting yielded 95, 139 and 170 million
-corrections per second respectively. The deepest queue used about 0.09 CPU cores. Busy-waiting
-reached 201 million at the same depth and consumed one CPU core. These short runs used the
-same four batches repeatedly. They exclude the cost of generating new work.
-
-In a final run with 19 SAT workers and 16 batches per blocking wait, the GPU sustained
-172.6 million checked corrections per second over 239 seconds. During the 205-second SAT
-measurement inside that run, the workers delivered 14.85 reference cores. All 1,025 attempts
-passed. This single follow-up used a different queue depth and is separate from the table.
-The three rentals on two machines cost about $0.087 in total, including startup and transfers.
-
-#### Implications for the M4 Max
-
-We would keep the SAT checks on the CPU. Across 800 recent records from four active M4 Max
-trees, total solver CPU time divided by recorded checks was 25.6 µs. That includes propagation,
-clause handling and every other solver operation. It is an upper bound on the average time
-available to save per check. We did not measure Metal dispatch latency in this test.
-
-For the separate graph search, the worker already batches corrections with Metal. The promising
-next comparison there is the sorted filter on the CPU feeding the existing Metal counter,
-measured in complete stages per second. The GPU needs enough independent work to amortize
-[synchronization](https://developer.apple.com/library/archive/documentation/3DDrawing/Conceptual/MTLBestPracticesGuide/CommandBuffers.html).
-
-The [Apple Neural Engine](https://developer.apple.com/documentation/coreml/mlcomputeunits) could
-run a prediction model to help order or split difficult cubes. First compare a simple scheduling
-rule against the current policy on held-out families using CPU-hours per finished tree. Keep
-all branches and verify results with the existing solver and proof checks. We have no measured
-benefit from a learned model.
+Moved to [Rented machines compared](../experiments/solver-and-machines/rented-compute-benchmarks.md): five machines on the same 16
+cases, and CPU and GPU tests on the NVIDIA GB10. In short, a GB10 does the work of about 16 M4 Max cores for about $0.08 an
+hour, a Ryzen 9 9900X about the same, a 61-lane Threadripper 9975WX about 37, and the GB10's GPU does not help the solver.
 
 ### December 16 search results
 
@@ -494,8 +292,35 @@ can finish a tree that has already used days of local compute.
   `PERM_UP_SEED=1` (CaDiCaL seed + randec + shuffle) before it splits. Solver `perm_sat_up-20261218S` (= 20261217B with
   the seed switch; identical unseeded), `--split-at-cpu 30 --retry-seeds 1`. Tree test: −48% and −24% solve CPU vs a
   CPU-capped control, both trees 5% sample-checked (full checks queued 12-19). Now in the M4 runners and the GB10 kit.
-- **C3: full certification of all 81 sampled 282 bases, at home only** (`results/c3-main-20261218/`). The M1 checks the
+- **C3: full certification of all 81 sampled 282 bases, at home only** ([`results/c3-main-20261218/`](../experiments/wave-3/full-certification.md)). The M1 checks the
   40 cheapest, then the M4's queue from its dear end; exclusive claims keep a base from being checked twice. At 03:16Z
   47 of 81 certified, 0 failures; check costs 0.39× (M4) to 0.55× (M1) of the solve CPU.
-- **gb10q (`results/gb10q-20261218/`).** Parked 282 trees solved on Vast GB10s bid at ≤ $0.03/h all-in, $3 cap,
+- **gb10q ([`results/gb10q-20261218/`](../experiments/solver-and-machines/gb10-queue.md)).** Parked 282 trees solved on Vast GB10s bid at ≤ $0.03/h all-in, $3 cap,
   certificates and checks at home. 4 closures for $0.089 in its first ~2 h.
+
+## H. December 2026: whole-family passes, the test below 282, distance colourings
+
+**H1. Whole-family passes with `sat` settings** (12-20 to 12-22; [`../../results/zerohunt-20261220/`](../experiments/wave-3/whole-family-passes.md)).
+- **Method:** every open wave-3 family solved whole by CaDiCaL's `sat` configuration (lex 256, no seed), at 300, then 1,200, then
+  3,600 CPU-seconds, each pass on the previous one's timeouts.
+- **Outcome at 282:** 13 of 259, 18 of 241 and 3 of 220 refuted, all certified, for 1.6, 4.3 and 73 CPU-h each. **At 283–286:** 13 of
+  949 and 39 of 909, for 6.0 and 7.6 CPU-h each; the 3,600 s pass was running on 12-22. No zeros.
+- **What it taught:** `sat` settings refute families that case trees stall on, but the return collapses as the limit rises
+  ([`03-insights.md`](03-insights.md) §23, §26). At 283–284 it mostly repeats what is known at 282 (§25).
+
+**H2. Full proof checks of the sampled trees** ("C3", 12-18 to 12-20; [`../../results/c3-main-20261218/`](../experiments/wave-3/full-certification.md)): 81 of 81 passed. This is why
+sampled trees may now be called certified, with the caveat.
+
+**H3. The retry rule** (12-19; [`../../results/ptests-20261218/`](../experiments/wave-3/parked-tree-tests.md)): a stalled case is rerun once with a new seed before it is split. −48% and
+−24% CPU on two whole trees.
+
+**H4. The test below 282** (from 12-21; [`../../results/below282-20261221/`](../experiments/below-282.md)).
+- **Why:** if colourings of this kind stop well short of 282, the open families at 282 are probably empty.
+- **Method:** every wave-3-type family with at most 100 parts on 140–281 vertices (60,839) and a sample of about 3,600 larger ones, up to
+  300 CPU-seconds each.
+- **What it showed before it even started:** the `sat` settings miss known Paley colourings in all nine test families of 120 or more
+  parts, so a timeout there is weak evidence (§24).
+- **First result:** a K8-free colouring on 185 vertices (y148_148-37_a75, 111 parts), 12-21 23:37Z.
+
+**H5. Distance (Toeplitz) colourings:** solver, checker and runner built and tested on small cases (12-21). Nothing launched
+([`../toeplitz-runbook.md`](../experiments/toeplitz.md)).

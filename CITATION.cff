@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use the colourings, ledgers or results, please cite this repository and the commit you used."
+title: "Searching for R(8,8) >= 283: an open research log"
+abstract: "Computer search for a two-colouring of the edges of K282 with no monochromatic K8, with verified colourings, family definitions, ledgers of excluded families and negative results. No new bound is claimed."
+authors:
+  - name: "benfff85"
+repository-code: "https://github.com/benfff85/ramsey-docs"
+url: "https://github.com/benfff85/ramsey-docs"
+license: CC-BY-4.0
+type: dataset
+keywords:
+  - Ramsey numbers
+  - Paley graph
+  - SAT solving
+  - extremal combinatorics

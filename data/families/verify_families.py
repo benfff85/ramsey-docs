@@ -10,7 +10,7 @@ wave3-282-cube-trees.txt.gz (the 535 families our cube trees ran, at 282):
   3. the symmetry section equals perm_families.mixed_syms(...) (screen files) or mixed_syms(..., relative=True)
      (cube-tree files; 2026-12-08, extra lex symmetries that only change how the solver breaks symmetry, never
      the family);
-  4. with a family-index TSV (results-readmes/results/ledger/family-index.tsv), the number of parts (edge orbits of
+  4. with a family-index TSV (ledgers/family-index.tsv), the number of parts (edge orbits of
      the group) equals the index's parts column.
 Prints one summary line per file and exits 1 on any mismatch.
 """

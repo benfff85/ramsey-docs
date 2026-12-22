@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 304" width="720" role="img" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<title>Wave 3 families by number of vertices: ruled out, certified on a 5% sample, open</title>
+<rect width="720" height="304" rx="8" fill="#ffffff"/>
+<text x="24" y="30" font-size="15" font-weight="600" fill="#191919">Wave 3 families, by number of vertices</text>
+<rect x="24" y="44" width="12" height="12" rx="3" fill="#1757ac"/><text x="42" y="54" font-size="12" fill="#666666">Ruled out</text>
+<rect x="123.4" y="44" width="12" height="12" rx="3" fill="#519ced"/><text x="141.4" y="54" font-size="12" fill="#666666">Certified on a 5% sample</text>
+<rect x="321.79999999999995" y="44" width="12" height="12" rx="3" fill="#dedede"/><text x="339.79999999999995" y="54" font-size="12" fill="#666666">Open</text>
+<line x1="104.0" y1="74" x2="104.0" y2="264" stroke="#c8c8c8"/><text x="104.0" y="282" font-size="12" fill="#666666" text-anchor="middle">0</text>
+<line x1="235.8" y1="74" x2="235.8" y2="264" stroke="#efefef"/><text x="235.8" y="282" font-size="12" fill="#666666" text-anchor="middle">200</text>
+<line x1="367.5" y1="74" x2="367.5" y2="264" stroke="#efefef"/><text x="367.5" y="282" font-size="12" fill="#666666" text-anchor="middle">400</text>
+<line x1="499.3" y1="74" x2="499.3" y2="264" stroke="#efefef"/><text x="499.3" y="282" font-size="12" fill="#666666" text-anchor="middle">600</text>
+<line x1="631.1" y1="74" x2="631.1" y2="264" stroke="#efefef"/><text x="631.1" y="282" font-size="12" fill="#666666" text-anchor="middle">800</text>
+<text x="92" y="97.5" font-size="13" fill="#191919" text-anchor="end">282 vertices</text>
+<rect x="104.0" y="82.0" width="341.2" height="22" fill="#1757ac"/>
+<text x="112.0" y="97.5" font-size="12" fill="#ffffff">521</text>
+<rect x="447.2" y="82.0" width="44.1" height="22" fill="#519ced"/>
+<text x="455.2" y="97.5" font-size="12" fill="#191919">70</text>
+<path d="M493.4 82.0h139.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-139.0z" fill="#dedede"/>
+<text x="501.4" y="97.5" font-size="12" fill="#191919">217</text>
+<text x="92" y="135.5" font-size="13" fill="#191919" text-anchor="end">283 vertices</text>
+<rect x="104.0" y="120.0" width="302.4" height="22" fill="#1757ac"/>
+<text x="112.0" y="135.5" font-size="12" fill="#ffffff">462</text>
+<path d="M408.4 120.0h160.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-160.0z" fill="#dedede"/>
+<text x="416.4" y="135.5" font-size="12" fill="#191919">249</text>
+<text x="92" y="173.5" font-size="13" fill="#191919" text-anchor="end">284 vertices</text>
+<rect x="104.0" y="158.0" width="243.1" height="22" fill="#1757ac"/>
+<text x="112.0" y="173.5" font-size="12" fill="#ffffff">372</text>
+<path d="M349.1 158.0h136.3a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-136.3z" fill="#dedede"/>
+<text x="357.1" y="173.5" font-size="12" fill="#191919">213</text>
+<text x="92" y="211.5" font-size="13" fill="#191919" text-anchor="end">285 vertices</text>
+<rect x="104.0" y="196.0" width="1.3" height="22" fill="#1757ac"/>
+<path d="M107.3 196.0h11.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-11.2z" fill="#dedede"/>
+<text x="92" y="249.5" font-size="13" fill="#191919" text-anchor="end">286 vertices</text>
+<rect x="104.0" y="234.0" width="108.7" height="22" fill="#1757ac"/>
+<text x="112.0" y="249.5" font-size="12" fill="#ffffff">168</text>
+<path d="M214.7 234.0h242.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-242.4z" fill="#dedede"/>
+<text x="222.7" y="249.5" font-size="12" fill="#191919">374</text>
+</svg>

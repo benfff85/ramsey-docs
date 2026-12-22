@@ -1,25 +1,66 @@
-# Open questions and untried leads (ranked 2026-12-05, updated 12-06)
+# Open questions
 
-**The live questions on 2026-12-22:**
-1. **Do wave-3-type families have K8-free colourings near 282 at all?** Being tested on 140–281 vertices
-   (`results/below282-20261221/`). The largest symmetric one we know outside Paley has about 220 vertices. This decides
-   whether the remaining 217 open families at 282 are worth 100+ CPU-h each.
-2. **How do you find a rare zero in a family of 120 or more parts?** The current settings miss Paley there in 300 CPU-s
-   (`03-insights.md` §24). Open: does an hour help; does local search on the parts work better; does splitting into cubes?
-   Decide on a pilot when the test above ends.
-3. **Paley h = 1 certificate:** in the backlog, paused. About 260 CPU-h of solving again, since no proofs were saved, plus a 5%
-   check.
+[Journal](README.md) · [Plan](../PLAN.md) · [Closed approaches](../docs/closed-approaches.md)
 
-**Historical priorities.** See the [current priorities](../STATUS.md#research-priorities) and [results](../RESULTS.md).
-The cyclic doubled cases and the remaining order-140 group were subsequently closed.
+## Live now (2026-12-22)
 
-The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-12-05. Re-rank when facts change.
-[Plan v4](../docs/2026-12-05-plan-v4.md) scheduled these leads. [Plan v5](../docs/2026-12-07-plan-v5.md) superseded it.
+1. **Do families like wave 3 have K8-free colourings near 282 at all?** Being tested on 140 to 281 vertices
+   ([report](../experiments/below-282.md)). Outside Paley(281), the largest symmetric colouring we know has about 220 vertices.
+   The answer decides whether the 217 open families at 282 are worth 100 or more CPU-hours each.
+2. **How do you find a rare zero in a family of 120 or more parts?** The current settings miss Paley(281) there in 300 CPU-seconds
+   ([lessons §24](03-insights.md)). Would an hour help? Would local search over the parts work better? Would cutting into cases? To be
+   decided when the test above ends.
+3. **How should a stalled case be split?** Splitting on the solver's own rules is the current method. Looking ahead, or splitting on the parts that
+   matter to the symmetry breaking, has been designed as a test (P1) and not run.
+
+## Not tried by us
+
+Roughly in order of promise. None of these is evidence, so none should be assumed closed.
+
+1. **Distance (Toeplitz) colourings at full size.** The colour depends only on \|i − j\|: 281 free choices at 282, and no symmetry. Is there
+   a K8-free one above 220 vertices that is not a circulant? The tools are [built and waiting](../experiments/toeplitz.md).
+2. **A K8-free 281-vertex colouring other than Paley(281)** whose best one-vertex extension beats 24,927. None is known. The number of
+   one-colour K7s does not predict it, so each candidate has to be extended.
+3. **Near-miss mining.** The diagonal records since 1989 came from structured colourings with a handful of bad cliques, which were then
+   repaired. Our exact screens keep only zeros and throw near-misses away. Everything structured that we have counted is far
+   off (24,000 or more), so this needs a solver that minimises instead of deciding.
+4. **Block-circulant colourings** have never been used for R(8,8), as far as the literature shows.
+5. **Twisted doubles at 288 vertices,** the first size where they can exist.
+6. **More theorems of the “no such symmetry” kind.** We have [ruled out](../experiments/symmetry-screens/automorphism-theorem.md) prime orders 97 and
+   149 to 241. Each further prime (101 to 139) would shrink the list of families worth searching.
+7. **A search that scores conflicts by what they cost to remove,** not by their number. Low counts were traps on the ladder.
+8. **A new kind of added vertex for the ladder.** The known kinds run out at 35 to 40 of the 78 needed.
+
+## Waiting for a decision or spare capacity
+
+- **A checked proof for the unrestricted Paley(281) case.** About 260 CPU-hours of solving again, since no proofs were kept, plus a 5% check.
+- **The remaining families on GF(17²) and GF(19²).** All their symmetric sub-families are certified empty. Finishing them would take
+  thousands of core-hours, and their best members are only 4 to 9 times better than random.
+- **The multi-orbit doubled families at 282 to 286** (210 to 390 free choices), at 242 CPU-hours or more each.
+
+## Answered since they were asked
+
+| Question | Answer |
+|---|---|
+| Can the one-orbit cyclic doubled families at 282–286 be decided? | Yes: all empty, certified by 12-08 ([report](../experiments/doubled-families/README.md)) |
+| Do longer whole runs settle the hard families? | No. 2 of 15 at 8 hours and none at 24. Case trees are cheaper |
+| Does a longer limit for `sat` passes keep paying? | No. At 282: 1.6, 4.3, then 73 CPU-hours per family ruled out |
+| Is the solve time heavy-tailed, so that restarts help? | Yes, for stalled cases: one retry with a new seed saved 24% to 48% |
+| Does the count of one-colour K7s predict how far a ladder can grow? | No |
+| Why do large servers collapse above about 100 solver processes? | Too few memory channels are filled ([lessons §22](03-insights.md)) |
+| Can a better formula rank the stalled trees? | Not so far. Extrapolating the trend with depth was worse (1.88× error against 1.22×) |
+| Do breakout weights help the ladder? | No |
+
+---
+
+# The ranking of December 5, as it was
+
+Kept for its reasoning and numbers. **Written then: “open” and “running” below are out of date.** Where it disagrees with the lists above, those win.
 
 ## For R(8,8) ≥ 283 itself
 
 1. **Doubled (two-graph) families, solved one descendant per orbit** (new 2026-12-05; plan v4 Track N).
-   - **Why:** D(A) is (8,8)-good iff every descendant of A's two-graph is (7,7)-good (`03-insights.md` §8). That is
+   - **Why:** D(A) is (8,8)-good iff every descendant of A's two-graph is (7,7)-good ([`03-insights.md`](03-insights.md) §8). That is
      how R(7,7) ≥ 205 and R(9,9) ≥ 565 were found, and k = 8 is the case where the Paley two-graphs stop short
      (q = 109). A two-graph on 141 points with all descendants (7,7)-good proves R(8,8) ≥ 283.
    - **Open families (12-06):**
@@ -66,12 +107,12 @@ The ranking is by (chance of moving R(8,8)) × (cost to try), as judged on 2026-
    - Their best members (927K and 11.2M mono K8) are only 4–9× better than random, so a zero is implausible. The runs
      would be for formal closure, not hope.
    - **Correction, 2026-12-14.** The 513–1024 batch started. Six of 218 inputs have checked proofs,
-     four at 529 and two at 625. Two other proof files are incomplete. See the [audit](../results-readmes/results/inventory-audit-20261214/README.md).
+     four at 529 and two at 625. Two other proof files are incomplete. See the [audit](../ledgers/inventory-audit-2026-12-14.md).
 5. **The rest of the structured backlog:**
    - g288big (finishing about 12-06) and its ~9,800 timeouts, batched for a lex rerun
      (`results/coset-families/g288/big/lexrerun/`);
    - the 29,074 Cayley-family 300 s timeouts at 281–300, queued for lex on 12-06
-     (`results/cayley-families/lexrerun/`);
+     ([`results/cayley-families/lexrerun/`](../experiments/symmetry-screens/cayley-lex-rerun.md));
    - the coset timeouts (rerun900);
    - the OPEN cube families;
    - the automorphism classes not excluded by the automorphism theorem.
@@ -134,7 +175,7 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
     cases that time out; parts chosen by lookahead (`tools/CnC`); or splitting on lex-relevant parts. This needs a
     pilot before A3's runs.
 17. **How much of the 288 backlog is isomorphic copies (12-07)?** Two g288big batches held 19% copies within
-    themselves. The full classification (`results/dedupe-288/`) decides how far the backlog shrinks.
+    themselves. The full classification ([`results/dedupe-288/`](../experiments/symmetry-screens/dedupe-288.md)) decides how far the backlog shrinks.
 18. **Wave 3's 590 open classes at 282 (100–200 parts).** They are distinct, and open at 30 s. The 300 s pass may
     find a zero if one hides there; if not, they are the largest open set at 282 and need a cheaper depth tool than
     2 h runs.
@@ -187,7 +228,7 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
   jobs enough to stay above the 8 GB floor, and should the biggest go to the M4 (NVMe) instead?
 - **The `sat` cap curve (12-20; partly answered).** 300 s refuted 13 of 259 (5.0%); 1,200 s refuted 18 of the 241
   then open (7.5%), at 4.3 CPU-h each. The 3,600 s pass is running on the other 220 (run3-m1 on the M1, run4 on the
-  M4; `results/zerohunt-20261220/README.md`).
+  M4; [`results/zerohunt-20261220/README.md`](../experiments/wave-3/whole-family-passes.md)).
   - **Answered 12-21.** 3,600 s refuted 3 of the 220 left at 282, at 73 CPU-h each: near the stop rule, so no longer pass.
   - At 283–286: 13 of 949 at 300 s (6.0 CPU-h each), 39 of 909 at 1,200 s (7.6); 3,600 s is running (~25 so far).
   - Why do the refuted families cluster by type? Five types in run2, none of them among run1's five.

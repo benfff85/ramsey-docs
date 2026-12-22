@@ -1,12 +1,12 @@
 # Wave-3 family files and their generator (published 2026-12-20)
 
-These files define every wave-3 family named in the [family index](../../results-readmes/results/ledger/family-index.tsv)
+These files define every wave-3 family named in the [family index](../../ledgers/family-index.tsv)
 (names starting `y`), so anyone can rebuild a family from its name and check our part counts without trusting us.
 
 | file | md5 | what it is |
 |---|---|---|
 | `perm_families.py` | `93e2a80d85100bca1f96a371c5999fa9` | the generator that made every family below (Python 3, standard library only) |
-| `verify_families.py` | `351df764f71e46479f9ea738c172d301` | rebuilds every family below from its name alone and checks it (about 9 minutes) |
+| `verify_families.py` | `438d93cfd8e7d642f88f592602bda984` | rebuilds every family below from its name alone and checks it (about 9 minutes) |
 | `wave3-282-286.txt.gz` | `8fb74da0ae66d5434850fbe0fa8777a0` (unpacked `b8e3843fd186becf84d8404e59c2d73c`) | the 2,674 wave-3 families at 282–286 in the family index, as the screen ran them |
 | `wave3-282-cube-trees.txt.gz` | `90894003313e31697302beb0fb933992` (unpacked `a4b731b58571e11a71c810433a2c02dd`) | the 535 families at 282 that our cube trees ran, as the trees ran them |
 
@@ -39,7 +39,7 @@ A name `y{N}_{q1}-{q2}-…-{qr}[_f{f}]_a{a}` defines a permutation group G on n 
 gcd ≥ 20, up to 4 fixed points, and one cyclic multiplier subgroup per family (a is its generator), keeping estimated
 m ≤ 160. The gcd rule is a heuristic cut to keep the list small, not a proof that the dropped families are empty.
 `python3 perm_families.py --syms IN OUT` adds the third section. The method and results are in
-[the screen's write-up](../../docs/2026-10-26-prescribed-automorphism-screen.md).
+[the screen's write-up](../../experiments/symmetry-screens/2026-10-26-prescribed-automorphisms.md).
 
 ## File format
 
@@ -61,7 +61,7 @@ From a folder holding these four files and the family index:
 
 ```
 gzip -dc wave3-282-286.txt.gz | head -c 300        # macOS: use gzip -dc, not zcat
-python3 verify_families.py ../../results-readmes/results/ledger/family-index.tsv
+python3 verify_families.py ../../ledgers/family-index.tsv
 ```
 
 On 2026-12-20 that printed:

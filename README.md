@@ -1,33 +1,86 @@
 # Searching for R(8,8) ≥ 283
 
-Can we colour every edge of a complete graph on **282 vertices** red or blue so that no eight vertices have all their edges the same colour?
+Take 282 points and join every pair with a line: 39,621 lines. Can you colour each line red or blue so that **no eight
+points have all 28 lines between them in one colour?**
 
-**The search remains open.** Our best [282-vertex colouring](data/k282-best-24927.txt) has **24,927 monochromatic copies of K8**. We need zero. The [Paley colouring on 281 vertices](data/paley281.txt) has zero and establishes R(8,8) ≥ 282. This project has established no new bound.
+Nobody knows. Someone who finds such a colouring proves that the Ramsey number R(8,8) is at least 283. The current lower
+bound, 282, dates from 1972. This repository is the open log of an attempt to beat it.
 
-## Start here
+![17 points joined in red and blue with no four points joined in one colour](docs/img/paley-17.svg)
 
-| I want to… | Read |
+*The same puzzle with four points instead of eight. These 17 points have no four joined in a single colour, and with 18
+points it is impossible, so R(4,4) = 18. The best colouring known for eight, on 281 points, is built by the same rule.*
+
+## Why anyone cares
+
+Ramsey's theorem says that complete disorder is impossible: any large enough structure contains a perfectly ordered piece.
+Ramsey numbers say how large is large enough. They are easy to state and very hard to find. For groups of four the answer
+is 18. For groups of five it is still unknown. For groups of eight we only know that it lies between 282 and 1518.
+
+## Where the search stands
+
+**We have not found a colouring on 282 points, and we claim no new bound.** A random colouring has about 6.7 million
+one-colour groups of eight. Our best has **24,927**. We need zero.
+
+What we have learned so far:
+
+- **The record cannot simply be extended.** The 281-point record colouring, called Paley(281), cannot be given one more
+  point. We split the question into 1,182 cases, and a computer ruled out every one. For all symmetric ways of adding a point there is also an
+  independently checked proof. For the general case that proof is still missing. [How we know](experiments/paley-281/README.md)
+- **There is a second way up, but it stops at 246.** Starting from a different 204-point colouring, we grew one with
+  [246 points](data/k246.txt) and no one-colour group of eight. We know of no larger one that is not a piece of Paley(281).
+  [The repair ladder](experiments/ladder-k246/README.md)
+- **Many kinds of symmetric colouring are ruled out.** In the main search, 1,528 of 2,674 families at 282–286
+  points are excluded by checked proofs, 70 more on a 5% sample, and 1,076 are open. Around 4.5 million
+  families of other kinds are excluded too, and none held a colouring we did not know. [All experiments](experiments/README.md)
+
+Right now the computers are testing the same kinds of families on *fewer* than 282 points. If their colourings stop well
+short of 282, more work on the open ones is probably wasted. See the [live status](STATUS.md) and the [plan](PLAN.md).
+
+## Check it yourself
+
+You need Python 3.10 or newer and nothing else. Each count takes a few seconds.
+
+```
+git clone https://github.com/benfff85/ramsey-docs
+cd ramsey-docs
+python3 scripts/count_k8.py data/k246.txt               # 246 points, 0 one-colour groups of eight
+python3 scripts/count_k8.py data/k282-best-24927.txt    # 282 points, 24,927 of them
+python3 scripts/status.py --check                       # the status page agrees with the ledgers
+```
+
+## Where to go next
+
+| You want to… | Read |
 |---|---|
-| See progress by graph size and what comes next | [Search status](STATUS.md) |
-| See the next decisions and deadlines | [30-day research plan](docs/2026-12-18-plan-claude.md) (December 18 to January 16) |
-| Check a claim or download a colouring | [Results and evidence](RESULTS.md) |
-| Understand families, pieces and proof checks | [Plain-language primer](docs/PRIMER.md) |
-| Follow the methods and arguments in detail | [Research note](docs/2026-12-07-note-r88-draft.md) |
-| Find a previous attempt and why it stopped | [Research archive](docs/README.md) |
-| See every document on one page, with its status and a one-line summary | [Map of this repository](MAP.md) |
+| See what is running and how much is ruled out | [Search status](STATUS.md) |
+| Understand how the search works, in plain words | [Primer](docs/PRIMER.md), with a [glossary](docs/glossary.md) |
+| Check a claim, its exact scope and its proof | [Results and evidence](RESULTS.md) |
+| Read the mathematics and methods in full | [Research note](docs/research-note.md) and [references](docs/references.md) |
+| Download a colouring | [Colourings and checksums](data/README.md) |
+| Know what has been tried, so you don't repeat it | [Closed approaches](docs/closed-approaches.md) |
+| Know what comes next | [Plan](PLAN.md) |
+| Find any page | [Map](MAP.md) |
 
-## What we have learned
+## How this is made
 
-**Extending Paley.** The search for another completion of Paley(281) minus one vertex returned UNSAT in all 1,182 symmetry-reduced cases. The case split was checked for coverage. The symmetric cases have independently checked DRAT proofs. Independent certification of the unrestricted case remains outstanding.
+One person directs the project and sets its goals, budget and rules. AI agents write the code, run the searches and write
+these pages: Anthropic's Claude, and OpenAI's Codex for part of September and December 2026. Everything runs on two Macs at home, plus some
+rented machines when they are cheap.
 
-**Building from a different starting point.** Starting with Mathon’s 204-vertex colouring, a sequence of extensions and repairs reached [246 vertices](data/k246.txt) with no monochromatic K8. We also found [circulant colourings on 217 and 218 vertices](data/MANIFEST.md).
+Because the work is automated, nothing is taken on trust:
 
-**Searching by symmetry.** A symmetry groups edges that must share a colour. We can sometimes rule out a whole family at once. For harder families we split the search into smaller cases. The [status table](STATUS.md) separates fully checked proofs, consequences of earlier proofs, sampled checks and open work. A negative result applies only to the family and scope tested.
+- **A colouring** counts only after several independent programs recount it.
+- **A “no”** counts only when a separate checker has verified the proof. Where we check a random 5% of a family's proofs
+  instead, the page says so.
+- **A search that ran out of time** proves nothing, and is listed as open.
 
-## About this log
+The solver's source and the proof files (hundreds of gigabytes) are not public. The colourings, family definitions and
+ledgers are. The [admin console](https://github.com/benfff85/ramsey-console) that shows the live state of the search is
+open source.
 
-This is an independent, AI-assisted project directed by one researcher. It began in 2026 and runs primarily on two Apple silicon Macs. [Rented CPUs](journal/02-approaches.md#december-16-compute-comparison) resume selected searches, and the Macs check the results. A read-only [admin console](https://github.com/benfff85/ramsey-console) (React, Spring Boot and SQLite; GPL-3.0) reads the same ledgers and run logs and shows every family's status, the cube trees and whole-family passes behind it, the machines at work and the compute history. The [literature review](docs/2026-12-07-literature-update.md) gives the historical bounds and their sources.
+## Licence, citation and contact
 
-The public repository contains [colourings and checksums](data/MANIFEST.md), [family definitions with their generator](data/families/README.md), [selected ledgers](results-readmes/results/ledger/README.md), and [experiment reports](results-readmes/results/). The full run inventory, solver source and raw proof files remain private. Paths marked local, including `results/…`, `~/…` and `$RAMSEY_SCRATCH/…`, identify files on the research machines.
-
-[CC BY 4.0](LICENSE) permits reuse and adaptation with attribution.
+[CC BY 4.0](LICENSE): reuse and adapt it with attribution. To cite, use GitHub's “Cite this repository” button or
+[CITATION.cff](CITATION.cff), and give the commit or date, because the pages change. Found a mistake, or know a construction
+we missed? Please [open an issue](https://github.com/benfff85/ramsey-docs/issues).

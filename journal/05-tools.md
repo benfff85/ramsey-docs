@@ -1,5 +1,22 @@
 # Tools: what each does, and how to trust it
 
+[Journal](README.md) · [The solver and the machines](../experiments/solver-and-machines/README.md) · [Known traps](../docs/known-traps.md)
+
+**What is in use now (2026-12-22):**
+
+| Job | Program |
+|---|---|
+| Solve a family or a case | `perm_sat_up-20261218S` ([the solver](../experiments/solver-and-machines/solver.md)) |
+| Whole-family passes | `results/zerohunt-20261220/hunt5.py`, checked by `certify.py` there |
+| The test below 282 | `results/below282-20261221/census.py`, and `check_zeros.py` for every colouring it finds |
+| Case trees (paused) | `scripts/cube_tree.py`, driven by `results/cube-tree/a3/ytrees6.py` |
+| Check a proof | `scripts/check_perm_cert.py` (whole families) and `scripts/check_perm_cert_cube.py` (cases), then `lrat-check` |
+| Rented machines | `results/gb10q-20261218/gb10q.py` |
+| Watch everything | `results/health_check.py`, hourly |
+| Recount a published colouring | [`count_k8.py`](../scripts/count_k8.py), the only one here that is public |
+
+Everything else below is older or for special cases. All paths are in the private working folder.
+
 Build from `single-flip-check/` with `cargo build --release --bin <name>`. While ladders run, use a separate
 `CARGO_TARGET_DIR` (e.g. `target-guard`), and never copy over a binary that is running; give the new build a new
 name.
@@ -8,7 +25,7 @@ name.
 
 | tool | use | output |
 |---|---|---|
-| `gspace/inf/lk F k [-c]` (C, in `results/repair/`) | count mono K_k (`-c`) or list them | the count goes to **stderr** |
+| `gspace/inf/lk F k [-c]` (C, in [`results/repair/`](../experiments/ladder-k246/repair-ladder.md)) | count mono K_k (`-c`) or list them | the count goes to **stderr** |
 | `target/release/clique_census BITS n r s` (Rust) | a census from a bits file (line 2 of a seed, newlines stripped) | |
 | `python3 scripts/repair_seed.py --check F r s` | a pure-Python recount | |
 | `bin/repair-20261126bits F 8 8 --iters 1 --secs 0.1 --log-secs 1e9 --out X` | the repair engine's own build count | the start event's red and blue |
@@ -73,7 +90,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 
 - **`gspace/inf/infins.py STATE PREFIX 60` + `make246.py`:** the Mathon ∞-pair lift of a c202-core state, by exact
   ILP; `lk` counts the lifted state.
-- **`gspace/sym/`:** `sym.py` (builders for c202/c204, Möbius lifts of PSL(2,101) and families), plus `symc`,
+- **[`gspace/sym/`](../experiments/ladder-k246/symmetric-extras.md):** `sym.py` (builders for c202/c204, Möbius lifts of PSL(2,101) and families), plus `symc`,
   `symcw`, `oladder.py`, `gfam.py` and `phasehint.py`.
 - **`dead/mathon/dpaley.py Q OUT`:** Mathon doubles D(P(Q)+∞). **`dead/dbl/rdouble.py`:** random doubles.
 - **`paley_gen`, `cyclotomic_wide`, `construction_search`** (`src/bin/`): Paley and cyclotomic generators.
@@ -91,7 +108,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
     - `perm-sat-up/bin/perm_sat_up-20261112h` (the hunt);
     - `-20261130t` (ties);
     - `-20261206M` (lex, md5 31d1256e…, built in `target-lex/`). The first lex build was `-20261206L`.
-    - **`-20261206N`** (md5 f1ed03e0…, the one in use): adds the caps `PERM_UP_LEX_MAX` (group elements; use 256
+    - **`-20261206N`** (md5 f1ed03e0…, in use in early December; **production has run `-20261218S` since 12-19**, see §6 and [`results/ptests-20261218/`](../experiments/wave-3/parked-tree-tests.md)): adds the caps `PERM_UP_LEX_MAX` (group elements; use 256
       for big groups, since 4,096 elements gave 7.9M lex clauses) and `PERM_UP_LEX_LEN`. It labels a complete run
       with ties `complete-within-ties`; scripts must accept both that and `complete`.
   - **Writing families with symmetries:**
@@ -135,14 +152,14 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - A wrong syms section is rejected, never trusted.
 - **Single-family lex queues:** `results/recall-circulants/mult/lex4/` and `pass5/` (`job.sh` + `run.sh`, a zero stops
   the queue), and `results/circ-exact/cq.sh`.
-- **`results/long282/`:** one 2 h lex run per open family at 282–286.
+- **[`results/long282/`](../experiments/wave-3/long-runs.md):** one 2 h lex run per open family at 282–286.
   - `add.py` queues a finished lex batch's timeouts and drops duplicates by edge partition.
   - `run.sh` runs `families.txt`; `run2.sh LANES LIST` runs only a list.
   - A family with a non-empty `out/NAME.jsonl` is skipped, so a placeholder there hands it to another machine.
   - **`add2.py` (12-07) replaces `add.py`:** it drops a family that is isomorphic to any known one (circulant pass 4/5
     families, `fam/`, earlier in the same call). `add.py` missed 34 of 48 copies.
   - `t8h/` is the 8 h tier: `job.sh NAME FAMFILE` and `run.sh LANES LIST` (plan v5 A2).
-- **Lex cubes (12-07, `results/cubes-lex/`):** `perm_sat_up-20261207C` with `PERM_UP_LEX_CUBE=1` runs one case of
+- **Lex cubes (12-07, [`results/cubes-lex/`](../experiments/wave-3/lex-aware-splitting.md)):** `perm_sat_up-20261207C` with `PERM_UP_LEX_CUBE=1` runs one case of
   a full split with the lex clauses (PERM_UP_HINT + PERM_UP_HINT_FIX fix the case's parts). `check_perm_cert_cube.py`
   rebuilds the lex clauses, and `check_cubes.py` certifies the family by its cases. Splits on the largest parts are
   unbalanced: split adaptively.
@@ -159,7 +176,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
     current checker scripts, and `tools -> ../tools` for `lrat-check`.
   - The original `long282/run-m1.sh LANES LIST` and `job-m1.sh` required 15 GB free and removed working
     certificates after checking. A zero stopped the queue for an M4 recount.
-  - On 15 December 2026 UTC the M4 [replayed both M1 closures from the eight-hour tier](../results-readmes/results/long282/README.md).
+  - On 15 December 2026 UTC the M4 [replayed both M1 closures from the eight-hour tier](../experiments/wave-3/long-runs.md).
     Both passed fresh full LRAT checks. The archive retains both replay certificates with SHA-256 hashes.
   - Run it from zsh with `( nohup … & )`: zsh's BG_NICE adds 5 to the nice level of background jobs.
   - Controls before use: `lexkit/selftest/` (z287_h10_2 must close with 2,337 clauses and CERTIFY; the lex
@@ -184,7 +201,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 
 - `results/quick-checks/sumgraph.py KIND p c0 OUT` writes Paley (`paley`), Cayley sum (`sum`) or punctured sum
   (`sumstar`) colourings of GF(p) as bit strings for `clique_census`. Results and the dated list of quick checks are
-  in `results/quick-checks/README.md`.
+  in [`results/quick-checks/README.md`](../experiments/symmetry-screens/quick-checks.md).
 - `results/twograph/tgcheck.c` (plan v4 Track N): counts the (k−1)-cliques and cocliques of a circulant two-graph's
   descendant, which gives mono K_k of the double as 2·N·c0/k. Validated against clique_census by
   `results/twograph/val/oracle.sh N K SEED`. The `kron` mode brute-forces the Kronecker sub-family of d141.
@@ -204,7 +221,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - **`results/cube-tree/a3/triage.sh LIST`** (2026-12-07): prices each family with a 10-cube depth-14 sample, rows
   in `a3/triage.tsv`. **`a3/ytrees.py LANES DEPTH MAXEST`**: cheapest-first depth-10 trees, verdicts in
   `a3/ytrees.tsv`, stops on a zero.
-- **`scripts/ledger_cubes.py`** (2026-12-08): writes `results/ledger/cube-tree-closures.tsv` from the tree logs; a row
+- **`scripts/ledger_cubes.py`** (2026-12-08): writes [`results/ledger/cube-tree-closures.tsv`](../ledgers/cube-tree-closures.tsv) from the tree logs; a row
   only for a log ending in FAMILY CERTIFIED BY TREE. It reads the part count from the tree's append-only `run.log`,
   because a resumed tree truncates its stdout log.
 - **`scripts/implied_closures.py OUT [--all]`** (2026-12-08): closures by restriction.
@@ -266,17 +283,17 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - **`vprobe.sh OFFER BID NAME whole|slice|scaling`** (fdbe5939…): rent, rebuild the bundle (`make_probe_bundle.sh`,
     which checks the solver source md5), probe, bring the result home, and always destroy.
 - **ARM64 benchmark.** Check the architecture separately when comparing offers. A CPU absent from
-  the ranking table can still be available. For the [GB10 test](02-approaches.md#gb10-cpu-benchmark)
+  the ranking table can still be available. For the [GB10 test](../experiments/solver-and-machines/rented-compute-benchmarks.md#gb10-cpu-benchmark)
   we built the locked solver in a Linux ARM64 Rust container and ran only the reference probe.
   Record the actual CPU quota and the host architecture alongside the advertised processor name.
-- **Sustained comparison.** For the [GB10 hour](02-approaches.md#gb10-one-hour-cpu-test), the probe
+- **Sustained comparison.** For the [GB10 hour](../experiments/solver-and-machines/rented-compute-benchmarks.md#gb10-one-hour-cpu-test), the probe
   recorded the worker, case, start and end times, CPU time, solver status, clause count and exit code
   for each solve. We checked the trace digest, verified that all 19 workers covered the full window,
   and recomputed performance from the per-case M4 reference times.
-- **[ARM market comparison](02-approaches.md#vast-arm-options).** Search ARM64 separately, count
+- **[ARM market comparison](../experiments/solver-and-machines/rented-compute-benchmarks.md#vast-arm-options).** Search ARM64 separately, count
   distinct machines and record verification status. Price disk, downloads and proof uploads separately.
   Use actual charges for a completed test. A host's minimum bid can change before startup.
-- **[GB10 CUDA test](02-approaches.md#gb10-cuda-benchmark).** The ARM64 Rust container exposed the
+- **[GB10 CUDA test](../experiments/solver-and-machines/rented-compute-benchmarks.md#gb10-cuda-benchmark).** The ARM64 Rust container exposed the
   NVIDIA driver. We used the CUDA driver API and NVRTC 12.9 to compile the counting kernels on the host.
   Record device event times, elapsed time including copies and waits, and checked throughput under
   sustained load. Compare CPU-only windows with windows running the same solver alongside CUDA.
@@ -331,7 +348,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
     and the runner queue.
   - **Output:** `ramsey-scratch.noindex/inventory/ramsey-families.sqlite` on the NVMe.
     - The first build took 4 min and holds 4,580,674 families, 4.8M runs and 9.0M check lines (4.0 GB).
-    - The [14–15 December audit](../results-readmes/results/inventory-audit-20261214/README.md) matched all 999
+    - The [14–15 December audit](../ledgers/inventory-audit-2026-12-14.md) matched all 999
       completed names to evidence. Six field proofs and 960 multiplier replays passed individual LRAT checks.
       The other 33 names match certified inputs. Four rejected-only names remain a separate review.
   - **Use:** tables `families`, `runs`, `checks`, `trees`, `ledger_*` and `meta`; views `status_by_class` and
@@ -348,10 +365,10 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
 - **`--retry-seeds N` in `scripts/cube_tree.py` (12-18):** a case that times out is rerun up to N times with
   `PERM_UP_SEED=1..N` at the same cap before it splits; `retry_cpu` and `tries` are recorded per node and count toward
   budgets. Needs a solver with the seed switch (20261218S).
-- **C3 helpers (`results/c3-main-20261218/`):** `feed_m1.py` (keeps the M1 one base ahead on the M4's queue, with an
+- **C3 helpers ([`results/c3-main-20261218/`](../experiments/wave-3/full-certification.md)):** `feed_m1.py` (keeps the M1 one base ahead on the M4's queue, with an
   exclusive claim), `chain_m1b.sh` (starts the M1's second queue only after a clean first), `m4_lanes.py` (raises the
   M4's check jobs as the P-tests free lanes).
-- **gb10q repair tools (12-19, `results/gb10q-20261218/`):** `repair_stale_certs.py [--dry-run]` (finds closed leaves
+- **gb10q repair tools (12-19, [`results/gb10q-20261218/`](../experiments/solver-and-machines/gb10-queue.md)):** `repair_stale_certs.py [--dry-run]` (finds closed leaves
   of every gb10q-merged tree whose home certificate does not end `end complete`, moves it aside and sets the leaf
   pending; run only with gb10q stopped) and `repair_run.py` (re-solves the closed trees' pending leaves at home with the
   production solver and rule, ends each with the normal 5% check, then checks each re-solved leaf alone).
@@ -362,15 +379,19 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   HHMMSSZ-{ask,bid}.json.gz`; ~3 MB a round, ~150 MB a day. Detached (not launchd: TCC blocks the NVMe), so restart it
   by hand after a reboot; `results/health_check.py` flags it down or stale.
 
-### MAP.md generator (2026-12-20)
-- `scripts/docmap.py` writes the public repo's `MAP.md`: one line per Markdown document with status, kind, dates
-  covered, length and a one-sentence summary. Summaries are in `docs/docmap.jsonl`. `publish_ramsey_docs.py` runs it
-  before its residual scan; `docmap.py --check` lists documents without an entry.
-- First pass written by Haiku subagents reading whole documents (10 pilots checked by hand, then 30 batches,
-  ~3 M subagent tokens in all). To add entries for new documents, run the same prompt on just those files and append
-  the JSON lines (fields: path, title, covers, kind, status, superseded_by, summary, summarised, lines).
-- Trust: the summaries were spot-checked, not proof-read line by line. Numbers in summaries of CURRENT documents are
-  as of the summary date.
+### Publishing the documents (rebuilt 2026-12-22)
+
+`python3 scripts/publish_ramsey_docs.py --push` builds the whole public repository in a staging folder, checks it, and only then replaces
+the public copy.
+- **The private folders keep their layout.** `scripts/docsite.py` maps each source to its public place, rewrites links whichever layout they were
+  written for, turns quoted paths of published pages into links, and puts a status line under each title. 31 tests.
+- **The registry** is `docs/docmap.jsonl`: one row per page with `src`, `public`, `title`, `status`, `covers` and a one-line `summary`. **A new
+  README or dated doc without a row is published under `experiments/unfiled/` and reported:** add its row.
+- **Hand-written public pages** live in [`docs/site/`](../README.md), laid out like the public repository: front page, results, topic pages, archive indexes, images.
+- **Generated:** [`STATUS.md`](../STATUS.md) and its chart (by the public [`scripts/status.py`](../scripts/status.py), from the ledgers and [`ledgers/passes.tsv`](../ledgers/passes.tsv)), [`MAP.md`](../MAP.md), and the page
+  lists on topic pages. `scripts/pass_table.py` writes `passes.tsv`. 8 tests.
+- **It refuses to publish** on a broken link or anchor, a count that disagrees with the ledgers, or a hit in the privacy scan.
+- `--out DIR` builds and checks without touching the public copy. `--preview` updates it without a commit.
 
 ## zerohunt-20261220/hunt.py and certify.py (2026-12-20)
 
@@ -413,7 +434,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   the 16 probe-ref cubes.
 - Delivered = M4-reference CPU of the solves that end inside the window ÷ the window. Run the arms ABCCBA, with
   production paused.
-- **Shared whole-family passes (12-20, `results/zerohunt-20261220/`):**
+- **Shared whole-family passes (12-20, [`results/zerohunt-20261220/`](../experiments/wave-3/whole-family-passes.md)):**
   - `hunt5.py LIST OUTDIR JOBS CAP none` is `hunt.py` plus claims: `OUTDIR/claims/NAME` is created with O_EXCL before a
     solve. It skips families others claimed and families now in the implied ledger, and finishes with a sweep for
     released families.
@@ -451,7 +472,7 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   ProductionUnavailable.
 - `scripts/run_toeplitz.py ARM [--budget-h H] [--live --bin B] [--resume] [--ack ID]`: dry run by default; writes
   `results/toeplitz/z1/attempts/*.json` plus `prefix.json` and `reach.json`; pause with `Z1-PAUSE`.
-  Runbook: `docs/toeplitz-runbook.md`.
+  Runbook: [`docs/toeplitz-runbook.md`](../experiments/toeplitz.md).
 - Tests: `ZBIN=… ZTMP=… PERM_CERT_TMP=$ZTMP/proofs python3 -B -m unittest discover -s scripts -p 'test_*toeplitz*.py'`
   → 42 OK. Reports and console screenshots: `results/toeplitz/z1/tests/`.
 - `scripts/backup_nvme.py [--if-due HOURS]` (12-21): the daily copy of `single-flip-check` to the external NVMe
@@ -461,11 +482,11 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   - Started by `a3/bookkeep.sh` (`--if-due 22`); `health_check.py` reports a last good copy over 36 h old.
   - Tests: `python3 -B -m unittest scripts/test_backup_nvme.py` (19). First copy 5.1 M files, 22.9 GB, 33 min; an
     update takes about 5 min.
-- **The test below 282** (12-21, `results/below282-20261221/`, README there):
+- **The test below 282** (12-21, [`results/below282-20261221/`](../experiments/below-282.md), README there):
   - `census.py LIST.tsv RESULTS.jsonl JOBS CPU_CAP`: rebuilds each family from its name, solves it with the pass settings,
     recounts any zero at once and keeps a random 5% of proofs. Resumable. `CENSUS_*` variables move it to the M1.
   - `check_zeros.py`: recounts every zero (edge orbits by flood fill, plain clique count) into `zeros.tsv`, then runs
-    `check_sample.py` (the 5% proof check). `mklist.py`, and `mklist8.py` / `mklist9.py` in `zerohunt-20261220/`, build the lists.
+    `check_sample.py` (the 5% proof check). `mklist.py`, and `mklist8.py` / `mklist9.py` in [`zerohunt-20261220/`](../experiments/wave-3/whole-family-passes.md), build the lists.
   - `zerohunt-20261220/run8.sh PID`: the M4's driver from run7's end. Tests: `test_census.py` (8).
-- `gb10q.py` tests (12-21): `test_price.py`, `test_revive.py`, `test_below282.py`, `test_tz.py`, in `results/gb10q-20261218/`.
+- `gb10q.py` tests (12-21): `test_price.py`, `test_revive.py`, `test_below282.py`, `test_tz.py`, in [`results/gb10q-20261218/`](../experiments/solver-and-machines/gb10-queue.md).
 - **To stop the M1's trees, stop both processes:** SIGTERM to `m1trees.py` leaves its `cube_tree.py` running.

@@ -1,6 +1,14 @@
 # Structural and mathematical lessons
 
-These are the findings most likely to transfer. Each states the claim, the evidence, and where to verify it.
+These are the findings most likely to transfer. Each states the claim, the evidence, and where to verify it. Sections are numbered in
+the order they were learned, because other pages cite them by number. The short form is [Known traps](../docs/known-traps.md).
+
+**By topic:**
+- **Mathematics of the problem:** [§2 Paley(281) is isolated](#2-paley281-is-isolated) · [§8 Doubling seen point by point](#8-mathon-doubling-in-descendant-form-one-140-vertex-check-per-orbit-2026-12-05) · [§5 Doubling is special to groups of seven](#5-mathon-doubling-special-to-k--7-at-204) · [§11 No regular two-graph at 141–143](#11-no-regular-two-graph-can-give-a-doubled-colouring-at-282286-2026-12-07) · [§13 When twisted doubles exist](#13-twisting-needs-a-sylow-2-subgroup-that-is-neither-cyclic-nor-elementary-abelian-2026-12-07) · [§4 Why the ladder cannot reach 282](#4-capacity-of-the-c204-core-why-the-ladder-cannot-reach-282-2026-11-30)
+- **Which search works, and why:** [§1 Local search does not find structured colourings](#1-local-search-does-not-find-structured-ramsey-colourings-near-the-bound) · [§9 Symmetry breaking was the missing factor](#9-symmetry-breaking-was-the-missing-factor-in-the-exact-family-screens-2026-12-06) · [§12 Cases beat longer runs](#12-cubes-beat-depth-if-the-split-is-deep-enough-and-fixed-2026-12-07) · [§14 Symmetry-aware case trees](#14-lex-cube-trees-close-what-whole-runs-cannot-2026-12-07) · [§16 Restriction: free closures](#16-restriction-and-base-families-closures-that-cost-nothing-and-a-way-to-close-many-at-once-2026-12-08) · [§10 Many families are one family](#10-many-different-families-are-one-family-and-the-labelling-changes-the-solve-time-2026-12-07) · [§18 Symmetries we had missed](#18-the-lex-group-was-missing-the-relative-translations-and-the-hard-members-are-hard-2026-12-08) · [§23 Whole-family solves](#23-a-whole-family-sat-solve-refutes-families-that-the-cube-trees-park-seeds-break-sat-zero-finding-2026-12-20) · [§25 Extensions are as hard as their parents](#25-a-family-and-its-fixed-point-extensions-are-about-equally-hard-2026-12-21)
+- **Finding a zero, and what a timeout means:** [§21 Two solver settings complement each other](#21-zero-finding-depends-on-the-solver-configuration-and-the-two-configurations-are-complementary-2026-12-10) · [§24 Where finding zeros fails](#24-zero-finding-fails-somewhere-between-70-and-120-parts-so-a-timeout-above-that-proves-little-2026-12-21) · [§26 Seconds, or hardly at all](#26-solves-settle-in-seconds-or-hardly-at-all-2026-12-22) · [§15 Ten test cases are too few](#15-a-10-case-triage-misses-hard-corners-2026-12-08)
+- **Cost and speed:** [§17 The time limit per case sets the cost](#17-the-re-split-cap-not-the-depth-set-the-cost-of-the-wave-3-member-trees-2026-12-08) · [§19 Checking can cost as much as solving](#19-certification-can-cost-as-much-as-the-solve-2026-12-09) · [§20 Where the CPU time goes](#20-where-the-member-tree-cpu-goes-and-three-levers-not-worth-pulling-2026-12-10) · [§22 Renting machines](#22-renting-compute-for-the-solver-what-predicts-value-and-what-breaks-2026-12-11)
+- **Trusting the results:** [§7 Verification culture](#7-verification-culture-what-kept-results-honest) · [§3 Dead basins](#3-dead-basins-one-rigid-conflict-can-trap-a-search-forever-2026-11-30) · [§6 What a rung costs](#6-rung-cost-and-seed-quality)
 
 ## 1. Local search does not find structured Ramsey colourings near the bound
 
@@ -8,9 +16,9 @@ These are the findings most likely to transfer. Each states the claim, the evide
 Local search, plain or restricted to a structured subspace, does not rediscover them from scratch.
 
 **Evidence.**
-- SA, VDS and tabu all gave 0 improvements at 282 (`02-approaches.md` A2–A4).
+- SA, VDS and tabu all gave 0 improvements at 282 ([`02-approaches.md`](02-approaches.md) A2–A4).
 - A doubled local search at k = 6 on 76 vertices stalls near 1,700, although the Mathon double D(P37+∞) has 0 K6;
-  plain search there reaches 386 (`dead/README.md`).
+  plain search there reaches 386 ([`dead/README.md`](../experiments/ladder-k246/dead-basin.md)).
 - The literature's diagonal records since 1989 came from **near-miss structured colourings plus deletion and
   repair**, never from search starting cold (lit scan, 2026-10-19).
 
@@ -19,7 +27,7 @@ a near-miss.
 
 ## 2. Paley(281) is isolated
 
-- **No one-vertex extension:** QR is the unique K8-free completion of Paley(281) − v (`02-approaches.md` B6). Paley+1
+- **No one-vertex extension:** QR is the unique K8-free completion of Paley(281) − v ([`02-approaches.md`](02-approaches.md) B6). Paley+1
   floors at ~24.9–25.8K K8, and that floor is characteristic of the construction (6 seeds within 3.2%).
 - **Local rigidity:** Paley(281) is locked to windowed moves of up to 128 edges, and every row is locked.
 - **Its colour neighbourhoods are 140-vertex K7-free sets** (a K7 there plus v would be a K8). P(281) has 5,979,680
@@ -37,7 +45,7 @@ a near-miss.
 - Descent loves this trap: one unbreakable conflict counts the same as one easy conflict, and accepting it sheds
   dozens of others.
 
-**Evidence** (c204 ladder at K244/K245; `dead/README.md`):
+**Evidence** (c204 ladder at K244/K245; [`dead/README.md`](../experiments/ladder-k246/dead-basin.md)):
 - the red-heavy class CL = {15, 44, 79, 136, 223, 230, 242}, red to 154–170 of 202 core vertices;
 - 85% of rung-245 tries ended dead, including **every** state below ~100 conflicts;
 - break costs were measured exactly: 4,000–116,000 per edge.
@@ -70,7 +78,7 @@ no complete or empty 7-set.
   sharing 70–1,369 red and 50–1,131 blue K6s.
 
 **So:** this construction saturates near K246–250. Reaching 282 needs ~78 extras against caps of ~35–40. **A new rung
-needs a new kind of vertex or a new core.** [`dead/README.md`, "Why the core saturates"]
+needs a new kind of vertex or a new core.** [[`dead/README.md`](../experiments/ladder-k246/dead-basin.md), "Why the core saturates"]
 
 ## 5. Mathon doubling: special to k = 7 at 204
 
@@ -95,7 +103,7 @@ needs a new kind of vertex or a new core.** [`dead/README.md`, "Why the core sat
 
 ## 7. Verification culture (what kept results honest)
 
-- **Every claimed zero is recounted by independent counters** (`05-tools.md` §1).
+- **Every claimed zero is recounted by independent counters** ([`05-tools.md`](05-tools.md) §1).
 - **Every kernel optimisation is checked against recorded output from the previous build:** end lines with memo
   counters, plus output md5s. Each check is mutation-tested.
   - December compress mutant: 394 → 3,102, 48 → **45**, 1,838 → **23**.
@@ -169,7 +177,7 @@ lex.
   with and without lex.
 
 **Finding zeros is where lex matters most (12-06 15:03Z).** On the 70-part circulant family z281_h4_0, which hides
-Paley(281), lex found the zero in 190 s, while plain had nothing after 3,600 s (`results/circ-exact/README.md`).
+Paley(281), lex found the zero in 190 s, while plain had nothing after 3,600 s ([`results/circ-exact/README.md`](../experiments/symmetry-screens/circulants-near-282.md)).
 - That is the same pattern as Mathon's zero at Z109 + ∞: plain missed it in 2 h and lex found it.
 - The working explanation: lex removes all but one member of each symmetry orbit of non-solutions, so the search has
   far less ground to cover before it meets the solutions that remain.
@@ -246,11 +254,11 @@ two-graph exists:
 So the regular two-graph route, Mathon-style, is empty at 282–286. Every two-graph Track N screens there is non-regular
 by necessity. The first regular cases open at 288 ({11, −13}) and 292 (a conference matrix of order 146 is allowed).
 A December deep-research report reached the same conclusion through R(4,8) ≤ 79; the multiplicity count needs no
-Ramsey bound. Details: `docs/2026-12-07-literature-update.md` §3.
+Ramsey bound. Details: [`docs/2026-12-07-literature-update.md`](../docs/literature-update-2026-12-07.md) §3.
 
 ## 12. Cubes beat depth, if the split is deep enough and fixed (2026-12-07)
 
-**The measurement** (`results/cube-tree/README.md`). c282_1_135_m71 (282 vertices, 71 parts) ran three ways at the same
+**The measurement** ([`results/cube-tree/README.md`](../experiments/wave-3/cube-trees.md)). c282_1_135_m71 (282 vertices, 71 parts) ran three ways at the same
 time:
 
 | arm | solving | with certificates |
@@ -265,7 +273,7 @@ The lazy K8 clauses a case needs are a small subset, and so are its proofs: 64 s
 large one.
 
 **What does not work:**
-- **Shallow splits:** a 2-part split on the largest parts put all the difficulty into one case (`../../results/cubes-lex/`).
+- **Shallow splits:** a 2-part split on the largest parts put all the difficulty into one case ([`../../results/cubes-lex/`](../experiments/wave-3/lex-aware-splitting.md)).
 - **Adaptive re-splitting from a short cap:** every case that hits the cap is wasted, and there are about as many
   of those as leaves, which made it 1.2–1.5× the whole run on small tests.
 
@@ -387,7 +395,7 @@ the solve itself.
 ## 20. Where the member-tree CPU goes, and three levers not worth pulling (2026-12-10)
 
 These numbers come from the 53 wave-3 tree logs at cap 30 (203 CPU-h of solving) and the 20 closures timed end to
-end. The scripts are in `results/cube-tree/a3/analysis/`.
+end. The scripts are in [`results/cube-tree/a3/analysis/`](../experiments/wave-3/cube-tree-cost.md).
 
 - **53% of solve CPU (108 h) goes to capped attempts, which are then split.**
   - Most of it is at depths 12–14, where only 62–66% of cubes close within the cap, against 87% at the root depth 10.
@@ -435,7 +443,7 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
   independently.
 - **The lesson:** test zero-finding with positive controls separately from closing speed, and search open families with
   a portfolio. Every family that only timed out was searched with the default, so it gets a short `sat` sweep
-  (`results/zerosweep/`).
+  ([`results/zerosweep/`](../experiments/wave-3/zero-sweep.md)).
 - **A side effect:** two depth-40 cubes of y168_a83, open at 900 s three times under default, were refuted under `sat`
   in 12–13 s. Stubborn cubes deserve a `sat` attempt before a person is called.
 
@@ -531,7 +539,7 @@ end. The scripts are in `results/cube-tree/a3/analysis/`.
     representatives.
   - In the P3 smoke test a relabelled copy of a stalled piece closed in 0.2 s while the original timed out.
   - To restart a cube, keep the labelling and change the solver's random seed. CaDiCaL's randec and shuffle with a
-    seed did this, and the seeded proofs passed `check_perm_cert_cube.py` (`results/ptests-20261218/`).
+    seed did this, and the seeded proofs passed `check_perm_cert_cube.py` ([`results/ptests-20261218/`](../experiments/wave-3/parked-tree-tests.md)).
 - **A timed-out cube is usually unlucky, not hard: retry it once with a new seed before splitting (12-18/19).**
   - P3: of 19 stalled pieces the default search could not close at 30 CPU-s, 14 closed under at least one of 8
     seeds (85 of 152 seeded runs, median 13.2 CPU-s). The same deterministic search fails the same way again; a seed is
@@ -581,7 +589,7 @@ that reads certificates later should check decompressed copies (as `repair_reche
 ## 23. A whole-family `sat` solve refutes families that the cube trees park; seeds break `sat` zero finding (2026-12-20)
 
 - **The hunt:** all 259 open wave-3 families at 282; solver 20261218S, `sat`, lex 256, 300 CPU-s cap, unseeded.
-  - Result: 0 zeros and **13 refuted**, all CERTIFIED (`results/zerohunt-20261220/`).
+  - Result: 0 zeros and **13 refuted**, all CERTIFIED ([`results/zerohunt-20261220/`](../experiments/wave-3/whole-family-passes.md)).
   - Seven were parked cube trees with 7.0–24.5 CPU-h each (73.1 in all). `sat` refuted each in 190–300 CPU-s.
   - Per closure: 1.6 CPU-h of hunt (21.4 / 13), against ≥ 7 CPU-h already spent and lost by each parked tree.
   - This extends §21's side effect from cubes to whole families: the default configuration that runs every cube tree
@@ -619,7 +627,7 @@ that reads certificates later should check decompressed copies (as `repair_reche
   - 120–282 parts: found in 0 of 9.
   - Default configuration, and either configuration without lex: also missed, on three of them (60, 120, 128 parts).
 - **What it changes.** The earlier control, z281_h4_0, has 70 parts, on the easy side of this line. The open 282 families
-  have 101–224. So "no zeros in N solves" there says little about a rare zero. Refutations and certificates stand.
+  have 102–200 parts, and 185 of the 217 have 120 or more. So "no zeros in N solves" there says little about a rare zero. Refutations and certificates stand.
 - **What it does not show.** Paley is close to the only zero in its family. A family with many zeros could still give one
   up quickly: y148_148-37_a75 (111 parts, 185 vertices) did in 14 CPU-s. Whether a longer limit helps is untested.
 - **The lesson:** a positive control must match the size of the search space it vouches for, not only the order.
