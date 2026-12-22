@@ -232,7 +232,7 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
   then open (7.5%), at 4.3 CPU-h each. The 3,600 s pass ran on the other 220 (run3-m1 on the M1, run4 on the
   M4; [`results/zerohunt-20261220/README.md`](../experiments/wave-3/whole-family-passes.md)).
   - **Answered 12-21.** 3,600 s refuted 3 of the 220 left at 282, at 73 CPU-h each: near the stop rule, so no longer pass.
-  - At 283–286: 13 of 949 at 300 s (6.0 CPU-h each), 39 of 909 at 1,200 s (7.6); 3,600 s: 27 of the first 733 (12-22).
+  - At 283–286: 13 of 949 at 300 s (6.0 CPU-h each), 39 of 909 at 1,200 s (7.6); 3,600 s: 32 of 864 (27; ended 12-22).
   - Why do the refuted families cluster by type? Five types in run2, none of them among run1's five.
 - **21 orphaned M1 claims (12-20).** Families claimed `started m1` on 12-10 that never ran (24, less 3 refuted by the zero hunt). Assign them to the M1 when
   its current list ends, or release them to the M4 fresh queue (which means removing the claim lines).

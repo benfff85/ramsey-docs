@@ -16,14 +16,15 @@ families still open at 282, we ask whether colourings of this kind can exist the
 
 ## Now
 
-1. **Finish the last pass at 283–286:** 866 families, one CPU-hour each. The M4 is on the last 133, and should end on the evening of
-   December 22 (US time).
-2. **Test the same kinds of families on 140–281 vertices.** Do they have K8-free colourings, and at what size do these stop?
-   [How the test works, and its results](experiments/below-282.md)
-   - **Done:** every family with at most 100 parts, 60,839 of them, at 60 CPU-seconds. 2,104 have a colouring. **The largest has 196 vertices, and none of
-     the 45,879 families settled at 200–281 has one.**
-   - **Under way:** the 3,426 of those that ran out of time get 300 CPU-seconds each, on the rented machines first and then the M4. A sample of 3,644 larger families gets
-     the same, on the M1 now and the M4 afterwards. The last results should come around December 23–24.
+**Test the same kinds of families on 140–281 vertices.** Do they have K8-free colourings, and at what size do these stop?
+[How the test works, and its results](experiments/below-282.md)
+- **Done:** every family with at most 100 parts, 60,839 of them, at 60 CPU-seconds. 2,104 have a colouring. **The largest has 196 vertices, and none of
+  the 45,879 families settled at 200–281 has one.**
+- **Under way:** the 3,426 of those that ran out of time get 300 CPU-seconds each, on the M4 and on rented machines. A sample of 3,644 larger families gets
+  the same, most of it on the M1. The last results should come on December 23.
+
+The last pass at 283–286 ended on December 22: one CPU-hour each for 864 families, 32 ruled out, no colourings.
+[Report](experiments/wave-3/whole-family-passes.md)
 
 [Live counts](STATUS.md#running-now)
 

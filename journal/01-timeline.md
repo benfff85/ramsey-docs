@@ -48,6 +48,9 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
   83 minutes), and an hour-long solve dies with its machine. Now a lost machine costs at most five minutes per lane.
 - **Overnight upkeep:** 07:32Z `filler9.py` puts run9 on the M4's lanes when run7 leaves them idle. 08:07Z the M1 finished its 900 families and got 1,000 more from run8. 13:28Z
   the M4 took up the 133 families the last lost GB10 had returned. By 14:00Z run7 had refuted 27 of 733, no zeros.
+- **23:23Z: run7 ended, the last whole-family pass at 283–286.** 864 families at 3,600 CPU-s: 32 refuted (283: 10, 284: 3, 286: 19), no zeros, 853 CPU-h, 27 per refutation. 27
+  of the 32 proofs are verified and the last 5 are being checked. The M4 moved to run9 (census timeouts, 300 CPU-s) within 20 seconds. The M1 got another 900 and 700 of run8's families, so
+  the M4 keeps 144 of them.
 
 ## 2026-12-21
 

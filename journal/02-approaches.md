@@ -304,7 +304,7 @@ can finish a tree that has already used days of local compute.
 - **Method:** every open wave-3 family solved whole by CaDiCaL's `sat` configuration (lex 256, no seed), at 300, then 1,200, then
   3,600 CPU-seconds, each pass on the previous one's timeouts.
 - **Outcome at 282:** 13 of 259, 18 of 241 and 3 of 220 refuted, all certified, for 1.6, 4.3 and 73 CPU-h each. **At 283–286:** 13 of
-  949 and 39 of 909, for 6.0 and 7.6 CPU-h each; the 3,600 s pass was running on 12-22. No zeros.
+  949 and 39 of 909, for 6.0 and 7.6 CPU-h each; 32 of 864 at 3,600 s for 27. No zeros.
 - **What it taught:** `sat` settings refute families that case trees stall on, but the return collapses as the limit rises
   ([`03-insights.md`](03-insights.md) §23, §26). At 283–284 it mostly repeats what is known at 282 (§25).
 

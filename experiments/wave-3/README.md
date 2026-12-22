@@ -12,16 +12,16 @@ of structured families near 282 that nobody had searched, and they have 61 to 20
 **The answer so far.** No K8-free colouring. Most families are ruled out:
 
 <!-- w3status:begin -->
-Counts as of 2026-12-22 14:40Z, from the [ledgers](../../ledgers/README.md):
+Counts as of 2026-12-22 22:50Z, from the [ledgers](../../ledgers/README.md):
 
 | Vertices | Families | Direct proof | Full tree | Certified (5% sample) | Restriction | Open |
 |---:|---:|---:|---:|---:|---:|---:|
 | 282 | 808 | 289 | 232 | 70 | 0 | 217 |
-| 283 | 711 | 177 | 0 | 0 | 291 | 243 |
+| 283 | 711 | 181 | 0 | 0 | 291 | 239 |
 | 284 | 585 | 141 | 0 | 0 | 235 | 209 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
-| 286 | 542 | 173 | 0 | 0 | 0 | 369 |
-| **All** | **2,674** | **785** | **232** | **70** | **526** | **1,061** |
+| 286 | 542 | 175 | 0 | 0 | 0 | 367 |
+| **All** | **2,674** | **791** | **232** | **70** | **526** | **1,055** |
 <!-- w3status:end -->
 
 ## How the families were attacked
@@ -34,7 +34,7 @@ Counts as of 2026-12-22 14:40Z, from the [ledgers](../../ledgers/README.md):
 | [Case trees](cube-trees.md) at 282 | December 7–21 | 12 CPU-h, then more | about 535 | 232 in full, 70 on a 5% sample | about 2 at first; over 100 at the end, counting the trees that stalled |
 | Restriction from 282 to 283–284 | throughout | none | – | 524 | none |
 | [Whole-family passes](whole-family-passes.md) at 282 | December 20–21 | 300, 1,200, 3,600 s | 259 | 13, 18, 3 | 1.6, 4.3, 73 |
-| [Whole-family passes](whole-family-passes.md) at 283–286 | December 20–22 | 300, 1,200, 3,600 s | 951 | 13, 39, and the last is running | 6.0, 7.6 |
+| [Whole-family passes](whole-family-passes.md) at 283–286 | December 20–22 | 300, 1,200, 3,600 s | 951 | 13, 39, 32 (the last five proofs are still being checked) | 6.0, 7.6, 27 |
 
 ## What we learned
 

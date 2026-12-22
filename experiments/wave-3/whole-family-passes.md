@@ -25,7 +25,7 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
 | run4 (M4, 17:51Z – 12-21 morning) | 3,600 | the other 164 of run2's timeouts | **3** (1.8%) | 0 | 163.0 | 54 (73 with run3-m1's 56.0) | 2,030–2,882 | **3 of 3** |
 | run5 (283–286; GB10s 20:53Z–23:39Z, the last 2 on the M4 after run4) | 300 | 951 (all open at 283–286) | **13** of 949 (1.4%) | 0 | 78.5 (GB10 CPU) | 6.0 | 12–289 | **13 of 13** (by 22:19Z) |
 | run6 (283–286; GB10s from 12-21 04:29Z and the M4) | 1,200 | 909 of 913 (4 closed by restriction before their turn) | **39** (4.3%) | 0 | 297.3 | 7.6 | 238–1,144 | **39 of 39** (14:28Z) |
-| run7 (283–286; GB10s and the M4, from 12-21 12:40Z) | 3,600 | 866 | running: **27** of 733 by 12-22 14:00Z | 0 | 724.5 so far | 27 | from 563 | under way |
+| run7 (283–286; GB10s and the M4, from 12-21 12:40Z) | 3,600 | 866 (2 closed by restriction before their turn) | **32** of 864 (3.7%); ended 12-22 23:23Z | 0 | 852.9 | 27 | 429–3,539 | 27 passed, the last 5 under way |
 | run8, run8-m1, run9 (**below 282**, from 12-21 22:50Z) | 300 | see [the test below 282](../below-282.md) | | | | | | 5% sample |
 
 - **12-21 ~03:25Z, the owner: "Yea do the 1200s pass once ready" → run6.** `mklist6.py` → `run6/list.txt`: 913 families
@@ -279,7 +279,9 @@ certification: a fresh M4 tree spent 2.8 CPU-h on y840_140-60-40-40_f2_a449 in t
     the 282 trees.
   - **12-22:** the M4 ran out of unclaimed families at 02:41Z and did the below-282 census. Two GB10s then left (03:15Z) and returned 227 families, so the
     M4 came back to run7 at 06:16Z. GB10s came and went all night, and an hour-long solve dies with its machine. From 12:30Z the
-    GB10s do 300 s solves instead and the M4 finishes run7 alone: 133 families from 13:28Z, about 9 hours.
+    GB10s do 300 s solves instead and the M4 finished run7 alone: 133 families, 13:28–23:23Z.
+  - **Result:** 283: 10 of 249 refuted, 284: 3 of 211, 285: 0 of 23, 286: 19 of 381. No zeros. 27 CPU-h per refutation, the low end of the 23–50 expected.
+    The GB10s solved 458 (10 refuted), the M4 406 (22). Whole-family passes stop here.
 
 ## run8, run8-m1 and run9: the test below 282
 
