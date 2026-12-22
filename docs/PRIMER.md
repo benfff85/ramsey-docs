@@ -28,9 +28,10 @@ There are 2<sup>39,621</sup> possible colourings, so nobody can try them all. Th
 - **Lex (symmetry breaking):** skips colourings that are just mirror images of ones already covered. It made the
   families of 70–200 parts tractable (12-06).
 - **Pass / screen:** a first attempt at every family in a set, with a time limit (30 s to 5 min).
-- **Timeout:** the solver hit its time limit before deciding. The family stays open and comes back with more time,
+- **Timeout:** the solver hit its time limit before deciding, so we learn nothing for certain. The family stays open and comes back with more time,
   another method, or a tree. Work inside a timed-out attempt is mostly lost; what was decided is always kept.
-- **Closure:** a proof that a family has no zero. A timeout or a sampled proof check leaves that conclusion unverified.
+- **Closure:** a proof that a family has no zero. A timeout is not one: with 120 or more parts the solver can miss a zero
+  that is known to be there (2026-12-21, `results/below282-20261221/`).
 
 **Trees (for families too hard to decide in one go)**
 - **Cube tree:** the family is cut into pieces by fixing the colours of a few parts, like cutting a jigsaw into
@@ -57,9 +58,10 @@ There are 2<sup>39,621</sup> possible colourings, so nobody can try them all. Th
 - **Certification levels** (each family's level is in the index, §6):
   - **certified:** the whole family refuted in one run, proof checked;
   - **tree-full:** a tree where every leaf's proof was checked;
-  - **tree-sample:** a tree where a random 5% of leaf proofs were checked (plus a check that the leaves cover every
-    colouring). The ledger records it as **solved** pending full verification. Sampling became the default on 2026-12-12.
-    The compressed certificates allow a full check later.
+  - **certified (5% sample)**, `tree-sample` in the ledger: a tree where a random 5% of leaf proofs were checked, plus a
+    complete check that the leaves cover every colouring. We always write the caveat, and the ledger keeps these on their
+    own line (status `solved`). Sampling became the default on 2026-12-12. All 91 sampled trees that were later checked
+    in full passed, so no more full checks are planned (2026-12-21).
   - **restriction:** deleting fixed vertices takes every candidate into a smaller certified family. A zero would
     survive deletion, so the smaller proof excludes the larger family too.
 
@@ -105,7 +107,9 @@ All of these are "prescribed symmetry" families. Sizes and results are from the 
 
 From December 18 the [30-day plan](2026-12-18-plan-claude.md) replaces these tracks: A (the 282 search and its parked
 trees), P (the parked-tree engine), C (certification), Z (Toeplitz colourings), L (the ladder, retired on the M4),
-R (rented burst), D (docs) and E (operations). The v5 tracks below remain the record.
+R (rented burst), D (docs) and E (operations). On December 21 it was revised: after the last whole-family pass every
+machine tests whether these families have zeros **below** 282 vertices, and where they stop. The v5 tracks below remain
+the record.
 
 - **A, the 282–286 core** (most of the cores): first passes, then the long-run ladder, then cube trees.
 - **B, the backlog at 287–300:** first passes are all done (12-12); second passes wait for spare cores (weeks 3–4).

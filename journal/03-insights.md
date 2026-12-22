@@ -605,6 +605,37 @@ that reads certificates later should check decompressed copies (as `repair_reche
     and run2 (160-120, 168-112, 155-124, 155-93-31, 155-62-62). Within a type the clause count tracks the solve time.
   - Still to learn: the 3,600 s pass (run3-m1 and run4, 12-20/21), and whether the same ladder pays at 283–286.
   - Cost of a pass to the search: none for zeros. `sat` unseeded is the strongest zero finder we have measured (the
-    Paley control in under 1 s), and 500 solves found none.
+    Paley control in under 1 s), and 500 solves found none. **But see §24: that control has 70 parts, and the same settings
+    miss known zeros at 120 parts and more.**
 - **M4 lanes (lane sweep, same day):** throughput is flat across 14, 18 and 22 lanes (21.8, 22.2 and 21.8 delivered
   M4 lanes). The box saturates by 14, so lanes beyond that buy nothing; 18 stays.
+
+## 24. Zero finding fails somewhere between 70 and 120 parts, so a timeout above that proves little (2026-12-21)
+
+- **The test.** Families that contain a Paley colouring on 240–281 vertices, with the pass settings (`sat`, lex 256,
+  unseeded, 300 CPU-s): circulants of Z241, Z257 and Z281 with multiplier groups of order 2–8, and two copies of
+  Z120, Z128 and Z140 with and without the fixed point.
+  - 30–70 parts: found in 5 of 6, each in 0.02–2.2 s. Missed: z241x1_m177 (60 parts).
+  - 120–282 parts: found in 0 of 9.
+  - Default configuration, and either configuration without lex: also missed, on three of them (60, 120, 128 parts).
+- **What it changes.** The earlier control, z281_h4_0, has 70 parts, on the easy side of this line. The open 282 families
+  have 101–224. So "no zeros in N solves" there says little about a rare zero. Refutations and certificates stand.
+- **What it does not show.** Paley is close to the only zero in its family. A family with many zeros could still give one
+  up quickly: y148_148-37_a75 (111 parts, 185 vertices) did in 14 CPU-s. Whether a longer limit helps is untested.
+- **The lesson:** a positive control must match the size of the search space it vouches for, not only the order.
+
+## 25. A family and its fixed-point extensions are about equally hard (2026-12-21)
+
+- run6 at 283–284 (1,200 CPU-s): 19 refuted among the 102 families whose 282 parent a cube tree had already refuted, 0 among
+  the other 383 (127.7 CPU-h). run7 (3,600 CPU-s) by 12-22 00:45Z: 3 of 25 against 0 of 79.
+- Restriction makes the 282 parent's refutation cover its extensions, so those 19 repeated work already done. Nine of
+  the 19 were f4 families, and the f3 sibling of every one fell too.
+- **Practice:** leave out any family whose parent is solved, sampled or not, and run f3 before f4.
+
+## 26. Solves settle in seconds or hardly at all (2026-12-22)
+
+- Below 282, of the first 119 families that got an answer (300 CPU-s limit), 118 did so within 60 s and 94 within 1 s.
+  The share that timed out rises with the number of parts: 8% up to 100, 43% at 101–150, 71% at 151–224.
+- At 282–286 each fourfold increase of the limit settled about 4% of what was left (run5 → run6 → run7).
+- So a limit two or three times longer changes little. Only a much longer one, or another method, could.
+

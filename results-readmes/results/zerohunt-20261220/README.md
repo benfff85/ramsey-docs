@@ -16,11 +16,13 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
 | pass | cap (CPU-s) | families | refuted (UNSAT) | zeros | CPU-h | CPU-h per refutation | refutation times (CPU-s) | certified |
 |---|---|---|---|---|---|---|---|---|
 | run1 (M4, 06:02–07:25Z) | 300 | 259 (all open at 282) | **13** (5.0%) | 0 | 21.4 | 1.6 | 190–300 | **13 of 13** (09:57Z) |
-| run2 (M4, 12:38–17:51Z) | 1,200 | 241 (open at 282 by then) | **18** (7.5%) | 0 | 77.9 | 4.3 | 340–1,109 | 5 of 18 by 20:3xZ, all passed; running (`certify-run2.out`) |
+| run2 (M4, 12:38–17:51Z) | 1,200 | 241 (open at 282 by then) | **18** (7.5%) | 0 | 77.9 | 4.3 | 340–1,109 | **18 of 18** (12-21 03:03Z) |
 | run3-m1 (M1, 15:45Z–~01:50Z 12-21) | 3,600 | 56 of run2's timeouts | **0** | 0 | 56.0 | — | — | — |
-| run4 (M4, from 17:51Z) | 3,600 | the other 164 of run2's timeouts | running: **2** of 109 by 02:05Z 12-21 (1.8%) | 0 | 108.2 so far | 54 | 2,030, 2,385 | checks pending |
+| run4 (M4, 17:51Z – 12-21 morning) | 3,600 | the other 164 of run2's timeouts | **3** (1.8%) | 0 | 163.0 | 54 (73 with run3-m1's 56.0) | 2,030–2,882 | **3 of 3** |
 | run5 (283–286; GB10s 20:53Z–23:39Z, the last 2 on the M4 after run4) | 300 | 951 (all open at 283–286) | **13** of 949 (1.4%) | 0 | 78.5 (GB10 CPU) | 6.0 | 12–289 | **13 of 13** (by 22:19Z) |
-| run6 (283–286; both GB10s from 12-21 04:29Z, the M4 after run4 and run5's last 2) | 1,200 | 913 (run5's timeouts still open; `mklist6.py`) | running | | | | | |
+| run6 (283–286; GB10s from 12-21 04:29Z and the M4) | 1,200 | 909 of 913 (4 closed by restriction before their turn) | **39** (4.3%) | 0 | 297.3 | 7.6 | 238–1,144 | **39 of 39** (14:28Z) |
+| run7 (283–286; GB10s and the M4, from 12-21 12:40Z) | 3,600 | 866 | running: **15** of 376 by 12-22 00:28Z | 0 | 370.6 so far | 25 | 563–3,534 | 7 so far, all passed |
+| run8, run8-m1, run9 (**below 282**, from 12-21 22:50Z) | 300 | see [the test below 282](../below282-20261221/README.md) | | | | | | 5% sample |
 
 - **12-21 ~03:25Z, the owner: "Yea do the 1200s pass once ready" → run6.** `mklist6.py` → `run6/list.txt`: 913 families
   (run5's 951 less its 13 refutations and 25 closed by restriction since). `zq.json` → `{"dir": "run6", "cap": 1200}`,
@@ -44,8 +46,12 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
   that had already spent 191 CPU-h between them (73.1 + 118.0) without closing.
 - **The rate has not fallen yet:** 5% at 300 s, then 7.5% of what was left at 1,200 s. No run2 refutation came
   below 340 s (run1 had taken everything up to 300 s) or between 1,109 and 1,200 s.
-- **Zeros: none in 500 whole-family solves.** These settings find the Paley(281) control in under a second
-  (below), so this is weak evidence that the families are simply empty.
+- **Zeros: none in any pass.** That says less than we thought (12-21). The Paley(281) control below has 70 parts. In
+  families of 120–282 parts the same settings missed all nine known Paley colourings in 300 CPU-s
+  ([controls](../below282-20261221/README.md)), and the open 282 families have 101–224 parts. Refutations are unaffected.
+- **283–284 mostly repeats 282 (12-21).** In run6, all 19 refutations at 283–284 fell among the 102 families whose 282
+  parent a cube tree had already refuted (5% sample). The other 383 gave none in ~127 CPU-h. In run7 by 12-22 00:45Z: 3 of
+  25 against 0 of 79. The lists should have left out families whose parent was solved.
 - **When to stop the ladder:** when a pass costs more CPU per refutation than the trees' marginal cost (~100 CPU-h
   per closure) or refutes nothing. After run4 the M4 runs run5 (283–286, 300 s) and production resumes when run5
   ends on the M4 (`run5.sh` removes the pause); a longer pass at 282 or a 1,200 s pass at 283–286 is the owner's call.
@@ -234,3 +240,46 @@ certification: a fresh M4 tree spent 2.8 CPU-h on y840_140-60-40-40_f2_a449 in t
   `results.jsonl`, `certified/`. `smoke/`: the control runs. Logs: `run2.log`, `run4.log`, `run5.log`, `*.out`.
 - Certificates and family files: NVMe `ramsey-scratch.noindex/zerohunt-20261220/<pass>/` (the M1's are copied there
   for certification).
+
+## run7: 3,600 CPU-s at 283-286 on the cheap GB10s only (12-21 ~12:20Z)
+
+- **Why:** the owner 12-21: "Raise the cap $2, use both GB10s for the 3600 pass only if you can get them cheap".
+- **List:** `mklist7.py` writes `run7/list.txt`: run6's 870 timeouts, less 4 closed since, gives 866 families
+  (286: 381, 285: 23, 284: 213, 283: 249).
+  - The restriction table was refreshed first (`implied_closures.py`).
+  - A family whose smaller version still has a refutation awaiting its check goes last; there were none.
+- **Machines:** `zq.json` = `{"dir": "run7", "cap": 3600}`. Only gb10q's GB10s run it, at the $0.03/h all-in
+  ceiling. The M4 stays on production, and no runN.sh driver exists for run7.
+- **Checks:** gb10q certifies run7's refutations at home (ZCERT → `certify.py run7`).
+- **Yield so far:**
+  - run5 (300 s): 13 refutations, 6.0 CPU-h each;
+  - run6 (1,200 s): 39 refutations from 913 families (4.3%), 7.6 CPU-h each;
+  - run6 left 870 timeouts.
+- **Cost:** a full run7 needs up to about 850 CPU-h, about 27 h of two GB10s.
+- **12:19Z:** run7 began with no box rented. Both cheap GB10s had been outbid (m156024 at 11:52Z, m156025 at
+  12:19Z). The other GB10s cost $0.053–0.072/h all-in.
+- **12:40Z: the M4 joins run7** (the owner: "Yes", after comparing it with the trees).
+  - **Why the trees were losing:** the queue had reached families triaged at 51–55 CPU-h. M4 tree closures fell from
+    25 to 15 to 3 a day (median triage 32 → 40 → 50 CPU-h), and today's trees parked early with no estimate.
+  - **Expected run7 cost:** 23–50 CPU-h per refutation. That is run6's yield at the low end, and the 282 drop from
+    the 1,200 s to the 3,600 s rung at the high end.
+  - **Driver:** `run7.sh`. It pauses production the run2–run6 way (PAUSE-PRODUCTION, SIGTERM the trees; state
+    saved), then runs `hunt5.py run7/list.txt run7 18 3600 none` and runs `certify.py run7` every 5 min.
+  - **Checkpoint (agreed):** at 200 families with results, fewer than 4 refuted (2%) stops the M4's share. It
+    releases the M4's unfinished claims for the GB10s and resumes production.
+  - **At the end** it removes PAUSE-PRODUCTION. Log: `run7.log`. `health_check.py` now watches `run7.sh`.
+  - **12-21 19:00Z: checkpoint passed** (200 results, 9 refuted), so the M4 stays on run7.
+  - **12-21 ~20:35Z, the owner:** "Let's let run7 finish, if any GB10 become available within our .03 budget throw them at it as
+    well." Claude had suggested stopping after 286 (see "283–284 mostly repeats 282" above).
+  - **23:21Z:** `run8.sh` took over from `run7.sh`'s main shell. The end of run7 on the M4 starts the test below 282, not
+    the 282 trees.
+  - **Estimate at 12-22 00:28Z:** the M4's share ends about 03:55Z, all of run7 about 09:45Z on 12-22, if the three GB10s
+    stay.
+
+## run8, run8-m1 and run9: the test below 282
+
+Same solver and settings, 300 CPU-s, on families with 140–281 vertices. A zero there is a result, not an alarm: `hunt5.py`,
+gb10q, the health check and the console treat only n ≥ 282 as a candidate. Design, controls and results:
+[`../below282-20261221/README.md`](../below282-20261221/README.md). Files here: `mklist8.py`, `mklist9.py`, `run8.sh`,
+`pull_m1b.py`; `SAMPLE5` in a pass folder makes `certify.py` check a random 5% of its refutations.
+

@@ -58,7 +58,7 @@ def render():
     closed = total["certified"] + total["tree-full"] + total["restriction"]
 
     note = (ROOT / "docs/2026-12-07-note-r88-draft.md").read_text()
-    summary = (f"So {closed:,} are closed, {total['tree-sample']:,} are solved with a 5% sample check only, "
+    summary = (f"So {closed:,} are closed, {total['tree-sample']:,} are certified on a 5% sample, "
                f"and {total['none']:,} are open ({by_order[282]['none']:,} at 282)")
     if summary not in note:
         raise ValueError("The research note and the family index report different wave 3 totals")
@@ -76,33 +76,36 @@ def render():
 
 ## Wave 3 · 282–286 vertices
 
-**{closed:,} of {sum(total.values()):,} families closed** under their recorded symmetry assumptions. Another **{total['tree-sample']:,}** have sampled proof checks. **{total['none']:,}** remain open, including **{by_order[282]['none']:,}** at the target order of 282.
+**{closed:,} of {sum(total.values()):,} families closed** under their recorded symmetry assumptions. Another **{total['tree-sample']:,}** are certified on a 5% sample of their proofs. **{total['none']:,}** remain open, including **{by_order[282]['none']:,}** at the target order of 282.
 
 These families use one cyclic symmetry acting on groups of vertices of unequal sizes. Each row counts named families, including equivalent presentations. The percentages of families finished do not measure the fraction of all colourings explored.
 
-| Vertices | Families | Direct proof | Full tree | Restriction | 5% sample | Open |
+| Vertices | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---:|---:|---:|---:|---:|---:|---:|
 {table}
 {line('**Wave 3**', total)}
 
-**Closed** adds the first three evidence columns. A full tree has a proof for every leaf and a coverage check. Restriction transfers a certified result by deleting fixed vertices. Sampled trees have coverage checked and only a subset of proofs verified. They remain separate until full verification.
+**Closed** adds the first three evidence columns. A full tree has a proof for every leaf and a coverage check. Restriction transfers a certified result by deleting fixed vertices. **Certified (5% sample)** is a tree whose coverage is checked completely and whose proofs are checked on a random 5% sample. It has its own column so the caveat stays visible. All 91 sampled trees that were later checked in full, about 263,000 proofs, passed.
 
 ## Wider public index
 
 The [public index](results-readmes/results/ledger/family-index.tsv) includes wave 3 plus selected other screens and trees. The following row already contains the wave 3 counts above.
 
-| Scope | Families | Direct proof | Full tree | Restriction | 5% sample | Open |
+| Scope | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---|---:|---:|---:|---:|---:|---:|
 {line('All indexed names', all_rows)}
 
 ## Research priorities
 
-Follow the [30-day plan](docs/2026-12-18-plan-claude.md) through January 16, 2027. Its midpoint review is January 4–5.
+Follow the [30-day plan](docs/2026-12-18-plan-claude.md) through January 16, 2027. Revision 4 (December 21–22) at its top is the current version, and the next review comes when the test below 282 ends.
 
-1. Since December 20, whole-family solves come first for every open 282-vertex family: one SAT run on the whole family with CaDiCaL's `sat` configuration, at rising CPU limits of 300, 1,200 and 3,600 seconds, each limit only on the families the previous one left open. The 300- and 1,200-second passes refuted 13 + 18 = 31 families at 1.6–4.3 CPU-hours per refutation, about 30 times less than the trees then spent per closure; 18 of the 31 were trees that had stalled. All 31 passed independent proof checks by 03:03 UTC on December 21. Neither pass found a K8-free colouring. Later passes, including the 3,600-second pass at 282, are reported with their dates in the [zero-hunt report](results-readmes/results/zerohunt-20261220/README.md).
-2. Then the trees: finish the fresh 282-vertex families, then the parked trees. Since December 19 every tree on the main machine and the rented ones runs with CPU-time limits and one rerun with a new random seed before a stalled case is split. On two test trees this used 24% and 48% less solver CPU than splitting at once; both passed full proof checks on December 19. Its effect in production is being measured. Once the fresh queue is empty, parked trees get rising budgets: every one reaches 24 CPU-hours in total before any gets 48, then 96. Cheap rented ARM machines also solve parked trees; their results count only after local checks.
-3. Done December 20: all 81 sampled 282-vertex trees from the December 18 plan were fully certified on local machines, with no failures. Each also certifies the 283–284 families that restrict to it. Trees closed since then are sample-checked first and fully certified later. See [evidence by claim](RESULTS.md).
-4. Next in the plan: a better split choice for the parked trees, the unrestricted Paley completion pilot, and distance (Toeplitz) colourings within a fixed time limit.
+1. **Now (December 21–23): the last whole-family pass at 283–286**, with one CPU-hour per family still open there. Whole-family solves with CaDiCaL's `sat` configuration refuted 34 of the 259 families then open at 282, for 1.6, 4.3 and 73 CPU-hours per refutation at limits of 300, 1,200 and 3,600 seconds. At 283–286 the first two limits refuted 52 of 951, for 6.0 and 7.6 CPU-hours each. No pass has found a K8-free colouring. Dates and tables are in the [pass report](results-readmes/results/zerohunt-20261220/README.md).
+2. **Next, on every machine: do families of this kind have K8-free colourings below 282 vertices, and where do they stop?** All 60,839 families with at most 100 parts on 140–281 vertices, and a random sample of about 3,500 larger ones, get up to 300 CPU-seconds each. The answer decides whether more work on the remaining 282 families is worth its cost. See the [test below 282](results-readmes/results/below282-20261221/README.md).
+3. **Then, by that result:** either extend a colouring found near 281, or decide between the remaining 282 trees, longer limits, and new kinds of families. The cube trees at 282 are paused meanwhile; their cost had risen above 100 CPU-hours per closure.
+4. **Waiting:** distance (Toeplitz) colourings, whose tools are built and tested, and a better way to split the stalled trees.
+5. **Paused in the backlog:** a proof certificate for the unrestricted Paley completion case. The result stands on complete solver runs with checked coverage, and a certificate would not change the search.
+
+Trees are certified on a 5% sample of their proofs, and no further full tree checks are planned.
 
 ## Where the numbers come from
 

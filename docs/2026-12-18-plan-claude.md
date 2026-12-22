@@ -3,6 +3,31 @@
 **Status: ADOPTED 2026-12-18 01:42Z (the owner).** Revision 3 settles Codex's two remaining operating rules. It replaces plan
 v5's remaining calendar from 12-18, and v5's January 4–5 review is this plan's midpoint review.
 
+> **Revision 4 (2026-12-21/22, the owner). Read this first; where the text below disagrees, this box wins.** After three days the
+> cheap refutations ran out: whole-family passes at 282 went from 1.6 to 4.3 to 73 CPU-h per refutation, and the trees
+> passed 100 per closure. Nothing has found a zero. the owner's decisions:
+>
+> 1. **run7** (3,600 CPU-s at 283–286) runs to its end on the M4 and any GB10 within $0.03/h. The $5 total cap and the
+>    price ceiling stay as they are.
+> 2. **Then every machine tests below 282:** do families of this kind have K8-free colourings on 140–281 vertices, and
+>    where do they stop? 300 CPU-s for every family, no longer pilot until the results are in. The M1 started 12-21.
+>    `single-flip-check/results/below282-20261221/README.md`.
+> 3. **A 5% proof sample is enough.** Sampled trees are "certified (5% sample)", always with the caveat. No more full tree
+>    checks: C3's second round, C4 and the November replay (C1) are dropped.
+> 4. **Paley h = 1 (C2)** stays in the backlog, paused: it would substantiate a result the search already uses.
+> 5. **Toeplitz (Z1)** and the split-choice test (P1) wait. No lanes are assigned.
+>
+> **Then we assess** (the owner: "once done see what we're looking at and assess if a pilot to test out more time makes sense"),
+> as soon as the test ends, not on January 4–5. Claude's proposal for how to read it, not yet decided:
+> - a non-Paley colouring near 270–281: try to extend it to 282 at once;
+> - colourings stop well below 282: stop the 282 trees and publish the open list as the result;
+> - in between, or mostly timeouts: consider a pilot with longer limits, P1 and Z1 before any more 282 tree budget.
+>
+> **A caution found on the way (12-21):** the `sat` settings miss known colourings in families of 120 or more parts within
+> 300 CPU-s (0 of 9), and find them in families of 30–70 parts (5 of 6). The open 282 families have 101–224 parts, so their
+> timeouts say little about whether a zero is there. Until something new is decided, the M4 returns to the 282 trees when
+> the test ends, so it is never idle.
+
 Written 2026-12-18 ~01:00Z (12-17 ~20:00 ET), after reviewing ramsey-docs (through 939726b), the Codex session of 12-14
 to 12-17, and the live ledgers.
 
@@ -559,6 +584,9 @@ Arm 2 has a fixed reservation of 200 CPU-h. Arm 1 gets the rest.
 
 ## 6. Calendar
 
+**12-22: superseded by Revision 4.** 12-22 morning: run7 ends (M4 share ~03:55Z, all ~09:45Z). 12-22 to about 12-23: the test
+below 282 on every machine. Then its review. The dated rows below are the original plan.
+
 **12-19: running ahead of this calendar.** C3's main batch started 12-18 (not 12-27) and the retry rule (P3) went into production 12-19; P1 and C2 have not started. See §12.
 
 | Dates | Work | Gates |
@@ -601,14 +629,17 @@ Arm 2 has a fixed reservation of 200 CPU-h. Arm 1 gets the rest.
 | # | Decision | Status (updated 12-19 04:10Z; the progress log in §12 has the detail) |
 |---|---|---|
 | 1 | Adopt this plan in place of v5's remaining calendar? | **Answered: adopted** (the owner, on condition that Claude agreed with Codex's final comments, which it does) |
-| 2 | Allow full checks, an exception to the 12-12 5% policy | **Answered, then widened.** The C3 pilot (10 bases) was approved 12-18 and passed 10/10. **12-18 ~17:40Z: all 81 sampled bases** ("do all 81"), **at home only** ("Home use only for the checking"; no Vast for checks). 47/81 certified by 12-19 03:16Z. C4 still comes back to the owner |
+| 2 | Allow full checks, an exception to the 12-12 5% policy | **Closed 12-21: a 5% sample is enough, no more full tree checks** (the owner). History: **answered, then widened.** The C3 pilot (10 bases) was approved 12-18 and passed 10/10. **12-18 ~17:40Z: all 81 sampled bases** ("do all 81"), **at home only** ("Home use only for the checking"; no Vast for checks). 47/81 certified by 12-19 03:16Z. C4 still comes back to the owner |
 | 3 | Retire all four M4 ladder slots (A2, K1, B1, J1) once E1 completes, if the rule fails (v5 says half) | Adopted with the plan |
 | 4 | The main certification order after the replay | Adopted with the plan: set on 12-26, C2 first only if its pilot passes, otherwise the high-yield C3 checks before the second-solver pass |
-| 5 | GB10 real-tree pilot, ≤ $1 | **Answered, then superseded (12-18 ~23:50Z):** cheap GB10s solving parked 282 trees (`results/gb10q-20261218/`): ≤ $0.03/h all-in per box, 20 GB disk, **$3 total**, more than one host allowed. Started 12-19 00:11Z, before P1 reported (P2/P3 had). Checks stay at home. the owner 12-19: steer clear of the 9995WX for now |
+| 5 | GB10 real-tree pilot, ≤ $1 | **Answered, then superseded (12-18 ~23:50Z):** cheap GB10s solving parked 282 trees (`results/gb10q-20261218/`): ≤ $0.03/h all-in per box, 20 GB disk, **$3 total ($5 since 12-21)**, more than one host allowed. Started 12-19 00:11Z, before P1 reported (P2/P3 had). Checks stay at home. the owner 12-19: steer clear of the 9995WX for now |
 | 6 | Publish this plan to ramsey-docs | **Answered: approved** (the owner, 12-18). This file is the working copy. Each publish copies it to `single-flip-check/docs/2026-12-18-plan-claude.md`, and the publisher scrubs it |
 | 7 | M4 worker count after the trial (E1) | **Answered: 20 workers, permanently** (the owner, 12-18 10:18Z). He ended the trial early; Claude concurred (§5 E1) Note (12-19, outside review): 20 was chosen under wall-clock caps, where oversubscription forced early splits. Under the CPU-time caps now in production it no longer does, so the count is mostly a throughput setting; no change proposed, the combined effect is being measured in production |
-| 8 | Proof replay | **Answered: paused** (the owner, 12-18 14:06Z) to free four lanes for the P-tests and C3. Resume after C3: remove PAUSE, run start.py |
+| 8 | Proof replay | **Paused** (the owner, 12-18 14:06Z), and dropped with the other full checks (the owner, 12-21: 5% sampling is enough). To revive it: remove PAUSE, run start.py |
 | 9 | Retry rule in production (P3) | **Pre-approved** (the owner, 12-18 14:06Z: "if we will see gains in prod feel free to apply"). **Applied 12-19** 03:10Z on the M4 and 03:27Z on the running GB10, with solver 20261218S, `--split-at-cpu 30 --retry-seeds 1`. Gate: two trees, 5% sample checks (full checks queued); production effect being measured |
+| 11 | What follows run7 (12-21) | **Answered:** the test below 282 on every machine, 300 CPU-s for every family; then assess (Revision 4) |
+| 12 | Paley h = 1 | **Answered 12-21:** backlog, paused |
+| 13 | GB10 price ceiling | **Answered 12-21:** stays at $0.03/h all-in |
 | 10 | Disks | **the owner, 12-18:** the M1's SSD is expendable; protect the M4's internal SSD (heavy temp files go to the NVMe) |
 
 > **[CODEX · QUESTION]** For decisions 2 and 4, would you approve the first ten C3 bases alongside C2 scoping,
@@ -944,6 +975,26 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
     lost.
   - **C3: 57 of 81 FAMILY CERTIFIED** (M4 17, M1 40), 0 failures; 24 left, ~545 solve CPU-h, the 9 largest of them
     25–76 h each.
+- **12-21 14:28Z: run6 ended.** 1,200 CPU-s at 283–286: 39 refuted of 909 (7.6 CPU-h each), all 39 CERTIFIED, 0 zeros.
+- **12-21 19:00Z: run7 passed its checkpoint** (9 refuted of the first 200), so the M4 stays on it.
+- **12-21 ~19:55–20:35Z: review of the last days, and the owner's decisions (Revision 4, top).**
+  - Since adoption: open wave-3 families 1,469 → 1,078, and 324 → 217 at 282.
+  - Cost per refutation by limit (300 / 1,200 / 3,600 CPU-s): 1.6 / 4.3 / 73 CPU-h at 282; 2.6 / 6.6 / ~21 at 286.
+  - run6's 19 refutations at 283–284 all had a 282 parent already refuted by a sampled tree; the other 383 families there
+    gave none. The run7 list repeats this; the owner chose to finish it anyway.
+  - The M1's trees closed 2 of 36 for 573 CPU-h.
+  - Counting the 71 sampled wave-3 trees at 282 as certified (5% sample) also covers 85 open families at 283–284 by
+    restriction, under the same caveat (links confirmed on the generators). The ledgers do not count these 85 yet.
+- **12-21 20:58Z: daily backup** of `single-flip-check` to the external NVMe (`scripts/backup_nvme.py`; first copy 5.1 M
+  files). There was none before.
+- **12-21 20:46–22:29Z: gb10q.** It retries refused machines every 5 min, prices upload by the work (two more machines can
+  join a pass) and restarts a box whose container was restarted (one had idled an hour).
+- **12-21 22:40–23:35Z: the test below 282 set up; the M1 on it from 22:50Z.** `run8.sh` starts it on the M4 and GB10s as run7
+  ends. 60,839 families with at most 100 parts (a full census) and ~3,500 larger ones (a sample). Controls: the caution in
+  Revision 4.
+- **12-21 23:37Z: first colouring below 282:** 185 vertices, y148_148-37_a75 (111 parts), found by the M1, recounted.
+- **12-22 00:28Z:** run7 at 376 of 866, 15 refuted, 0 zeros. **the owner:** 300 CPU-s for everything in the test, then decide on a
+  pilot with more time.
 
 ## Codex review of revision 2 · December 18, 2026 UTC
 
@@ -1031,3 +1082,21 @@ does not make it new. All 30 Paley(281) prefixes from 251 to 280 vertices pass i
 - **12-21: the admin console is public** (github.com/benfff85/ramsey-console, GPL-3.0; the owner: fine to mention in the docs). It is
   read-only and shows each family's status from the same ledgers (full certificate, 5% sample, pending check or
   candidate), its trees and passes, the machines at work and the compute history.
+- **12-21: Z1 tooling built, nothing launched** (the owner: "implement the solver and verification, only trivial POC compute").
+  - **Built:** `perm_sat_up --toeplitz`, `check_toeplitz.py`, the §10 gate, a two-arm runner (dry run by default)
+    and a console panel (uncommitted).
+  - **k = 4 controls:** Paley(17) is a checked witness and n = 18 a checked UNSAT.
+  - **Tests:** 42 Python and 25 crate tests green.
+  - **Not yet:** activation needs two lane slots and a budget from the owner.
+  - **Missing:** a global stop interface for a 282 witness (today: Z1's own ZERO-STOP plus an alert, then a manual
+    stop).
+  - Runbook: `single-flip-check/docs/toeplitz-runbook.md`.
+- **12-21 12:15Z: run7 = 3,600 CPU-s pass over the 866 open 283–286 families, on the cheap GB10s only.**
+  - the owner raised the gb10q cap from $3 to $5; the $0.03/h ceiling is unchanged.
+  - **run6 result:** 39 refutations of 913 families at 7.6 CPU-h each; 30 checked so far, the rest in progress.
+  - **Production:** back on the M4 since 10:38Z.
+  - **Waiting:** no cheap GB10 is available right now (both were outbid by 12:19Z), so run7 starts when one returns.
+- **12-21 12:40Z: the M4 joined run7** (the owner: "Yes"). Production trees had reached families triaged at 51–55 CPU-h,
+  and closures had fallen from 25 to 3 a day.
+  - Checkpoint at 200 families: fewer than 4 refuted puts the M4 back on trees.
+  - Driver: `zerohunt-20261220/run7.sh`.

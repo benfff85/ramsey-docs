@@ -34,22 +34,23 @@ watcher reports any zero, failure or REJECTED certificate.
 - The cheapest priced families follow in `../../cube-tree/a3/ytrees.tsv`.
 
 <!-- w3status:begin -->
-**Status 12-21 02:13Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
+**Status 12-22 00:40Z (all of wave 3 at 282–286; `results/cube-tree/a3/docsync.py`, from the ledgers).**
 
-| n | families | direct proof | full tree | 5% sample only | restriction | open |
+| n | families | direct proof | full tree | certified (5% sample) | restriction | open |
 |---|---|---|---|---|---|---|
-| 282 | 808 | 284 | 232 | 70 | 0 | 222 |
-| 283 | 711 | 161 | 0 | 0 | 287 | 263 |
-| 284 | 585 | 130 | 0 | 0 | 229 | 226 |
+| 282 | 808 | 289 | 232 | 70 | 0 | 217 |
+| 283 | 711 | 171 | 0 | 0 | 291 | 249 |
+| 284 | 585 | 139 | 0 | 0 | 233 | 213 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
-| 286 | 542 | 141 | 0 | 0 | 0 | 401 |
-| **all** | **2,674** | **721** | **232** | **70** | **516** | **1,135** |
+| 286 | 542 | 168 | 0 | 0 | 0 | 374 |
+| **all** | **2,674** | **772** | **232** | **70** | **524** | **1,076** |
 
 - The cube trees run from `results/cube-tree/a3/`: `ytrees6.py` (extended lex symmetries, cap 30, depth 40
   and an initial 12 CPU-hour budget on the M4). The runners save unfinished trees. A separate
   worker retries leaves that reached the depth limit.
 - A certified result at 282 transfers to a sibling at 283 or 284 only after a restriction check (`results/ledger/implied-fixedpoint-all.tsv`).
-- Closures include direct proofs, full trees and restrictions. Since 12-12 new trees are checked on a
-  5% sample of their leaves (`scripts/cert-policy.txt`); they count as closed only after a full check.
+- Closures include direct proofs, full trees and restrictions. Since 12-12 new trees have their coverage
+  checked in full and their leaf proofs on a random 5% sample (`scripts/cert-policy.txt`). They are
+  certified (5% sample) and keep their own column, so the caveat stays visible.
 - The searches so far have found no zero. The open families remain unresolved.
 <!-- w3status:end -->

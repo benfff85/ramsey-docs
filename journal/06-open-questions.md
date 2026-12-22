@@ -1,5 +1,15 @@
 # Open questions and untried leads (ranked 2026-12-05, updated 12-06)
 
+**The live questions on 2026-12-22:**
+1. **Do wave-3-type families have K8-free colourings near 282 at all?** Being tested on 140–281 vertices
+   (`results/below282-20261221/`). The largest symmetric one we know outside Paley has about 220 vertices. This decides
+   whether the remaining 217 open families at 282 are worth 100+ CPU-h each.
+2. **How do you find a rare zero in a family of 120 or more parts?** The current settings miss Paley there in 300 CPU-s
+   (`03-insights.md` §24). Open: does an hour help; does local search on the parts work better; does splitting into cubes?
+   Decide on a pilot when the test above ends.
+3. **Paley h = 1 certificate:** in the backlog, paused. About 260 CPU-h of solving again, since no proofs were saved, plus a 5%
+   check.
+
 **Historical priorities.** See the [current priorities](../STATUS.md#research-priorities) and [results](../RESULTS.md).
 The cyclic doubled cases and the remaining order-140 group were subsequently closed.
 
@@ -178,8 +188,8 @@ Closed since the 12-04 ranking: breakout weights (built, verified exact, null on
 - **The `sat` cap curve (12-20; partly answered).** 300 s refuted 13 of 259 (5.0%); 1,200 s refuted 18 of the 241
   then open (7.5%), at 4.3 CPU-h each. The 3,600 s pass is running on the other 220 (run3-m1 on the M1, run4 on the
   M4; `results/zerohunt-20261220/README.md`).
-  - Where does CPU per refutation pass the trees' marginal cost (~100 CPU-h per closure)? That is the stop rule.
-  - Does the same ladder pay at 283–286 (972 open, ~81 CPU-h at 300 s)?
+  - **Answered 12-21.** 3,600 s refuted 3 of the 220 left at 282, at 73 CPU-h each: near the stop rule, so no longer pass.
+  - At 283–286: 13 of 949 at 300 s (6.0 CPU-h each), 39 of 909 at 1,200 s (7.6); 3,600 s is running (~25 so far).
   - Why do the refuted families cluster by type? Five types in run2, none of them among run1's five.
 - **21 orphaned M1 claims (12-20).** Families claimed `started m1` on 12-10 that never ran (24, less 3 refuted by the zero hunt). Assign them to the M1 when
   its current list ends, or release them to the M4 fresh queue (which means removing the claim lines).

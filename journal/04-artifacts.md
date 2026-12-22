@@ -175,3 +175,7 @@ Copy anything that matters into `results/`.
   `certify.py` (per-directory lock) 5412fe3494f0cea0c0a05735981af77d; `zq.json` = {"dir": "run5", "cap": 300}.
   gb10q: `gb10q.py` c173c1944af2a154284febd79a1e098e, `kit/zdrive.py` 4165885acdd1fd7d411eb62997cf81ef,
   `kit.tgz` d7dd9773db562b780d5e0c089f5b51d3. `health_check.py` 0d3d25eda1550f106b34878547c3ea26.
+- **2026-12-21 test below 282** (`results/below282-20261221/`): `census.tsv` (48,839 families, M4), `census-m1.tsv` (12,000,
+  M1), from `perm_families.py --mixed CAND 140 281 20 2` and `perm_orbits CAND 8 0`, shuffle seed 20261221;
+  `../zerohunt-20261220/run8/families.tsv` (the sample, same seed). Zeros in `zeros.tsv`. Kept proofs on the NVMe under
+  `ramsey-scratch.noindex/below282-20261221/`.

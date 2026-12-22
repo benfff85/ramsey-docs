@@ -182,3 +182,28 @@ Staging: `$RAMSEY_SCRATCH/gb10q-20261218/<instance>/rt`.
   **Read the gate's "23 M4-eq" with care:** it is against the 12-08 reference times (solver 20261207D), so it credits
   the box with the newer solver's own speed-up. Like for like, the 12-16/17 benchmarks measured 15.6–16.2, so a box is
   worth about **one M4 Max** (~$0.002 per M4-eq-hour, 3–4x cheaper than the best x86 offer).
+
+- **Cap $3 → $5 (the owner 12-21 ~12:15Z: "Raise the cap $2, use both GB10s for the 3600 pass only if you can get them
+  cheap").**
+  - The ceiling is unchanged at $0.03/h all-in per box.
+  - `zq.json` now names run7 (3,600 CPU-s at 283–286).
+  - `CAP = 5.00` is in gb10q.py (backup `gb10q.py.bak-20261221-cap5`). The running controller (pid 15347) keeps $3
+    until `restart-20261221-cap5.sh` restarts it.
+  - That script waits for the run6 certify.py child (pid 29530) and any other check child to finish first, so no
+    proof check loses its output pipe. It logs to `restart-20261221-cap5.log`.
+
+## 12-21 20:46Z: renting for run7 more eagerly, same limits
+
+the owner: "Let's let run7 finish, if any GB10 become available within our .03 budget throw them at it as well." The $0.03/h
+all-in ceiling, the $5 cap and home-only checks are unchanged. Controller pid 67695; backups
+`gb10q.py.bak-20261221-retry` and `gb10q.py.bak-20261221-passprice`.
+
+- **Retry after a refused create: 30 min → 4 min,** so every 5-min market check tries again. A listed machine is often
+  still held by a higher bid (410), and a refused create costs nothing.
+- **Upload is priced by the work.** The estimate was 0.8 GB/h for everything, which is right for tree certificates. A
+  whole-family pass uploads 0.002–0.013 GB/h (run5–run7), so passes are now priced at 0.05.
+  - The usual machines are priced as before (trees first). A machine that fits only at the pass price is **pass-only**:
+    it stops when the pass runs out and never moves to trees.
+  - In 111 half-hourly market snapshots, m151451 and m151362 (min bid $0.0133) fit this way in 8, against 4 for m156025
+    under the old rule.
+- **Tests:** `test_price.py` (7) and `test_tz.py` (5).

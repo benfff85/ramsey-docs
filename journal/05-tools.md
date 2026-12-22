@@ -435,3 +435,37 @@ per-edge counts, uses tabu + SA acceptance, and kicks after `--stall` iterations
   on a phone. The service runs an installed copy of the collector, so a repo edit changes nothing live until
   `ops/install.sh`.
 - Tests: `collector/test_collect.py` (a synthetic results tree) and `mvn test` (a throwaway SQLite file).
+
+## Z1 distance (Toeplitz) search — 2026-12-21, built, not launched
+
+- `perm-sat-up --toeplitz INPUT K MAX_ZEROS CERT_DIR CPU_SECONDS` (`src/toeplitz.rs`): input `toeplitz-v1 NAME N K L`
+  plus a prefix line. Refuses every `PERM_UP_*` except CONFIG and SPLIT_CPU. The certificate is created with
+  `create_new` and holds R/B clique records, Z witnesses and `end complete|timeout|stopped`.
+- `scripts/toeplitz_input.py` writes inputs; `paley281_prefix` reads `ramsey-docs/data/paley281.txt` and checks it
+  against the QR rule before using it.
+- `scripts/check_toeplitz.py INPUT CERT --name --n --k --length --base {0,17,281} [--result JSON]`:
+  - `checked_witness` / `checked_unsat` / `unresolved` exit 0; REJECTED exits 1; a missing tool or scratch exits 3;
+  - LRAT runs under `PERM_CERT_TMP` or the NVMe only.
+- `scripts/toeplitz_gate.py`: `classify()` (control / duplicate / pending / eligible), a locked JSON registry,
+  `preserve()` with SHA256SUMS, and `recount_k8` via `promote.sh --dry`. Production mode raises
+  ProductionUnavailable.
+- `scripts/run_toeplitz.py ARM [--budget-h H] [--live --bin B] [--resume] [--ack ID]`: dry run by default; writes
+  `results/toeplitz/z1/attempts/*.json` plus `prefix.json` and `reach.json`; pause with `Z1-PAUSE`.
+  Runbook: `docs/toeplitz-runbook.md`.
+- Tests: `ZBIN=… ZTMP=… PERM_CERT_TMP=$ZTMP/proofs python3 -B -m unittest discover -s scripts -p 'test_*toeplitz*.py'`
+  → 42 OK. Reports and console screenshots: `results/toeplitz/z1/tests/`.
+- `scripts/backup_nvme.py [--if-due HOURS]` (12-21): the daily copy of `single-flip-check` to the external NVMe
+  (`ramsey-backup.noindex/single-flip-check/`: `current/`, `versions/` for 7 days, `last-success.json`). Folder by folder,
+  because `results/cube-tree` holds over 4 million small files. Skips Cargo builds, the venv and `__pycache__`.
+  - Refuses to run when the drive is not mounted, has under 200 GB free, or key files are missing from the source.
+  - Started by `a3/bookkeep.sh` (`--if-due 22`); `health_check.py` reports a last good copy over 36 h old.
+  - Tests: `python3 -B -m unittest scripts/test_backup_nvme.py` (19). First copy 5.1 M files, 22.9 GB, 33 min; an
+    update takes about 5 min.
+- **The test below 282** (12-21, `results/below282-20261221/`, README there):
+  - `census.py LIST.tsv RESULTS.jsonl JOBS CPU_CAP`: rebuilds each family from its name, solves it with the pass settings,
+    recounts any zero at once and keeps a random 5% of proofs. Resumable. `CENSUS_*` variables move it to the M1.
+  - `check_zeros.py`: recounts every zero (edge orbits by flood fill, plain clique count) into `zeros.tsv`, then runs
+    `check_sample.py` (the 5% proof check). `mklist.py`, and `mklist8.py` / `mklist9.py` in `zerohunt-20261220/`, build the lists.
+  - `zerohunt-20261220/run8.sh PID`: the M4's driver from run7's end. Tests: `test_census.py` (8).
+- `gb10q.py` tests (12-21): `test_price.py`, `test_revive.py`, `test_below282.py`, `test_tz.py`, in `results/gb10q-20261218/`.
+- **To stop the M1's trees, stop both processes:** SIGTERM to `m1trees.py` leaves its `cube_tree.py` running.

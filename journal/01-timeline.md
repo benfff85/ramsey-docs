@@ -683,3 +683,64 @@ done). This freed its four lanes for the two most time-sensitive items:
   history. A Python collector reads the ledgers and run logs (never writes them) → Spring Boot + SQLite on the M4 →
   React. The 12-21 review gave it one definition of closed (the family index first, then newer checker verdicts),
   tree CPU that counts a retried case once, and a zero alarm on every page. Source: github.com/benfff85/ramsey-console (GPL-3.0).
+- **Z1 (distance / Toeplitz colourings) tooling built, not run (the owner 12-21: "implement the solver and verification, only
+  trivial POC compute, cover the console").** Plan `docs/superpowers/plans/2026-12-21-toeplitz.md`; spec = the
+  30-day plan's §4 Z1, §10 and the Z1 amendments. Edge {u,v} takes the colour of |u−v| (n−1 variables, no d/n−d
+  folding), so the search is over one colour list per n. Two arms, both still unlaunched:
+  - **prefix:** n = 282, k = 8, distances 1..L fixed to Paley(281)'s QR list, L = 270, 260, … at 8 CPU-h each;
+  - **reach:** k = 8, n = 200 upward with nothing fixed, 1 CPU-h each, 200 CPU-h reserve. Stops at once on a
+    checked UNSAT, because a colouring of n+1 vertices restricts to one of n.
+  - **Built:** `perm_sat_up --toeplitz` (production solver S plus one input mode; cert = R/B cliques, Z witnesses);
+    `check_toeplitz.py` (rebuilds the CNF, checks every record, LRAT via cadical + lrat-check, fails closed);
+    `toeplitz_gate.py` (§10 gate: Paley controls, registry, preserve → stop → alert → four-counter recount);
+    `run_toeplitz.py` (two-arm runner, CPU budgets, guards, heartbeat, dry run by default);
+    `docs/toeplitz-runbook.md`; and a console panel plus history series (ramsey-console, uncommitted).
+  - **k = 4 controls (the only compute, seconds):** Paley(17) passes as a witness; n = 18 gives a checked UNSAT
+    (R(4,4) = 18); K4-free distance colourings: 27, 13, 9, 1, 2, 1 at n = 10, 12, 13, 14, 15, 16. Paley(17) and
+    Paley(281) share distances 1..4 (1101), so a wrong-base test needs L ≥ 5.
+  - **Self-review fixes, test first:** a 282 witness is preserved and alerted before its proof check; a stopped
+    attempt whose certificate already holds a Z record raises an alert; the heartbeat continues through long checks.
+    Tests: 42 Python, 25 crate, 31 collector, 9 Maven. Mutants caught: 12/12 checker, 11/12 gate (one equivalent),
+    27/27 runner, 12/12 collector.
+  - **Open:** no global stop interface exists. A 282 witness writes Z1's own ZERO-STOP and an alert; stopping
+    production is manual.
+- **12:15Z: run7, a 3,600 CPU-s pass over the 866 still-open run6 timeouts at 283–286, on the GB10s only** (the owner:
+  "Raise the cap $2, use both GB10s for the 3600 pass only if you can get them cheap").
+  - gb10q's cap is now $5; the $0.03/h ceiling is unchanged. The M4 stays on production.
+  - **Final run6 figures:** 909 families run plus 4 closed by restriction from certified 282 parents.
+    - 39 refutations (4.3%), at 7.6 CPU-h each against run5's 6.0, so yield held up as the cap quadrupled.
+    - 870 timeouts; 0 zeros.
+  - Both cheap GB10s were outbid by 12:19Z, and the rest cost $0.053–0.072/h all-in, so run7 waits for a cheap box.
+- **12:40Z: the M4 moved from production trees to run7** (the owner: "Yes").
+  - **Why:**
+    - M4 tree closures fell from 25 to 15 to 3 a day as the median triage of the closed families rose from 32 to
+      40 to 50 CPU-h.
+    - Today's queue is triaged at 51–55 CPU-h, and its trees parked early with no estimate.
+    - run7's expected cost is 23–50 CPU-h per refutation.
+  - **Driver:** `run7.sh` runs 18 jobs. At the 200-family checkpoint, fewer than 4 refuted stops the M4's share and
+    resumes production. The full pass is about 2 days on the M4 alone.
+- **~20:10–21:05Z: the owner lets run7 run to its end, with any GB10 within $0.03/h; daily backup set up.**
+  - Claude had suggested stopping run7 after 286: all 19 run6 refutations at 283/284 belong to families whose 282 parent
+    was already solved with a 5% sample, and the other 383 gave none. the owner chose the full pass. At 14.4 families an hour
+    the M4 alone needs about 45 h more (641 left at 20:29Z).
+  - gb10q now retries a refused machine every market check (was 30 min) and prices upload by the work, so two machines
+    with dear upload can join a pass (`results/gb10q-20261218/README.md`, 12-21 20:46Z).
+  - `single-flip-check` had no backup. It is now copied to the external NVMe once a day (`05-tools.md`).
+  - **Certification wording (the owner):** 5% sampling is enough. A sampled tree may be called certified with the caveat shown,
+    "certified (5% sample)". The ledgers and public pages still use the old split.
+- **22:40–23:35Z: the test below 282 set up; the M1 started on it** (the owner: "When run 7 completes throw all m4 and gb10 compute
+  at the < 282 zeros, add those families to the console as well, move the m1 to them now"). `results/below282-20261221/`.
+  - **Controls changed the design.** The pass settings find known Paley colourings in families of 30–70 parts within
+    seconds (5 of 6) and miss all 9 with 120 parts or more, with or without lex, `sat` or default (300 CPU-s). So a
+    timeout at 120+ parts is weak evidence of emptiness. That includes the `sat` passes on the open 282 families
+    (101–224 parts); their refutations are unaffected.
+  - **Census:** every family with at most 100 parts on 140–281 vertices (60,839). **Sample:** ~3,500 larger ones.
+  - `run8.sh` replaced `run7.sh`'s main shell: the end of run7 on the M4 now starts this test, not the 282 trees.
+  - Console: a "Below 282" page with its own table, so the 282–286 counts are unchanged.
+  - **M1 slip:** SIGTERM to `m1trees.py` leaves its `cube_tree.py` running; both jobs ran for ~8 min until the tree was
+    stopped directly. Stop both next time.
+- **23:37Z: the first colouring below 282,** on 185 vertices: y148_148-37_a75 (111 parts, 14 CPU-s, M1), recounted.
+- **12-22 00:28Z:** run7 at 376 of 866 with 15 refuted; the M4's share should end ~03:55Z and all of it ~09:45Z. The M1's
+  first 226 families: 119 answered (118 within 60 s; 1 is that colouring), 107 timeouts. the owner: 300 CPU-s for everything, then decide
+  on a longer pilot. All documents brought up to date (plan Revision 4, "certified (5% sample)" wording).
+
