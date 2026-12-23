@@ -134,6 +134,8 @@ def pass_tables(rows):
             done.append(f"| {name(r)} | {limit(r)} | {n:,} | {k:,} | {found(r)} | {cpu:,.0f} | {f'{cpu / k:.1f}' if k else '–'} | {ended} |")
         else:
             live.append(f"| {name(r)} | {limit(r)} | {n:,} | {int(r['tried']):,} | {int(r['ruled_out']):,} | {found(r)} | {r['state']} |")
+    if len(live) == 2:                     # no pass is running: say so instead of an empty table
+        live = ["No pass over whole families is running. The [plan](PLAN.md) says what the machines are doing."]
     return "\n".join(live), "\n".join(done)
 
 
@@ -169,7 +171,7 @@ This page is generated from the public [ledgers](ledgers/README.md). Family coun
 {live}
 
 A *family* is every colouring that keeps one symmetry. A search either rules a family out, finds a colouring, or reaches
-its time limit, which settles nothing. The [plan](PLAN.md) says why these searches come next.
+its time limit, which settles nothing.
 
 ## Wave 3: the main search at 282–286 vertices
 

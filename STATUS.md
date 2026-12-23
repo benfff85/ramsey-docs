@@ -4,16 +4,15 @@
 
 **No K8-free colouring of 282 vertices has been found.** The best has 24,927 one-colour copies of K8. We need zero.
 
-This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-23 04:51Z, searches as of 2026-12-23 05:43Z
+This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-23 06:01Z, searches as of 2026-12-23 05:43Z
 (UTC). A colouring is counted here only after independent programs have recounted it.
 
 ## Running now
 
-| Search | Limit per family | Families | Tried | Ruled out | K8-free colourings found | State |
-|---|---:|---:|---:|---:|---:|---|
+No pass over whole families is running. The [plan](PLAN.md) says what the machines are doing.
 
 A *family* is every colouring that keeps one symmetry. A search either rules a family out, finds a colouring, or reaches
-its time limit, which settles nothing. The [plan](PLAN.md) says why these searches come next.
+its time limit, which settles nothing.
 
 ## Wave 3: the main search at 282–286 vertices
 
@@ -71,4 +70,4 @@ wave 3 counts above.
 The other searches, with their own counts, are summarised in [Experiments by topic](experiments/README.md).
 
 ---
-`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `d2602c527ac5f3fde752610e04bf7b56857514a250c727a51d2266e36cc96f7e`
+`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `879a998a5e948f2f3b4c2ea8f4870fed02088ec79e6728a2982d7ee779e17786`
