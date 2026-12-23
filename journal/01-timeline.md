@@ -51,6 +51,8 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **23:23Z: run7 ended, the last whole-family pass at 283–286.** 864 families at 3,600 CPU-s: 32 refuted (283: 10, 284: 3, 286: 19), no zeros, 853 CPU-h, 27 per refutation. 27
   of the 32 proofs are verified and the last 5 are being checked. The M4 moved to run9 (census timeouts, 300 CPU-s) within 20 seconds. The M1 got another 900 and 700 of run8's families, so
   the M4 keeps 144 of them.
+- **GB10 supply looked at** (the owner: why never more than one?). Only three usable machines fit the $0.03/h ceiling, and two of them were mostly taken all day. The owner: keep the strategy as
+  it is. [`results/gb10q-20261218/README.md`](../experiments/solver-and-machines/gb10-queue.md).
 
 ## 2026-12-21
 

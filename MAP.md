@@ -1,6 +1,6 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 181 pages, 29,470 lines. 44 are live or reference pages (6,220 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 181 pages, 29,477 lines. 44 are live or reference pages (6,227 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
@@ -126,7 +126,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,470 lines. 44 
 - [Renting desktop CPUs: the $1 trial](experiments/solver-and-machines/rented-pc-trial.md) (finished, 2026-12-11 to 2026-12-12, 217 lines). Vast.ai SSH trial, $1.00 total: seven parked cube trees closed, each passing a 5% sample check at home. Per-lane speed, not benchmark score, decided value; big hosts are capped by memory channels.
 - [Rented machines compared](experiments/solver-and-machines/rented-compute-benchmarks.md) (finished, 2026-12-16 to 2026-12-17, 230 lines). The same 16 solves timed on two Macs and three kinds of rented machine, plus CPU and GPU tests on the NVIDIA GB10. A GB10 does the work of about 16 M4 Max cores for about $0.08 an hour; its GPU does not help the solver.
 - [Worker count on the M4: 18 against 14](experiments/solver-and-machines/worker-count-trial.md) (finished, 2026-12-17 to 2026-12-18, 139 lines). M4 trial of fewer exact-search workers. After 11.9 h, 20 workers were kept permanently: subtrees per hour rose 23% to 1,469 and CPU per timeout rose to 23.7 s.
-- [The rented GB10 queue](experiments/solver-and-machines/gb10-queue.md) (live, 2026-12-18 to 2026-12-22, 220 lines). The controller that rents GB10 machines at no more than $0.03 an hour each and $5 in total, for stalled trees and whole-family passes. Every result is checked at home.
+- [The rented GB10 queue](experiments/solver-and-machines/gb10-queue.md) (live, 2026-12-18 to 2026-12-22, 225 lines). The controller that rents GB10 machines at no more than $0.03 an hour each and $5 in total, for stalled trees and whole-family passes. Every result is checked at home.
 - [Lane sweep on the M4: 14, 18 and 22](experiments/solver-and-machines/lane-sweep.md) (reference, 2026-12-20, 46 lines). ABCCBA sweep on identical cubes: 14, 18 and 22 solver lanes deliver 21.8, 22.2 and 21.8 M4 lanes of work, flat within about 4%, so the M4 stays at 18.
 
 ## Ledgers
@@ -151,7 +151,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,470 lines. 44 
 - [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 326 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
 - [Timeline, April to 17 December 2026](journal/01-timeline-to-2026-12-17.md) (finished, 2026-04-01 to 2026-12-17, 464 lines). The log from the first local searches in April to the end of plan v5.
 - [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 650 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
-- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 346 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
+- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 348 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
 - [Artifacts: records and saved states](journal/04-artifacts.md) (live, 181 lines). Index of records and their locations: Paley(281) witness, best 24,927-mono-K8 K282 (graph 5578937), K246 K8-free ladder seed, frontier states, with md5s and recount checks.
 - [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 495 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
 - [Open questions](journal/06-open-questions.md) (live, 238 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.

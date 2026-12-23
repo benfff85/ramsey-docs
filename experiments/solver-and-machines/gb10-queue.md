@@ -14,6 +14,11 @@ disk, $3 total** ($5 since 12-21); "more than one host is ok if multiple cheap o
   the machine was still listed. With 3,600 s solves, the three stays under an hour brought home almost nothing.
 - **Change (12:30Z, the owner):** `zq.json` names run9 (300 s solves), and the M4 keeps the hour-long ones. A lost box now costs at most five minutes per lane.
 - **Rule:** match the length of a solve to how long the machine is likely to stay.
+- **Why so few boxes (12-22 evening).** Four machines fit the $0.03/h ceiling: m156024 and m156025 (South Korea), m151451 (Cyprus) and one in Ohio (m106582), which failed the
+  speed test (0.28 per thread, against about 1.2). The two Korean ones refused 84 launches on 12-22 (7 on 12-21), although they were listed at $0.0013–0.003 and we bid $0.024: probably
+  held by a higher bid. Two or more boxes ran for 0.8 h on 12-22 and 13.2 h on 12-21 (ET days).
+- **Next price step:** about $0.04/h all-in would add m51319 and m151553 (both deverified, unmeasured). After those, the cheapest is about $0.19/h.
+- **Decision (the owner, 12-22):** keep the ceiling, the bids and the $5 cap as they are.
 
 ## 12-21 04:28Z: a box on trees joins a pass that opens later
 

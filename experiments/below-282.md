@@ -42,7 +42,7 @@ families of 51–100 parts). Colourings found and proofs count. Timeouts do not.
 ## Order of work
 
 *As it turned out (12-22): the census ran 02:41–06:16Z, then the M4 went back to run7 (families returned by lost GB10s). run9 runs on the GB10s and on any idle
-M4 lane (`filler9.py`), and the M1 took 1,000 of run8's families after finishing its 900.* The plan was:
+M4 lane (`filler9.py`), and the M1 finished its 900 families and took 2,600 more from run8 during the day, which leaves the M4 144. The M4 started run9 in full at 23:23Z.* The plan was:
 
 `../zerohunt-20261220/run8.sh` took over from `run7.sh` at 23:21Z. When run7 ends on the M4: `zq.json` → run8, so each GB10
 moves over as its run7 share runs out; the M4 runs the census, then run9, then run8, with sweeps for any families a lost

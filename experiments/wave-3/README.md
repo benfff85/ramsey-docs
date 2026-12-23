@@ -34,7 +34,7 @@ Counts as of 2026-12-22 22:50Z, from the [ledgers](../../ledgers/README.md):
 | [Case trees](cube-trees.md) at 282 | December 7–21 | 12 CPU-h, then more | about 535 | 232 in full, 70 on a 5% sample | about 2 at first; over 100 at the end, counting the trees that stalled |
 | Restriction from 282 to 283–284 | throughout | none | – | 524 | none |
 | [Whole-family passes](whole-family-passes.md) at 282 | December 20–21 | 300, 1,200, 3,600 s | 259 | 13, 18, 3 | 1.6, 4.3, 73 |
-| [Whole-family passes](whole-family-passes.md) at 283–286 | December 20–22 | 300, 1,200, 3,600 s | 951 | 13, 39, 32 (the last five proofs are still being checked) | 6.0, 7.6, 27 |
+| [Whole-family passes](whole-family-passes.md) at 283–286 | December 20–22 | 300, 1,200, 3,600 s | 951 | 13, 39, 32 (the last few proofs are still being checked) | 6.0, 7.6, 27 |
 
 ## What we learned
 
