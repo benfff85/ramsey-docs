@@ -31,7 +31,7 @@ What we have learned so far:
   [246 points](data/k246.txt) and no one-colour group of eight. We know of no larger one that is not a piece of Paley(281).
   [The repair ladder](experiments/ladder-k246/README.md)
 - **Many kinds of symmetric colouring are ruled out.** In the main search, 1,582 of 2,674 families at 282–286
-  points are excluded by checked proofs, 70 more on a 5% sample, and 1,022 are open. Around 4.5 million
+  points are excluded by checked proofs, 76 more on a 5% sample, and 1,016 are open. Around 4.5 million
   families of other kinds are excluded too, and none held a colouring we did not know. [All experiments](experiments/README.md)
 
 We also tested the same kinds of families on *fewer* than 282 points. Among the smaller families, the colourings stop at

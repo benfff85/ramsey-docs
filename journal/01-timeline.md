@@ -42,6 +42,10 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **18:56Z: that one tree rules out 10 open families** (2 at 282, 4 at 283, 4 at 284). On a single circle, multipliers a and −a are the same family, and `orbit_closures.py` now
   proves that before using it. Open at 282: 214. `treedrive.py` works through the smaller families, fewest points first. The second one (`y196_196_a97`, 196 points) has a K8-free colouring, so it
   rules nothing out.
+- **19:32Z: the M1 joins** the smaller families (`m1-assign.txt`), and `treedrive.py` now takes the most open families per estimated CPU-hour first. 56 trees reach 108 of the open families at 282.
+- **21:07Z: two more are empty.** `y280_140-56_a69` (196 points, 87 parts; M4, 44.3 CPU-hours, 5% of the proofs checked) rules out 6 open families, 2 of them at 282. They count as certified (5% sample).
+  `y200_200_a151` (200 points, 64 parts; M1, 3.4 CPU-hours) could rule out 4 at 282; all its proofs are being checked first. Checking every proof costs about as much as the solve, so trees over
+  about 10 CPU-hours get the 5% check (the owner).
 
 ## 2026-12-22
 
