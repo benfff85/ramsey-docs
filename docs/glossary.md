@@ -31,7 +31,7 @@
 | **Distance (Toeplitz) colouring** | The colour depends only on \|i − j\|, with no wrap-around |
 | **Sub-family** | Part of a family, cut out by asking for more symmetry |
 | **Wave 1, 2, 3** | Successive batches of the prescribed-symmetry search. **Wave 3** uses one cyclic symmetry on orbits of *unequal* sizes. Its 2,674 families at 282–286 are the main search |
-| **Restriction** | Deleting points that the symmetry fixes. A zero would survive that, so ruling out the smaller family rules out the larger |
+| **Restriction** | Deleting points that the symmetry fixes, or a whole circle of points that it turns. A zero would survive that, so ruling out the smaller family rules out the larger |
 | **Isomorphic families** | The same family under another numbering of the points |
 
 ## Solving

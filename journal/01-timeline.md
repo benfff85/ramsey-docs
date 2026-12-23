@@ -31,6 +31,12 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
   timed out. Sample of larger families: 7 of 3,644 have one (180–187 vertices), 2,032 timed out. All colourings recounted, all sampled proofs verified.
   [`results/below282-20261221/README.md`](../experiments/below-282.md). The review with the owner is next.
 - **All 32 refutations of run7 (283–286) are verified.**
+- **13:20Z: a new way to rule out families: delete whole circles, not only fixed points.** 17 open families at 282–286 (one at 282) contain a smaller family already proved empty.
+  All 17 deductions verified, and the 12 smaller proofs certified. About 110 smaller families would cover 198 of the other 216 at 282, but they are not quick: 64 of 64 timed
+  out at 60 CPU-s. [`results/orbit-restriction-20261223/README.md`](../experiments/wave-3/orbit-restriction.md).
+- **13:40Z: the 17 are in the ledger, and the M4 works on the smaller families** (the owner). `scripts/orbit_closures.py` takes both families from their stored files and needs two separate checks
+  to agree. Before that: 2,198 real colourings cut down in every way (no contradiction), 150 recounted by hand, small cases against brute force, deliberate breaks caught, and all 12
+  proofs checked twice. The 282 trees are paused; `drive.py` solves the smaller families that cover the most, 300 then 3,600 CPU-s each.
 
 ## 2026-12-22
 

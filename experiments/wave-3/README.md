@@ -12,16 +12,16 @@ of structured families near 282 that nobody had searched, and they have 61 to 20
 **The answer so far.** No K8-free colouring. Most families are ruled out:
 
 <!-- w3status:begin -->
-Counts as of 2026-12-23 06:01Z, from the [ledgers](../../ledgers/README.md):
+Counts as of 2026-12-23 13:49Z, from the [ledgers](../../ledgers/README.md):
 
 | Vertices | Families | Direct proof | Full tree | Certified (5% sample) | Restriction | Open |
 |---:|---:|---:|---:|---:|---:|---:|
-| 282 | 808 | 289 | 232 | 70 | 0 | 217 |
-| 283 | 711 | 181 | 0 | 0 | 291 | 239 |
-| 284 | 585 | 142 | 0 | 0 | 235 | 208 |
+| 282 | 808 | 289 | 232 | 70 | 1 | 216 |
+| 283 | 711 | 181 | 0 | 0 | 293 | 237 |
+| 284 | 585 | 142 | 0 | 0 | 237 | 206 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
-| 286 | 542 | 180 | 0 | 0 | 0 | 362 |
-| **All** | **2,674** | **797** | **232** | **70** | **526** | **1,049** |
+| 286 | 542 | 180 | 0 | 0 | 12 | 350 |
+| **All** | **2,674** | **797** | **232** | **70** | **543** | **1,032** |
 <!-- w3status:end -->
 
 ## How the families were attacked
@@ -76,3 +76,4 @@ open ones here. A review decides whether the trees at 282 go on. Until then they
 | [Full proof checks of 81 sampled trees](full-certification.md) | 2026‑12‑18<br>to 2026‑12‑20 | Full tree certification of the 81 remaining sampled 282 bases, all done 2026-12-20 02:51Z: 81 of 81 certified, 0 failures, checked on home machines only (M4 and M1), not Vast. |
 | [Tests for stalled trees: retry before splitting](parked-tree-tests.md) | 2026‑12‑18<br>to 2026‑12‑19 | One retry with a new seed before splitting closed 74% of the hard pieces and cut whole-tree CPU by 48% and 24%, so it has been the rule since 2026-12-19. The test of better split choices (P1) has not been run. |
 | [Whole-family passes at rising time limits](whole-family-passes.md) **(live)** | 2026‑12‑20<br>to 2026‑12‑22 | Each open family solved whole with CaDiCaL’s `sat` settings, at 300, 1,200 and 3,600 CPU-seconds. At 282 they refuted 34 of 259 families and at 283–286 the first two refuted 52 of 951, with no zeros. The cost per refutation at 282 rose from 1.6 to 73 CPU-hours. |
+| [Ruling out families by a smaller family inside them](orbit-restriction.md) **(live)** | 2026‑12‑23 | Deleting whole circles, not only fixed points: 17 open families at 282-286 closed at once. About 110 smaller families would cover 198 of the 216 left at 282; they are being solved. |

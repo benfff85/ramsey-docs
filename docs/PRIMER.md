@@ -67,7 +67,7 @@ A case tree can have thousands of certificates. Since December 12 we check a ran
 always labelled **certified (5% sample)**. All 91 trees that were sampled and later checked in full passed.
 
 There is one free lunch. If a family leaves some points fixed, deleting one of them gives a smaller family, and a zero would survive that. So refuting the smaller family
-refutes the larger. We call this **restriction**.
+refutes the larger. Deleting a whole circle of points works the same way. We call this **restriction**.
 
 ## 6. How it fits together
 

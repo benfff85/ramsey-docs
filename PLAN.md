@@ -20,7 +20,11 @@ families still open at 282, we ask whether colourings of this kind can exist the
 - **Families with at most 100 parts:** colourings stop at 196 vertices. 2,181 of 60,839 families have one. From 200 vertices up, 46,144 are proved to have none and 1,935 ran out of time.
 - **Larger families, like the open ones at 282:** only half answered. In a sample of 3,644, seven have a colouring, the largest on 187 vertices, and 56% ran out of time.
 
-**Until the review, all machines work on the open families at 282** with case trees: first the 58 that no tree had tried, then the parked trees.
+**Ruling out the open families at 282 through smaller ones** (from December 23). If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an
+empty smaller family rules out every larger one that contains it. 17 families fell this way at once, one of them at 282. About 110 smaller families would cover 198 of the other 216. The M4 is
+solving them, for 5 minutes and then for an hour each. [Report](experiments/wave-3/orbit-restriction.md)
+
+The M1 goes on with case trees at 282. The M4's trees are paused.
 
 The last pass at 283–286 ended on December 22: one CPU-hour each for 864 families, 32 ruled out, no colourings.
 [Report](experiments/wave-3/whole-family-passes.md)
@@ -45,7 +49,7 @@ we tested, and 185 of the 217 open families at 282 are that large. Its refutatio
 
 | Work | State | What would start it |
 |---|---|---|
-| Case trees at 282 | Running again since December 23, until the review | The review decides |
+| Case trees at 282 | Paused on the M4 since December 23, for the smaller families. The M1 goes on | What the smaller families leave open |
 | [Distance (Toeplitz) colourings](experiments/toeplitz.md): colour depends only on \|i − j\| | Solver, checker and runner built and tested on small cases. Nothing launched | A decision, and two free workers |
 | A better choice of where to split a stalled case (test P1) | Designed, not run | The review |
 | A checked proof that Paley(281) has no one-vertex extension | Paused in the backlog. About 260 CPU-hours of solving again, plus a 5% check. It would back up a result the search already uses | A decision |
@@ -82,6 +86,7 @@ we tested, and 185 of the 217 open families at 282 are that large. Its refutatio
 
 | Date | Decision |
 |---|---|
+| 2026-12-23 | The aim is to rule out every open family at 282. The smaller families inside them come first, and the trees wait |
 | 2026-12-22 | After the test below 282, idle machines work on the 282 families until the review: 58 without a tree, then the parked ones |
 | 2026-12-22 | The pass at 283–286 is finished before the rest of the test below 282. The M4 does it alone, and the rented machines get the short solves, because they come and go |
 | 2026-12-22 | 300 CPU-seconds for every family in the test below 282. Then look at the results before any longer trial |

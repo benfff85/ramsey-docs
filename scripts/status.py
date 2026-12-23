@@ -187,7 +187,7 @@ proofs, and {total['none']:,} are open, {by_order[282]['none']:,} of them at the
 
 - **Direct proof:** the whole family was refuted in one run, and an independent checker verified the proof.
 - **Full tree:** the family was split into cases, and every case's proof was checked.
-- **Restriction:** deleting fixed vertices turns the family into one that is already ruled out.
+- **Restriction:** deleting fixed vertices, or whole orbits, turns the family into one that is already ruled out.
 - **Certified (5% sample):** the family was split into cases that provably cover everything, and a random 5% of the proofs
   were checked. All 91 sampled trees that were later checked in full, about 263,000 proofs, passed.
 
