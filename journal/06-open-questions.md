@@ -6,11 +6,12 @@
 
 1. **Do families like wave 3 have K8-free colourings near 282 at all?** Half answered on 12-23 ([report](../experiments/below-282.md)). With up to 100 parts they stop at 196 vertices:
    none of the 46,144 families settled at 200–281 has one, and 1,935 timed out. With 101–224 parts, as at 282, more than half timed out. The seven found have 180–187 vertices.
-   The answer decides whether the 217 open families at 282 are worth 100 or more CPU-hours each.
-2. **How do you find a rare zero in a family of 120 or more parts?** The current settings miss Paley(281) there in 300 CPU-seconds
-   ([lessons §24](03-insights.md)). Would an hour help? Would local search over the parts work better? Would cutting into cases? To be
-   decided at the review.
-3. **How should a stalled case be split?** Splitting on the solver's own rules is the current method. Looking ahead, or splitting on the parts that
+2. **How many of the open families at 282 fall through [smaller families inside them](../experiments/wave-3/orbit-restriction.md)?** The first 56 smaller ones, up to 95 parts, reach 108. Those of 95 to 150 parts reach
+   most of the rest, but in a sample one of 118 parts closed only 1 case of 20 at depth 14. What do they cost? And what can be done for the open families that contain no useful smaller one?
+3. **How do you find a rare zero in a family of 120 or more parts?** The current settings miss Paley(281) there in 300 CPU-seconds
+   ([lessons §24](03-insights.md)). Would an hour help? Would local search over the parts work better? Would cutting into cases? Not
+   decided.
+4. **How should a stalled case be split?** Splitting on the solver's own rules is the current method. Looking ahead, or splitting on the parts that
    matter to the symmetry breaking, has been designed as a test (P1) and not run.
 
 ## Not tried by us

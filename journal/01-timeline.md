@@ -46,6 +46,9 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **21:07Z: two more are empty.** `y280_140-56_a69` (196 points, 87 parts; M4, 44.3 CPU-hours, 5% of the proofs checked) rules out 6 open families, 2 of them at 282. They count as certified (5% sample).
   `y200_200_a151` (200 points, 64 parts; M1, 3.4 CPU-hours) could rule out 4 at 282; all its proofs are being checked first. Checking every proof costs about as much as the solve, so trees over
   about 10 CPU-hours get the 5% check (the owner).
+- **21:43–22:00Z:** `y420_140-60_a349` (200 points, 85 parts; M1, 4.8 CPU-hours) is empty too, and all proofs of `y200_200_a151` have passed. `finisher.py` now copies, checks and records finished trees
+  by itself.
+- **23:00Z: 53 families ruled out through smaller ones in one day,** 11 of them at 282. Open at 282: 206. Two overlapping bookkeeping passes gave a wrong count for a few minutes, so `bookkeep.sh` now takes a lock.
 
 ## 2026-12-22
 

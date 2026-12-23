@@ -1,24 +1,24 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 182 pages, 29,562 lines. 45 are live or reference pages (6,312 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 182 pages, 29,622 lines. 45 are live or reference pages (6,372 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
 
 ## Start here
 
-- [Searching for R(8,8) ≥ 283](README.md) (live, 87 lines). The front page: the question, what we have found, how to check it, and where to go next.
+- [Searching for R(8,8) ≥ 283](README.md) (live, 89 lines). The front page: the question, what we have found, how to check it, and where to go next.
 - [Search status](STATUS.md) (live, 73 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
 - [Results and evidence](RESULTS.md) (live, 90 lines). One row per claim: its exact scope, the proof behind it, and what is missing.
-- [Plan](PLAN.md) (live, 107 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
+- [Plan](PLAN.md) (live, 100 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
 
 ## Guides and the research note
 
 - [Reading guide](docs/README.md) (live, 63 lines). What to read for which purpose, and how this repository is organised and maintained.
-- [Primer: how the search works](docs/PRIMER.md) (live, 110 lines). The search in plain words: families, parts, the solver, cube trees, proofs, and how a family gets from “open” to “ruled out”.
+- [Primer: how the search works](docs/PRIMER.md) (live, 109 lines). The search in plain words: families, parts, the solver, cube trees, proofs, and how a family gets from “open” to “ruled out”.
 - [Glossary](docs/glossary.md) (reference, 96 lines). Every term, family name and abbreviation used in these pages, in one or two lines each.
-- [Research note: certified negative results for structured colourings](docs/research-note.md) (live, 2026-12-07 to 2026-12-22, 221 lines). The living research note: the question, methods, results with their proof status, observations on method, and what stays open. No new bound is claimed.
-- [Closed approaches: do not repeat these](docs/closed-approaches.md) (live, 67 lines). Every line of attack that is finished, with its result, why it stopped, and what would justify trying it again.
+- [Research note: certified negative results for structured colourings](docs/research-note.md) (live, 2026-12-07 to 2026-12-22, 223 lines). The living research note: the question, methods, results with their proof status, observations on method, and what stays open. No new bound is claimed.
+- [Closed approaches: do not repeat these](docs/closed-approaches.md) (live, 68 lines). Every line of attack that is finished, with its result, why it stopped, and what would justify trying it again.
 - [Known traps](docs/known-traps.md) (live, 74 lines). Mistakes that cost us time or nearly a false result, and the habit that prevents each one.
 - [References](docs/references.md) (reference, 62 lines). The papers and tables this work relies on, and what each one means for R(8,8).
 - [Literature scan, October 2026](docs/literature-scan-2026-10-19.md) (finished, 2026-10-19, 211 lines). Literature scan: R(8,8) lies in 282-1518; no published non-cyclic Cayley search exists, and Mathon doublings for q at least 137 have 1.9M+ mono K8, so they are useless seeds.
@@ -32,7 +32,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,562 lines. 45 
 
 ## Wave 3: the main search at 282–286
 
-- [Wave 3: the main search at 282–286](experiments/wave-3/README.md) (live, 79 lines). 2,674 families with one cyclic symmetry on orbits of unequal sizes: how they are attacked, what each step returned, and what is open.
+- [Wave 3: the main search at 282–286](experiments/wave-3/README.md) (live, 81 lines). 2,674 families with one cyclic symmetry on orbits of unequal sizes: how they are attacked, what each step returned, and what is open.
 - [Symmetric sub-families of wave-3 timeouts](experiments/wave-3/sub-families.md) (finished, 2026-11-20 to 2026-11-29, 33 lines). 177,580 sub-families from 11,104 wave-3 parents, first pass at 15 s; a 120 s sample certified 5 of 8. One rejected certificate was re-run and certified.
 - [Wave 3, first pass: 30 seconds each](experiments/wave-3/first-pass-30s.md) (finished, 2026-12-06 to 2026-12-07, 41 lines). Wave 3's 2,674 families at 282-286 get a 30 s lex first pass: 640 complete and certified, 2,034 timeouts, 0 zeros, no rejected or uncertified certificates.
 - [Wave 3 lex rerun: the first plan](experiments/wave-3/lex-rerun-plan.md) (superseded, 2026-12-06 to 2026-12-07, 29 lines). Lex 120 s rerun plan for 11,104 wave-3 timeouts in 112 batches; split on 12-06 so 282-286 runs separately and 287-300 stays here. Replaced by [first-pass-30s.md](experiments/wave-3/first-pass-30s.md).
@@ -49,7 +49,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,562 lines. 45 
 - [Full proof checks of 81 sampled trees](experiments/wave-3/full-certification.md) (finished, 2026-12-18 to 2026-12-20, 143 lines). Full tree certification of the 81 remaining sampled 282 bases, all done 2026-12-20 02:51Z: 81 of 81 certified, 0 failures, checked on home machines only (M4 and M1), not Vast.
 - [Tests for stalled trees: retry before splitting](experiments/wave-3/parked-tree-tests.md) (finished, 2026-12-18 to 2026-12-19, 153 lines). One retry with a new seed before splitting closed 74% of the hard pieces and cut whole-tree CPU by 48% and 24%, so it has been the rule since 2026-12-19. The test of better split choices (P1) has not been run.
 - [Whole-family passes at rising time limits](experiments/wave-3/whole-family-passes.md) (live, 2026-12-20 to 2026-12-22, 292 lines). Each open family solved whole with CaDiCaL’s `sat` settings, at 300, 1,200 and 3,600 CPU-seconds. At 282 they refuted 34 of 259 families and at 283–286 the first two refuted 52 of 951, with no zeros. The cost per refutation at 282 rose from 1.6 to 73 CPU-hours.
-- [Ruling out families by a smaller family inside them](experiments/wave-3/orbit-restriction.md) (live, 2026-12-23, 40 lines). Deleting whole circles, not only fixed points: 17 open families at 282-286 closed at once. About 110 smaller families would cover 198 of the 216 left at 282; they are being solved.
+- [Ruling out families by a smaller family inside them](experiments/wave-3/orbit-restriction.md) (live, 2026-12-23, 80 lines). An empty smaller family rules out every larger one that contains it. 17 open families at 282-286 fell at once, and one tree of 1 CPU-hour ruled out 10 more. Case trees on 56 smaller families are running.
 
 ## Symmetry screens (October to December 2026)
 
@@ -149,13 +149,13 @@ Every page, with its status and a one-line summary: 182 pages, 29,562 lines. 45 
 ## Journal
 
 - [Research journal](journal/README.md) (live, 50 lines). What the journal holds, and the conventions needed to read it.
-- [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 327 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
+- [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 332 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
 - [Timeline, April to 17 December 2026](journal/01-timeline-to-2026-12-17.md) (finished, 2026-04-01 to 2026-12-17, 464 lines). The log from the first local searches in April to the end of plan v5.
-- [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 650 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
-- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 377 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
+- [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 662 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
+- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 380 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
 - [Artifacts: records and saved states](journal/04-artifacts.md) (live, 181 lines). Index of records and their locations: Paley(281) witness, best 24,927-mono-K8 K282 (graph 5578937), K246 K8-free ladder seed, frontier states, with md5s and recount checks.
 - [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 498 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
-- [Open questions](journal/06-open-questions.md) (live, 236 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.
+- [Open questions](journal/06-open-questions.md) (live, 237 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.
 
 ## Archive
 

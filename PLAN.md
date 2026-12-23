@@ -11,47 +11,40 @@ is in the archive, and new log entries go in the [timeline](journal/01-timeline.
 ## Why the plan changed on December 21
 
 The cheap refutations ran out. At 282 vertices, solving whole families cost 1.6, then 4.3, then 73 CPU-hours per family ruled
-out as the time limit rose, and the case trees passed 100. Nothing has found a zero. So before spending more on the 217
-families still open at 282, we ask whether colourings of this kind can exist there at all.
+out as the time limit rose, and the case trees passed 100. Nothing has found a zero. We
+then tested whether colourings of this kind exist on fewer points at all. That gave half an answer, and a new way to rule families out.
 
 ## Now
 
-**The test below 282 is finished** (December 23). [Results](experiments/below-282.md)
-- **Families with at most 100 parts:** colourings stop at 196 vertices. 2,181 of 60,839 families have one. From 200 vertices up, 46,144 are proved to have none and 1,935 ran out of time.
-- **Larger families, like the open ones at 282:** only half answered. In a sample of 3,644, seven have a colouring, the largest on 187 vertices, and 56% ran out of time.
+**The aim: rule out every open family at 282, through smaller families inside them** (from December 23).
+- **The idea.** If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an empty smaller family rules out every larger one that contains it.
+- **It works.** On the first day, 53 families at 282–286 fell this way, 11 of them at 282. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
+- **How it runs.** Both home machines run case trees on the smaller families, those that rule out the most for the least work first. The trees on the 282 families themselves are paused.
+- **What to expect.** The first 56 smaller families reach 108 of the open families at 282, in about 4 to 5 days if the estimates hold. Larger ones reach most of the rest, at a cost we do not know yet. A few
+  open families contain no smaller one that we can hope to solve.
+- [Report, results and safety checks](experiments/wave-3/orbit-restriction.md)
 
-**Ruling out the open families at 282 through smaller ones** (from December 23). If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an
-empty smaller family rules out every larger one that contains it. 17 families fell this way at once, one of them at 282. About 110 smaller families would cover 198 of the other 216. Solving them
-whole fails, but deep case trees work: the first took one CPU-hour and ruled out ten families. The M4 runs these trees, the smallest first. [Report](experiments/wave-3/orbit-restriction.md)
-
-The M1 goes on with case trees at 282. The M4's trees are paused.
-
-The last pass at 283–286 ended on December 22: one CPU-hour each for 864 families, 32 ruled out, no colourings.
-[Report](experiments/wave-3/whole-family-passes.md)
+**Finished in December**
+- [The test below 282](experiments/below-282.md) (December 23): with at most 100 parts, K8-free colourings stop at 196 vertices. Larger families, like those open at 282, are only half answered.
+- [The last pass at 283–286](experiments/wave-3/whole-family-passes.md) (December 22): one CPU-hour each for 864 families, 32 ruled out, no colourings.
 
 [Live counts](STATUS.md#running-now)
 
-## Next: the review
+## Next
 
-The test has ended, and the review is due on December 23. It decides whether a trial with a longer time limit makes sense. This is a
-proposal for how to read them, not a decision:
+- **When the first 56 are done:** decide about the smaller families of 95 to 150 parts, from what the first ones really cost.
+- **For the open families that contain no useful smaller one:** a better way to split cases, or case trees of their own.
+- **If a smaller family has a colouring,** it rules nothing out. The next larger one inside the same families takes its place.
 
-| If the test shows | Then |
-|---|---|
-| A colouring near 270–281 that is not a piece of Paley(281) | Try at once to extend it to 282 |
-| Colourings that stop well below 282 | Stop the 282 trees, and publish the list of open families as the result |
-| Something in between, or mostly timeouts | Consider a trial with much longer limits, a better way to split stalled trees, or distance colourings, before any more work on the 282 trees |
-
-**How much a timeout tells us:** little. In families of 120 or more parts, the solver missed all nine known colourings
-we tested, and 185 of the 217 open families at 282 are that large. Its refutations are not affected.
+**How much a timeout tells us:** little. In families of 120 or more parts, the solver missed all nine known colourings we tested. Its refutations are not affected.
 
 ## Waiting
 
 | Work | State | What would start it |
 |---|---|---|
-| Case trees at 282 | Paused on the M4 since December 23, for the smaller families. The M1 goes on | What the smaller families leave open |
+| Case trees at 282 | Paused since December 23, for the smaller families. A rented machine takes a parked tree when one is cheap | What the smaller families leave open |
 | [Distance (Toeplitz) colourings](experiments/toeplitz.md): colour depends only on \|i − j\| | Solver, checker and runner built and tested on small cases. Nothing launched | A decision, and two free workers |
-| A better choice of where to split a stalled case (test P1) | Designed, not run | The review |
+| A better choice of where to split a stalled case (test P1) | Designed, not run | Families that no smaller one reaches |
 | A checked proof that Paley(281) has no one-vertex extension | Paused in the backlog. About 260 CPU-hours of solving again, plus a 5% check. It would back up a result the search already uses | A decision |
 | Second passes at 287–300 | Not started | Spare capacity |
 

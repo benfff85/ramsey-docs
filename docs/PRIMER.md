@@ -93,16 +93,15 @@ The [ledgers](../ledgers/README.md) record every result, and the [status page](.
 |---|---|
 | The points are a group, or the cosets in one; circles; finite fields; and others with few parts | [About 4.47 million families ruled out](../experiments/symmetry-screens/README.md) |
 | A structure on 141 to 143 points, doubled | [All with a simple rotation ruled out](../experiments/doubled-families/README.md) |
-| One rotation turning several circles of *different* sizes at once (“wave 3”) | [Most ruled out, about 1,100 of 2,674 still open](../experiments/wave-3/README.md) |
+| One rotation turning several circles of *different* sizes at once (“wave 3”) | [Most ruled out, about 1,000 of 2,674 still open](../experiments/wave-3/README.md) |
 
 “Wave 3” was the third batch of a longer list: wave 1 had equal circles, wave 2 added fixed points and swaps.
 
 ## 8. What is happening now
 
-The families still open at 282 points are expensive: over 100 hours of a processor core each. Before paying that, we tested the same kinds of families on *fewer*
-points, from 140 to 281, where they are easier. Among the smaller families the zeros stop at 196 points. The larger ones, like those still open at 282, ran out of time too
-often to say.
-[The test](../experiments/below-282.md) · [The plan](../PLAN.md)
+The families still open at 282 points are expensive: over 100 hours of a processor core each. But each is made of several circles, and deleting one leaves a smaller family. A zero of the large family would leave
+a zero of the small one. So we rule out the small ones instead. One such proof took an hour of a single core and settled ten families at once.
+[How it works, and the results](../experiments/wave-3/orbit-restriction.md) · [The plan](../PLAN.md)
 
 ## Where to go next
 

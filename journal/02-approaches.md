@@ -323,5 +323,10 @@ sampled trees may now be called certified, with the caveat.
 - **Outcome (12-23):** up to 100 parts, 2,181 families have a colouring, the largest on 196 vertices. At 200–281, 46,144 are empty and 1,935 timed out. In the larger sample
   7 of 3,644 have one (180–187 vertices), 1,605 are empty and 2,032 timed out. About 500 CPU-hours.
 
+**H5a. Smaller families inside the open ones** (from 12-23; [`../../results/orbit-restriction-20261223/`](../experiments/wave-3/orbit-restriction.md)).
+- **Method:** delete whole circles from an open family and prove what is left empty, by depth-14 case trees. Every larger family that contains it is then ruled out.
+- **Outcome on the first day:** 53 open families at 282–286 ruled out, 11 of them at 282, for about 62 CPU-hours of trees. One of the five trees found a colouring and ruled nothing out.
+- **Failed variant:** solving the smaller families whole (0 of 106 at 300 CPU-s, 0 of 34 at 3,600).
+
 **H5. Distance (Toeplitz) colourings:** solver, checker and runner built and tested on small cases (12-21). Nothing launched
 ([`../toeplitz-runbook.md`](../experiments/toeplitz.md)).

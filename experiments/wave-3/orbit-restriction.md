@@ -1,17 +1,27 @@
-# Ruling out families by a smaller family inside them (2026-12-23)
+# Ruling out families by a smaller family inside them (from 2026-12-23)
 
 > **Live page** · 2026-12-23 · [Wave 3: the main search at 282–286](README.md) · [Home](../../README.md)
 >
-> **In short:** Deleting whole circles, not only fixed points: 17 open families at 282-286 closed at once. About 110 smaller families would cover 198 of the 216 left at 282; they are being solved.
+> **In short:** An empty smaller family rules out every larger one that contains it. 17 open families at 282-286 fell at once, and one tree of 1 CPU-hour ruled out 10 more. Case trees on 56 smaller families are running.
 
-**The idea.** Delete whole circles (orbits), not only fixed points. A K8-free colouring with symmetry G stays K8-free on any union of G's circles, and keeps the
-symmetry there. So if the family on fewer circles is empty, the larger one is too. `scripts/implied_closures.py` had used this for fixed points only.
+**In short.** Each open family is made of several circles of points that turn together. If it had a K8-free colouring, deleting one circle would leave a K8-free colouring of a
+smaller family. So one proof that a smaller family is empty rules out every larger family that contains it. The smaller families are still hard to solve whole, but they
+fall to case trees that start with a deep split. The open families at 282 mostly do not.
 
-**Result so far:** 17 open families at 282–286 contain a family that the test below 282 had proved empty (282: 1, 283: 2, 284: 2, 286: 12). All 17 deductions pass
-`check_restrict.py` (edge orbits compared directly; a wrong pair is refused). Their 12 smaller families were solved again with proofs kept, and all 12 are CERTIFIED.
-In the ledger since 13:45Z.
+## Results so far
 
-**What is left at 282:** 216 families. Smaller families on 190 points or more, not yet tried, would cover them as follows (greedy cover):
+| Smaller family | Points | Parts | Outcome | CPU-hours | Open families ruled out (at 282) |
+|---|---:|---:|---|---:|---:|
+| 12 already settled in the [test below 282](../below-282.md) | 140–182 | 57–81 | Empty; solved again with proofs, all checked | under 1 | 17 (1) |
+| `y200_200_a149` | 200 | 63 | Empty; every proof checked | 1.0 | 10 (2) |
+| `y280_140-56_a69` | 196 | 87 | Empty; 5% of the proofs checked | 44.3 | 6 (2), as certified (5% sample) |
+| `y200_200_a151` | 200 | 64 | Empty; every proof checked | 3.4 | 12 (4) |
+| `y420_140-60_a349` | 200 | 85 | Empty; every proof checked | 4.8 | 8 (2) |
+| `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
+
+**On the first day, 53 open families at 282–286 were ruled out this way, 11 of them at 282.** That leaves 206 open at 282. The trees took about 62 CPU-hours, or 1.7 for each family they ruled out. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
+
+**What is left.** Families at 282 that smaller ones on 190 points or more could still cover, as of the morning of 12-23 (greedy cover of the 216 then open):
 
 | Largest size allowed (parts) | Smaller families needed | Open families covered |
 |---:|---:|---:|
@@ -20,21 +30,51 @@ In the ledger since 13:45Z.
 | 130 | 90 | 175 |
 | 150 | 111 | 198 |
 
-**Whole solves fail on them.** 0 answers in 106 tries of 300 CPU-s, and 0 in 34 of 3,600.
+The first list, up to 95 parts, has 56 smaller families that reach 108 open families at 282. Both home machines are working through it, the most open families per expected CPU-hour first. At
+roughly 40 CPU-hours each it would take 4 to 5 days. That is a loose estimate.
 
-**Case trees work, if the first split is deep enough.** At depth 14, 13–20 of 20 sampled cases close within 30 s (`price.py`, `price.tsv`). For the open families at 282, 0–4 of 10 did.
-- `y200_200_a149` (200 points, 63 parts): empty. 16,384 cases, 0.96 CPU-hours, every proof checked. It rules out 10 open families (2 at 282, 4 at 283, 4 at 284).
-- `y196_196_a97` (196 points, 74 parts): has a K8-free colouring, found after 7.8 CPU-hours. It rules nothing out.
-- `treedrive.py` runs the rest, fewest points first (`trees.tsv`, `treedrive.log`). They reach 108 of the open families at 282.
+## The argument
 
-**How a closure is made safe** (`scripts/orbit_closures.py`, run in the bookkeeping)
-- Both families are read from the files the solver and the checker used. A certificate is tied to its file by SHA-256.
-- Two checks must agree: every symmetry of the small family is matched, point by point, by one of the large family; and every part of the small one lies inside one part of the large one.
-- `consistency.py`: 2,198 real colourings below 282, cut down in all 14,615 ways. 2,157 of the smaller families were known to have a colouring, 7 had timed out, 12,451 had not been tried, and none was one we call empty.
-- `scripts/test_orbit_closures.py`: small cases against brute force, wrong pairs and altered files refused. Six deliberate breaks of the program were caught.
-- Two of the 12 smaller families are also proved empty without symmetry breaking so far (`nolex.py`).
+Let A be a family on n points, with symmetry group G, and let S be a union of its circles. A K8-free colouring in A, looked at only on S, still has no one-colour K8, and is still unchanged
+by G. So it belongs to the family B of colourings of S with that symmetry. If B has no K8-free colouring, neither has A. Until now this was used only for single fixed points.
 
-- A case tree counts only when every one of its proofs was checked. A 5% sample is refused.
-- On a single circle, multipliers a and −a give the same family. The program checks that the parts are identical, with two separate edge-orbit programs, before it uses this.
+## Why case trees work here, and whole solves do not
 
-**Files:** `restrict.py` (lists every restriction and what is known, `restrictions.tsv`), `check_restrict.py`, `solve.py` (census settings, every proof kept), `certify.py`, `checks/`.
+- **Whole solves:** no answer in 106 tries of 300 CPU-seconds, and none in 34 tries of an hour.
+- **Case trees split 14 levels deep at once.** Twenty random cases of each family, 30 seconds each (`price.py`):
+
+| Family | Points | Parts | Cases closed, of 20 |
+|---|---:|---:|---:|
+| `y200_200_a149` | 200 | 63 | 20 |
+| `y220_220_a199` | 220 | 65 | 20 |
+| `y420_140-60_a349` | 200 | 85 | 20 |
+| `y240_240_a169` | 240 | 68 | 17 |
+| `y260_260_a181` | 260 | 76 | 15 |
+| `y420_140-105_a71` | 245 | 118 | 1 |
+| Four open families at 282 | 282 | 119–147 | 4, 0, 4, 0 |
+
+- **A shallow first split hides this.** At depth 10, all 34 real cases tried in two pilot trees had to be split again, just as in the big families.
+- **Some smaller families do have a colouring,** and then they rule nothing out. We found them in single circles of 170, 171, 175, 176 and 196 points. A single circle can go higher: K8-free ones are known on
+  217 and 218 points, and Paley(281) is one. The known one on 217 points does not have the symmetry of the 217-point family in our list.
+
+## How a closure is made safe
+
+Nothing is closed by hand. `scripts/orbit_closures.py` runs in the bookkeeping, and refuses anything that fails one of these:
+- **Files, not names.** The large family is read from the input of the first pass, the small one from the exact file its proof was checked against, tied to it by SHA-256.
+- **Two checks must agree.** Every symmetry of the small family must be matched, point by point, by one of the large family. And every part of the small one must lie inside one part of the large one.
+- **Evidence.** A checked proof of the whole family, or a tree with *every* proof checked, closes a family. A tree with 5% of its proofs checked gives “certified (5% sample)” and nothing more.
+- **Multipliers a and −a on a single circle** give the same family. Two separate programs must find identical parts before that is used.
+
+**How the method itself was tested**
+- **Against real colourings.** All 2,199 K8-free colourings we have found were cut down in every possible way, which gives 14,615 smaller families. 2,157 of those were already known to have a
+  colouring, 7 had timed out, and the rest had not been tried. None was a family we call empty. 300 of the cut-down colourings were built and recounted: all valid.
+- **Against brute force,** on small cases where every colouring can be listed.
+- **By breaking it.** Wrong pairs, altered files, and unclean or sampled proofs are refused. Deliberate faults in the program were caught by its tests, or by a second check behind the first.
+- **Without symmetry breaking.** 9 of the first 12 smaller families were proved empty again with that shortcut switched off. The other 3 ran out of time.
+
+## Files
+
+- `restrict.py`: lists every smaller family inside each open one, and what is known about it (`restrictions.tsv`).
+- `treedrive.py`: runs the case trees on the M4. `trees.tsv` has the outcomes. `finisher.py` copies finished trees home, checks them and updates the ledger. Up to 10 CPU-hours, every proof is checked.
+- `consistency.py`, `check_restrict.py`, `scripts/test_orbit_closures.py`: the tests above.
+- `drive.py`, `solve.py`, `price.py`, `nolex.py`: the whole solves, the pricing, and the runs without symmetry breaking.
