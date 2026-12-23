@@ -55,7 +55,7 @@ by G. So it belongs to the family B of colourings of S with that symmetry. If B 
 
 - **A shallow first split hides this.** At depth 10, all 34 real cases tried in two pilot trees had to be split again, just as in the big families.
 - **Some smaller families do have a colouring,** and then they rule nothing out. We found them in single circles of 170, 171, 175, 176 and 196 points. A single circle can go higher: K8-free ones are known on
-  217 and 218 points, and Paley(281) is one. The known one on 217 points does not have the symmetry of the 217-point family in our list.
+  [217 and 218 points](../symmetry-screens/multiplier-circulants.md), and Paley(281) is one. The known one on 217 points does not have the symmetry of the 217-point family in our list.
 
 ## How a closure is made safe
 
