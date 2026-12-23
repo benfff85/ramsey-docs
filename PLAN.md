@@ -23,6 +23,8 @@ families still open at 282, we ask whether colourings of this kind can exist the
 - **Under way:** the 3,426 of those that ran out of time get 300 CPU-seconds each, on the M4 and on rented machines. A sample of 3,644 larger families gets
   the same, most of it on the M1. The last results should come on December 23.
 
+When a machine finishes its share, it goes back to the 282 families with case trees until the review: first the 58 no tree has tried, then the parked trees.
+
 The last pass at 283–286 ended on December 22: one CPU-hour each for 864 families, 32 ruled out, no colourings.
 [Report](experiments/wave-3/whole-family-passes.md)
 
@@ -46,7 +48,7 @@ we tested, and 185 of the 217 open families at 282 are that large. Its refutatio
 
 | Work | State | What would start it |
 |---|---|---|
-| Case trees at 282 | Paused. The M4 returns to them when the test ends, so it never sits idle | Automatic, unless the review decides otherwise |
+| Case trees at 282 | Paused. Every machine returns to them when its share of the test ends | Automatic, until the review decides |
 | [Distance (Toeplitz) colourings](experiments/toeplitz.md): colour depends only on \|i − j\| | Solver, checker and runner built and tested on small cases. Nothing launched | A decision, and two free workers |
 | A better choice of where to split a stalled case (test P1) | Designed, not run | The review |
 | A checked proof that Paley(281) has no one-vertex extension | Paused in the backlog. About 260 CPU-hours of solving again, plus a 5% check. It would back up a result the search already uses | A decision |
@@ -83,6 +85,7 @@ we tested, and 185 of the 217 open families at 282 are that large. Its refutatio
 
 | Date | Decision |
 |---|---|
+| 2026-12-22 | After the test below 282, idle machines work on the 282 families until the review: 58 without a tree, then the parked ones |
 | 2026-12-22 | The pass at 283–286 is finished before the rest of the test below 282. The M4 does it alone, and the rented machines get the short solves, because they come and go |
 | 2026-12-22 | 300 CPU-seconds for every family in the test below 282. Then look at the results before any longer trial |
 | 2026-12-21 | After the last pass, all machines go to families below 282. The M1 started at once |

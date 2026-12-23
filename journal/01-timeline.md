@@ -18,6 +18,12 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 | December 1–17 | Symmetry breaking opens families of 70 to 200 parts. Case trees close the first families at 282, among them all one-orbit doubled ones |
 | Since December 18 | This page |
 
+## 2026-12-23
+
+- **01:50Z: what follows the test below 282** (the owner: idle compute goes to the 282 families until the review). Of the 217 open, 58 have never had a case tree. The M4 takes
+  32 of them, and the M1 the 26 it had claimed on 12-10 and never started (`a3/m1/assign-untried-20261222.txt`, 24 CPU-h budget each, queued behind its last list). Then the 159
+  parked trees, which any rented GB10 also takes.
+
 ## 2026-12-22
 
 - **12-22 00:28Z:** run7 at 376 of 866 with 15 refuted; the M4's share should end ~03:55Z and all of it ~09:45Z. The M1's
