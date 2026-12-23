@@ -37,6 +37,11 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **13:40Z: the 17 are in the ledger, and the M4 works on the smaller families** (the owner). `scripts/orbit_closures.py` takes both families from their stored files and needs two separate checks
   to agree. Before that: 2,198 real colourings cut down in every way (no contradiction), 150 recounted by hand, small cases against brute force, deliberate breaks caught, and all 12
   proofs checked twice. The 282 trees are paused; `drive.py` solves the smaller families that cover the most, 300 then 3,600 CPU-s each.
+- **17:08–17:30Z: whole solves fail on the smaller families, case trees work.** None of 106 gave an answer in 300 CPU-s, none of 34 in 3,600. But in a depth-14 sample, 13–20 of 20 cases
+  close within 30 s. The first full tree, `y200_200_a149` (200 points, 63 parts), took 0.96 CPU-hours: 16,384 cases, all closed, every proof checked. Estimates for a dozen others: about 10–100 CPU-hours.
+- **18:56Z: that one tree rules out 10 open families** (2 at 282, 4 at 283, 4 at 284). On a single circle, multipliers a and −a are the same family, and `orbit_closures.py` now
+  proves that before using it. Open at 282: 214. `treedrive.py` works through the smaller families, fewest points first. The second one (`y196_196_a97`, 196 points) has a K8-free colouring, so it
+  rules nothing out.
 
 ## 2026-12-22
 

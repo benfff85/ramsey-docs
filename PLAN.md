@@ -21,8 +21,8 @@ families still open at 282, we ask whether colourings of this kind can exist the
 - **Larger families, like the open ones at 282:** only half answered. In a sample of 3,644, seven have a colouring, the largest on 187 vertices, and 56% ran out of time.
 
 **Ruling out the open families at 282 through smaller ones** (from December 23). If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an
-empty smaller family rules out every larger one that contains it. 17 families fell this way at once, one of them at 282. About 110 smaller families would cover 198 of the other 216. The M4 is
-solving them, for 5 minutes and then for an hour each. [Report](experiments/wave-3/orbit-restriction.md)
+empty smaller family rules out every larger one that contains it. 17 families fell this way at once, one of them at 282. About 110 smaller families would cover 198 of the other 216. Solving them
+whole fails, but deep case trees work: the first took one CPU-hour and ruled out ten families. The M4 runs these trees, the smallest first. [Report](experiments/wave-3/orbit-restriction.md)
 
 The M1 goes on with case trees at 282. The M4's trees are paused.
 

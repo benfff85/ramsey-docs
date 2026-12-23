@@ -20,8 +20,12 @@ In the ledger since 13:45Z.
 | 130 | 90 | 175 |
 | 150 | 111 | 198 |
 
-**They are not easy.** At 60 CPU-s: 36 of 36 single circles of 217–261 points (63–77 parts) timed out, and 28 of 28 with several circles (up to 130 parts). Below about 180 points single circles
-do have K8-free colourings (10 found on 170–176 points), so those cannot rule anything out. Six single circles are running for an hour each (`single6.jsonl`).
+**Whole solves fail on them.** 0 answers in 106 tries of 300 CPU-s, and 0 in 34 of 3,600.
+
+**Case trees work, if the first split is deep enough.** At depth 14, 13–20 of 20 sampled cases close within 30 s (`price.py`, `price.tsv`). For the open families at 282, 0–4 of 10 did.
+- `y200_200_a149` (200 points, 63 parts): empty. 16,384 cases, 0.96 CPU-hours, every proof checked. It rules out 10 open families (2 at 282, 4 at 283, 4 at 284).
+- `y196_196_a97` (196 points, 74 parts): has a K8-free colouring, found after 7.8 CPU-hours. It rules nothing out.
+- `treedrive.py` runs the rest, fewest points first (`trees.tsv`, `treedrive.log`). They reach 108 of the open families at 282.
 
 **How a closure is made safe** (`scripts/orbit_closures.py`, run in the bookkeeping)
 - Both families are read from the files the solver and the checker used. A certificate is tied to its file by SHA-256.
@@ -30,6 +34,7 @@ do have K8-free colourings (10 found on 170–176 points), so those cannot rule 
 - `scripts/test_orbit_closures.py`: small cases against brute force, wrong pairs and altered files refused. Six deliberate breaks of the program were caught.
 - Two of the 12 smaller families are also proved empty without symmetry breaking so far (`nolex.py`).
 
-**One gap to remember:** on a single circle, multipliers a and −a give the same family, and `drive.py` solves only one of them. `orbit_closures.py` accepts only the exact one.
+- A case tree counts only when every one of its proofs was checked. A 5% sample is refused.
+- On a single circle, multipliers a and −a give the same family. The program checks that the parts are identical, with two separate edge-orbit programs, before it uses this.
 
 **Files:** `restrict.py` (lists every restriction and what is known, `restrictions.tsv`), `check_restrict.py`, `solve.py` (census settings, every proof kept), `certify.py`, `checks/`.
