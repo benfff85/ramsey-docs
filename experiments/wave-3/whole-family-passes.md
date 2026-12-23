@@ -25,7 +25,7 @@ pass ladder runs **before** an open 282 family gets more tree budget, with produ
 | run4 (M4, 17:51Z – 12-21 morning) | 3,600 | the other 164 of run2's timeouts | **3** (1.8%) | 0 | 163.0 | 54 (73 with run3-m1's 56.0) | 2,030–2,882 | **3 of 3** |
 | run5 (283–286; GB10s 20:53Z–23:39Z, the last 2 on the M4 after run4) | 300 | 951 (all open at 283–286) | **13** of 949 (1.4%) | 0 | 78.5 (GB10 CPU) | 6.0 | 12–289 | **13 of 13** (by 22:19Z) |
 | run6 (283–286; GB10s from 12-21 04:29Z and the M4) | 1,200 | 909 of 913 (4 closed by restriction before their turn) | **39** (4.3%) | 0 | 297.3 | 7.6 | 238–1,144 | **39 of 39** (14:28Z) |
-| run7 (283–286; GB10s and the M4, from 12-21 12:40Z) | 3,600 | 866 (2 closed by restriction before their turn) | **32** of 864 (3.7%); ended 12-22 23:23Z | 0 | 852.9 | 27 | 429–3,539 | 27 passed, the last 5 under way |
+| run7 (283–286; GB10s and the M4, from 12-21 12:40Z) | 3,600 | 866 (2 closed by restriction before their turn) | **32** of 864 (3.7%); ended 12-22 23:23Z | 0 | 852.9 | 27 | 429–3,539 | **32 of 32** |
 | run8, run8-m1, run9 (**below 282**, from 12-21 22:50Z) | 300 | see [the test below 282](../below-282.md) | | | | | | 5% sample |
 
 - **12-21 ~03:25Z, the owner: "Yea do the 1200s pass once ready" → run6.** `mklist6.py` → `run6/list.txt`: 913 families

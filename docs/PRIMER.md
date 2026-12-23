@@ -99,8 +99,9 @@ The [ledgers](../ledgers/README.md) record every result, and the [status page](.
 
 ## 8. What is happening now
 
-The families still open at 282 points are expensive: over 100 hours of a processor core each. Before paying that, we test the same kinds of families on *fewer*
-points, from 140 to 281, where they are easier. If zeros of this kind die out well before 282, the open ones are probably empty too.
+The families still open at 282 points are expensive: over 100 hours of a processor core each. Before paying that, we tested the same kinds of families on *fewer*
+points, from 140 to 281, where they are easier. Among the smaller families the zeros stop at 196 points. The larger ones, like those still open at 282, ran out of time too
+often to say.
 [The test](../experiments/below-282.md) · [The plan](../PLAN.md)
 
 ## Where to go next

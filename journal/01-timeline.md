@@ -26,6 +26,11 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **02:35Z: trees parked on the M1 now come to the M4** (the owner's idea). 29 of the 159 parked trees had their state only on the M1, where nothing would have resumed them.
   `a3/m1import.py` brought all 29 over with every closed case intact (one tree compared proof by proof, 124 of 124 identical, and resumed as a test). It
   runs at each bookkeeping pass, so trees the M1 parks later follow by themselves.
+- **03:11Z the M4, 03:32Z a GB10 and 05:43Z the M1 went back to the 282 trees.** The GB10 was lost at 04:24Z and its trees came home intact.
+- **05:43Z: the test below 282 is finished.** Families of up to 100 parts: 2,181 of 60,839 have a K8-free colouring, the largest on 196 vertices. At 200–281, 46,144 are proved empty and 1,935
+  timed out. Sample of larger families: 7 of 3,644 have one (180–187 vertices), 2,032 timed out. All colourings recounted, all sampled proofs verified.
+  [`results/below282-20261221/README.md`](../experiments/below-282.md). The review with the owner is next.
+- **All 32 refutations of run7 (283–286) are verified.**
 
 ## 2026-12-22
 

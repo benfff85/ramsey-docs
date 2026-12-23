@@ -38,7 +38,7 @@ is settled or the return is too poor. “Paused” means it could be picked up.
 | Larger Mathon doubles as seeds | 1.65 million one-colour K8 or more | – |
 | Runs of 8 to 24 hours on one hard family | 2 of 15 closed at 8 hours, none at 24. Case trees are cheaper | – |
 | Complete cyclic “base” families, to close all their members at once | They fall apart into too many cases | A better split rule |
-| **Paused:** case trees on the 217 open families at 282 | Over 100 CPU-hours per family | The [test below 282](../experiments/below-282.md) says zeros may exist near 282 |
+| **Under review:** case trees on the 217 open families at 282 | Over 100 CPU-hours per family. In the [test below 282](../experiments/below-282.md), colourings stopped at 196 vertices in the smaller families | A sign that zeros exist near 282, or a cheaper way to settle these families |
 | **Paused:** second passes at 287–300 | Not started | Spare capacity |
 
 ## The repair ladder (November to December 2026)

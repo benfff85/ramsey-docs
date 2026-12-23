@@ -1,6 +1,6 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 181 pages, 29,492 lines. 44 are live or reference pages (6,242 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 181 pages, 29,497 lines. 44 are live or reference pages (6,247 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
@@ -10,12 +10,12 @@ Every page, with its status and a one-line summary: 181 pages, 29,492 lines. 44 
 - [Searching for R(8,8) ≥ 283](README.md) (live, 87 lines). The front page: the question, what we have found, how to check it, and where to go next.
 - [Search status](STATUS.md) (live, 74 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
 - [Results and evidence](RESULTS.md) (live, 90 lines). One row per claim: its exact scope, the proof behind it, and what is missing.
-- [Plan](PLAN.md) (live, 105 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
+- [Plan](PLAN.md) (live, 102 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
 
 ## Guides and the research note
 
 - [Reading guide](docs/README.md) (live, 63 lines). What to read for which purpose, and how this repository is organised and maintained.
-- [Primer: how the search works](docs/PRIMER.md) (live, 109 lines). The search in plain words: families, parts, the solver, cube trees, proofs, and how a family gets from “open” to “ruled out”.
+- [Primer: how the search works](docs/PRIMER.md) (live, 110 lines). The search in plain words: families, parts, the solver, cube trees, proofs, and how a family gets from “open” to “ruled out”.
 - [Glossary](docs/glossary.md) (reference, 96 lines). Every term, family name and abbreviation used in these pages, in one or two lines each.
 - [Research note: certified negative results for structured colourings](docs/research-note.md) (live, 2026-12-07 to 2026-12-22, 221 lines). The living research note: the question, methods, results with their proof status, observations on method, and what stays open. No new bound is claimed.
 - [Closed approaches: do not repeat these](docs/closed-approaches.md) (live, 67 lines). Every line of attack that is finished, with its result, why it stopped, and what would justify trying it again.
@@ -27,7 +27,7 @@ Every page, with its status and a one-line summary: 181 pages, 29,492 lines. 44 
 ## Experiments
 
 - [Experiments by topic](experiments/README.md) (live, 18 lines). The experiments grouped by question, with the answer so far for each group.
-- [The test below 282 vertices](experiments/below-282.md) (live, 2026-12-21 to 2026-12-22, 102 lines). Do wave-3-type families have K8-free colourings on 140-281 vertices, and where do they stop? Census of 60,839 families plus a sample of larger ones, running. Controls: the solver misses known Paley colourings at 120+ parts.
+- [The test below 282 vertices](experiments/below-282.md) (live, 2026-12-21 to 2026-12-23, 105 lines). Do wave-3-type families have K8-free colourings on 140-281 vertices, and where do they stop? Census of 60,839 families plus a sample of 3,644 larger ones, finished 12-23: up to 100 parts they stop at 196 vertices. Controls: the solver misses known Paley colourings at 120+ parts.
 - [Distance (Toeplitz) colourings: built, waiting](experiments/toeplitz.md) (live, 2026-12-21, 160 lines). Colourings where the colour depends only on |i − j|. The solver, checker and runner are built and pass their k = 4 controls. No k = 8 run has been launched.
 
 ## Wave 3: the main search at 282–286
@@ -148,13 +148,13 @@ Every page, with its status and a one-line summary: 181 pages, 29,492 lines. 44 
 ## Journal
 
 - [Research journal](journal/README.md) (live, 50 lines). What the journal holds, and the conventions needed to read it.
-- [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 326 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
+- [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 327 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
 - [Timeline, April to 17 December 2026](journal/01-timeline-to-2026-12-17.md) (finished, 2026-04-01 to 2026-12-17, 464 lines). The log from the first local searches in April to the end of plan v5.
 - [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 650 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
-- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 357 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
+- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 362 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
 - [Artifacts: records and saved states](journal/04-artifacts.md) (live, 181 lines). Index of records and their locations: Paley(281) witness, best 24,927-mono-K8 K282 (graph 5578937), K246 K8-free ladder seed, frontier states, with md5s and recount checks.
 - [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 498 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
-- [Open questions](journal/06-open-questions.md) (live, 238 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.
+- [Open questions](journal/06-open-questions.md) (live, 236 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.
 
 ## Archive
 

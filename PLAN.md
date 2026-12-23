@@ -16,14 +16,11 @@ families still open at 282, we ask whether colourings of this kind can exist the
 
 ## Now
 
-**Test the same kinds of families on 140–281 vertices.** Do they have K8-free colourings, and at what size do these stop?
-[How the test works, and its results](experiments/below-282.md)
-- **Done:** every family with at most 100 parts, 60,839 of them, at 60 CPU-seconds. 2,104 have a colouring. **The largest has 196 vertices, and none of
-  the 45,879 families settled at 200–281 has one.**
-- **Under way:** the 3,426 of those that ran out of time get 300 CPU-seconds each, on the M4 and on rented machines. A sample of 3,644 larger families gets
-  the same, most of it on the M1. The last results should come on December 23.
+**The test below 282 is finished** (December 23). [Results](experiments/below-282.md)
+- **Families with at most 100 parts:** colourings stop at 196 vertices. 2,181 of 60,839 families have one. From 200 vertices up, 46,144 are proved to have none and 1,935 ran out of time.
+- **Larger families, like the open ones at 282:** only half answered. In a sample of 3,644, seven have a colouring, the largest on 187 vertices, and 56% ran out of time.
 
-When a machine finishes its share, it goes back to the 282 families with case trees until the review: first the 58 no tree has tried, then the parked trees.
+**Until the review, all machines work on the open families at 282** with case trees: first the 58 that no tree had tried, then the parked trees.
 
 The last pass at 283–286 ended on December 22: one CPU-hour each for 864 families, 32 ruled out, no colourings.
 [Report](experiments/wave-3/whole-family-passes.md)
@@ -32,7 +29,7 @@ The last pass at 283–286 ended on December 22: one CPU-hour each for 864 famil
 
 ## Next: the review
 
-As soon as the test ends, we look at the results and decide whether a trial with a longer time limit makes sense. This is a
+The test has ended, and the review is due on December 23. It decides whether a trial with a longer time limit makes sense. This is a
 proposal for how to read them, not a decision:
 
 | If the test shows | Then |
@@ -48,7 +45,7 @@ we tested, and 185 of the 217 open families at 282 are that large. Its refutatio
 
 | Work | State | What would start it |
 |---|---|---|
-| Case trees at 282 | Paused. Every machine returns to them when its share of the test ends | Automatic, until the review decides |
+| Case trees at 282 | Running again since December 23, until the review | The review decides |
 | [Distance (Toeplitz) colourings](experiments/toeplitz.md): colour depends only on \|i − j\| | Solver, checker and runner built and tested on small cases. Nothing launched | A decision, and two free workers |
 | A better choice of where to split a stalled case (test P1) | Designed, not run | The review |
 | A checked proof that Paley(281) has no one-vertex extension | Paused in the backlog. About 260 CPU-hours of solving again, plus a 5% check. It would back up a result the search already uses | A decision |

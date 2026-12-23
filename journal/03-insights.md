@@ -646,5 +646,5 @@ that reads certificates later should check decompressed copies (as `repair_reche
   The share that timed out rises with the number of parts: 8% up to 100, 43% at 101–150, 71% at 151–224.
 - At 282–286 each fourfold increase of the limit settled about 4% of what was left (run5 → run6 → run7).
 - So a limit two or three times longer changes little. Only a much longer one, or another method, could.
-- **Confirmed on the whole census (12-22):** 57,413 of 60,839 families of up to 100 parts were settled within 60 CPU-s, and about 96% of the answers took under a second. Of the first 400 timeouts
-  given five times as long, 31 were settled (8%).
+- **Confirmed on the whole census (12-22):** 57,413 of 60,839 families of up to 100 parts were settled within 60 CPU-s, and about 96% of the answers took under a second. Of the 3,426 timeouts,
+  given five times as long, 538 were settled (16%). 77 of those held a colouring, all below 200 vertices, so a timeout can hide one.

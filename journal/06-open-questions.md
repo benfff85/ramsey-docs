@@ -2,16 +2,14 @@
 
 [Journal](README.md) · [Plan](../PLAN.md) · [Closed approaches](../docs/closed-approaches.md)
 
-## Live now (2026-12-22)
+## Live now (2026-12-23)
 
-1. **Do families like wave 3 have K8-free colourings near 282 at all?** Being tested on 140 to 281 vertices
-   ([report](../experiments/below-282.md)). Outside Paley(281), the largest symmetric colouring we know has about 220 vertices.
-   **First answer (12-22):** with up to 100 parts they stop at 196 vertices. None of 45,879 families settled at 200–281 has one. Open: 3,426 timeouts, and larger families,
-   which include all the open ones at 282.
+1. **Do families like wave 3 have K8-free colourings near 282 at all?** Half answered on 12-23 ([report](../experiments/below-282.md)). With up to 100 parts they stop at 196 vertices:
+   none of the 46,144 families settled at 200–281 has one, and 1,935 timed out. With 101–224 parts, as at 282, more than half timed out. The seven found have 180–187 vertices.
    The answer decides whether the 217 open families at 282 are worth 100 or more CPU-hours each.
 2. **How do you find a rare zero in a family of 120 or more parts?** The current settings miss Paley(281) there in 300 CPU-seconds
    ([lessons §24](03-insights.md)). Would an hour help? Would local search over the parts work better? Would cutting into cases? To be
-   decided when the test above ends.
+   decided at the review.
 3. **How should a stalled case be split?** Splitting on the solver's own rules is the current method. Looking ahead, or splitting on the parts that
    matter to the symmetry breaking, has been designed as a test (P1) and not run.
 

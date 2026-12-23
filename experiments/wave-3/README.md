@@ -12,16 +12,16 @@ of structured families near 282 that nobody had searched, and they have 61 to 20
 **The answer so far.** No K8-free colouring. Most families are ruled out:
 
 <!-- w3status:begin -->
-Counts as of 2026-12-22 22:50Z, from the [ledgers](../../ledgers/README.md):
+Counts as of 2026-12-23 06:01Z, from the [ledgers](../../ledgers/README.md):
 
 | Vertices | Families | Direct proof | Full tree | Certified (5% sample) | Restriction | Open |
 |---:|---:|---:|---:|---:|---:|---:|
 | 282 | 808 | 289 | 232 | 70 | 0 | 217 |
 | 283 | 711 | 181 | 0 | 0 | 291 | 239 |
-| 284 | 585 | 141 | 0 | 0 | 235 | 209 |
+| 284 | 585 | 142 | 0 | 0 | 235 | 208 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
-| 286 | 542 | 175 | 0 | 0 | 0 | 367 |
-| **All** | **2,674** | **791** | **232** | **70** | **526** | **1,055** |
+| 286 | 542 | 180 | 0 | 0 | 0 | 362 |
+| **All** | **2,674** | **797** | **232** | **70** | **526** | **1,049** |
 <!-- w3status:end -->
 
 ## How the families were attacked
@@ -34,7 +34,7 @@ Counts as of 2026-12-22 22:50Z, from the [ledgers](../../ledgers/README.md):
 | [Case trees](cube-trees.md) at 282 | December 7–21 | 12 CPU-h, then more | about 535 | 232 in full, 70 on a 5% sample | about 2 at first; over 100 at the end, counting the trees that stalled |
 | Restriction from 282 to 283–284 | throughout | none | – | 524 | none |
 | [Whole-family passes](whole-family-passes.md) at 282 | December 20–21 | 300, 1,200, 3,600 s | 259 | 13, 18, 3 | 1.6, 4.3, 73 |
-| [Whole-family passes](whole-family-passes.md) at 283–286 | December 20–22 | 300, 1,200, 3,600 s | 951 | 13, 39, 32 (the last few proofs are still being checked) | 6.0, 7.6, 27 |
+| [Whole-family passes](whole-family-passes.md) at 283–286 | December 20–22 | 300, 1,200, 3,600 s | 951 | 13, 39, 32 | 6.0, 7.6, 27 |
 
 ## What we learned
 
@@ -53,8 +53,8 @@ Counts as of 2026-12-22 22:50Z, from the [ledgers](../../ledgers/README.md):
 
 ## What comes next
 
-The trees at 282 are paused. Whether to go on depends on the [test below 282](../below-282.md): if colourings of this kind stop
-well short of 282, the open families are probably empty and not worth their cost.
+The [test below 282](../below-282.md) found that colourings of this kind stop at 196 vertices in families of up to 100 parts. It could not settle families as large as the
+open ones here. A review decides whether the trees at 282 go on. Until then they run.
 
 ## Reports
 

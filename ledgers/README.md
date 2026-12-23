@@ -18,7 +18,7 @@ A family can appear in more than one file. The big screens (about 4.6 million na
 [experiment pages](../experiments/README.md) give their totals.
 
 <!-- ctstatus:begin -->
-**Case trees, as of 2026-12-22 22:50Z:** 239 with every proof checked: 232 in wave 3, and 7 others
+**Case trees, as of 2026-12-23 06:01Z:** 239 with every proof checked: 232 in wave 3, and 7 others
 (cay140-5, d141i, d141, semi142, semi142i, semi143, c282_1_5_m94). 73 more were checked on a 5% sample. A family can be in the sample file and also
 have a direct proof from a later pass; the index counts it once, by its strongest evidence.
 <!-- ctstatus:end -->
