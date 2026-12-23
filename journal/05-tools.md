@@ -492,4 +492,7 @@ the public copy.
     `check_sample.py` (the 5% proof check). `mklist.py`, and `mklist8.py` / `mklist9.py` in [`zerohunt-20261220/`](../experiments/wave-3/whole-family-passes.md), build the lists.
   - `zerohunt-20261220/run8.sh PID`: the M4's driver from run7's end. Tests: `test_census.py` (8).
 - `gb10q.py` tests (12-21): `test_price.py`, `test_revive.py`, `test_below282.py`, `test_tz.py`, in [`results/gb10q-20261218/`](../experiments/solver-and-machines/gb10-queue.md).
+- **`results/cube-tree/a3/m1import.py`** (12-23) brings trees the M1 parked to the M4, where the M4 and the GB10s resume them. `m1sync.sh` runs it at each bookkeeping pass. It copies
+  the tree and the proofs of its closed cases, sets a case without a complete proof back to pending, and moves the M1's copy to `w3/imported/`. `--dry` lists what it would take.
+  It sends the proofs with tar, because macOS's `rsync --files-from` stops at the first missing name.
 - **To stop the M1's trees, stop both processes:** SIGTERM to `m1trees.py` leaves its `cube_tree.py` running.

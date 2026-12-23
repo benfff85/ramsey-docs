@@ -1,6 +1,6 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 181 pages, 29,486 lines. 44 are live or reference pages (6,236 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 181 pages, 29,492 lines. 44 are live or reference pages (6,242 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
@@ -151,9 +151,9 @@ Every page, with its status and a one-line summary: 181 pages, 29,486 lines. 44 
 - [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 326 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
 - [Timeline, April to 17 December 2026](journal/01-timeline-to-2026-12-17.md) (finished, 2026-04-01 to 2026-12-17, 464 lines). The log from the first local searches in April to the end of plan v5.
 - [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 650 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
-- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 354 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
+- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 357 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
 - [Artifacts: records and saved states](journal/04-artifacts.md) (live, 181 lines). Index of records and their locations: Paley(281) witness, best 24,927-mono-K8 K282 (graph 5578937), K246 K8-free ladder seed, frontier states, with md5s and recount checks.
-- [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 495 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
+- [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 498 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
 - [Open questions](journal/06-open-questions.md) (live, 238 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.
 
 ## Archive

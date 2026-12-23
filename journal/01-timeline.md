@@ -23,6 +23,9 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **01:50Z: what follows the test below 282** (the owner: idle compute goes to the 282 families until the review). Of the 217 open, 58 have never had a case tree. The M4 takes
   32 of them, and the M1 the 26 it had claimed on 12-10 and never started (`a3/m1/assign-untried-20261222.txt`, 24 CPU-h budget each, queued behind its last list). Then the 159
   parked trees, which any rented GB10 also takes.
+- **02:35Z: trees parked on the M1 now come to the M4** (the owner's idea). 29 of the 159 parked trees had their state only on the M1, where nothing would have resumed them.
+  `a3/m1import.py` brought all 29 over with every closed case intact (one tree compared proof by proof, 124 of 124 identical, and resumed as a test). It
+  runs at each bookkeeping pass, so trees the M1 parks later follow by themselves.
 
 ## 2026-12-22
 
