@@ -25,6 +25,8 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
   - A family certified on a sample of its own tree was never upgraded when a smaller family with full proofs covered it. Five at 282 were (01:00Z).
   - A rejected proof now stops the whole queue, and a restart cannot get past it. Failed copies and interrupted checks are retried. `test_failures.py`, 11 tests.
   - [`results/ledger/orbit-closures.tsv`](../ledgers/orbit-closures.tsv) records when each deduction was first accepted, and with which grade.
+- **01:27Z: `y220_220_a131` (220 points, 68 parts; M4, 20.2 CPU-hours) is empty** and rules out 23 open families, 5 of them at 282, as certified (5% sample). Open at 282: 196. All proofs of
+  `y200_200_a101` are being checked (the owner), because 17 families rest on it.
 
 ## 2026-12-23
 
