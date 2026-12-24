@@ -121,6 +121,7 @@ def pass_tables(rows):
     what = {"282": "Wave 3, 282 vertices", "283–286": "Wave 3, 283–286 vertices"}
     name = lambda r: what.get(r["vertices"]) or r["pass"].rsplit(",", 1)[0].replace("140–281, ", "Below 282: ")
     found = lambda r: f"{r['colourings']} (largest: {r['largest']} vertices)" if r["largest"] else r["colourings"]
+    per = lambda h: f'{h:.1f}' if h >= 0.05 else f'{h * 3600:.0f} s'          # the fast census: seconds, not 0.0 hours
     live = ["| Search | Limit per family | Families | Tried | Ruled out | K8-free colourings found | State |",
             "|---|---:|---:|---:|---:|---:|---|"]
     done = ["| Search | Limit per family | Families | Ruled out | K8-free colourings | CPU-hours | CPU-hours per family ruled out | Ended |",
@@ -131,7 +132,7 @@ def pass_tables(rows):
             k, cpu = int(r["ruled_out"]), float(r["cpu_hours"])
             year, month, day = r["to"].split("-")
             ended = f"{day}\u00a0{MONTHS[int(month) - 1]}\u00a0{year}"
-            done.append(f"| {name(r)} | {limit(r)} | {n:,} | {k:,} | {found(r)} | {cpu:,.0f} | {f'{cpu / k:.1f}' if k else '–'} | {ended} |")
+            done.append(f"| {name(r)} | {limit(r)} | {n:,} | {k:,} | {found(r)} | {cpu:,.0f} | {per(cpu / k) if k else '–'} | {ended} |")
         else:
             live.append(f"| {name(r)} | {limit(r)} | {n:,} | {int(r['tried']):,} | {int(r['ruled_out']):,} | {found(r)} | {r['state']} |")
     if len(live) == 2:                     # no pass is running: say so instead of an empty table
@@ -196,7 +197,8 @@ explored, and other kinds of colouring remain possible. [More on wave 3](experim
 
 ## Finished passes over whole families
 
-Each pass gave every family that was still open one attempt, with the time limit shown.
+Each pass gave every family that was still open one attempt, with the time limit shown. At 282 vertices and above, “ruled out” means
+that the proof was checked. Below 282 it is the solver's own answer, and a random 5% of those proofs were checked.
 
 {done}
 

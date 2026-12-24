@@ -18,6 +18,14 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 | December 1–17 | Symmetry breaking opens families of 70 to 200 parts. Case trees close the first families at 282, among them all one-orbit doubled ones |
 | Since December 18 | This page |
 
+## 2026-12-24
+
+- **00:35–01:30Z: a second agent (Codex) reviewed the docs, the console and the new method.** It found no wrong closure. Fixed on the same night:
+  - “Colourings stop at 196 vertices” was too strong. 2,048 of 49,206 families above that size, with up to 100 parts, had no answer. All pages now say so next to the number.
+  - A family certified on a sample of its own tree was never upgraded when a smaller family with full proofs covered it. Five at 282 were (01:00Z).
+  - A rejected proof now stops the whole queue, and a restart cannot get past it. Failed copies and interrupted checks are retried. `test_failures.py`, 11 tests.
+  - [`results/ledger/orbit-closures.tsv`](../ledgers/orbit-closures.tsv) records when each deduction was first accepted, and with which grade.
+
 ## 2026-12-23
 
 - **01:50Z: what follows the test below 282** (the owner: idle compute goes to the 282 families until the review). Of the 217 open, 58 have never had a case tree. The M4 takes

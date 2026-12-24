@@ -320,7 +320,7 @@ sampled trees may now be called certified, with the caveat.
   300 CPU-seconds each.
 - **What it showed before it even started:** the `sat` settings miss known Paley colourings in all nine test families of 120 or more
   parts, so a timeout there is weak evidence (§24).
-- **Outcome (12-23):** up to 100 parts, 2,181 families have a colouring, the largest on 196 vertices. At 200–281, 46,144 are empty and 1,935 timed out. In the larger sample
+- **Outcome (12-23):** up to 100 parts, 2,181 families have a colouring, the largest on 196 vertices. At 200–281, the solver refuted 46,144 (5% of the proofs checked) and 1,935 timed out. In the larger sample
   7 of 3,644 have one (180–187 vertices), 1,605 are empty and 2,032 timed out. About 500 CPU-hours.
 
 **H5a. Smaller families inside the open ones** (from 12-23; [`../../results/orbit-restriction-20261223/`](../experiments/wave-3/orbit-restriction.md)).

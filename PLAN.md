@@ -18,21 +18,21 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 **The aim: rule out every open family at 282, through smaller families inside them** (from December 23).
 - **The idea.** If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an empty smaller family rules out every larger one that contains it.
-- **It works.** On the first day, 70 families at 282–286 fell this way, 16 of them at 282. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
+- **It works.** In the first day, 70 families at 282–286 fell this way: 47 with every proof checked, and 23 on a 5% sample. At 282 it was 16 (9 and 7). One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
 - **How it runs.** Both home machines run case trees on the smaller families, those that rule out the most for the least work first. The trees on the 282 families themselves are paused.
 - **What to expect.** The first 56 smaller families reach 108 of the open families at 282, in about 4 to 5 days if the estimates hold. Larger ones reach most of the rest, at a cost we do not know yet. A few
   open families contain no smaller one that we can hope to solve.
 - [Report, results and safety checks](experiments/wave-3/orbit-restriction.md)
 
 **Finished in December**
-- [The test below 282](experiments/below-282.md) (December 23): with at most 100 parts, K8-free colourings stop at 196 vertices. Larger families, like those open at 282, are only half answered.
+- [The test below 282](experiments/below-282.md) (December 23): with at most 100 parts, the largest colouring found has 196 vertices, and 2,048 of 49,206 families above that size had no answer. Larger families, like those open at 282, are only half answered.
 - [The last pass at 283–286](experiments/wave-3/whole-family-passes.md) (December 22): one CPU-hour each for 864 families, 32 ruled out, no colourings.
 
 [Live counts](STATUS.md#running-now)
 
 ## Next
 
-- **When the first 56 are done:** decide about the smaller families of 95 to 150 parts, from what the first ones really cost.
+- **After about ten more smaller families:** compare what they cost with the first six, in CPU-hours for each *new* family ruled out at 282. That decides whether the ones of 95 to 150 parts are worth it.
 - **For the open families that contain no useful smaller one:** a better way to split cases, or case trees of their own.
 - **If a smaller family has a colouring,** it rules nothing out. The next larger one inside the same families takes its place.
 
@@ -53,7 +53,7 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 **What counts**
 - A family is ruled out only by a proof that a separate checker has verified, at home.
 - A case tree is certified on a random 5% sample of its proofs, together with a full check that its cases cover everything.
-  We always write “certified (5% sample)”. No more full checks of trees are planned.
+  We always write “certified (5% sample)”. One exception: small trees on the smaller families, up to 10 CPU-hours, get every proof checked, because each can rule out many families.
 - A proof that is unexpectedly rejected stops its queue until we understand why.
 
 **If a zero turns up**

@@ -47,8 +47,8 @@ another name. The only K8-free colouring these searches ever returned near that 
 
 | Scope | Result | Level | What is missing | Details |
 |---|---|---|---|---|
-| **Wave 3, 282–286:** one cyclic symmetry on orbits of unequal sizes, 2,674 families | 1,602 ruled out | Certified: 797 directly, 232 by complete case trees, 573 by deleting fixed vertices or whole orbits | 979 open, 201 of them at 282 | [Wave 3](experiments/wave-3/README.md) |
-| The same families | 93 more | Certified (5% sample) | The other 95% of their proofs rest on the solver | [Sample ledger](ledgers/cube-tree-sampled.tsv) |
+| **Wave 3, 282–286:** one cyclic symmetry on orbits of unequal sizes, 2,674 families | 1,607 ruled out | Certified: 797 directly, 232 by complete case trees, 578 by deleting fixed vertices or whole orbits | 979 open, 201 of them at 282 | [Wave 3](experiments/wave-3/README.md) |
+| The same families | 88 more | Certified (5% sample) | The other 95% of their proofs rest on the solver | [Sample ledger](ledgers/cube-tree-sampled.tsv) |
 | **Cyclic doubled two-graphs**, one orbit with or without a fixed point, 282–286; and all 11 groups of order 140 plus a fixed point | All ruled out | Certified | Families with several orbits | [Doubled families](experiments/doubled-families/README.md) |
 | **Cayley colourings, orders 282–300**, invariant under an automorphism with at most 26 orbits | None (22.8 billion colourings tried) | Computed: exhaustive enumeration, cross-checked against brute force | A proof certificate; families with more parts | [Cayley screen](experiments/symmetry-screens/2026-10-13-cayley-screen.md) |
 | **Cayley families, orders 301–400** (not 384), up to 100 parts: 729,051 | 716,126 ruled out | Certified | 12,925 timeouts, nearly all above 80 parts | [Report](experiments/symmetry-screens/cayley-301-400.md) |
@@ -73,7 +73,7 @@ another name. The only K8-free colouring these searches ever returned near that 
 
 | Question | State |
 |---|---|
-| Do the wave-3 kinds of family have K8-free colourings on 140–281 vertices, and where do they stop? | With at most 100 parts, they stop at 196 vertices: 2,181 of 60,839 families have one, and none of the 46,144 settled at 200–281 does (1,935 timed out there). Larger families are only sampled, and over half of those timed out. [Report](experiments/below-282.md) |
+| Do the wave-3 kinds of family have K8-free colourings on 140–281 vertices, and where do they stop? | With at most 100 parts, the largest found has 196 vertices, among 60,839 families tested. Above 196, 2,048 of 49,206 had no answer in time. Of a sample of 3,644 mostly larger families, over half had none. [Report](experiments/below-282.md) |
 
 ## How to read the evidence
 

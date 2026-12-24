@@ -10,6 +10,7 @@ Each file is a tab-separated table that opens in any spreadsheet. The [status pa
 | [cube-tree-closures.tsv](cube-tree-closures.tsv) | family closed by a case tree with every proof checked | Leaves, depth, CPU time |
 | [cube-tree-sampled.tsv](cube-tree-sampled.tsv) | case tree checked on a random 5% of its proofs | Which leaves were drawn (seed) and how many |
 | [implied-fixedpoint-all.tsv](implied-fixedpoint-all.tsv) | family at 282–300 closed by restriction | Which smaller family closes it |
+| [orbit-closures.tsv](orbit-closures.tsv) | family at 282–286 ruled out by a smaller family on some of its circles, one line per grade of evidence | The smaller family, how many points were deleted, the grade (full or sample), and when it was first accepted |
 | [implied-fixedpoint.tsv](implied-fixedpoint.tsv) | the first version of that table (December 8, 283–284 only) | History |
 | [ledger-per-family-v1.tsv](ledger-per-family-v1.tsv) | certified single run at 282 or more, to December 7: circulants, long runs, doubled families, SL(2,q) | Clause counts and the exact scope of each run |
 | [passes.tsv](passes.tsv) | whole-family pass | Families tried, ruled out, CPU-hours, state |
@@ -18,7 +19,7 @@ A family can appear in more than one file. The big screens (about 4.6 million na
 [experiment pages](../experiments/README.md) give their totals.
 
 <!-- ctstatus:begin -->
-**Case trees, as of 2026-12-24 00:04Z:** 239 with every proof checked: 232 in wave 3, and 7 others
+**Case trees, as of 2026-12-24 00:58Z:** 239 with every proof checked: 232 in wave 3, and 7 others
 (cay140-5, d141i, d141, semi142, semi142i, semi143, c282_1_5_m94). 96 more were checked on a 5% sample. A family can be in the sample file and also
 have a direct proof from a later pass; the index counts it once, by its strongest evidence.
 <!-- ctstatus:end -->

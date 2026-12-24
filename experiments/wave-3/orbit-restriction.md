@@ -20,7 +20,8 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y200_200_a101` | 200 | 75 | Empty; 5% of the proofs checked | 33.2 | 17 (5), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 
-**On the first day, 70 open families at 282–286 were ruled out this way, 16 of them at 282.** That leaves 201 open at 282. The trees took about 95 CPU-hours, or 1.8 for each family they ruled out. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
+**In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rest on two trees,
+`y280_140-56_a69` and `y200_200_a101`. That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
 
 **What is left.** Families at 282 that smaller ones on 190 points or more could still cover, as of the morning of 12-23 (greedy cover of the 216 then open):
 
@@ -67,7 +68,7 @@ Nothing is closed by hand. `scripts/orbit_closures.py` runs in the bookkeeping, 
 - **Multipliers a and −a on a single circle** give the same family. Two separate programs must find identical parts before that is used.
 
 **How the method itself was tested**
-- **Against real colourings.** All 2,199 K8-free colourings we have found were cut down in every possible way, which gives 14,615 smaller families. 2,157 of those were already known to have a
+- **Against real colourings.** All 2,199 K8-free colourings we have found (2,198 at the first run of this test, before the 196-point one) were cut down in every possible way, which gives 14,615 smaller families. 2,157 of those were already known to have a
   colouring, 7 had timed out, and the rest had not been tried. None was a family we call empty. 300 of the cut-down colourings were built and recounted: all valid.
 - **Against brute force,** on small cases where every colouring can be listed.
 - **By breaking it.** Wrong pairs, altered files, and unclean or sampled proofs are refused. Deliberate faults in the program were caught by its tests, or by a second check behind the first.

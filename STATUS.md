@@ -4,7 +4,7 @@
 
 **No K8-free colouring of 282 vertices has been found.** The best has 24,927 one-colour copies of K8. We need zero.
 
-This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-24 00:04Z, searches as of 2026-12-23 05:43Z
+This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2026-12-24 00:58Z, searches as of 2026-12-23 05:43Z
 (UTC). A colouring is counted here only after independent programs have recounted it.
 
 ## Running now
@@ -18,17 +18,17 @@ its time limit, which settles nothing.
 
 ![Wave 3 families by number of vertices](docs/img/wave-3.svg)
 
-**1,602 of 2,674 families are ruled out.** Another 93 are certified on a 5% sample of their
+**1,607 of 2,674 families are ruled out.** Another 88 are certified on a 5% sample of their
 proofs, and 979 are open, 201 of them at the target of 282 vertices.
 
 | Vertices | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---:|---:|---:|---:|---:|---:|---:|
-| 282 | 808 | 289 | 232 | 9 | 77 | 201 |
+| 282 | 808 | 289 | 232 | 14 | 72 | 201 |
 | 283 | 711 | 181 | 0 | 305 | 8 | 217 |
 | 284 | 585 | 142 | 0 | 247 | 8 | 188 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
 | 286 | 542 | 180 | 0 | 12 | 0 | 350 |
-| **All** | 2,674 | 797 | 232 | 573 | 93 | 979 |
+| **All** | 2,674 | 797 | 232 | 578 | 88 | 979 |
 
 - **Direct proof:** the whole family was refuted in one run, and an independent checker verified the proof.
 - **Full tree:** the family was split into cases, and every case's proof was checked.
@@ -41,7 +41,8 @@ explored, and other kinds of colouring remain possible. [More on wave 3](experim
 
 ## Finished passes over whole families
 
-Each pass gave every family that was still open one attempt, with the time limit shown.
+Each pass gave every family that was still open one attempt, with the time limit shown. At 282 vertices and above, “ruled out” means
+that the proof was checked. Below 282 it is the solver's own answer, and a random 5% of those proofs were checked.
 
 | Search | Limit per family | Families | Ruled out | K8-free colourings | CPU-hours | CPU-hours per family ruled out | Ended |
 |---|---:|---:|---:|---:|---:|---:|---|
@@ -51,7 +52,7 @@ Each pass gave every family that was still open one attempt, with the time limit
 | Wave 3, 283–286 vertices | 300 s | 949 | 13 | 0 | 78 | 6.0 | 20 Dec 2026 |
 | Wave 3, 283–286 vertices | 1,200 s | 909 | 39 | 0 | 297 | 7.6 | 21 Dec 2026 |
 | Wave 3, 283–286 vertices | 3,600 s | 864 | 32 | 0 | 853 | 26.7 | 22 Dec 2026 |
-| Below 282: every family up to 100 parts | 60 s | 60,839 | 55,309 | 2104 (largest: 196 vertices) | 64 | 0.0 | 22 Dec 2026 |
+| Below 282: every family up to 100 parts | 60 s | 60,839 | 55,309 | 2104 (largest: 196 vertices) | 64 | 4 s | 22 Dec 2026 |
 | Below 282: larger families (a sample) | 300 s | 3,644 | 1,605 | 7 (largest: 187 vertices) | 175 | 0.1 | 23 Dec 2026 |
 | Below 282: census families with no answer yet | 300 s | 3,426 | 461 | 77 (largest: 190 vertices) | 265 | 0.6 | 23 Dec 2026 |
 
@@ -65,9 +66,9 @@ wave 3 counts above.
 
 | Scope | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---|---:|---:|---:|---:|---:|---:|
-| All indexed families | 2,880 | 994 | 239 | 573 | 95 | 979 |
+| All indexed families | 2,880 | 994 | 239 | 578 | 90 | 979 |
 
 The other searches, with their own counts, are summarised in [Experiments by topic](experiments/README.md).
 
 ---
-`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `5001dd2eba1114182b9329fbae88c2696efbe1a54824bf37aa19c73344c431cf`
+`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `983690f220aaee9c607bfc41431977e64a38b8f78c2394fb41254c672269053c`

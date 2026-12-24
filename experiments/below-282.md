@@ -2,7 +2,7 @@
 
 > **Live page** · 2026-12-21 to 2026-12-23 · [Experiments by topic](README.md) · [Home](../README.md)
 >
-> **In short:** Do wave-3-type families have K8-free colourings on 140-281 vertices, and where do they stop? Census of 60,839 families plus a sample of 3,644 larger ones, finished 12-23: up to 100 parts they stop at 196 vertices. Controls: the solver misses known Paley colourings at 120+ parts.
+> **In short:** Do wave-3-type families have K8-free colourings on 140-281 vertices, and where do they stop? Census of 60,839 families plus a sample of 3,644 larger ones, finished 12-23. Largest found with up to 100 parts: 196 vertices; 2,048 of 49,206 families above that size had no answer. Controls: the solver misses known Paley colourings at 120+ parts.
 
 **The question.** The open families at 282 are wave-3 families: Z_N on copies of unequal sizes, plus a few fixed points.
 Do families of this kind have K8-free colourings at smaller sizes at all, and where do they stop? If they stop well below
@@ -60,9 +60,10 @@ more). Its tree y210_210-70_f2_a209 is parked with its state saved (14.1 CPU-h).
 
 ## Results (finished 12-23 05:43Z)
 
-**Among families of up to 100 parts, K8-free colourings stop at 196 vertices.** 60,839 families, 60 CPU-s each, then 300 for the 3,426 that ran out of time:
+**Among the 60,839 families tested with at most 100 parts, the largest colouring we found has 196 vertices** (recounted independently). **Above 196 vertices, 2,048 of 49,206 families had no answer
+when the time ran out,** so this is an observation, not a proof that colourings stop there. Each family had 60 CPU-seconds, and the 3,426 without an answer had 300 more:
 
-| Vertices | Families | With a K8-free colouring | Proved to have none | Timeout | Share with one, of those decided |
+| Vertices | Families | With a K8-free colouring | Refuted by the solver | Timeout | Share with one, of those decided |
 |---|---:|---:|---:|---:|---:|
 | 140–149 | 1,731 | 908 | 821 | 2 | 52.5% |
 | 150–159 | 1,341 | 527 | 802 | 12 | 39.7% |
@@ -81,13 +82,13 @@ more). Its tree y210_210-70_f2_a209 is parked with its state saved (14.1 CPU-h).
 | 280–281 | 3,024 | 0 | 2,994 | 30 | 0.0% |
 
 - **2,181 have a colouring,** every one recounted. The two largest have 196 vertices: `y168_168-28_a25` (54 parts) and `y98_98-49-49_a67` (84 parts). The next has 190.
-- **From 200 vertices up, none has.** 46,144 families are proved empty, and 1,935 are still timeouts (4%).
+- **From 200 vertices up we found none.** The solver refuted 46,144 families there, and 1,935 (4%) had no answer.
 - **The retries** settled 538 of the 3,426 (16%): 461 empty and 77 with a colouring, on 145–190 vertices. No retry at 200 or more found one.
 - **Cost:** 64 CPU-hours for the first pass, 265 for the retries.
 
 **Larger families are only half answered.** A sample of 3,644, 300 CPU-s each, on 180–281 vertices (175 CPU-hours):
 
-| Parts | Tried | With a colouring | Proved to have none | Timeout | Share timed out |
+| Parts | Tried | With a colouring | Refuted by the solver | Timeout | Share timed out |
 |---|---:|---:|---:|---:|---:|
 | 51–100 | 102 | 0 | 95 | 7 | 7% |
 | 101–150 | 1,286 | 7 | 679 | 600 | 47% |
@@ -102,4 +103,10 @@ more). Its tree y210_210-70_f2_a209 is parked with its state saved (14.1 CPU-h).
 - The sample found no colouring above 187 vertices, but half of the families of that size range timed out, and the controls show that a timeout there says little.
 - So the evidence points to “none at 282” without proving it. What is missing is a method that finds a rare colouring in 100–200 parts.
 
-**Checks:** every colouring was recounted, and a random 5% of the “none exists” proofs was verified, with no failure. `final.py` prints these tables.
+**What “refuted by the solver” means here.** The solver finished the whole family and wrote a proof. A random 5% *of the families* had that proof checked, with no failure. The other 95% rest on the
+solver. That is weaker than a family at 282 marked “certified (5% sample)”: there, the split into cases is checked completely, and 5% of the cases of *that family* are checked.
+
+**The controls do not measure the miss rate of the census.** The solver missed all nine known colourings in families of 120 or more parts, and one of six in families of 30–70. It says nothing precise about
+the 2,048 above.
+
+**Counts.** `final.py` prints these tables from the raw results. The larger sample has 3,644 families: 3,542 with more than 100 parts, and 102 with 51–100, which the console counts with the small ones.

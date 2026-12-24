@@ -1,6 +1,6 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 182 pages, 29,624 lines. 45 are live or reference pages (6,374 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 182 pages, 29,642 lines. 45 are live or reference pages (6,392 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
@@ -8,7 +8,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,624 lines. 45 
 ## Start here
 
 - [Searching for R(8,8) ≥ 283](README.md) (live, 89 lines). The front page: the question, what we have found, how to check it, and where to go next.
-- [Search status](STATUS.md) (live, 73 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
+- [Search status](STATUS.md) (live, 74 lines). What is running, and how many families are ruled out, certified on a sample or open, by number of vertices. Generated from the ledgers.
 - [Results and evidence](RESULTS.md) (live, 90 lines). One row per claim: its exact scope, the proof behind it, and what is missing.
 - [Plan](PLAN.md) (live, 100 lines). What we are doing now, what comes next, how we will decide, and the rules in force. Older versions are in the archive.
 
@@ -27,7 +27,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,624 lines. 45 
 ## Experiments
 
 - [Experiments by topic](experiments/README.md) (live, 18 lines). The experiments grouped by question, with the answer so far for each group.
-- [The test below 282 vertices](experiments/below-282.md) (live, 2026-12-21 to 2026-12-23, 105 lines). Do wave-3-type families have K8-free colourings on 140-281 vertices, and where do they stop? Census of 60,839 families plus a sample of 3,644 larger ones, finished 12-23: up to 100 parts they stop at 196 vertices. Controls: the solver misses known Paley colourings at 120+ parts.
+- [The test below 282 vertices](experiments/below-282.md) (live, 2026-12-21 to 2026-12-23, 112 lines). Do wave-3-type families have K8-free colourings on 140-281 vertices, and where do they stop? Census of 60,839 families plus a sample of 3,644 larger ones, finished 12-23. Largest found with up to 100 parts: 196 vertices; 2,048 of 49,206 families above that size had no answer. Controls: the solver misses known Paley colourings at 120+ parts.
 - [Distance (Toeplitz) colourings: built, waiting](experiments/toeplitz.md) (live, 2026-12-21, 160 lines). Colourings where the colour depends only on |i − j|. The solver, checker and runner are built and pass their k = 4 controls. No k = 8 run has been launched.
 
 ## Wave 3: the main search at 282–286
@@ -49,7 +49,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,624 lines. 45 
 - [Full proof checks of 81 sampled trees](experiments/wave-3/full-certification.md) (finished, 2026-12-18 to 2026-12-20, 143 lines). Full tree certification of the 81 remaining sampled 282 bases, all done 2026-12-20 02:51Z: 81 of 81 certified, 0 failures, checked on home machines only (M4 and M1), not Vast.
 - [Tests for stalled trees: retry before splitting](experiments/wave-3/parked-tree-tests.md) (finished, 2026-12-18 to 2026-12-19, 153 lines). One retry with a new seed before splitting closed 74% of the hard pieces and cut whole-tree CPU by 48% and 24%, so it has been the rule since 2026-12-19. The test of better split choices (P1) has not been run.
 - [Whole-family passes at rising time limits](experiments/wave-3/whole-family-passes.md) (live, 2026-12-20 to 2026-12-22, 292 lines). Each open family solved whole with CaDiCaL’s `sat` settings, at 300, 1,200 and 3,600 CPU-seconds. At 282 they refuted 34 of 259 families and at 283–286 the first two refuted 52 of 951, with no zeros. The cost per refutation at 282 rose from 1.6 to 73 CPU-hours.
-- [Ruling out families by a smaller family inside them](experiments/wave-3/orbit-restriction.md) (live, 2026-12-23, 81 lines). An empty smaller family rules out every larger one that contains it. 17 open families at 282-286 fell at once, and one tree of 1 CPU-hour ruled out 10 more. Case trees on 56 smaller families are running.
+- [Ruling out families by a smaller family inside them](experiments/wave-3/orbit-restriction.md) (live, 2026-12-23, 82 lines). An empty smaller family rules out every larger one that contains it. 17 open families at 282-286 fell at once, and one tree of 1 CPU-hour ruled out 10 more. Case trees on 56 smaller families are running.
 
 ## Symmetry screens (October to December 2026)
 
@@ -132,7 +132,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,624 lines. 45 
 
 ## Ledgers
 
-- [Ledgers: what is ruled out, and on what evidence](ledgers/README.md) (live, 56 lines). What each public ledger file holds, its columns, and how the entries were checked.
+- [Ledgers: what is ruled out, and on what evidence](ledgers/README.md) (live, 57 lines). What each public ledger file holds, its columns, and how the entries were checked.
 - [Guide to the family index](ledgers/family-index-guide.md) (live, 61 lines). How to read a family’s name and evidence level, with counts per class. Generated with the index.
 - [Four counters agree on the ladder records](ledgers/verification-pack.md) (reference, 2026-12-07, 47 lines). Four independent counters agree on ladder records: K246 and both K245s have zero mono K8; the K247 lift has 14, identical on M4 and M1.
 - [Audit of 999 inventory names](ledgers/inventory-audit-2026-12-14.md) (finished, 2026-12-14 to 2026-12-15, 73 lines). All 999 names in the 14 Dec inventory have proof support: 966 directly LRAT-checked, 33 matched to certified inputs. No new exclusions; the R(8,8) bound is unchanged.
@@ -152,7 +152,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,624 lines. 45 
 - [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 332 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
 - [Timeline, April to 17 December 2026](journal/01-timeline-to-2026-12-17.md) (finished, 2026-04-01 to 2026-12-17, 464 lines). The log from the first local searches in April to the end of plan v5.
 - [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 662 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
-- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 381 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
+- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 389 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
 - [Artifacts: records and saved states](journal/04-artifacts.md) (live, 181 lines). Index of records and their locations: Paley(281) witness, best 24,927-mono-K8 K282 (graph 5578937), K246 K8-free ladder seed, frontier states, with md5s and recount checks.
 - [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 498 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
 - [Open questions](journal/06-open-questions.md) (live, 237 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.

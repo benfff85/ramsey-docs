@@ -1,4 +1,4 @@
-family	n	implied_by	n_B	deleted_fixed_points	evidence
+family	n	implied_by	n_B	deleted_points	evidence
 y105_105-105-35-35_f3_a22	283	y105_105-105-35-35_f2_a22	282	1	results/cube-tree/a3/ytree10x-y105_105-105-35-35_f2_a22.log
 y105_105-105-35-35_f3_a62	283	y105_105-105-35-35_f2_a62	282	1	results/cube-tree/a3/ytree10x-y105_105-105-35-35_f2_a62.log
 y112_112-112-28-28_f3_a65	283	y112_112-112-28-28_f2_a65	282	1	results/perm-screen/wave3-lex-282-t300/b0003.jsonl.check
@@ -1517,13 +1517,18 @@ y660_165-132_f3_a263	300	y660_165-132_f2_a263	299	1	results/perm-screen/sat-wave
 y660_165-132_f3_a67	300	y660_165-132_f2_a67	299	1	results/perm-screen/sat-wave3b-m4.jsonl.check
 y690_138-115-46_f1_a367	300	y690_138-115-46_a367	299	1	results/perm-screen/wave3-lex-287/b0020.jsonl.check
 y74_74-74-74-37-37_f4_a11	300	y74_74-74-74-37-37_f3_a11	299	1	results/perm-screen/wave3-lex-287/b0061.jsonl.check
+y1680_140-80-60_f2_a1609	282	y420_140-60_a349	200	82	results/orbit-restriction-20261223/certified/y420_140-60_a349.tree
 y1680_140-80-60_f2_a421	282	y240_80-60_a61	140	142	results/orbit-restriction-20261223/certified/y240_80-60_a61.txt.check
+y1680_140-80-60_f2_a701	282	y240_80-60_a101	140	142	results/orbit-restriction-20261223/certified/y240_80-60_a101.txt.check
+y1680_140-80-60_f2_a769	282	y420_140-60_a349	200	82	results/orbit-restriction-20261223/certified/y420_140-60_a349.tree
 y400_200-80_f2_a149	282	y200_200_a149	200	82	results/orbit-restriction-20261223/certified/y200_200_a149.tree
 y400_200-80_f2_a151	282	y200_200_a151	200	82	results/orbit-restriction-20261223/certified/y200_200_a151.tree
 y400_200-80_f2_a249	282	y200_200_a151	200	82	results/orbit-restriction-20261223/certified/y200_200_a151.tree
 y400_200-80_f2_a351	282	y200_200_a151	200	82	results/orbit-restriction-20261223/certified/y200_200_a151.tree
 y400_200-80_f2_a49	282	y200_200_a151	200	82	results/orbit-restriction-20261223/certified/y200_200_a151.tree
 y400_200-80_f2_a51	282	y200_200_a149	200	82	results/orbit-restriction-20261223/certified/y200_200_a149.tree
+y600_200-60-20_f2_a251	282	y200_200_a149	200	82	results/orbit-restriction-20261223/certified/y200_200_a149.tree
+y600_200-60-20_f2_a451	282	y200_200_a149	200	82	results/orbit-restriction-20261223/certified/y200_200_a149.tree
 y840_140-60-40-40_f2_a349	282	y420_140-60_a349	200	82	results/orbit-restriction-20261223/certified/y420_140-60_a349.tree
 y840_140-60-40-40_f2_a769	282	y420_140-60_a349	200	82	results/orbit-restriction-20261223/certified/y420_140-60_a349.tree
 y1680_140-80-60_f3_a1609	283	y420_140-60_a349	200	83	results/orbit-restriction-20261223/certified/y420_140-60_a349.tree
