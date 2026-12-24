@@ -30,6 +30,11 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **02:28Z: `y420_140-60_a71` (200 points, 88 parts; M1) is empty** and rules out 6, two of them at 282. Open at 282: 194.
 - **02:45Z: `y220_220_a109` (220 points, 83 parts) set aside** after 14 CPU-hours: only 32% of its first 1,088 cases closed, and 14–20% lately. Trees that worked closed over 90% from the start. It could
   still rule out 7 at 282.
+- **04:20Z: the rented queue and the M4's tree runners skip families already ruled out.** A GB10 had closed `y840_140-60-40-40_f2_a349` and `_a769` by their own trees, after a smaller family had ruled both out.
+  Two methods agree, but the work was wasted. 05:23Z: a GB10 whose container restarts now gets its tree driver back by itself. One had sat idle for 27 minutes.
+- **05:52–10:53Z: three more smaller families are empty:** `y240_240_a169` (31.9 CPU-hours), `y220_220_a199` (21.2, M1) and `y240_240_a199` (63.9). 08:12Z: every proof of `y200_200_a101` passed, so its 19 families
+  are fully certified. **Open at 282: 183.**
+- **12:28Z: the M1 left `y210_210_a139`** after 42 CPU-hours with 7% of its cases closed. A random sample would have warned us (9 of 20). Families are now sampled before they are run.
 
 ## 2026-12-23
 

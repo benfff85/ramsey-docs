@@ -17,9 +17,12 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y280_140-56_a69` | 196 | 87 | Empty; 5% of the proofs checked | 44.3 | 6 (2), as certified (5% sample) |
 | `y200_200_a151` | 200 | 64 | Empty; every proof checked | 3.4 | 12 (4) |
 | `y420_140-60_a349` | 200 | 85 | Empty; every proof checked | 4.8 | 8 (2) |
-| `y200_200_a101` | 200 | 75 | Empty; 5% of the proofs checked | 33.2 | 17 (5), as certified (5% sample) |
+| `y200_200_a101` | 200 | 75 | Empty; every proof checked (6.4 hours on 6 jobs) | 33.2 | 19 (7) |
 | `y220_220_a131` | 220 | 68 | Empty; 5% of the proofs checked | 20.2 | 23 (5), as certified (5% sample) |
 | `y420_140-60_a71` | 200 | 88 | Empty; 5% of the proofs checked | 16.6 | 6 (2), as certified (5% sample) |
+| `y240_240_a169` | 240 | 68 | Empty; 5% of the proofs checked | 31.9 | 12 (4), as certified (5% sample) |
+| `y220_220_a199` | 220 | 65 | Empty; 5% of the proofs checked | 21.2 | 16 (3), as certified (5% sample) |
+| `y240_240_a199` | 240 | 71 | Empty; 5% of the proofs checked | 63.9 | 12 (4), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rest on two trees,
@@ -57,6 +60,8 @@ by G. So it belongs to the family B of colourings of S with that symmetry. If B 
 | `y420_140-105_a71` | 245 | 118 | 1 |
 | Four open families at 282 | 282 | 119–147 | 4, 0, 4, 0 |
 
+- **Judge a tree by random cases, not by its first ones.** Trees take their cases in a fixed order, and the first ones can be a hard corner: `y240_240_a199` closed only 17% of its cases at one point,
+  yet finished in 64 CPU-hours. In a random sample 14 of 20 had closed. `y220_220_a109` and `y210_210_a139` closed 10 and 9 of 20, and are set aside.
 - **A shallow first split hides this.** At depth 10, all 34 real cases tried in two pilot trees had to be split again, just as in the big families.
 - **Some smaller families do have a colouring,** and then they rule nothing out. We found them in single circles of 170, 171, 175, 176 and 196 points. A single circle can go higher: K8-free ones are known on
   [217 and 218 points](../symmetry-screens/multiplier-circulants.md), and Paley(281) is one. The known one on 217 points does not have the symmetry of the 217-point family in our list.
