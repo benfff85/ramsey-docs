@@ -325,7 +325,7 @@ sampled trees may now be called certified, with the caveat.
 
 **H5a. Smaller families inside the open ones** (from 12-23; [`../../results/orbit-restriction-20261223/`](../experiments/wave-3/orbit-restriction.md)).
 - **Method:** delete whole circles from an open family and prove what is left empty, by depth-14 case trees. Every larger family that contains it is then ruled out.
-- **Outcome on the first day:** 53 open families at 282–286 ruled out, 11 of them at 282, for about 62 CPU-hours of trees. One of the five trees found a colouring and ruled nothing out.
+- **Outcome on the first day:** 70 open families at 282–286 ruled out, 16 of them at 282, for about 95 CPU-hours of trees. One of the six trees found a colouring and ruled nothing out.
 - **Failed variant:** solving the smaller families whole (0 of 106 at 300 CPU-s, 0 of 34 at 3,600).
 
 **H5. Distance (Toeplitz) colourings:** solver, checker and runner built and tested on small cases (12-21). Nothing launched

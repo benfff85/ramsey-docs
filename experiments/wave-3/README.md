@@ -12,16 +12,16 @@ of structured families near 282 that nobody had searched, and they have 61 to 20
 **The answer so far.** No K8-free colouring. Most families are ruled out:
 
 <!-- w3status:begin -->
-Counts as of 2026-12-23 22:59Z, from the [ledgers](../../ledgers/README.md):
+Counts as of 2026-12-24 00:04Z, from the [ledgers](../../ledgers/README.md):
 
 | Vertices | Families | Direct proof | Full tree | Certified (5% sample) | Restriction | Open |
 |---:|---:|---:|---:|---:|---:|---:|
-| 282 | 808 | 289 | 232 | 72 | 9 | 206 |
-| 283 | 711 | 181 | 0 | 2 | 305 | 223 |
-| 284 | 585 | 142 | 0 | 2 | 247 | 194 |
+| 282 | 808 | 289 | 232 | 77 | 9 | 201 |
+| 283 | 711 | 181 | 0 | 8 | 305 | 217 |
+| 284 | 585 | 142 | 0 | 8 | 247 | 188 |
 | 285 | 28 | 5 | 0 | 0 | 0 | 23 |
 | 286 | 542 | 180 | 0 | 0 | 12 | 350 |
-| **All** | **2,674** | **797** | **232** | **76** | **573** | **996** |
+| **All** | **2,674** | **797** | **232** | **93** | **573** | **979** |
 <!-- w3status:end -->
 
 ## How the families were attacked
@@ -35,7 +35,7 @@ Counts as of 2026-12-23 22:59Z, from the [ledgers](../../ledgers/README.md):
 | Restriction from 282 to 283–284 | throughout | none | – | 524 | none |
 | [Whole-family passes](whole-family-passes.md) at 282 | December 20–21 | 300, 1,200, 3,600 s | 259 | 13, 18, 3 | 1.6, 4.3, 73 |
 | [Whole-family passes](whole-family-passes.md) at 283–286 | December 20–22 | 300, 1,200, 3,600 s | 951 | 13, 39, 32 | 6.0, 7.6, 27 |
-| [Smaller families inside them](orbit-restriction.md) | from December 23 | case trees | see the report | 53 on the first day | about 2 |
+| [Smaller families inside them](orbit-restriction.md) | from December 23 | case trees | see the report | 70 on the first day | about 2 |
 
 ## What we learned
 

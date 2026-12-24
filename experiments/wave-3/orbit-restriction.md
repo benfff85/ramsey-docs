@@ -17,9 +17,10 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y280_140-56_a69` | 196 | 87 | Empty; 5% of the proofs checked | 44.3 | 6 (2), as certified (5% sample) |
 | `y200_200_a151` | 200 | 64 | Empty; every proof checked | 3.4 | 12 (4) |
 | `y420_140-60_a349` | 200 | 85 | Empty; every proof checked | 4.8 | 8 (2) |
+| `y200_200_a101` | 200 | 75 | Empty; 5% of the proofs checked | 33.2 | 17 (5), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 
-**On the first day, 53 open families at 282–286 were ruled out this way, 11 of them at 282.** That leaves 206 open at 282. The trees took about 62 CPU-hours, or 1.7 for each family they ruled out. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
+**On the first day, 70 open families at 282–286 were ruled out this way, 16 of them at 282.** That leaves 201 open at 282. The trees took about 95 CPU-hours, or 1.8 for each family they ruled out. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
 
 **What is left.** Families at 282 that smaller ones on 190 points or more could still cover, as of the morning of 12-23 (greedy cover of the 216 then open):
 

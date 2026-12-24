@@ -49,6 +49,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **21:43–22:00Z:** `y420_140-60_a349` (200 points, 85 parts; M1, 4.8 CPU-hours) is empty too, and all proofs of `y200_200_a151` have passed. `finisher.py` now copies, checks and records finished trees
   by itself.
 - **23:00Z: 53 families ruled out through smaller ones in one day,** 11 of them at 282. Open at 282: 206. Two overlapping bookkeeping passes gave a wrong count for a few minutes, so `bookkeep.sh` now takes a lock.
+- **23:53Z: `y200_200_a101` (200 points, 75 parts; M4, 33.2 CPU-hours) is empty** and rules out 17 open families, 5 of them at 282, as certified (5% sample). Open at 282: 201.
 
 ## 2026-12-22
 

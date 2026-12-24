@@ -18,7 +18,7 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 **The aim: rule out every open family at 282, through smaller families inside them** (from December 23).
 - **The idea.** If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an empty smaller family rules out every larger one that contains it.
-- **It works.** On the first day, 53 families at 282–286 fell this way, 11 of them at 282. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
+- **It works.** On the first day, 70 families at 282–286 fell this way, 16 of them at 282. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
 - **How it runs.** Both home machines run case trees on the smaller families, those that rule out the most for the least work first. The trees on the 282 families themselves are paused.
 - **What to expect.** The first 56 smaller families reach 108 of the open families at 282, in about 4 to 5 days if the estimates hold. Larger ones reach most of the rest, at a cost we do not know yet. A few
   open families contain no smaller one that we can hope to solve.
