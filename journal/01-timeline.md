@@ -27,6 +27,9 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
   - [`results/ledger/orbit-closures.tsv`](../ledgers/orbit-closures.tsv) records when each deduction was first accepted, and with which grade.
 - **01:27Z: `y220_220_a131` (220 points, 68 parts; M4, 20.2 CPU-hours) is empty** and rules out 23 open families, 5 of them at 282, as certified (5% sample). Open at 282: 196. All proofs of
   `y200_200_a101` are being checked (the owner), because 17 families rest on it.
+- **02:28Z: `y420_140-60_a71` (200 points, 88 parts; M1) is empty** and rules out 6, two of them at 282. Open at 282: 194.
+- **02:45Z: `y220_220_a109` (220 points, 83 parts) set aside** after 14 CPU-hours: only 32% of its first 1,088 cases closed, and 14–20% lately. Trees that worked closed over 90% from the start. It could
+  still rule out 7 at 282.
 
 ## 2026-12-23
 
