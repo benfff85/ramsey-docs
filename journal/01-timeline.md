@@ -35,6 +35,9 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **05:52–10:53Z: three more smaller families are empty:** `y240_240_a169` (31.9 CPU-hours), `y220_220_a199` (21.2, M1) and `y240_240_a199` (63.9). 08:12Z: every proof of `y200_200_a101` passed, so its 19 families
   are fully certified. **Open at 282: 183.**
 - **12:28Z: the M1 left `y210_210_a139`** after 42 CPU-hours with 7% of its cases closed. A random sample would have warned us (9 of 20). Families are now sampled before they are run.
+- **13:48–16:05Z: three more smaller families are empty.** `y240_240_a209` (40.5 CPU-hours), `y196_196_f1_a97` (10.6) and `y420_140-60_a211` (19.9). The 197-point one rules out 24, 8 of them at 282:
+  its circle has a K8-free colouring, but not together with one fixed point. Half of its closures needed the rule for multipliers a and −a, which now also covers fixed points. **Open at 282: 169.**
+- **13:07Z:** the M4 now picks the next family by its price in a random sample.
 
 ## 2026-12-23
 

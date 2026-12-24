@@ -23,6 +23,9 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y240_240_a169` | 240 | 68 | Empty; 5% of the proofs checked | 31.9 | 12 (4), as certified (5% sample) |
 | `y220_220_a199` | 220 | 65 | Empty; 5% of the proofs checked | 21.2 | 16 (3), as certified (5% sample) |
 | `y240_240_a199` | 240 | 71 | Empty; 5% of the proofs checked | 63.9 | 12 (4), as certified (5% sample) |
+| `y240_240_a209` | 240 | 71 | Empty; 5% of the proofs checked | 40.5 | 12 (4), as certified (5% sample) |
+| `y196_196_f1_a97` | 197 | 75 | Empty; 5% of the proofs checked. The same circle *without* the fixed point has a colouring | 10.6 | 24 (8), as certified (5% sample) |
+| `y420_140-60_a211` | 200 | 91 | Empty; 5% of the proofs checked | 19.9 | 6 (2), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rest on two trees,
@@ -72,7 +75,7 @@ Nothing is closed by hand. `scripts/orbit_closures.py` runs in the bookkeeping, 
 - **Files, not names.** The large family is read from the input of the first pass, the small one from the exact file its proof was checked against, tied to it by SHA-256.
 - **Two checks must agree.** Every symmetry of the small family must be matched, point by point, by one of the large family. And every part of the small one must lie inside one part of the large one.
 - **Evidence.** A checked proof of the whole family, or a tree with *every* proof checked, closes a family. A tree with 5% of its proofs checked gives “certified (5% sample)” and nothing more.
-- **Multipliers a and −a on a single circle** give the same family. Two separate programs must find identical parts before that is used.
+- **Multipliers a and −a on a single circle,** with or without fixed points, give the same family. Two separate programs must find identical parts before that is used.
 
 **How the method itself was tested**
 - **Against real colourings.** All 2,199 K8-free colourings we have found (2,198 at the first run of this test, before the 196-point one) were cut down in every possible way, which gives 14,615 smaller families. 2,157 of those were already known to have a
