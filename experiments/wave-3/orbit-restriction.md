@@ -26,6 +26,13 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y240_240_a209` | 240 | 71 | Empty; 5% of the proofs checked | 40.5 | 12 (4), as certified (5% sample) |
 | `y196_196_f1_a97` | 197 | 75 | Empty; 5% of the proofs checked. The same circle *without* the fixed point has a colouring | 10.6 | 24 (8), as certified (5% sample) |
 | `y420_140-60_a211` | 200 | 91 | Empty; 5% of the proofs checked | 19.9 | 6 (2), as certified (5% sample) |
+| `y175_175-35_a76` | 210 | 82 | Empty; every proof checked | 0.6 | 3 (1) |
+| `y175_175-35_a99` | 210 | 83 | Empty; every proof checked | 0.6 | 3 (1) |
+| `y240_120-80_a89` | 200 | 87 | Empty; 5% of the proofs checked | 15.9 | 1 (1), as certified (5% sample) |
+| `y240_120-80_a209` | 200 | 89 | Empty; 5% of the proofs checked | 18.4 | 2 (1), as certified (5% sample) |
+| `y180_180-20_a89` | 200 | 88 | Empty; 5% of the proofs checked | 10.3 | 2 (1), as certified (5% sample) |
+| `y420_140-60_a209` | 200 | 88 | Empty; every proof checked | 6.2 | 9 (4) |
+| `y372_124-93_a61` | 217 | 94 | Empty; 5% of the proofs checked | 13.8 | 2 (1), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rest on two trees,
@@ -40,8 +47,8 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | 130 | 90 | 175 |
 | 150 | 111 | 198 |
 
-The first list, up to 95 parts, has 56 smaller families that reach 108 open families at 282. Both home machines are working through it, the most open families per expected CPU-hour first. At
-roughly 40 CPU-hours each it would take 4 to 5 days. That is a loose estimate.
+The first list, up to 95 parts, had 56 smaller families that reached 108 open families at 282. Both home machines work through it. Every family left on it was priced on 20 random cases (`price.tsv`), and the
+cheapest per open family goes first. On December 24 the 28 then left were priced at about 2,200 CPU-hours in all: a few for the cheapest, over 100 for each family ruled out by the dearest.
 
 ## The argument
 

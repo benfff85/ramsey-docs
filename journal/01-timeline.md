@@ -38,6 +38,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **13:48–16:05Z: three more smaller families are empty.** `y240_240_a209` (40.5 CPU-hours), `y196_196_f1_a97` (10.6) and `y420_140-60_a211` (19.9). The 197-point one rules out 24, 8 of them at 282:
   its circle has a K8-free colouring, but not together with one fixed point. Half of its closures needed the rule for multipliers a and −a, which now also covers fixed points. **Open at 282: 169.**
 - **13:07Z:** the M4 now picks the next family by its price in a random sample.
+- **16:44–22:11Z: seven more smaller families are empty,** for 66 CPU-hours: two of 210 points, four of 200 and one of 217. **Open at 282: 161.** The families left on the list were all priced on random cases.
 
 ## 2026-12-23
 
