@@ -69,7 +69,7 @@ none of the 31 open families at 282–286 around it: each was refuted in under a
   and damaged proofs, or the case with the colouring passed off as finished, are refused (`test_moveup.py`).
 - The case that held the colouring is empty there, with a checked proof, in 8 seconds. The rest of the tree is running.
 
-**A fixed point makes the cases easier.** In five families, 20 random cases each, 63 of 100 closed with one fixed point, against 39 without. A second one did not help further. So the list now takes one along wherever every open
+**A fixed point makes the cases easier.** In five families, 20 random cases each, 63 of 100 closed with one fixed point, against 38 without, and the estimated cost fell 1.5 to 2.5 times. A second one did not help further. So the list now takes one along wherever every open
 family at 282 around it has one, which cuts the estimate for the rest of the list from about 1,800 to 1,200 CPU-hours.
 
 **What it has cost.** The first six trees took 95 CPU-hours and settled 15 families then open at 282, 6.3 each. The next 18 took 404 and took the open count from 201 to 155, about 9 each. The 21 trees left on the list
