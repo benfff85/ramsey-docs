@@ -223,3 +223,13 @@ all-in ceiling, the $5 cap and home-only checks are unchanged. Controller pid 67
   - In 111 half-hourly market snapshots, m151451 and m151362 (min bid $0.0133) fit this way in 8, against 4 for m156025
     under the old rule.
 - **Tests:** `test_price.py` (7) and `test_tz.py` (5).
+
+## 12-25: smaller families (the owner: "Switch them as long as it doesn't lose more than 5 min of work or so if they go away")
+- **Work:** boxes now take trees from `results/orbit-restriction-20261223` first (`treedrive.py --list`), and parked 282 trees only when none is free. They are named `t-NAME`.
+- **One owner per tree:** `trees/t-NAME.deeplock`, taken by the M4's driver ("m4") or by this controller ("gb10q INSTANCE").
+- **Loss if a box goes:** state and certificates come home every 180 s (was 300). With the save every 30 s and an 18-20 s copy, the worst case is about 5 minutes.
+- **Trust:** a finished tree is merged, then `treedrive.py --finish NAME 3` runs the same end-of-run check as a tree solved here, and only that writes `trees.tsv`. A bad proof holds the
+  queue. A reported colouring is recounted here (`--witness`). A tree that ends open or in error is set aside in `claims.tsv`.
+- **Old boxes:** a box with an older `vdrive.py` (`b['vd'] != VD`) stops its trees cleanly and is swapped in place (phase `swap`, under 2 minutes).
+- **Cap:** $9.00 in total (the owner, 12-25), price ceiling unchanged.
+- **Tests:** `test_orbit.py` (5). Backups: `gb10q.py.bak-20261225-cap9`, `.bak-20261225-orbit`.

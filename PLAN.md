@@ -18,9 +18,9 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 **The aim: rule out every open family at 282, through smaller families inside them** (from December 23).
 - **The idea.** If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an empty smaller family rules out every larger one that contains it.
-- **It works.** In the first day, 70 families at 282–286 fell this way: 47 with every proof checked, and 23 on a 5% sample. At 282 it was 16 (9 and 7). One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
-- **How it runs.** Both home machines run case trees on the smaller families, those that rule out the most for the least work first. The trees on the 282 families themselves are paused.
-- **What to expect.** The first 56 smaller families reach 108 of the open families at 282, in about 4 to 5 days if the estimates hold. Larger ones reach most of the rest, at a cost we do not know yet. A few
+- **It works.** In two days, 228 families at 282–286 fell this way: 86 with every proof checked, and 142 on a 5% sample. At 282, 71 did, and 155 are still open. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
+- **How it runs.** Both home machines and, since December 25, two rented GB10s run case trees on the smaller families, those that rule out the most for the least work first. Proofs are checked at home only. The trees on the 282 families themselves are paused.
+- **What to expect.** The current list has 21 smaller families left. They can reach 47 of the 155 open at 282, in about a day and a half with both GB10s, or 4 days without. Larger ones reach most of the rest, at a cost we do not know yet. A few
   open families contain no smaller one that we can hope to solve.
 - [Report, results and safety checks](experiments/wave-3/orbit-restriction.md)
 
@@ -32,7 +32,7 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 ## Next
 
-- **After about ten more smaller families:** compare what they cost with the first six, in CPU-hours for each *new* family ruled out at 282. That decides whether the ones of 95 to 150 parts are worth it.
+- **The smaller families of 95 to 150 parts:** price them on random cases before choosing any. So far a family ruled out at 282 has cost about 6 CPU-hours in the first six trees and 9 in the next 18. The rest of the current list is priced at about 46.
 - **For the open families that contain no useful smaller one:** a better way to split cases, or case trees of their own.
 - **If a smaller family has a colouring,** it rules nothing out. The next larger one inside the same families takes its place.
 
@@ -42,7 +42,7 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 | Work | State | What would start it |
 |---|---|---|
-| Case trees at 282 | Paused since December 23, for the smaller families. A rented machine takes a parked tree when one is cheap | What the smaller families leave open |
+| Case trees at 282 | Paused since December 23, for the smaller families. A rented machine takes a parked tree only when no smaller family is free | What the smaller families leave open |
 | [Distance (Toeplitz) colourings](experiments/toeplitz.md): colour depends only on \|i − j\| | Solver, checker and runner built and tested on small cases. Nothing launched | A decision, and two free workers |
 | A better choice of where to split a stalled case (test P1) | Designed, not run | Families that no smaller one reaches |
 | A checked proof that Paley(281) has no one-vertex extension | Paused in the backlog. About 260 CPU-hours of solving again, plus a 5% check. It would back up a result the search already uses | A decision |
@@ -64,7 +64,7 @@ then tested whether colourings of this kind exist on fewer points at all. That g
   sequences already tested.
 
 **Money and machines**
-- Rented machines cost at most $0.03 an hour each, all included, and $5 in total. Credit is never topped up. Proof checks run
+- Rented machines cost at most $0.03 an hour each, all included, and $9 in total. Credit is never topped up. Proof checks run
   at home only.
 - Heavy temporary files go to the external drive, never to the M4's internal disk.
 - The M4 runs 18 solver jobs. More brings nothing: 14, 18 and 22 deliver the same work.
@@ -79,6 +79,7 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 | Date | Decision |
 |---|---|
+| 2026-12-25 | Rented machines: total raised from $5 to $9, the rest of the credit, price ceiling unchanged. They work on the smaller families, and may lose about 5 minutes of work at most when one disappears |
 | 2026-12-23 | The aim is to rule out every open family at 282. The smaller families inside them come first, and the trees wait |
 | 2026-12-22 | After the test below 282, idle machines work on the 282 families until the review: 58 without a tree, then the parked ones |
 | 2026-12-22 | The pass at 283–286 is finished before the rest of the test below 282. The M4 does it alone, and the rented machines get the short solves, because they come and go |

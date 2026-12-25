@@ -12,11 +12,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 
 | Smaller family | Points | Parts | Outcome | CPU-hours | Open families ruled out (at 282) |
 |---|---:|---:|---|---:|---:|
-| 12 already settled in the [test below 282](../below-282.md) | 140–182 | 57–81 | Empty; solved again with proofs, all checked | under 1 | 17 (1) |
-| `y200_200_a149` | 200 | 63 | Empty; every proof checked | 1.0 | 10 (2) |
+| 12 already settled in the [test below 282](../below-282.md) | 140–182 | 57–81 | Empty; solved again with proofs, all checked | under 1 | 18 (2) |
+| `y200_200_a149` | 200 | 63 | Empty; every proof checked | 1.0 | 12 (4) |
 | `y280_140-56_a69` | 196 | 87 | Empty; 5% of the proofs checked | 44.3 | 6 (2), as certified (5% sample) |
 | `y200_200_a151` | 200 | 64 | Empty; every proof checked | 3.4 | 12 (4) |
-| `y420_140-60_a349` | 200 | 85 | Empty; every proof checked | 4.8 | 8 (2) |
+| `y420_140-60_a349` | 200 | 85 | Empty; every proof checked | 4.8 | 10 (4) |
 | `y200_200_a101` | 200 | 75 | Empty; every proof checked (6.4 hours on 6 jobs) | 33.2 | 19 (7) |
 | `y220_220_a131` | 220 | 68 | Empty; 5% of the proofs checked | 20.2 | 23 (5), as certified (5% sample) |
 | `y420_140-60_a71` | 200 | 88 | Empty; 5% of the proofs checked | 16.6 | 6 (2), as certified (5% sample) |
@@ -33,10 +33,15 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y180_180-20_a89` | 200 | 88 | Empty; 5% of the proofs checked | 10.3 | 2 (1), as certified (5% sample) |
 | `y420_140-60_a209` | 200 | 88 | Empty; every proof checked | 6.2 | 9 (4) |
 | `y372_124-93_a61` | 217 | 94 | Empty; 5% of the proofs checked | 13.8 | 2 (1), as certified (5% sample) |
+| `y280_140-56_a71` | 196 | 93 | Empty; 5% of the proofs checked | 31.2 | 6 (2), as certified (5% sample) |
+| `y240_240_a151` | 240 | 69 | Empty; 5% of the proofs checked | 65.8 | 9 (3), as certified (5% sample) |
+| `y360_180-40_a269` | 220 | 93 | Empty; 5% of the proofs checked | 17.0 | 3 (1), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 
-**In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rest on two trees,
-`y280_140-56_a69` and `y200_200_a101`. That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
+**So far (December 25, 02:00 UTC), 228 families at 282–286 rest on a smaller one: 86 with every proof checked, 142 certified on a 5% sample.** At 282 it is 71: 27 and 44. That leaves 155 open at 282, from 217 on December 22.
+
+**In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rested on two trees,
+`y280_140-56_a69` and `y200_200_a101` (since checked in full). That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
 
 **What is left.** Families at 282 that smaller ones on 190 points or more could still cover, as of the morning of 12-23 (greedy cover of the 216 then open):
 
@@ -47,8 +52,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | 130 | 90 | 175 |
 | 150 | 111 | 198 |
 
-The first list, up to 95 parts, had 56 smaller families that reached 108 open families at 282. Both home machines work through it. Every family left on it was priced on 20 random cases (`price.tsv`), and the
+The first list, up to 95 parts, had 56 smaller families that reached 108 open families at 282. Both home machines work through it, and since December 25 two rented GB10s as well. Every family left on it was priced on 20 random cases (`price.tsv`), and the
 cheapest per open family goes first. On December 24 the 28 then left were priced at about 2,200 CPU-hours in all: a few for the cheapest, over 100 for each family ruled out by the dearest.
+
+**What it has cost.** The first six trees took 95 CPU-hours and settled 15 families then open at 282, 6.3 each. The next 18 took 404 and took the open count from 201 to 155, about 9 each. The 21 trees left on the list
+should take about 2,200 CPU-hours and can reach 47 more, about 46 each if all are empty. The cheap ones are done.
 
 ## The argument
 
@@ -71,7 +79,7 @@ by G. So it belongs to the family B of colourings of S with that symmetry. If B 
 | Four open families at 282 | 282 | 119–147 | 4, 0, 4, 0 |
 
 - **Judge a tree by random cases, not by its first ones.** Trees take their cases in a fixed order, and the first ones can be a hard corner: `y240_240_a199` closed only 17% of its cases at one point,
-  yet finished in 64 CPU-hours. In a random sample 14 of 20 had closed. `y220_220_a109` and `y210_210_a139` closed 10 and 9 of 20, and are set aside.
+  yet finished in 64 CPU-hours. In a random sample 14 of 20 had closed. `y220_220_a109` and `y210_210_a139` closed 10 and 9 of 20 at that depth, and all 20 four levels deeper. They were set aside until the GB10s joined.
 - **A shallow first split hides this.** At depth 10, all 34 real cases tried in two pilot trees had to be split again, just as in the big families.
 - **Some smaller families do have a colouring,** and then they rule nothing out. We found them in single circles of 170, 171, 175, 176 and 196 points. A single circle can go higher: K8-free ones are known on
   [217 and 218 points](../symmetry-screens/multiplier-circulants.md), and Paley(281) is one. The known one on 217 points does not have the symmetry of the 217-point family in our list.
@@ -94,6 +102,6 @@ Nothing is closed by hand. `scripts/orbit_closures.py` runs in the bookkeeping, 
 ## Files
 
 - `restrict.py`: lists every smaller family inside each open one, and what is known about it (`restrictions.tsv`).
-- `treedrive.py`: runs the case trees on the M4. `trees.tsv` has the outcomes. `finisher.py` copies finished trees home, checks them and updates the ledger. Up to 10 CPU-hours, every proof is checked.
+- `treedrive.py`: runs the case trees on the M4 and hands trees to the rented GB10s, one machine per tree. A GB10's tree is checked at home like any other before it counts. `trees.tsv` has the outcomes. `finisher.py` copies finished trees home, checks them and updates the ledger. Up to 10 CPU-hours, every proof is checked.
 - `consistency.py`, `check_restrict.py`, `scripts/test_orbit_closures.py`: the tests above.
 - `drive.py`, `solve.py`, `price.py`, `nolex.py`: the whole solves, the pricing, and the runs without symmetry breaking.

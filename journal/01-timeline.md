@@ -18,6 +18,13 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 | December 1–17 | Symmetry breaking opens families of 70 to 200 parts. Case trees close the first families at 282, among them all one-orbit doubled ones |
 | Since December 18 | This page |
 
+## 2026-12-25
+
+- **00:27–01:59Z: three more smaller families are empty** (196, 220 and 240 points, 114 CPU-hours). **Open at 282: 155.**
+- **02:40Z: the rented GB10s now work on the smaller families too,** from the same ranked list as the M4, each tree locked by one machine. Their proofs are checked at home exactly as the
+  M4's are. A box that disappears costs about 5 minutes of work at most. Three trees that had been set aside are back on the list, among them one that could rule out 7 families at 282.
+- **Review after 24 trees:** the last 18 cost about 9 CPU-hours for each family ruled out at 282, against 6 for the first six. The 21 left on the list are priced at about 46 each.
+
 ## 2026-12-24
 
 - **00:35–01:30Z: a second agent (Codex) reviewed the docs, the console and the new method.** It found no wrong closure. Fixed on the same night:
