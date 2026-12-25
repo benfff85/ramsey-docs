@@ -24,6 +24,10 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **02:40Z: the rented GB10s now work on the smaller families too,** from the same ranked list as the M4, each tree locked by one machine. Their proofs are checked at home exactly as the
   M4's are. A box that disappears costs about 5 minutes of work at most. Three trees that had been set aside are back on the list, among them one that could rule out 7 families at 282.
 - **Review after 24 trees:** the last 18 cost about 9 CPU-hours for each family ruled out at 282, against 6 for the first six. The 21 left on the list are priced at about 46 each.
+- **04:54–06:30Z: two more smaller families are empty** (210 and 240 points). **Open at 282: 151.**
+- **11:05–11:36Z: the external drive stopped answering,** as on December 14, and the M4 stood idle. It came back by itself. Nothing was lost, and the cause is unknown.
+- **17:28Z: the 220-point family that could have ruled out seven has a K8-free colouring,** after 174 CPU-hours. Two programs counted it. It extends to none of the 31 open families that contain it, each
+  refuted in under a second, and the tree case that held it is empty in all seven at 282.
 
 ## 2026-12-24
 
