@@ -39,10 +39,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y240_240_a191` | 240 | 74 | Empty; 5% of the proofs checked | 65.3 | 9 (3), as certified (5% sample) |
 | `y210_210_a169` | 210 | 71 | Empty; 5% of the proofs checked | 22.9 | 5 (1), as certified (5% sample) |
 | `y217_217_a92` | 217 | 63 | Empty; 5% of the proofs checked | 21.8 | 2 (1), as certified (5% sample) |
+| `y220_220_f1_a109` | 221 | 84 | Empty; 5% of the proofs checked, a check of every proof is running. The same circle *without* the fixed point has a colouring | 55.9, after 174.2 on the bare circle | 24 (7), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 | `y220_220_a109` | 220 | 83 | **Has a K8-free colouring** (counted by two programs) | 174.2 | none |
 
-**So far (December 25, 02:00 UTC), 228 families at 282–286 rest on a smaller one: 86 with every proof checked, 142 certified on a 5% sample.** At 282 it is 71: 27 and 44. That leaves 155 open at 282, from 217 on December 22.
+**So far (December 25, 23:20 UTC), 268 families at 282–286 rest on a smaller one: 86 with every proof checked, 182 certified on a 5% sample.** At 282 it is 83: 27 and 56. That leaves 143 open at 282, from 217 on December 22.
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rested on two trees,
 `y280_140-56_a69` and `y200_200_a101` (since checked in full). That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
@@ -68,7 +69,8 @@ none of the 31 open families at 282–286 around it: each was refuted in under a
 - Nothing about this is taken on trust. The new tree is an ordinary one: its proofs are checked against the new family's own file, parts and symmetries, like any other. 200 random carried proofs passed before the tree was used,
   and damaged proofs, or the case with the colouring passed off as finished, are refused (`test_moveup.py`).
 - The 5% check draws at least 5% from the carried proofs and at least 5% from the new ones (`supplement.py`). As with every sampled tree, a bad proof outside the sample would not be seen.
-- The case that held the colouring is empty there, with a checked proof, in 8 seconds. The rest of the tree is running.
+- The case that held the colouring is empty there, with a checked proof, in 8 seconds.
+- **The whole family is empty** (December 25, 23:04 UTC). It took 56 more CPU-hours and ruled out 24 open families, 7 of them at 282. As the first tree built on carried-over cases, it is also having every proof checked.
 
 **A fixed point makes the cases easier.** In five families, 20 random cases each, 63 of 100 closed with one fixed point, against 38 without, and the estimated cost fell 1.5 to 2.5 times. A second one did not help further. So the list now takes one along wherever every open
 family at 282 around it has one, which cuts the estimate for the rest of the list from about 1,800 to 1,200 CPU-hours.

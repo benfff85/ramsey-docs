@@ -31,6 +31,8 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **18:48Z: the 217-point family is empty.** **Open at 282: 150.**
 - **18:58Z: that work was not lost.** The same circle with one fixed point is also inside the seven families. The finished cases were carried over to it, where the ordinary checker accepts them, and the case with the
   colouring is empty there. One fixed point also makes other smaller families easier, so the whole list now takes one along.
+- **23:04Z: the 220-point circle with one fixed point is empty,** after 56 CPU-hours on top of the 174 on the bare circle. It rules out 24 open families on a 5% sample, 7 of them at 282. **Open at 282: 143.** A check of
+  every proof has started.
 
 ## 2026-12-24
 
