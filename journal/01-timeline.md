@@ -28,6 +28,9 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **11:05–11:36Z: the external drive stopped answering,** as on December 14, and the M4 stood idle. It came back by itself. Nothing was lost, and the cause is unknown.
 - **17:28Z: the 220-point family that could have ruled out seven has a K8-free colouring,** after 174 CPU-hours. Two programs counted it. It extends to none of the 31 open families that contain it, each
   refuted in under a second, and the tree case that held it is empty in all seven at 282.
+- **18:48Z: the 217-point family is empty.** **Open at 282: 150.**
+- **18:58Z: that work was not lost.** The same circle with one fixed point is also inside the seven families. The finished cases were carried over to it, where the ordinary checker accepts them, and the case with the
+  colouring is empty there. One fixed point also makes other smaller families easier, so the whole list now takes one along.
 
 ## 2026-12-24
 
