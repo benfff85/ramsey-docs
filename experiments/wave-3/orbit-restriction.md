@@ -60,20 +60,21 @@ The first list, up to 95 parts, had 56 smaller families that reached 108 open fa
 cheapest per open family goes first. On December 24 the 28 then left were priced at about 2,200 CPU-hours in all: a few for the cheapest, over 100 for each family ruled out by the dearest.
 
 **A colouring on 220 points (December 25).** One circle of 220 points with multiplier 109 has a K8-free colouring, in which every distance around the circle has one colour (file).
-It says nothing new about R(8,8), because Paley(281) is larger, and it is not a piece of Paley(281). The seven families open at 282 that contain this circle stay open. But the colouring itself extends to
+It says nothing new about R(8,8), because Paley(281) is larger, and it is not a piece of Paley(281): all but the largest eigenvalue of any piece lie between −8.9 and 7.9, in either colour, and here they reach −25.4 and 24.4. The seven families open at 282 that contain this circle stay open. But the colouring itself extends to
 none of the 31 open families at 282–286 around it: each was refuted in under a second. So was the whole tree case it sat in, in all seven at 282, in about 20 seconds each. These quick answers were not checked as proofs and close nothing.
 
 **What we did with it: one more fixed point.** All seven also have fixed points, so the circle *with* one fixed point is inside them too, and it may be empty where the bare circle is not.
 - The 15,596 finished cases were carried over to that family (`moveup.py`). A proof of a case is a list of 8-point sets, and it says the same thing with a point added.
 - Nothing about this is taken on trust. The new tree is an ordinary one: its proofs are checked against the new family's own file, parts and symmetries, like any other. 200 random carried proofs passed before the tree was used,
   and damaged proofs, or the case with the colouring passed off as finished, are refused (`test_moveup.py`).
+- The 5% check draws at least 5% from the carried proofs and at least 5% from the new ones (`supplement.py`). As with every sampled tree, a bad proof outside the sample would not be seen.
 - The case that held the colouring is empty there, with a checked proof, in 8 seconds. The rest of the tree is running.
 
 **A fixed point makes the cases easier.** In five families, 20 random cases each, 63 of 100 closed with one fixed point, against 38 without, and the estimated cost fell 1.5 to 2.5 times. A second one did not help further. So the list now takes one along wherever every open
 family at 282 around it has one, which cuts the estimate for the rest of the list from about 1,800 to 1,200 CPU-hours.
 
-**What it has cost.** The first six trees took 95 CPU-hours and settled 15 families then open at 282, 6.3 each. The next 18 took 404 and took the open count from 201 to 155, about 9 each. The 21 trees left on the list
-should take about 2,200 CPU-hours and can reach 47 more, about 46 each if all are empty. The cheap ones are done.
+**What it has cost.** By December 25, every attempt counted, including trees that found a colouring and unfinished ones: about 960 CPU-hours of solving for 64 families newly ruled out at 282, 15 each (`costs.py`, plus the M1's running
+tree). The first six trees came to 6 each. Checking the proofs is extra.
 
 ## The argument
 
