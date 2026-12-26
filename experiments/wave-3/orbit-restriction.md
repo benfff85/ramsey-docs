@@ -51,10 +51,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y252_252_f1_a197` | 253 | 75 | Empty; 5% of the proofs checked | 21.6, after 7.1 on the bare circle | 6 (2), as certified (5% sample) |
 | `y252_252_f1_a181` | 253 | 76 | Empty; 5% of the proofs checked | 31.9, after 6.6 on the bare circle | 6 (2), as certified (5% sample) |
 | `y260_260_f1_a181` | 261 | 77 | Empty; 5% of the proofs checked | 41.3 | 6 (2), as certified (5% sample) |
+| `y840_140-120_f1_a139` | 261 | 119 | Empty; every proof checked | 6.9 | 3 (1) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 | `y220_220_a109` | 220 | 83 | **Has a K8-free colouring** (counted by two programs) | 174.2 | none |
 
-**So far (December 26, 19:33 UTC), 345 families at 282–286 rest on a smaller one: 121 with every proof checked, 224 certified on a 5% sample.** At 282 it is 109: 39 and 70. That leaves 119 open at 282, from 217 on December 22.
+**So far (December 26, 21:55 UTC), 348 families at 282–286 rest on a smaller one: 124 with every proof checked, 224 certified on a 5% sample.** At 282 it is 110: 40 and 70. That leaves 118 open at 282, from 217 on December 22.
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rested on two trees,
 `y280_140-56_a69` and `y200_200_a101` (since checked in full). That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
