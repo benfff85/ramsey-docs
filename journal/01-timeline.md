@@ -23,6 +23,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **00:07–02:40Z: three more smaller families are empty** (211, 235 and 249 points). **Open at 282: 137.** The 249-point one was solved on a rented GB10 and checked at home. Two were half-done trees, set aside or slow
   before one fixed point was added, and they needed only 7 and 15 more CPU-hours.
 - **Next tier priced:** 13 smaller families of 96 to 111 parts, on 20 random cases each with one fixed point. The best cost about 20 to 80 CPU-hours for each family they could rule out at 282, if they are empty.
+- **04:21Z: a possible speed-up tested and dropped.** A proof often needs only part of what its case fixes, so it settles other cases too. But those other cases had cost almost nothing anyway.
 
 ## 2026-12-25
 

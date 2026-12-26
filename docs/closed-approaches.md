@@ -56,6 +56,7 @@ is settled or the return is too poor. “Paused” means it could be picked up.
 | Approach | What came out |
 |---|---|
 | Other solver settings, warm starts, more clauses per conflict above 4 | No useful gain ([solver tests](../experiments/solver-and-machines/README.md)) |
+| One proof for several cases of a tree | It works, and saves nothing: the extra cases it settles had cost almost no time. Tested on five smaller families, 31 expensive cases (December 26) |
 | Random seeds when *looking for* a colouring | They make the solver miss known ones. Relabel the family instead. Seeds do help to *refute* a stalled case |
 | GPUs for the solver | Its checks are too small and too sequential: a trip to the GPU costs more than the check |
 | Large rented servers | Most lack the memory channels: past about 24 workers per channel they collapse. Small modern desktops and the GB10 give the best value |

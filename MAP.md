@@ -1,6 +1,6 @@
 # Map of this repository
 
-Every page, with its status and a one-line summary: 182 pages, 29,737 lines. 45 are live or reference pages (6,487 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
+Every page, with its status and a one-line summary: 183 pages, 29,755 lines. 46 are live or reference pages (6,505 lines); the rest are finished records. [Front page](README.md) · [Reading guide](docs/README.md)
 
 - **live**: kept up to date. **reference**: does not go out of date. **finished**: an accurate record of its time. **superseded**: replaced, with a link to what replaced it.
 - Generated on every publish.
@@ -18,7 +18,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,737 lines. 45 
 - [Primer: how the search works](docs/PRIMER.md) (live, 109 lines). The search in plain words: families, parts, the solver, cube trees, proofs, and how a family gets from “open” to “ruled out”.
 - [Glossary](docs/glossary.md) (reference, 96 lines). Every term, family name and abbreviation used in these pages, in one or two lines each.
 - [Research note: certified negative results for structured colourings](docs/research-note.md) (live, 2026-12-07 to 2026-12-22, 223 lines). The living research note: the question, methods, results with their proof status, observations on method, and what stays open. No new bound is claimed.
-- [Closed approaches: do not repeat these](docs/closed-approaches.md) (live, 68 lines). Every line of attack that is finished, with its result, why it stopped, and what would justify trying it again.
+- [Closed approaches: do not repeat these](docs/closed-approaches.md) (live, 69 lines). Every line of attack that is finished, with its result, why it stopped, and what would justify trying it again.
 - [Known traps](docs/known-traps.md) (live, 74 lines). Mistakes that cost us time or nearly a false result, and the habit that prevents each one.
 - [References](docs/references.md) (reference, 62 lines). The papers and tables this work relies on, and what each one means for R(8,8).
 - [Literature scan, October 2026](docs/literature-scan-2026-10-19.md) (finished, 2026-10-19, 211 lines). Literature scan: R(8,8) lies in 282-1518; no published non-cyclic Cayley search exists, and Mathon doublings for q at least 137 have 1.9M+ mono K8, so they are useless seeds.
@@ -130,6 +130,10 @@ Every page, with its status and a one-line summary: 182 pages, 29,737 lines. 45 
 - [The rented GB10 queue](experiments/solver-and-machines/gb10-queue.md) (live, 2026-12-18 to 2026-12-22, 235 lines). The controller that rents GB10 machines at no more than $0.03 an hour each and $5 in total, for stalled trees and whole-family passes. Every result is checked at home.
 - [Lane sweep on the M4: 14, 18 and 22](experiments/solver-and-machines/lane-sweep.md) (reference, 2026-12-20, 46 lines). ABCCBA sweep on identical cubes: 14, 18 and 22 solver lanes deliver 21.8, 22.2 and 21.8 M4 lanes of work, flat within about 4%, so the M4 stays at 18.
 
+## Not filed yet
+
+- [R7B: can one proof settle several cases? (December 26, 2026)](experiments/unfiled/r7-20261226-B.md) (live, 16 lines). New: not yet summarised or filed.
+
 ## Ledgers
 
 - [Ledgers: what is ruled out, and on what evidence](ledgers/README.md) (live, 57 lines). What each public ledger file holds, its columns, and how the entries were checked.
@@ -152,7 +156,7 @@ Every page, with its status and a one-line summary: 182 pages, 29,737 lines. 45 
 - [Every approach tried, with outcomes](journal/02-approaches.md) (live, 2026-03-01 to 2026-12-22, 332 lines). Each approach with its method, scale, result, and why it failed or what it taught: local search, exact methods around Paley, symmetry screens, the ladder, rented compute, and the December passes.
 - [Timeline, April to 17 December 2026](journal/01-timeline-to-2026-12-17.md) (finished, 2026-04-01 to 2026-12-17, 464 lines). The log from the first local searches in April to the end of plan v5.
 - [Lessons](journal/03-insights.md) (live, 2026-10-19 to 2026-12-22, 662 lines). The mathematical and practical lessons most likely to transfer, each with its evidence, grouped by topic at the top.
-- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 425 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
+- [Timeline](journal/01-timeline.md) (live, 2026-12-18 to 2026-12-22, 426 lines). The log since 2026-12-18, newest day first, with the whole year in one table at the top.
 - [Artifacts: records and saved states](journal/04-artifacts.md) (live, 181 lines). Index of records and their locations: Paley(281) witness, best 24,927-mono-K8 K282 (graph 5578937), K246 K8-free ladder seed, frontier states, with md5s and recount checks.
 - [Tools: what each does and how far to trust it](journal/05-tools.md) (live, 498 lines). Reference for the research tools: counting checks, the repair engine and ladder, exact SAT family screens, cube trees and rented-compute kit, with trust rules and the current binaries.
 - [Open questions](journal/06-open-questions.md) (live, 237 lines). The questions that are live now, the leads nobody has tried, and those that have since been answered.
