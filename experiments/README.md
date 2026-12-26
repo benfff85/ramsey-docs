@@ -7,7 +7,7 @@ Each topic has a front page with the question, the answer so far and the reports
 | Topic | The question | The answer so far | State |
 |---|---|---|---|
 | [Below 282](below-282.md) | Do these kinds of families have K8-free colourings on 140–281 vertices, and where do they stop? | 2,188 found. The largest has 196 vertices. Above that size, with up to 100 parts, 2,048 of 49,206 families had no answer in time. Larger families are only half answered | Finished |
-| [Wave 3](wave-3/README.md) | Is there a K8-free colouring at 282–286 with one cyclic symmetry on orbits of unequal sizes? | 1,676 of 2,674 families ruled out, 247 more certified on a 5% sample, 751 open | **Running** |
+| [Wave 3](wave-3/README.md) | Is there a K8-free colouring at 282–286 with one cyclic symmetry on orbits of unequal sizes? | 1,676 of 2,674 families ruled out, 262 more certified on a 5% sample, 736 open | **Running** |
 | [Distance colourings](toeplitz.md) | And with no symmetry, but a colour that depends only on \|i − j\|? | Not started. The tools are built and tested | Waiting |
 | [Symmetry screens](symmetry-screens/README.md) | Is there one among the other symmetric kinds: Cayley, circulant, coset, primitive, field? | About 4.47 million families ruled out, and no zero at 282 or above | Finished |
 | [Doubled two-graphs](doubled-families/README.md) | Can the construction behind R(7,7) ≥ 205 be repeated at 282? | Not with any one-orbit cyclic symmetry. All those cases are ruled out | Paused |

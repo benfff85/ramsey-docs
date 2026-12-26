@@ -28,6 +28,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **11:17Z: a 196-point family of two circles is empty,** after 50 CPU-hours on the M1. **Open at 282: 131.**
 - **12:18Z: every proof of the 220-point family with one fixed point passed,** all 43,528 of them. 26 families, 9 at 282, are now fully ruled out by it. Two of those had been certified on a sample of their own trees.
   It was the first tree built on cases carried over from a smaller family.
+- **14:00Z and 14:57Z: the 246-point and 225-point families are empty,** after 40 and 79 CPU-hours. The first was solved on rented GB10s. **Open at 282: 126.**
 
 ## 2026-12-25
 
