@@ -50,6 +50,7 @@ is settled or the return is too poor. “Paused” means it could be picked up.
 | Polishing states with very few conflicts left | 85% were dead ends held by one rigid clique ([report](../experiments/ladder-k246/dead-basin.md)) | The search is stopped from completing such cliques |
 | Breakout weights, colourings as hints for the solver | No gain | – |
 | More copies of the point at infinity | No gain | – |
+| Loosening the 220-point circle colouring of December 25, to add points | Frozen, or with 660 of its edges free, it never takes another point. With all its edges free it does: a colouring on 221 points, 463 old edges changed. 65 attempts at 222 points all failed, the best with 3 one-colour K8 left (December 26) | A better start, or a better search |
 
 ## Solver and machines
 
