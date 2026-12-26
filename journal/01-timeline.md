@@ -32,6 +32,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **15:48Z: a K8-free colouring on 221 points, grown from the 220-point circle** by letting every edge change. It improves no bound. 65 attempts to reach 222 points failed. The same search rebuilt the hidden
   part of the newly published colouring for R(5,10) ≥ 150 in 5 of 6 runs, and our own counter confirms that colouring.
 - **17:35Z: larger smaller-families approved.** Five of 98 to 108 parts join the list, after the half-done ones.
+- **18:18Z: the 197-point family is empty,** after 71 CPU-hours. **Open at 282: 125.**
 
 ## 2026-12-25
 
