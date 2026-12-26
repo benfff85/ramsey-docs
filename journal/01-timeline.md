@@ -36,6 +36,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **18:50–19:10Z: three more are empty,** two of 253 points and one of 261, for 95 CPU-hours together. **Open at 282: 119.**
 - **20:59Z: a 261-point family of two circles is empty,** after only 7 CPU-hours, every proof checked. **Open at 282: 118.**
 - **21:50Z: 112 larger smaller-families scanned,** 8 random cases each at the first split. 13 closed at least 6, and got 20 cases. 45 closed none. The number of parts does not decide it: one of 281 points and 157 parts closed 20 of 20. The list can now reach 30 of the 118.
+- **22:59Z and 23:20Z: two more are empty,** of 253 and 249 points, for 46 CPU-hours together. **Open at 282: 116.**
 
 ## 2026-12-25
 
