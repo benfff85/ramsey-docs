@@ -25,6 +25,9 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **Next tier priced:** 13 smaller families of 96 to 111 parts, on 20 random cases each with one fixed point. The best cost about 20 to 80 CPU-hours for each family they could rule out at 282, if they are empty.
 - **04:21Z: a possible speed-up tested and dropped.** A proof often needs only part of what its case fixes, so it settles other cases too. But those other cases had cost almost nothing anyway.
 - **09:16Z: the 241-point family with multiplier 161 is empty,** after 60 CPU-hours. **Open at 282: 133.**
+- **11:17Z: a 196-point family of two circles is empty,** after 50 CPU-hours on the M1. **Open at 282: 131.**
+- **12:18Z: every proof of the 220-point family with one fixed point passed,** all 43,528 of them. 26 families, 9 at 282, are now fully ruled out by it. Two of those had been certified on a sample of their own trees.
+  It was the first tree built on cases carried over from a smaller family.
 
 ## 2026-12-25
 

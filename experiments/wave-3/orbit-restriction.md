@@ -39,7 +39,7 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y240_240_a191` | 240 | 74 | Empty; 5% of the proofs checked | 65.3 | 9 (3), as certified (5% sample) |
 | `y210_210_a169` | 210 | 71 | Empty; 5% of the proofs checked | 22.9 | 5 (1), as certified (5% sample) |
 | `y217_217_a92` | 217 | 63 | Empty; 5% of the proofs checked | 21.8 | 2 (1), as certified (5% sample) |
-| `y220_220_f1_a109` | 221 | 84 | Empty; 5% of the proofs checked, a check of every proof is running. The same circle *without* the fixed point has a colouring | 55.9, after 174.2 on the bare circle | 24 (7), as certified (5% sample) |
+| `y220_220_f1_a109` | 221 | 84 | Empty; every proof checked. The same circle *without* the fixed point has a colouring | 55.9, after 174.2 on the bare circle | 26 (9) |
 | `y210_210_f1_a139` | 211 | 72 | Empty; every proof checked | 7.3, after 43.6 on the bare circle | 9 (3) |
 | `y235_235_a189` | 235 | 71 | Empty; 5% of the proofs checked | 118.0 | 10 (2), as certified (5% sample) |
 | `y248_248_f1_a187` | 249 | 79 | Empty; 5% of the proofs checked | 15.2, after 4.9 on the bare circle | 2 (1), as certified (5% sample) |
@@ -75,7 +75,7 @@ none of the 31 open families at 282–286 around it: each was refuted in under a
   and damaged proofs, or the case with the colouring passed off as finished, are refused (`test_moveup.py`).
 - The 5% check draws at least 5% from the carried proofs and at least 5% from the new ones (`supplement.py`). As with every sampled tree, a bad proof outside the sample would not be seen.
 - The case that held the colouring is empty there, with a checked proof, in 8 seconds.
-- **The whole family is empty** (December 25, 23:04 UTC). It took 56 more CPU-hours and ruled out 24 open families, 7 of them at 282. As the first tree built on carried-over cases, it is also having every proof checked.
+- **The whole family is empty** (December 25, 23:04 UTC). It took 56 more CPU-hours and ruled out 24 open families, 7 of them at 282. As the first tree built on carried-over cases, it then had every proof checked: all 43,528 passed, in 13 hours on 7 workers (December 26). Two more families at 282, until then certified on a sample of their own trees, got a full proof this way.
 
 **A fixed point makes the cases easier.** In five families, 20 random cases each, 63 of 100 closed with one fixed point, against 38 without, and the estimated cost fell 1.5 to 2.5 times. A second one did not help further. So the list now takes one along wherever every open
 family at 282 around it has one, which cuts the estimate for the rest of the list from about 1,800 to 1,200 CPU-hours.
