@@ -33,6 +33,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
   part of the newly published colouring for R(5,10) ≥ 150 in 5 of 6 runs, and our own counter confirms that colouring.
 - **17:35Z: larger smaller-families approved.** Five of 98 to 108 parts join the list, after the half-done ones.
 - **18:18Z: the 197-point family is empty,** after 71 CPU-hours. **Open at 282: 125.**
+- **18:50–19:10Z: three more are empty,** two of 253 points and one of 261, for 95 CPU-hours together. **Open at 282: 119.**
 
 ## 2026-12-25
 
