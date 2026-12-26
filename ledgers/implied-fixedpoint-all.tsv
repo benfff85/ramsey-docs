@@ -1525,6 +1525,9 @@ y1680_140-80-60_f2_a701	282	y240_80-60_a101	140	142	results/orbit-restriction-20
 y1680_140-80-60_f2_a769	282	y420_140-60_a349	200	82	results/orbit-restriction-20261223/certified/y420_140-60_a349.tree
 y200_200-40-20-20_f2_a99	282	y200_200_a101	200	82	results/orbit-restriction-20261223/certified/y200_200_a101.tree
 y200_200-40-40_f2_a99	282	y200_200_a101	200	82	results/orbit-restriction-20261223/certified/y200_200_a101.tree
+y210_210-35-35_f2_a139	282	y210_210_f1_a139	211	71	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
+y210_210-70_f2_a139	282	y210_210_f1_a139	211	71	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
+y210_210-70_f2_a71	282	y210_210_f1_a139	211	71	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
 y350_175-70-35_f2_a251	282	y175_175-35_a76	210	72	results/orbit-restriction-20261223/certified/y175_175-35_a76.tree
 y350_175-70-35_f2_a99	282	y175_175-35_a99	210	72	results/orbit-restriction-20261223/certified/y175_175-35_a99.tree
 y400_200-80_f2_a101	282	y200_200_a101	200	82	results/orbit-restriction-20261223/certified/y200_200_a101.tree
@@ -1551,6 +1554,9 @@ y1680_140-80-60_f3_a421	283	y240_80-60_a61	140	143	results/orbit-restriction-202
 y1680_140-80-60_f3_a701	283	y240_80-60_a101	140	143	results/orbit-restriction-20261223/certified/y240_80-60_a101.txt.check
 y1680_140-80-60_f3_a769	283	y420_140-60_a349	200	83	results/orbit-restriction-20261223/certified/y420_140-60_a349.tree
 y200_200-40-40_f3_a99	283	y200_200_a101	200	83	results/orbit-restriction-20261223/certified/y200_200_a101.tree
+y210_210-35-35_f3_a139	283	y210_210_f1_a139	211	72	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
+y210_210-70_f3_a139	283	y210_210_f1_a139	211	72	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
+y210_210-70_f3_a71	283	y210_210_f1_a139	211	72	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
 y350_175-70-35_f3_a251	283	y175_175-35_a76	210	73	results/orbit-restriction-20261223/certified/y175_175-35_a76.tree
 y350_175-70-35_f3_a99	283	y175_175-35_a99	210	73	results/orbit-restriction-20261223/certified/y175_175-35_a99.tree
 y400_200-80_f3_a101	283	y200_200_a101	200	83	results/orbit-restriction-20261223/certified/y200_200_a101.tree
@@ -1576,6 +1582,9 @@ y1680_140-80-60_f4_a421	284	y240_80-60_a61	140	144	results/orbit-restriction-202
 y1680_140-80-60_f4_a701	284	y240_80-60_a101	140	144	results/orbit-restriction-20261223/certified/y240_80-60_a101.txt.check
 y1680_140-80-60_f4_a769	284	y420_140-60_a349	200	84	results/orbit-restriction-20261223/certified/y420_140-60_a349.tree
 y200_200-40-40_f4_a99	284	y200_200_a101	200	84	results/orbit-restriction-20261223/certified/y200_200_a101.tree
+y210_210-35-35_f4_a139	284	y210_210_f1_a139	211	73	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
+y210_210-70_f4_a139	284	y210_210_f1_a139	211	73	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
+y210_210-70_f4_a71	284	y210_210_f1_a139	211	73	results/orbit-restriction-20261223/certified/y210_210_f1_a139.tree
 y350_175-70-35_f4_a251	284	y175_175-35_a76	210	74	results/orbit-restriction-20261223/certified/y175_175-35_a76.tree
 y350_175-70-35_f4_a99	284	y175_175-35_a99	210	74	results/orbit-restriction-20261223/certified/y175_175-35_a99.tree
 y400_200-80_f4_a101	284	y200_200_a101	200	84	results/orbit-restriction-20261223/certified/y200_200_a101.tree

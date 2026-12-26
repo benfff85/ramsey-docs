@@ -11,33 +11,34 @@
 <line x1="499.3" y1="74" x2="499.3" y2="264" stroke="#efefef"/><text x="499.3" y="282" font-size="12" fill="#666666" text-anchor="middle">600</text>
 <line x1="631.1" y1="74" x2="631.1" y2="264" stroke="#efefef"/><text x="631.1" y="282" font-size="12" fill="#666666" text-anchor="middle">800</text>
 <text x="92" y="97.5" font-size="13" fill="#191919" text-anchor="end">282 vertices</text>
-<rect x="104.0" y="82.0" width="359.0" height="22" fill="#1757ac"/>
-<text x="112.0" y="97.5" font-size="12" fill="#ffffff">548</text>
-<rect x="465.0" y="82.0" width="75.1" height="22" fill="#519ced"/>
-<text x="473.0" y="97.5" font-size="12" fill="#191919">117</text>
-<path d="M542.1 82.0h90.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-90.2z" fill="#dedede"/>
-<text x="550.1" y="97.5" font-size="12" fill="#191919">143</text>
+<rect x="104.0" y="82.0" width="361.0" height="22" fill="#1757ac"/>
+<text x="112.0" y="97.5" font-size="12" fill="#ffffff">551</text>
+<rect x="467.0" y="82.0" width="77.1" height="22" fill="#519ced"/>
+<text x="475.0" y="97.5" font-size="12" fill="#191919">120</text>
+<path d="M546.1 82.0h86.3a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-86.3z" fill="#dedede"/>
+<text x="554.1" y="97.5" font-size="12" fill="#191919">137</text>
 <text x="92" y="135.5" font-size="13" fill="#191919" text-anchor="end">283 vertices</text>
-<rect x="104.0" y="120.0" width="325.4" height="22" fill="#1757ac"/>
-<text x="112.0" y="135.5" font-size="12" fill="#ffffff">497</text>
-<rect x="431.4" y="120.0" width="36.9" height="22" fill="#519ced"/>
-<text x="439.4" y="135.5" font-size="12" fill="#191919">59</text>
-<path d="M470.3 120.0h98.1a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-98.1z" fill="#dedede"/>
-<text x="478.3" y="135.5" font-size="12" fill="#191919">155</text>
+<rect x="104.0" y="120.0" width="327.4" height="22" fill="#1757ac"/>
+<text x="112.0" y="135.5" font-size="12" fill="#ffffff">500</text>
+<rect x="433.4" y="120.0" width="38.8" height="22" fill="#519ced"/>
+<text x="441.4" y="135.5" font-size="12" fill="#191919">62</text>
+<path d="M474.3 120.0h94.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-94.2z" fill="#dedede"/>
+<text x="482.3" y="135.5" font-size="12" fill="#191919">149</text>
 <text x="92" y="173.5" font-size="13" fill="#191919" text-anchor="end">284 vertices</text>
-<rect x="104.0" y="158.0" width="260.9" height="22" fill="#1757ac"/>
-<text x="112.0" y="173.5" font-size="12" fill="#ffffff">399</text>
-<rect x="366.9" y="158.0" width="32.9" height="22" fill="#519ced"/>
-<text x="374.9" y="173.5" font-size="12" fill="#191919">53</text>
-<path d="M401.8 158.0h83.6a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-83.6z" fill="#dedede"/>
-<text x="409.8" y="173.5" font-size="12" fill="#191919">133</text>
+<rect x="104.0" y="158.0" width="262.8" height="22" fill="#1757ac"/>
+<text x="112.0" y="173.5" font-size="12" fill="#ffffff">402</text>
+<rect x="368.8" y="158.0" width="34.2" height="22" fill="#519ced"/>
+<text x="376.8" y="173.5" font-size="12" fill="#191919">55</text>
+<path d="M405.1 158.0h80.3a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-80.3z" fill="#dedede"/>
+<text x="413.1" y="173.5" font-size="12" fill="#191919">128</text>
 <text x="92" y="211.5" font-size="13" fill="#191919" text-anchor="end">285 vertices</text>
 <rect x="104.0" y="196.0" width="1.3" height="22" fill="#1757ac"/>
-<path d="M107.3 196.0h11.2a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-11.2z" fill="#dedede"/>
+<rect x="107.3" y="196.0" width="1.0" height="22" fill="#519ced"/>
+<path d="M108.6 196.0h9.8a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-9.8z" fill="#dedede"/>
 <text x="92" y="249.5" font-size="13" fill="#191919" text-anchor="end">286 vertices</text>
 <rect x="104.0" y="234.0" width="124.5" height="22" fill="#1757ac"/>
 <text x="112.0" y="249.5" font-size="12" fill="#ffffff">192</text>
-<rect x="230.5" y="234.0" width="7.2" height="22" fill="#519ced"/>
-<path d="M239.7 234.0h217.4a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-217.4z" fill="#dedede"/>
-<text x="247.7" y="249.5" font-size="12" fill="#191919">336</text>
+<rect x="230.5" y="234.0" width="8.5" height="22" fill="#519ced"/>
+<path d="M241.0 234.0h216.0a4 4 0 0 1 4 4v14a4 4 0 0 1 -4 4h-216.0z" fill="#dedede"/>
+<text x="249.0" y="249.5" font-size="12" fill="#191919">334</text>
 </svg>
