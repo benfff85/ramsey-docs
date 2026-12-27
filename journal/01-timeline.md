@@ -18,6 +18,10 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 | December 1–17 | Symmetry breaking opens families of 70 to 200 parts. Case trees close the first families at 282, among them all one-orbit doubled ones |
 | Since December 18 | This page |
 
+## 2026-12-27
+
+- **00:00–01:45Z: three more larger smaller-families are empty,** of 261, 281 and 253 points, for 9 to 32 CPU-hours each. The 281-point one had every proof checked. **Open at 282: 113.**
+
 ## 2026-12-26
 
 - **00:07–02:40Z: three more smaller families are empty** (211, 235 and 249 points). **Open at 282: 137.** The 249-point one was solved on a rented GB10 and checked at home. Two were half-done trees, set aside or slow
