@@ -22,6 +22,8 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 
 - **00:00–01:45Z: three more larger smaller-families are empty,** of 261, 281 and 253 points, for 9 to 32 CPU-hours each. The 281-point one had every proof checked. **Open at 282: 113.**
 - **13:12Z: a 221-point family of two circles is empty,** after 79 CPU-hours on the M1. **Open at 282: 112.**
+- **21:06Z: the 241-point family (one circle of 240 and a fixed point) is empty,** after 348 CPU-hours, the most spent on one smaller family so far. It rules out 4 at 282.
+- **21:41Z: a 261-point family is empty,** after 30 CPU-hours. It rules out 2 more. **Open at 282: 106.**
 
 ## 2026-12-26
 
