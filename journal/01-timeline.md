@@ -21,6 +21,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 ## 2026-12-27
 
 - **00:00–01:45Z: three more larger smaller-families are empty,** of 261, 281 and 253 points, for 9 to 32 CPU-hours each. The 281-point one had every proof checked. **Open at 282: 113.**
+- **13:12Z: a 221-point family of two circles is empty,** after 79 CPU-hours on the M1. **Open at 282: 112.**
 
 ## 2026-12-26
 
