@@ -20,6 +20,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 
 ## 2026-12-28
 
+- **05:33Z: a 201-point family (circles of 140 and 60 and a fixed point) is empty,** after 126 CPU-hours. It rules out 2. **Open at 282: 103.**
 - **05:00Z: a 280-point family (circles of 186 and 93 and a fixed point) is empty,** after 22 CPU-hours, all of it on GB10s. **Open at 282: 105.**
 
 ## 2026-12-27
