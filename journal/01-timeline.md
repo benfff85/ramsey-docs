@@ -20,8 +20,8 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 
 ## 2026-12-29
 
-- **15:12Z: cases are now searched at random from the start, at about a third of the CPU.** Until today each case ran the solver's fixed search first and one random search after it. On 56 untried cases, two random searches cost 0.36 of the CPU, and 0.30 with another
-  pair of seeds. The checker accepted all 112 proofs tested, and the random ones were cheaper to check. Both home machines switched within minutes. This came out of a test of split rules, which was stopped undecided. ([`../../results/r7-20261226/D/README.md`](../experiments/unfiled/r7-20261226-D.md))
+- **15:12Z: cases are now searched at random from the start, which costs less CPU.** Until today each case ran the solver's fixed search first and one random search after it. On 56 untried cases, two random searches cost 0.36 of the CPU, and 0.30 with another
+  pair of seeds. On a fourth family, where the fixed search already did well, it was 0.83 and 0.86. The checker accepted all 112 proofs tested, and the random ones were cheaper to check. Both home machines switched within minutes. This came out of a test of split rules, which was stopped undecided. ([`../../results/r7-20261226/D/README.md`](../experiments/unfiled/r7-20261226-D.md))
 - **13:00Z: the search for colourings on single circles fails its control.** It missed a known colouring of 203 points in 3 of 3 runs of 15 minutes. So finding nothing on five other circles of 196 to 220 points means nothing, and the larger families that hang on them stay on hold.
 - **12:55Z: the order of work now counts the cases a tree still has waiting.** A family priced at 55 CPU-hours had used 273 and would still have come first.
 - **12:30Z: a circle of 188 points has a K8-free colouring,** found in 34 seconds and confirmed by two counters. So it can rule nothing out.

@@ -662,8 +662,9 @@ that reads certificates later should check decompressed copies (as `repair_reche
 
 ## 28. A new seed beats more time, and the first search should be random too (2026-12-29)
 
-- **Claim.** On the cases of our trees, the solver's fixed search is a poor first choice. Two random searches of 30 CPU-seconds cost 0.36 of the CPU of a fixed one followed by a random one (95% 0.25–0.46; 0.30 with other seeds).
+- **Claim.** On the cases of our trees, the solver's fixed search is a poor first choice. Two random searches of 30 CPU-seconds cost 0.36 of the CPU of a fixed one followed by a random one (95% 0.25–0.46; 0.30 with other seeds) in three families, and 0.83 in a fourth.
 - **Evidence.** 56 untried cases of three families, whole subtrees. Of 28 cases that had failed twice, other seeds closed 23, and 17 of those had also failed a fixed search of 360 CPU-seconds. [`../../results/r7-20261226/D/README.md`](../experiments/unfiled/r7-20261226-D.md).
 - **We had the evidence for eleven days.** Since the retry came in on December 18, the random search had closed 52–83% of what the fixed one missed, at every depth. That was in the trees' own files. We read it as "the retry helps" and never asked why the fixed search came first.
 - **Run the baseline twice.** The gain showed up as "noise" between two runs of the same split rule with different seeds, 369 against 86 CPU-seconds.
-- **Not shown:** that this holds for whole families, or for families far from these three.
+- **Test the family you are about to change.** The first three families suggested a third of the cost everywhere. The M1's family, tested only after its switch, gave 0.83.
+- **Not shown:** that this holds for whole families, or for families far from these four.
