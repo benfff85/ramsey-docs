@@ -18,6 +18,15 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 | December 1–17 | Symmetry breaking opens families of 70 to 200 parts. Case trees close the first families at 282, among them all one-orbit doubled ones |
 | Since December 18 | This page |
 
+## 2026-12-29
+
+- **15:12Z: cases are now searched at random from the start, at about a third of the CPU.** Until today each case ran the solver's fixed search first and one random search after it. On 56 untried cases, two random searches cost 0.36 of the CPU, and 0.30 with another
+  pair of seeds. The checker accepted all 112 proofs tested, and the random ones were cheaper to check. Both home machines switched within minutes. This came out of a test of split rules, which was stopped undecided. ([`../../results/r7-20261226/D/README.md`](../experiments/unfiled/r7-20261226-D.md))
+- **13:00Z: the search for colourings on single circles fails its control.** It missed a known colouring of 203 points in 3 of 3 runs of 15 minutes. So finding nothing on five other circles of 196 to 220 points means nothing, and the larger families that hang on them stay on hold.
+- **12:55Z: the order of work now counts the cases a tree still has waiting.** A family priced at 55 CPU-hours had used 273 and would still have come first.
+- **12:30Z: a circle of 188 points has a K8-free colouring,** found in 34 seconds and confirmed by two counters. So it can rule nothing out.
+- **10:40Z: two case trees have a hard core that a longer time limit does not cure.** In `y420_140-105-35_f1_a139` and `y480_160-60_f1_a319`, a quarter to a third of the deep cases split again, so each level is as big as the last. Cases that had timed out at 30 CPU-seconds were rerun with about 360: 5 of 16 closed in the first family and 1 of 12 in the second. Splitting remains the cheaper way. The choice of which circles to split on is the next thing to test.
+
 ## 2026-12-28
 
 - **17:02Z: a 221-point family (circles of 180 and 40 and a fixed point) is empty,** after 153 CPU-hours on the M1. **Open at 282: 100.**
