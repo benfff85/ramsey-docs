@@ -20,6 +20,8 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 
 ## 2026-12-29
 
+- **18:40Z: four of the circles we hold back can have no colouring with further symmetry.** With a fixed point, every further symmetry is ruled out on circles of 196, 200, 217 and 220 points, and on 235, 240 and 245. That removes the easy places for a colouring and proves nothing about the rest.
+  Circles of this kind are the only way we know to 50 of the open families at 282, so we are pricing them now. ([`../../results/r7-20261226/E/README.md`](../experiments/unfiled/r7-20261226-E.md))
 - **18:01Z: a 281-point family (circles of 140, 105 and 35 and a fixed point) is empty,** after 222 CPU-hours, the second dearest so far. Its hard core gave way below 22 levels. **Open at 282: 99.**
 - **15:12Z: cases are now searched at random from the start, which costs less CPU.** Until today each case ran the solver's fixed search first and one random search after it. On 56 untried cases, two random searches cost 0.36 of the CPU, and 0.30 with another
   pair of seeds. On a fourth family, where the fixed search already did well, it was 0.83 and 0.86. The checker accepted all 112 proofs tested, and the random ones were cheaper to check. Both home machines switched within minutes. This came out of a test of split rules, which was stopped undecided. ([`../../results/r7-20261226/D/README.md`](../experiments/unfiled/r7-20261226-D.md))
