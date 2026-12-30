@@ -20,6 +20,8 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 
 ## 2026-12-30
 
+- **16:58Z: a 197-point family (circles of 112 and 84 and a fixed point) is empty,** the fourth of the eight. It took 41 CPU-hours against a price of 55. All 906 proofs in its 5% sample passed. It rules out 1 larger family, at 282. **Open at 282: 90.**
+- **16:29Z: queue order corrected.** A tree with a few hard first cases was ranked behind far dearer ones. Until a quarter of the first level is answered, the price from random cases now counts. This changes only which family runs first, not any result.
 - **16:01Z: a 281-point family (circles of 175 and 105 and a fixed point) is empty,** the third of the eight. It took 85 CPU-hours against a price of 70. All 1,035 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 91.**
 - **10:10Z: a 261-point family (circles of 140 and 120 and a fixed point) is empty,** the second of the eight. It took 49 CPU-hours against a price of 44. All 906 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 92.**
 - **06:50Z: a 253-point family (circles of 140 and 112 and a fixed point) is empty,** the first of the eight queued on the M4. It took 54 CPU-hours against a price of 29. All 960 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 93.**
