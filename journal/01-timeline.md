@@ -20,6 +20,8 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 
 ## 2026-12-30
 
+- **03:13Z: a 281-point family (circles of 160 and 120 and a fixed point) is empty,** after 50 CPU-hours. All 899 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 94.** Eight more families of this kind,
+  priced at about 467 CPU-hours together, are now queued on the M4. Each is the way to one more open family at 282.
 - **00:23Z: a 235-point family (circles of 188 and 47) is empty,** after 18 CPU-hours, close to its price of 15. All 831 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 95.**
 
 ## 2026-12-29

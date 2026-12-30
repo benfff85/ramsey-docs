@@ -454,3 +454,6 @@ y360_180-60-40_f4_a271	284	y360_180-40_f1_a271	221	63	sample	2026-12-29T23:59:53
 y188_188-47-47_a93	282	y188_188-47_a93	235	47	sample	2026-12-30T00:19:41Z	results/orbit-restriction-20261223/certified/y188_188-47_a93.sample
 y188_188-47-47_f1_a93	283	y188_188-47_a93	235	48	sample	2026-12-30T00:19:41Z	results/orbit-restriction-20261223/certified/y188_188-47_a93.sample
 y188_188-47-47_f2_a93	284	y188_188-47_a93	235	49	sample	2026-12-30T00:19:41Z	results/orbit-restriction-20261223/certified/y188_188-47_a93.sample
+y480_160-120_f2_a79	282	y480_160-120_f1_a79	281	1	sample	2026-12-30T03:09:41Z	results/orbit-restriction-20261223/certified/y480_160-120_f1_a79.sample
+y480_160-120_f3_a79	283	y480_160-120_f1_a79	281	2	sample	2026-12-30T03:09:41Z	results/orbit-restriction-20261223/certified/y480_160-120_f1_a79.sample
+y480_160-120_f4_a79	284	y480_160-120_f1_a79	281	3	sample	2026-12-30T03:09:41Z	results/orbit-restriction-20261223/certified/y480_160-120_f1_a79.sample
