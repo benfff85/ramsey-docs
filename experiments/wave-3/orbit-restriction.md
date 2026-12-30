@@ -72,10 +72,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y480_160-120_f1_a79` | 281 | 124 | Empty; 5% of the proofs checked | 49.5 | 3 (1), as certified (5% sample) |
 | `y560_140-112_f1_a279` | 253 | 129 | Empty; 5% of the proofs checked | 53.6 | 3 (1), as certified (5% sample) |
 | `y840_140-120_f1_a701` | 261 | 128 | Empty; 5% of the proofs checked | 49.1 | 3 (1), as certified (5% sample) |
+| `y525_175-105_f1_a449` | 281 | 105 | Empty; 5% of the proofs checked | 85.2 | 3 (1), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 | `y220_220_a109` | 220 | 83 | **Has a K8-free colouring** (counted by two programs) | 174.2 | none |
 
-**So far (December 30, 10:11 UTC), 423 families at 282–286 rest on a smaller one: 127 with every proof checked, 296 certified on a 5% sample.** At 282 it is 136: 41 and 95. That leaves 92 open at 282, from 217 on December 22.
+**So far (December 30, 16:19 UTC), 426 families at 282–286 rest on a smaller one: 127 with every proof checked, 299 certified on a 5% sample.** At 282 it is 137: 41 and 96. That leaves 91 open at 282, from 217 on December 22.
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rested on two trees,
 `y280_140-56_a69` and `y200_200_a101` (since checked in full). That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
@@ -163,3 +164,6 @@ Nothing is closed by hand. `scripts/orbit_closures.py` runs in the bookkeeping, 
 With the owner's OK, the proofs of the 12 finished M1 families were deleted there (245,656 files, 23.1 GB). Before that, the SHA-256 of every proof's contents matched its copy on the NVMe, and every closed case has its proof.
 **The NVMe now holds the only copy.** The hashes are on the NVMe in `ramsey-scratch.noindex/orbit-restriction-20261223/m1-proof-hashes-20261229.txt.gz`. The trees themselves (`ytree14m-*`) are still on the M1, and so are the proofs of
 the running `y360_180-40_f1_a271` and of the unfinished `y210_210_a139`.
+
+**2026-12-30:** the same check and removal for `y360_180-40_f1_a271` (32,784 files, 5.4 GB) and for 2,637 files of `y210_210_a139`. The other 6 files of that family differ from the NVMe and stay on the M1. Hashes: `m1-proof-hashes-20261230.txt.gz`, same folder.
+**Standing rule (the owner, 12-30):** anything on the M1 may be cleared once it is on the NVMe. Compare the contents first (SHA-256 of every file), never only the counts.
