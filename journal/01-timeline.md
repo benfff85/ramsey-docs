@@ -20,6 +20,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 
 ## 2026-12-29
 
+- **23:49Z: a 221-point family (circles of 180 and 40 and a fixed point) is empty,** after 169 CPU-hours on the M1. All 1,435 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 96.**
 - **22:48Z: a 197-point family (circles of 140 and 56 and a fixed point) is empty,** after 54 CPU-hours. All 924 proofs in its 5% sample passed. It rules out 6 larger families, 2 of them at 282. **Open at 282: 97.**
 - **18:40Z: four of the circles we hold back can have no colouring with further symmetry.** With a fixed point, every further symmetry is ruled out on circles of 196, 200, 217 and 220 points, and on 235, 240 and 245. That removes the easy places for a colouring and proves nothing about the rest.
   Circles of this kind are the only way we know to 50 of the open families at 282, so we are pricing them now. ([`../../results/r7-20261226/E/README.md`](../experiments/unfiled/r7-20261226-E.md))
