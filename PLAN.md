@@ -18,9 +18,9 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 **The aim: rule out every open family at 282, through smaller families inside them** (from December 23).
 - **The idea.** If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an empty smaller family rules out every larger one that contains it.
-- **It works.** Since December 23, 417 families at 282–286 fell this way: 127 with every proof checked, and 290 on a 5% sample. At 282 it was 134, and 94 are still open. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
+- **It works.** Since December 23, 420 families at 282–286 fell this way: 127 with every proof checked, and 293 on a 5% sample. At 282 it was 135, and 93 are still open. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
 - **How it runs.** Both home machines, and a rented GB10 whenever one is cheap enough, run case trees on the smaller families, those that rule out the most for the least work first. Proofs are checked at home only. The trees on the 282 families themselves are paused.
-- **What to expect.** The current list has 13 smaller families left. They can reach 15 of the 94 open at 282, at a cost we are measuring again: since December 29 a new order of searches needs between a fifth and nine tenths of the CPU, depending on the family. Larger ones reach most of the rest, at a cost we do not know yet. A few
+- **What to expect.** The current list has 12 smaller families left. They can reach 14 of the 93 open at 282, at a cost we are measuring again: since December 29 a new order of searches needs between a fifth and nine tenths of the CPU, depending on the family. Larger ones reach most of the rest, at a cost we do not know yet. A few
   open families contain no smaller one that we can hope to solve.
 - [Report, results and safety checks](experiments/wave-3/orbit-restriction.md)
 
