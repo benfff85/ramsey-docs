@@ -18,6 +18,10 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 | December 1–17 | Symmetry breaking opens families of 70 to 200 parts. Case trees close the first families at 282, among them all one-orbit doubled ones |
 | Since December 18 | This page |
 
+## 2026-12-30
+
+- **00:23Z: a 235-point family (circles of 188 and 47) is empty,** after 18 CPU-hours, close to its price of 15. All 831 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 95.**
+
 ## 2026-12-29
 
 - **23:49Z: a 221-point family (circles of 180 and 40 and a fixed point) is empty,** after 169 CPU-hours on the M1. All 1,435 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 96.**
