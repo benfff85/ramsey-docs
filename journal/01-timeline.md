@@ -21,40 +21,40 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 ## 2026-12-31
 
 - **02:00Z: a 281-point family (circles of 175 and 105 and a fixed point) is empty,** the fifth of the eight. It took 108 CPU-hours against a price of 55. All 1,109 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 89.**
-- One of the eight (circles of 124 and 93 and a fixed point) is set aside after 83 CPU-hours: a quarter of its cases still split at the third level. Its progress is kept.
 
 ## 2026-12-30
 
-- **16:58Z: a 197-point family (circles of 112 and 84 and a fixed point) is empty,** the fourth of the eight. It took 41 CPU-hours against a price of 55. All 906 proofs in its 5% sample passed. It rules out 1 larger family, at 282. **Open at 282: 90.**
-- **16:29Z: queue order corrected.** A tree with a few hard first cases was ranked behind far dearer ones. Until a quarter of the first level is answered, the price from random cases now counts. This changes only which family runs first, not any result.
-- **16:01Z: a 281-point family (circles of 175 and 105 and a fixed point) is empty,** the third of the eight. It took 85 CPU-hours against a price of 70. All 1,035 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 91.**
-- **10:10Z: a 261-point family (circles of 140 and 120 and a fixed point) is empty,** the second of the eight. It took 49 CPU-hours against a price of 44. All 906 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 92.**
-- **06:50Z: a 253-point family (circles of 140 and 112 and a fixed point) is empty,** the first of the eight queued on the M4. It took 54 CPU-hours against a price of 29. All 960 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 93.**
+- **00:23Z: a 235-point family (circles of 188 and 47) is empty,** after 18 CPU-hours, close to its price of 15. All 831 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 95.**
 - **03:13Z: a 281-point family (circles of 160 and 120 and a fixed point) is empty,** after 50 CPU-hours. All 899 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 94.** Eight more families of this kind,
   priced at about 467 CPU-hours together, are now queued on the M4. Each is the way to one more open family at 282.
-- **00:23Z: a 235-point family (circles of 188 and 47) is empty,** after 18 CPU-hours, close to its price of 15. All 831 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 95.**
+- **06:50Z: a 253-point family (circles of 140 and 112 and a fixed point) is empty,** the first of the eight queued on the M4. It took 54 CPU-hours against a price of 29. All 960 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 93.**
+- **10:10Z: a 261-point family (circles of 140 and 120 and a fixed point) is empty,** the second of the eight. It took 49 CPU-hours against a price of 44. All 906 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 92.**
+- **16:01Z: a 281-point family (circles of 175 and 105 and a fixed point) is empty,** the third of the eight. It took 85 CPU-hours against a price of 70. All 1,035 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 91.**
+- **16:29Z: queue order corrected.** A tree with a few hard first cases was ranked behind far dearer ones. Until a quarter of the first level is answered, the price from random cases now counts. This changes only which family runs first, not any result.
+- **16:58Z: a 197-point family (circles of 112 and 84 and a fixed point) is empty,** the fourth of the eight. It took 41 CPU-hours against a price of 55. All 906 proofs in its 5% sample passed. It rules out 1 larger family, at 282. **Open at 282: 90.**
+- **20:19Z: one of the eight (circles of 124 and 93 and a fixed point) is set aside** after 83 CPU-hours: a quarter of its cases still split at the third level. Its progress is kept.
 
 ## 2026-12-29
 
-- **23:49Z: a 221-point family (circles of 180 and 40 and a fixed point) is empty,** after 169 CPU-hours on the M1. All 1,435 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 96.**
-- **22:48Z: a 197-point family (circles of 140 and 56 and a fixed point) is empty,** after 54 CPU-hours. All 924 proofs in its 5% sample passed. It rules out 6 larger families, 2 of them at 282. **Open at 282: 97.**
-- **18:40Z: four of the circles we hold back can have no colouring with further symmetry.** With a fixed point, every further symmetry is ruled out on circles of 196, 200, 217 and 220 points, and on 235, 240 and 245. That removes the easy places for a colouring and proves nothing about the rest.
-  Circles of this kind are the only way we know to 50 of the open families at 282, so we are pricing them now. ([`../../results/r7-20261226/E/README.md`](../experiments/unfiled/r7-20261226-E.md))
-- **18:01Z: a 281-point family (circles of 140, 105 and 35 and a fixed point) is empty,** after 222 CPU-hours, the second dearest so far. Its hard core gave way below 22 levels. **Open at 282: 99.**
+- **10:40Z: two case trees have a hard core that a longer time limit does not cure.** In `y420_140-105-35_f1_a139` and `y480_160-60_f1_a319`, a quarter to a third of the deep cases split again, so each level is as big as the last. Cases that had timed out at 30 CPU-seconds were rerun with about 360: 5 of 16 closed in the first family and 1 of 12 in the second. Splitting remains the cheaper way. The choice of which circles to split on is the next thing to test.
+- **12:30Z: a circle of 188 points has a K8-free colouring,** found in 34 seconds and confirmed by two counters. So it can rule nothing out.
+- **12:55Z: the order of work now counts the cases a tree still has waiting.** A family priced at 55 CPU-hours had used 273 and would still have come first.
+- **13:00Z: the search for colourings on single circles fails its control.** It missed a known colouring of 203 points in 3 of 3 runs of 15 minutes. So finding nothing on five other circles of 196 to 220 points means nothing, and the larger families that hang on them stay on hold.
 - **15:12Z: cases are now searched at random from the start, which costs less CPU.** Until today each case ran the solver's fixed search first and one random search after it. On 56 untried cases, two random searches cost 0.36 of the CPU, and 0.30 with another
   pair of seeds. On a fourth family, where the fixed search already did well, it was 0.83 and 0.86. The checker accepted all 112 proofs tested, and the random ones were cheaper to check. Both home machines switched within minutes. This came out of a test of split rules, which was stopped undecided. ([`../../results/r7-20261226/D/README.md`](../experiments/unfiled/r7-20261226-D.md))
-- **13:00Z: the search for colourings on single circles fails its control.** It missed a known colouring of 203 points in 3 of 3 runs of 15 minutes. So finding nothing on five other circles of 196 to 220 points means nothing, and the larger families that hang on them stay on hold.
-- **12:55Z: the order of work now counts the cases a tree still has waiting.** A family priced at 55 CPU-hours had used 273 and would still have come first.
-- **12:30Z: a circle of 188 points has a K8-free colouring,** found in 34 seconds and confirmed by two counters. So it can rule nothing out.
-- **10:40Z: two case trees have a hard core that a longer time limit does not cure.** In `y420_140-105-35_f1_a139` and `y480_160-60_f1_a319`, a quarter to a third of the deep cases split again, so each level is as big as the last. Cases that had timed out at 30 CPU-seconds were rerun with about 360: 5 of 16 closed in the first family and 1 of 12 in the second. Splitting remains the cheaper way. The choice of which circles to split on is the next thing to test.
+- **18:01Z: a 281-point family (circles of 140, 105 and 35 and a fixed point) is empty,** after 222 CPU-hours, the second dearest so far. Its hard core gave way below 22 levels. **Open at 282: 99.**
+- **18:40Z: four of the circles we hold back can have no colouring with further symmetry.** With a fixed point, every further symmetry is ruled out on circles of 196, 200, 217 and 220 points, and on 235, 240 and 245. That removes the easy places for a colouring and proves nothing about the rest.
+  Circles of this kind are the only way we know to 50 of the open families at 282, so we are pricing them now. ([`../../results/r7-20261226/E/README.md`](../experiments/unfiled/r7-20261226-E.md))
+- **22:48Z: a 197-point family (circles of 140 and 56 and a fixed point) is empty,** after 54 CPU-hours. All 924 proofs in its 5% sample passed. It rules out 6 larger families, 2 of them at 282. **Open at 282: 97.**
+- **23:49Z: a 221-point family (circles of 180 and 40 and a fixed point) is empty,** after 169 CPU-hours on the M1. All 1,435 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 96.**
 
 ## 2026-12-28
 
-- **17:02Z: a 221-point family (circles of 180 and 40 and a fixed point) is empty,** after 153 CPU-hours on the M1. **Open at 282: 100.**
-- **12:30Z: a 281-point family (circles of 168 and 112 and a fixed point) is empty,** after 40 CPU-hours, nearly all of it on GB10s. **Open at 282: 101.**
-- **08:53Z: a 218-point family (circles of 124 and 93 and a fixed point) is empty,** after 55 CPU-hours, about two thirds of it on GB10s. **Open at 282: 102.**
-- **05:33Z: a 201-point family (circles of 140 and 60 and a fixed point) is empty,** after 126 CPU-hours. It rules out 2. **Open at 282: 103.**
 - **05:00Z: a 280-point family (circles of 186 and 93 and a fixed point) is empty,** after 22 CPU-hours, all of it on GB10s. **Open at 282: 105.**
+- **05:33Z: a 201-point family (circles of 140 and 60 and a fixed point) is empty,** after 126 CPU-hours. It rules out 2. **Open at 282: 103.**
+- **08:53Z: a 218-point family (circles of 124 and 93 and a fixed point) is empty,** after 55 CPU-hours, about two thirds of it on GB10s. **Open at 282: 102.**
+- **12:30Z: a 281-point family (circles of 168 and 112 and a fixed point) is empty,** after 40 CPU-hours, nearly all of it on GB10s. **Open at 282: 101.**
+- **17:02Z: a 221-point family (circles of 180 and 40 and a fixed point) is empty,** after 153 CPU-hours on the M1. **Open at 282: 100.**
 
 ## 2026-12-27
 
