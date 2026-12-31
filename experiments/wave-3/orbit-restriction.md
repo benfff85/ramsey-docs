@@ -74,10 +74,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y840_140-120_f1_a701` | 261 | 128 | Empty; 5% of the proofs checked | 49.1 | 3 (1), as certified (5% sample) |
 | `y525_175-105_f1_a449` | 281 | 105 | Empty; 5% of the proofs checked | 85.2 | 3 (1), as certified (5% sample) |
 | `y336_112-84_f1_a223` | 197 | 102 | Empty; 5% of the proofs checked | 40.8 | 1 (1), as certified (5% sample) |
+| `y525_175-105_f1_a76` | 281 | 104 | Empty; 5% of the proofs checked | 107.9 | 3 (1), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 | `y220_220_a109` | 220 | 83 | **Has a K8-free colouring** (counted by two programs) | 174.2 | none |
 
-**So far (December 30, 17:07 UTC), 427 families at 282–286 rest on a smaller one: 127 with every proof checked, 300 certified on a 5% sample.** At 282 it is 138: 41 and 97. That leaves 90 open at 282, from 217 on December 22.
+**So far (December 31, 02:00 UTC), 430 families at 282–286 rest on a smaller one: 127 with every proof checked, 303 certified on a 5% sample.** At 282 it is 139: 41 and 98. That leaves 89 open at 282, from 217 on December 22.
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rested on two trees,
 `y280_140-56_a69` and `y200_200_a101` (since checked in full). That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
@@ -168,3 +169,7 @@ the running `y360_180-40_f1_a271` and of the unfinished `y210_210_a139`.
 
 **2026-12-30:** the same check and removal for `y360_180-40_f1_a271` (32,784 files, 5.4 GB) and for 2,637 files of `y210_210_a139`. The other 6 files of that family differ from the NVMe and stay on the M1. Hashes: `m1-proof-hashes-20261230.txt.gz`, same folder.
 **Standing rule (the owner, 12-30):** anything on the M1 may be cleared once it is on the NVMe. Compare the contents first (SHA-256 of every file), never only the counts.
+
+## Next family for the M1 (2026-12-30)
+`y720_180-80_f1_a361`, one of the eight approved ones, is claimed for the M1 and last in its `assign6.txt`. `orbit/next8.sh` there runs the list again when the current family is done.
+Its small GB10 start (134 cases, 0.7 CPU-hours) is in `set-aside/` and, for the proofs, in `set-aside-y720_180-80_f1_a361-gb10-20261230` on the NVMe. It had to go first: `finisher.py` does not copy an M1 tree while `trees/t-NAME/nodes.json` exists, and would have sampled the partial one.
