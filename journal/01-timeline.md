@@ -23,6 +23,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
 - **02:00Z: a 281-point family (circles of 175 and 105 and a fixed point) is empty,** the fifth of the eight. It took 108 CPU-hours against a price of 55. All 1,109 proofs in its 5% sample passed. It rules out 3 larger families, 1 of them at 282. **Open at 282: 89.**
 - **04:10Z: every case tree now takes its first cases in a random order, each to the bottom.** The cases done so far are then a random sample, and 384 of them predict the cost of a tree to within about 25% in most families, for about 2% of the work. Where a few cases hold much of the cost the error can be far larger; about 1,000 cases were enough for all 33 large finished trees.
   The first samples say that the circle of 200 points, which could rule out six families at 282 at once, is far too hard for us now.
+- **17:17Z: a 249-point family (one circle of 248 and a fixed point) is empty.** It took 236 CPU-hours; its random sample had predicted 271, give or take 33. All 2,008 proofs in its 5% sample passed. It rules out 4 larger families, 2 of them at 282. **Open at 282: 87.**
 
 ## 2026-12-30
 

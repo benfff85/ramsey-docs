@@ -75,10 +75,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y525_175-105_f1_a449` | 281 | 105 | Empty; 5% of the proofs checked | 85.2 | 3 (1), as certified (5% sample) |
 | `y336_112-84_f1_a223` | 197 | 102 | Empty; 5% of the proofs checked | 40.8 | 1 (1), as certified (5% sample) |
 | `y525_175-105_f1_a76` | 281 | 104 | Empty; 5% of the proofs checked | 107.9 | 3 (1), as certified (5% sample) |
+| `y248_248_f1_a123` | 249 | 94 | Empty; 5% of the proofs checked | 235.9 | 4 (2), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 | `y220_220_a109` | 220 | 83 | **Has a K8-free colouring** (counted by two programs) | 174.2 | none |
 
-**So far (December 31, 02:00 UTC), 430 families at 282–286 rest on a smaller one: 127 with every proof checked, 303 certified on a 5% sample.** At 282 it is 139: 41 and 98. That leaves 89 open at 282, from 217 on December 22.
+**So far (December 31, 17:16 UTC), 434 families at 282–286 rest on a smaller one: 127 with every proof checked, 307 certified on a 5% sample.** At 282 it is 141: 41 and 100. That leaves 89 open at 282, from 217 on December 22.
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rested on two trees,
 `y280_140-56_a69` and `y200_200_a101` (since checked in full). That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
@@ -194,3 +195,8 @@ Tests: `scripts/test_cube_tree.py --slow` (59) and `test_failures.py` (49).
 The range printed with an estimate is too narrow where a few cases hold much of the cost: `y420_140-105-35_f1_a139` spent 53% of its total on 1% of its cases, and 384-case samples of it can be off by −47% to +85%.
 `y372_124-93_f1_a247` and `y840_140-120_f1_a281` are like that: one case (number 977 in the order, in both) cost 2.8 and 1.1 CPU-h. From about 1,000 cases they come to about 170 and 150 CPU-h, not the 93 and 104 of their first 384.
 Which cases are hard is only partly shared between families (rank correlation mostly 0 to 0.5; 0.9 for the same circles), so one common order is no blind spot.
+
+**M1 disk (08:30Z 12-31).** `y840_140-84-56_f1_a559` alone had 35 GB of proofs, uncompressed until its end, and `lowdisk.sh` paused the M1 at 05:16Z, 07:12Z and 08:12Z.
+- `orbit/squeeze.py` (copy in `m1-tools/`) now applies macOS's own file compression to the proofs of closed cases: 25.2 GB became 9.7. Each file is replaced only after its compressed copy has the same SHA-256. Programs read the same bytes, so the solver, the checker, gzip and tar need no change (tested).
+- `orbit/squeeze_loop.sh` repeats it every 30 min while a tree runs (`orbit/squeeze.log`). It does not survive a restart of the M1: start it again with `lowdisk.sh`.
+- `orbit/certs` is now a link to `orbit/certs.noindex`, so that Spotlight would skip it: its index held all 34,034 proofs and `mds_stores` ran at about 100% CPU. At 08:30Z it was still adding new ones, so this has not worked yet. Whether Spotlight causes the 15–20 GB swings in free space is not proven.
