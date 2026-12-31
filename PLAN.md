@@ -18,9 +18,9 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 **The aim: rule out every open family at 282, through smaller families inside them** (from December 23).
 - **The idea.** If a family has a K8-free colouring, deleting one of its circles leaves a colouring of a smaller family. So an empty smaller family rules out every larger one that contains it.
-- **It works.** Since December 23, 434 families at 282–286 fell this way: 127 with every proof checked, and 307 on a 5% sample. At 282 it was 141, and 87 are still open. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
+- **It works.** Since December 23, 437 families at 282–286 fell this way: 127 with every proof checked, and 310 on a 5% sample. At 282 it was 142, and 86 are still open. One proof that took a single CPU-hour ruled out ten. The old case trees cost over 100 CPU-hours for one family, and in the last night they ruled out none.
 - **How it runs.** Both home machines, and a rented GB10 whenever one is cheap enough, run case trees on the smaller families, those that rule out the most for the least work first. Proofs are checked at home only. The trees on the 282 families themselves are paused.
-- **What to expect.** The current list has 7 smaller families left. They can reach 8 of the 87 open at 282, at a cost we are measuring again: since December 29 a new order of searches needs between a fifth and nine tenths of the CPU, depending on the family. Larger ones reach most of the rest, at a cost we do not know yet. A few
+- **What to expect.** The current list has 15 smaller families left. They can reach 14 of the 86 open at 282, at a cost we are measuring again: since December 29 a new order of searches needs between a fifth and nine tenths of the CPU, depending on the family. Larger ones reach most of the rest, at a cost we do not know yet. A few
   open families contain no smaller one that we can hope to solve.
 - [Report, results and safety checks](experiments/wave-3/orbit-restriction.md)
 
@@ -33,7 +33,8 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 ## Next
 
 - **The smaller families of 95 to 150 parts:** eight were chosen on December 29 from prices on 32 random cases each, about 467 CPU-hours together. Each is the way to one more family at 282.
-  By December 31 five are empty (5% sample). They took 337 CPU-hours against prices of 253, so about 67 for each family ruled out at 282; the first six trees had cost about 6. The other three are under way. Since December 31 each tree starts with a random sample of its cases, which prices the whole tree for about 2% of the work, and the order follows those prices.
+  By December 31 five are empty (5% sample). They took 337 CPU-hours against prices of 253, so about 67 for each family ruled out at 282; the first six trees had cost about 6. The other three are under way. Since December 31 each tree starts with a random sample of its cases, which prices the whole tree for a few percent of the work, and the order follows those prices.
+  Next come 17 more families with rough prices of 56 to 245 CPU-hours. Each gets a sample of 1,000 cases, and the cheapest then run in full.
 - **For the open families that contain no useful smaller one:** a better way to split cases, or case trees of their own.
 - **If a smaller family has a colouring,** it rules nothing out. Its finished cases are carried over to the same circles with one more fixed point, which may be empty.
 
