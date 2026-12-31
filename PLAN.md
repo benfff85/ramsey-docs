@@ -33,7 +33,7 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 ## Next
 
 - **The smaller families of 95 to 150 parts:** eight were chosen on December 29 from prices on 32 random cases each, about 467 CPU-hours together. Each is the way to one more family at 282.
-  By December 31 five are empty (5% sample). They took 337 CPU-hours against prices of 253, so about 67 for each family ruled out at 282; the first six trees had cost about 6. One is set aside after 83 CPU-hours because its cases keep splitting. One is running on the M4, and one is next on the M1.
+  By December 31 five are empty (5% sample). They took 337 CPU-hours against prices of 253, so about 67 for each family ruled out at 282; the first six trees had cost about 6. The other three are under way. Since December 31 each tree starts with a random sample of its cases, which prices the whole tree for about 2% of the work, and the order follows those prices.
 - **For the open families that contain no useful smaller one:** a better way to split cases, or case trees of their own.
 - **If a smaller family has a colouring,** it rules nothing out. Its finished cases are carried over to the same circles with one more fixed point, which may be empty.
 

@@ -173,3 +173,19 @@ the running `y360_180-40_f1_a271` and of the unfinished `y210_210_a139`.
 ## Next family for the M1 (2026-12-30)
 `y720_180-80_f1_a361`, one of the eight approved ones, is claimed for the M1 and last in its `assign6.txt`. `orbit/next8.sh` there runs the list again when the current family is done.
 Its small GB10 start (134 cases, 0.7 CPU-hours) is in `set-aside/` and, for the proofs, in `set-aside-y720_180-80_f1_a361-gb10-20261230` on the NVMe. It had to go first: `finisher.py` does not copy an M1 tree while `trees/t-NAME/nodes.json` exists, and would have sampled the partial one.
+
+## Random order and samples (2026-12-31; Codex's advice, the owner: "do both")
+**The order.** Every tree now takes its first cases in a random order, each followed to the bottom before the next (`cube_tree.py --random-roots 1`; M4, M1 and the GB10 kit). Cases, splits, proofs and checks are as before; only the order differs.
+- The first cases done are a random sample, so their mean whole cost gives the tree's (`whole_estimate`; `progress.py` prints it from 100 cases on). On six finished or stopped trees, 384 cases came within about 25% of the real total in 9 of 10 draws, for about 2% of the work. A rare very hard case can still be missed.
+- From 384 cases on, `treedrive.py` ranks a family by this estimate and not by its price.
+
+**Samples.** `pilots.txt` (NAME CASES CPU-HOURS) lists families of which only that many first cases run, ahead of the queue. They then wait, unless they are in `tier2.txt` or have at most 95 parts. Over the CPU-hours a sample ends with a lower bound.
+Tests: `scripts/test_cube_tree.py --slow` (59) and `test_failures.py` (49).
+
+**First results**
+
+| Family | Spent | Whole tree, by its sample |
+|---|---|---|
+| `y840_140-120_f1_a281` | 71 | 104, give or take 16 |
+| `y372_124-93_f1_a247` | 84 | 93, give or take 25. It had been set aside on 12-30 because a quarter of its cases split: a wrong call |
+| `y200_200_f1_a1` (= `a199`), the 200-point circle | 3 | No price: 16 of the first 52 cases split, then 16 of 18, then all 144 tried below. One case alone grew to 493. Stopped, no colouring seen |
