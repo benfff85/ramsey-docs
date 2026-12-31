@@ -187,5 +187,10 @@ Tests: `scripts/test_cube_tree.py --slow` (59) and `test_failures.py` (49).
 | Family | Spent | Whole tree, by its sample |
 |---|---|---|
 | `y840_140-120_f1_a281` | 71 | 104, give or take 16 |
-| `y372_124-93_f1_a247` | 84 | 93, give or take 25. It had been set aside on 12-30 because a quarter of its cases split: a wrong call |
+| `y372_124-93_f1_a247` | 84 | 93, give or take 25. Corrected below: about 170 |
 | `y200_200_f1_a1` (= `a199`), the 200-point circle | 3 | No price: 16 of the first 52 cases split, then 16 of 18, then all 144 tried below. One case alone grew to 493. Stopped, no colouring seen |
+
+**How exact a sample is (06:50Z 12-31, all 33 finished trees of 30 CPU-h or more).** With the order in use, 384 cases came within 25% of the real total for 27 of 33 (worst: 38% too high), 1,000 cases for all 33.
+The range printed with an estimate is too narrow where a few cases hold much of the cost: `y420_140-105-35_f1_a139` spent 53% of its total on 1% of its cases, and 384-case samples of it can be off by −47% to +85%.
+`y372_124-93_f1_a247` and `y840_140-120_f1_a281` are like that: one case (number 977 in the order, in both) cost 2.8 and 1.1 CPU-h. From about 1,000 cases they come to about 170 and 150 CPU-h, not the 93 and 104 of their first 384.
+Which cases are hard is only partly shared between families (rank correlation mostly 0 to 0.5; 0.9 for the same circles), so one common order is no blind spot.
