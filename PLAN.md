@@ -32,7 +32,8 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 
 ## Next
 
-- **The smaller families of 95 to 150 parts:** price them on random cases before choosing any. So far a family ruled out at 282 has cost about 6 CPU-hours in the first six trees and 9 in the next 18. The rest of the current list is priced at about 46.
+- **The smaller families of 95 to 150 parts:** eight were chosen on December 29 from prices on 32 random cases each, about 467 CPU-hours together. Each is the way to one more family at 282.
+  By December 31 five are empty (5% sample). They took 337 CPU-hours against prices of 253, so about 67 for each family ruled out at 282; the first six trees had cost about 6. One is set aside after 83 CPU-hours because its cases keep splitting. One is running on the M4, and one is next on the M1.
 - **For the open families that contain no useful smaller one:** a better way to split cases, or case trees of their own.
 - **If a smaller family has a colouring,** it rules nothing out. Its finished cases are carried over to the same circles with one more fixed point, which may be empty.
 
@@ -67,7 +68,7 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 - Rented machines cost at most $0.03 an hour each, all included, and $9 in total. Credit is never topped up. Proof checks run
   at home only.
 - Heavy temporary files go to the external drive, never to the M4's internal disk.
-- The M4 runs 18 solver jobs. More brings nothing: 14, 18 and 22 deliver the same work.
+- The M4 runs 16 solver jobs. More brings nothing: 14, 18 and 22 deliver the same work.
 - Speed is measured in CPU time, with the alternatives run in turns and the baseline measured again alongside.
 
 **Working**
