@@ -77,10 +77,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y525_175-105_f1_a76` | 281 | 104 | Empty; 5% of the proofs checked | 107.9 | 3 (1), as certified (5% sample) |
 | `y248_248_f1_a123` | 249 | 94 | Empty; 5% of the proofs checked | 235.9 | 4 (2), as certified (5% sample) |
 | `y480_160-60_f1_a319` | 221 | 114 | Empty; 5% of the proofs checked | 353.7 | 3 (1), as certified (5% sample) |
+| `y840_140-84-56_f1_a559` | 281 | 175 | Empty; 5% of the proofs checked | 308.7 | 3 (1), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 | `y220_220_a109` | 220 | 83 | **Has a K8-free colouring** (counted by two programs) | 174.2 | none |
 
-**So far (December 31, 21:19 UTC), 437 families at 282–286 rest on a smaller one: 127 with every proof checked, 310 certified on a 5% sample.** At 282 it is 142: 41 and 101. That leaves 86 open at 282, from 217 on December 22.
+**So far (January 1, 08:19 UTC), 440 families at 282–286 rest on a smaller one: 127 with every proof checked, 313 certified on a 5% sample.** At 282 it is 143: 41 and 102. That leaves 85 open at 282, from 217 on December 22.
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rested on two trees,
 `y280_140-56_a69` and `y200_200_a101` (since checked in full). That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
@@ -207,3 +208,12 @@ Which cases are hard is only partly shared between families (rank correlation mo
 - The other eight have multiplier −1 on every circle and are the likeliest to have a colouring, which would rule out nothing: sample only, then a decision.
 - `price.tsv` got the prices from `price2.jsonl` for them. Its older rows are lower bounds (cases capped at 30 s): by them `y260_260_f1_a129` costs 70 CPU-h, by the later ones 633.
 - `health_check.py` reports an idle M4: driver up, no solver and no checker in two looks 75 s apart.
+
+**Overlapping routes and hard first cases (21:50Z 12-31, both from Codex's 21:20Z message).**
+- *Two routes to one target.* `treedrive.py` ordered families by name only, so it could start a second route to a target already being worked on: `y420_140-84_f1_a139` reaches just the target of the M1's `y840_140-84-56_f1_a559`, and `y420_140-105_f1_a209` and `y420_140-105-35_f1_a209` reach the same one. It now values a family by the open targets that no running tree can reach (`live()`: every locked tree and the first unfinished claim of the M1). A second route goes to the end of the list, for when nothing else is left.
+- *One hard first case.* Case 315, the seventh in the order, took 10.6 of the 11.5 CPU-h of `y217_217_f1_a216`'s sample, as it had on the 200-point circle. A sample now sets a first case aside after 2 CPU-h (fourth figure in `pilots.txt`, `cube_tree.py --pilot-root-cpu`) and goes on. A full run takes it up again, before anything else.
+- *What a sample reports:* cases done, set aside (and how many are open below them), the share of the dearest one, and the cost so far projected to the tree, "no bound on the whole tree". `progress.py` gives no total under 384 cases.
+- *Ranking:* from 384 first cases on, done or set aside, the sample counts and not the price. From 20 on it can raise a price, never lower it.
+Tests: `scripts/test_cube_tree.py --slow` (64) and `test_failures.py` (63).
+
+**The M1 no longer gzips a finished family (07:33Z 01-01).** `m1trees.py` gzipped every proof file after the 5% check and only then started the next family. For `y840_140-84-56_f1_a559` (54,892 files) all six lanes stood idle for 24 minutes with 40% done. It also renamed files while the finisher copied them, which explains the one failed copy each of `y480_160-60_f1_a401`, `y360_180-40_f1_a91` and `_a271`. Stopped by hand: the one half-written `.gz` was removed, its original matches the NVMe copy by SHA-256. The step is gone from the runner (backup `m1trees.py.bak-20270101`, in force from its next start); `squeeze_loop.sh` already packs the files in place. The runner in memory still has the old step: after `y720_180-80_f1_a361` stop its `find` again, or restart the runner before that.
