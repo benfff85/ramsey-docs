@@ -79,10 +79,11 @@ fall to case trees that start with a deep split. The open families at 282 mostly
 | `y480_160-60_f1_a319` | 221 | 114 | Empty; 5% of the proofs checked | 353.7 | 3 (1), as certified (5% sample) |
 | `y840_140-84-56_f1_a559` | 281 | 175 | Empty; 5% of the proofs checked | 308.7 | 3 (1), as certified (5% sample) |
 | `y525_175-105_f1_a274` | 281 | 106 | Empty; 5% of the proofs checked | 98.1 | 3 (1), as certified (5% sample) |
+| `y372_124-93_f1_a247` | 218 | 111 | Empty; 5% of the proofs checked | 188 | 1 (1), as certified (5% sample) |
 | `y196_196_a97` | 196 | 74 | **Has a K8-free colouring** (recounted) | 7.8 | none |
 | `y220_220_a109` | 220 | 83 | **Has a K8-free colouring** (counted by two programs) | 174.2 | none |
 
-**So far (January 1, 17:07 UTC), 443 families at 282–286 rest on a smaller one: 127 with every proof checked, 316 certified on a 5% sample.** At 282 it is 144: 41 and 103. That leaves 84 open at 282, from 217 on December 22.
+**So far (January 1, 23:31 UTC), 444 families at 282–286 rest on a smaller one: 127 with every proof checked, 317 certified on a 5% sample.** At 282 it is 145: 41 and 104. That leaves 83 open at 282, from 217 on December 22.
 
 **In the first day, 70 open families at 282–286 were ruled out this way: 47 with every proof checked, 23 certified on a 5% sample.** At 282 it was 16: 9 and 7. The 23 rested on two trees,
 `y280_140-56_a69` and `y200_200_a101` (since checked in full). That left 201 open at 282. Five more at 282, already certified on a sample of their own trees, now have a full proof through a smaller family. The trees took about 95 CPU-hours of solving, the one that found a colouring included: 1.8 for each of the 53 families they ruled out, or 6.3 for each of the 15 at 282. Checking the proofs is extra. ([Ledger](../../ledgers/implied-fixedpoint-all.tsv))
@@ -218,3 +219,6 @@ Which cases are hard is only partly shared between families (rank correlation mo
 Tests: `scripts/test_cube_tree.py --slow` (64) and `test_failures.py` (63).
 
 **The M1 no longer gzips a finished family (07:33Z 01-01).** `m1trees.py` gzipped every proof file after the 5% check and only then started the next family. For `y840_140-84-56_f1_a559` (54,892 files) all six lanes stood idle for 24 minutes with 40% done. It also renamed files while the finisher copied them, which explains the one failed copy each of `y480_160-60_f1_a401`, `y360_180-40_f1_a91` and `_a271`. Stopped by hand: the one half-written `.gz` was removed, its original matches the NVMe copy by SHA-256. The step is gone from the runner (backup `m1trees.py.bak-20270101`); `squeeze_loop.sh` already packs the files in place. The runner was restarted at 08:22Z, so the old step is gone from memory too.
+
+**M1 restart for macOS 27.3.1 (01-01).** Stopped about 19:05Z by the reboot, resumed 19:19Z from `nodes.json` at 66 CPU-h; only the cases that were running start again. To start by hand after a reboot, in `~/ramsey-sat/lexkit`: `m1trees.py` (the command is in `lowdisk.sh`), then `lowdisk.sh`, `orbit/squeeze_loop.sh`, `diskguard.sh` and `suggestd_reaper.sh`, each with `nohup sh`.
+- **Spotlight on the M1 (19:32Z 01-01):** the owner added `ramsey-sat` and `IdeaProjects` to Search Privacy. Checked: a new test file in `ramsey-sat` is not found and one in `Documents` is; the six solvers were back at 99–100% CPU each. This settles what `certs.noindex` had not.
