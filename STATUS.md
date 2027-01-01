@@ -4,7 +4,7 @@
 
 **No K8-free colouring of 282 vertices has been found.** The best has 24,927 one-colour copies of K8. We need zero.
 
-This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2027-01-01 07:58Z, searches as of 2026-12-23 05:43Z
+This page is generated from the public [ledgers](ledgers/README.md). Family counts as of 2027-01-01 16:56Z, searches as of 2026-12-23 05:43Z
 (UTC). A colouring is counted here only after independent programs have recounted it.
 
 ## Running now
@@ -18,17 +18,17 @@ its time limit, which settles nothing.
 
 ![Wave 3 families by number of vertices](docs/img/wave-3.svg)
 
-**1,682 of 2,674 families are ruled out.** Another 372 are certified on a 5% sample of their
-proofs, and 620 are open, 85 of them at the target of 282 vertices.
+**1,682 of 2,674 families are ruled out.** Another 375 are certified on a 5% sample of their
+proofs, and 617 are open, 84 of them at the target of 282 vertices.
 
 | Vertices | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---:|---:|---:|---:|---:|---:|---:|
-| 282 | 808 | 289 | 232 | 41 | 161 | 85 |
-| 283 | 711 | 181 | 0 | 330 | 102 | 98 |
-| 284 | 585 | 142 | 0 | 270 | 91 | 82 |
+| 282 | 808 | 289 | 232 | 41 | 162 | 84 |
+| 283 | 711 | 181 | 0 | 330 | 103 | 97 |
+| 284 | 585 | 142 | 0 | 270 | 92 | 81 |
 | 285 | 28 | 5 | 0 | 0 | 2 | 21 |
 | 286 | 542 | 180 | 0 | 12 | 16 | 334 |
-| **All** | 2,674 | 797 | 232 | 653 | 372 | 620 |
+| **All** | 2,674 | 797 | 232 | 653 | 375 | 617 |
 
 - **Direct proof:** the whole family was refuted in one run, and an independent checker verified the proof.
 - **Full tree:** the family was split into cases, and every case's proof was checked.
@@ -66,9 +66,9 @@ wave 3 counts above.
 
 | Scope | Families | Direct proof | Full tree | Restriction | Certified (5% sample) | Open |
 |---|---:|---:|---:|---:|---:|---:|
-| All indexed families | 2,880 | 994 | 239 | 653 | 374 | 620 |
+| All indexed families | 2,880 | 994 | 239 | 653 | 377 | 617 |
 
 The other searches, with their own counts, are summarised in [Experiments by topic](experiments/README.md).
 
 ---
-`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `c0ff0bcba339200d4dabb4a059b09ccfd19f31d5c4c0d60c84e26858280aec3b`
+`python3 scripts/status.py --check` rebuilds this page from the ledgers and verifies it. Index SHA-256 `e55a2b60261d420d689486225b64df3f1b4f259315bdeef14e41bbde79f65e83`
