@@ -240,3 +240,11 @@ Tests: `scripts/test_cube_tree.py --slow` (64) and `test_failures.py` (63).
 - 39 have multiplier −1. The samples of that kind came to 313–678 CPU-h or gave no total (circles of 200, 217, 235 and 245).
 - 33 have another multiplier. For about 20 of them the best smaller family is the family itself less a fixed point or two, 3 to 7 parts fewer. So it costs about what the direct tree costs, and those trees have had 0–28 CPU-h. None of them is a shortcut.
 - Next samples, in this order, when `y525_175-105_f1_a251` is running: `y260_260_f1_a129`, `y260_260_f1_a131`, `y336_168-112_f1_a41`, `_a209`, `_a295`, `_a55`, `y465_155-93_f1_a154`, `y840_140-120_f1_a421`, `y525_175-105_f1_a349`, `y480_160-120_f1_a401` (99 to 143 parts, 10 different targets; `1000 15 2` each).
+
+**Finished proofs take less than half the room (14:00–15:56Z 01-02, the owner: yes).** `scripts/nvme_squeeze.py` gives them macOS's own file compression. The name, date, size and bytes stay the same for every program, so nothing that reads `.cert` files had to change.
+- *Done:* 2,106,059 proofs, 1,522 -> 629 GB. The drive went from 48.8% to 26.6% full (2.93 TB free). Left plain: files under 16 KB, trees that are not finished, and the old `.cert.gz`.
+- *Safety:* this drive holds the only copy. Each compressed copy is written out to the drive, dropped from memory, read back from the drive and compared (SHA-256). Then one rename puts it in place. The first difference stops everything.
+- *Checked afterwards:* all 2,106,059 were read from the drive once more and were the same. For `y720_180-80_f1_a361` and `y840_140-84-56_f1_a559`, 70,042 proofs have the hash that the M1 had computed for its own copies. The checker gave the same result on a 1% sample of `y188_188-47_a93` (167 proofs) before and after.
+- *From now on:* `finisher.py` runs `nvme_squeeze.py finished` after each bookkeeping pass. A failure there changes no verdict and is logged as a PROBLEM, which the health check reports.
+- *Hashes:* `ramsey-scratch.noindex/proof-hashes/`, one list per folder. `nvme_squeeze.py verify [FOLDER]` reads the proofs again and compares them (16 min for all).
+- Tests: `scripts/test_nvme_squeeze.py` (20) and `test_failures.py` (84). It ran at 260 MB/s with four jobs, and the M4's tree slowed to about two thirds meanwhile.

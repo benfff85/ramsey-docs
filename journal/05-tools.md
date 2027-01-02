@@ -485,6 +485,13 @@ the public copy.
   - Started by `a3/bookkeep.sh` (`--if-due 22`); `health_check.py` reports a last good copy over 36 h old.
   - Tests: `python3 -B -m unittest scripts/test_backup_nvme.py` (19). First copy 5.1 M files, 22.9 GB, 33 min; an
     update takes about 5 min.
+- `scripts/nvme_squeeze.py run FOLDER… | finished | all | verify [FOLDER…] [--jobs N]` (2027-01-02): macOS's transparent file
+  compression for finished proofs on the external NVMe. Same name, date and bytes for every reader, 2.4 times less room.
+  - Replaces a proof only after its compressed copy was read back from the drive with the same SHA-256. Stops at the first
+    difference (exit 3). Leaves alone anything that is running, unfinished, or changed in the last hour.
+  - Keeps every proof's SHA-256 in `proof-hashes/` on the drive. `verify` compares them all again (16 min).
+  - `finisher.py` calls it after each bookkeeping pass. To stop it between batches: `touch STOP-SQUEEZE` in the scratch folder.
+  - Tests: `python3 -B scripts/test_nvme_squeeze.py` (20).
 - **The test below 282** (12-21, [`results/below282-20261221/`](../experiments/below-282.md), README there):
   - `census.py LIST.tsv RESULTS.jsonl JOBS CPU_CAP`: rebuilds each family from its name, solves it with the pass settings,
     recounts any zero at once and keeps a random 5% of proofs. Resumable. `CENSUS_*` variables move it to the M1.

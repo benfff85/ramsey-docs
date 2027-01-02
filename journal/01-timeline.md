@@ -24,6 +24,7 @@ The log since 2026-12-18, newest day first. Inside a day, entries run in order. 
   - A 235-point family (circles of 141 and 94) on the M4, 191 CPU-hours against a first price of 138.
   - A 261-point family (circles of 180 and 80 and a fixed point) on the M1, 156 CPU-hours against a first price of 84.
 - **13:20Z: bringing home a run from the M1 is safer.** A stopped sample on the M4 was in the way of the run that the M1 is making of the same family, and the two number their cases differently. Codex found it before the run ended, so no result was affected. A run from the M1 is now checked beside its place before it is moved in, and anything already there is set aside whole.
+- **15:56Z: the finished proofs now take less than half the space.** 2.1 million proof files went from 1,522 to 629 GB with the Mac's built-in file compression, which changes nothing for the programs that read them. Each compressed copy was read back from the drive and compared before it took the original's place. Afterwards all of them were read once more, and every one was the same.
 
 ## 2027-01-01
 
