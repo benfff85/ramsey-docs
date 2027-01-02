@@ -33,8 +33,10 @@ then tested whether colourings of this kind exist on fewer points at all. That g
 ## Next
 
 - **The smaller families of 95 to 150 parts:** eight were chosen on December 29 from prices on 32 random cases each, about 467 CPU-hours together. Each is the way to one more family at 282.
-  By December 31 five are empty (5% sample). They took 337 CPU-hours against prices of 253, so about 67 for each family ruled out at 282; the first six trees had cost about 6. The other three are under way. Since December 31 each tree starts with a random sample of its cases, which prices the whole tree for a few percent of the work, and the order follows those prices.
-  Next come 17 more families with rough prices of 56 to 245 CPU-hours. Each gets a sample of 1,000 cases, and the cheapest then run in full.
+  By January 2 seven are empty (5% sample), and the last one is next on the M4. Six of them took 525 CPU-hours on the M4 and rented machines, against prices of 323. The seventh took 156 on the M1, where the same cases need about 1.7 times the CPU. That is about 90 on the M4's scale, against a price of 84.
+  Since December 31 each tree starts with a random sample of its cases, which prices the whole tree for a few percent of the work, and the order follows those prices.
+- **17 more families had rough prices of 56 to 245 CPU-hours, and each got a sample of up to 1,000 cases.** Four were cheap enough to run in full. Two of those are empty, one is running on the M1 and one is queued. Most of the others would take 250 to 680 CPU-hours each, or could not be priced at all.
+- **The other 72 open families at 282 are beyond the current list.** 39 of them have the multiplier −1, the kind whose samples came out most expensive. For the other 33, ten new samples come next, each on the way to a different family.
 - **For the open families that contain no useful smaller one:** a better way to split cases, or case trees of their own.
 - **If a smaller family has a colouring,** it rules nothing out. Its finished cases are carried over to the same circles with one more fixed point, which may be empty.
 
